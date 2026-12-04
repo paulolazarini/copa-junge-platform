@@ -1,0 +1,5158 @@
+{
+  "edition": "CJ7",
+  "generatedAt": "2026-11-30T15:46:28.946Z",
+  "players": {
+    "iAgoLas": {
+      "id": "iAgoLas",
+      "name": "iAgoLas",
+      "team": "Gnus Gladiators",
+      "pot": "Pote 2",
+      "maps": 10,
+      "rounds": 245,
+      "rating": 1.22,
+      "adr": 73.2,
+      "kd": 0.99,
+      "kast": 78.4,
+      "hs": 49.4,
+      "fk": 21,
+      "fd": 20,
+      "ud": 2193,
+      "flashAssists": 4,
+      "clutchWins": 7,
+      "clutchAttempts": 24,
+      "clutchRate": 29.2,
+      "swing": 7.29,
+      "killSwing": 13.98,
+      "damageSwing": 12.75,
+      "supportSwing": 2.78,
+      "objectiveSwing": 5.88
+    },
+    "LEON1D4S": {
+      "id": "LEON1D4S",
+      "name": "LEON1D4S",
+      "team": "Sem Xocah",
+      "pot": "Pote 1",
+      "maps": 10,
+      "rounds": 210,
+      "rating": 1.35,
+      "adr": 93.9,
+      "kd": 1.43,
+      "kast": 75.7,
+      "hs": 29.3,
+      "fk": 25,
+      "fd": 11,
+      "ud": 1092,
+      "flashAssists": 2,
+      "clutchWins": 5,
+      "clutchAttempts": 38,
+      "clutchRate": 13.2,
+      "swing": 8.83,
+      "killSwing": 18.38,
+      "damageSwing": 13.62,
+      "supportSwing": 1.79,
+      "objectiveSwing": 2.36
+    },
+    "nollan9": {
+      "id": "nollan9",
+      "name": "nollan9",
+      "team": "Gnus Gladiators",
+      "pot": "Pote 1",
+      "maps": 10,
+      "rounds": 245,
+      "rating": 1.28,
+      "adr": 88.7,
+      "kd": 1.14,
+      "kast": 78,
+      "hs": 47.9,
+      "fk": 30,
+      "fd": 27,
+      "ud": 2331,
+      "flashAssists": 15,
+      "clutchWins": 5,
+      "clutchAttempts": 42,
+      "clutchRate": 11.9,
+      "swing": 7.78,
+      "killSwing": 16.1,
+      "damageSwing": 14.99,
+      "supportSwing": 2.69,
+      "objectiveSwing": 4.36
+    },
+    "imb4": {
+      "id": "imb4",
+      "name": "imb4",
+      "team": "Sem Xocah",
+      "pot": "Pote 3",
+      "maps": 10,
+      "rounds": 210,
+      "rating": 1.1,
+      "adr": 85.6,
+      "kd": 0.98,
+      "kast": 72.9,
+      "hs": 55.5,
+      "fk": 34,
+      "fd": 32,
+      "ud": 1141,
+      "flashAssists": 4,
+      "clutchWins": 1,
+      "clutchAttempts": 7,
+      "clutchRate": 14.3,
+      "swing": 1.4,
+      "killSwing": 12.55,
+      "damageSwing": 13.46,
+      "supportSwing": 2.11,
+      "objectiveSwing": 2.09
+    },
+    "MedzR": {
+      "id": "MedzR",
+      "name": "MedzR",
+      "team": "Sem Xocah",
+      "pot": "Pote 5",
+      "maps": 10,
+      "rounds": 210,
+      "rating": 0.95,
+      "adr": 65,
+      "kd": 0.81,
+      "kast": 71.9,
+      "hs": 43.5,
+      "fk": 18,
+      "fd": 20,
+      "ud": 912,
+      "flashAssists": 2,
+      "clutchWins": 0,
+      "clutchAttempts": 18,
+      "clutchRate": 0,
+      "swing": -1.62,
+      "killSwing": 11.03,
+      "damageSwing": 10.14,
+      "supportSwing": 1.74,
+      "objectiveSwing": 2.55
+    },
+    "Cissuu": {
+      "id": "Cissuu",
+      "name": "Cissuu",
+      "team": "Gnus Gladiators",
+      "pot": "Pote 4",
+      "maps": 10,
+      "rounds": 245,
+      "rating": 1.14,
+      "adr": 82.5,
+      "kd": 1.1,
+      "kast": 72.2,
+      "hs": 38.2,
+      "fk": 23,
+      "fd": 34,
+      "ud": 1158,
+      "flashAssists": 4,
+      "clutchWins": 7,
+      "clutchAttempts": 27,
+      "clutchRate": 25.9,
+      "swing": 7.1,
+      "killSwing": 16.81,
+      "damageSwing": 13.69,
+      "supportSwing": 2.23,
+      "objectiveSwing": 3.48
+    },
+    "QGZERA": {
+      "id": "QGZERA",
+      "name": "QGZERA",
+      "team": "Sem Xocah",
+      "pot": "Capitão",
+      "maps": 2,
+      "rounds": 41,
+      "rating": 0.76,
+      "adr": 53,
+      "kd": 0.53,
+      "kast": 75.6,
+      "hs": 43.8,
+      "fk": 4,
+      "fd": 4,
+      "ud": 198,
+      "flashAssists": 1,
+      "clutchWins": 0,
+      "clutchAttempts": 4,
+      "clutchRate": 0,
+      "swing": -1.01,
+      "killSwing": 1.31,
+      "damageSwing": 1.5,
+      "supportSwing": 0.42,
+      "objectiveSwing": 0.65
+    },
+    "polippera": {
+      "id": "polippera",
+      "name": "polippera",
+      "team": "Sem Xocah",
+      "pot": "Pote 2",
+      "maps": 10,
+      "rounds": 210,
+      "rating": 1.03,
+      "adr": 80.3,
+      "kd": 0.95,
+      "kast": 71.4,
+      "hs": 50.7,
+      "fk": 23,
+      "fd": 9,
+      "ud": 675,
+      "flashAssists": 0,
+      "clutchWins": 6,
+      "clutchAttempts": 34,
+      "clutchRate": 17.6,
+      "swing": 3.46,
+      "killSwing": 13.53,
+      "damageSwing": 10.74,
+      "supportSwing": 1.81,
+      "objectiveSwing": 3.4
+    },
+    "R1tzx": {
+      "id": "R1tzx",
+      "name": "R1tzx",
+      "team": "Gnus Gladiators",
+      "pot": "Pote 3",
+      "maps": 10,
+      "rounds": 245,
+      "rating": 1.13,
+      "adr": 82.2,
+      "kd": 0.96,
+      "kast": 74.7,
+      "hs": 43.4,
+      "fk": 19,
+      "fd": 29,
+      "ud": 1427,
+      "flashAssists": 6,
+      "clutchWins": 4,
+      "clutchAttempts": 16,
+      "clutchRate": 25,
+      "swing": 1.87,
+      "killSwing": 13.88,
+      "damageSwing": 13.84,
+      "supportSwing": 3.32,
+      "objectiveSwing": 1.25
+    },
+    "KgAdOo": {
+      "id": "KgAdOo",
+      "name": "KgAdOo",
+      "team": "Gnus Gladiators",
+      "pot": "Pote 5",
+      "maps": 10,
+      "rounds": 245,
+      "rating": 0.93,
+      "adr": 64.4,
+      "kd": 0.79,
+      "kast": 73.9,
+      "hs": 46.4,
+      "fk": 18,
+      "fd": 24,
+      "ud": 1198,
+      "flashAssists": 1,
+      "clutchWins": 7,
+      "clutchAttempts": 27,
+      "clutchRate": 25.9,
+      "swing": -1.69,
+      "killSwing": 12.8,
+      "damageSwing": 10.71,
+      "supportSwing": 2.29,
+      "objectiveSwing": 2.19
+    },
+    "caiosergioo": {
+      "id": "caiosergioo",
+      "name": "caiosergioo",
+      "team": "Natus Vintchere",
+      "pot": "Pote 4",
+      "maps": 10,
+      "rounds": 219,
+      "rating": 1.08,
+      "adr": 81.4,
+      "kd": 0.96,
+      "kast": 70.3,
+      "hs": 55.6,
+      "fk": 22,
+      "fd": 18,
+      "ud": 1015,
+      "flashAssists": 3,
+      "clutchWins": 2,
+      "clutchAttempts": 16,
+      "clutchRate": 12.5,
+      "swing": 2.07,
+      "killSwing": 12.2,
+      "damageSwing": 12.21,
+      "supportSwing": 1.97,
+      "objectiveSwing": 1.33
+    },
+    "_hoTz": {
+      "id": "_hoTz",
+      "name": "_hoTz",
+      "team": "PINA GAMING",
+      "pot": "Pote 4",
+      "maps": 10,
+      "rounds": 242,
+      "rating": 1.03,
+      "adr": 62.7,
+      "kd": 0.91,
+      "kast": 73.6,
+      "hs": 34.2,
+      "fk": 21,
+      "fd": 16,
+      "ud": 1070,
+      "flashAssists": 0,
+      "clutchWins": 6,
+      "clutchAttempts": 19,
+      "clutchRate": 31.6,
+      "swing": 0.11,
+      "killSwing": 12.25,
+      "damageSwing": 9.91,
+      "supportSwing": 1.7,
+      "objectiveSwing": 5.32
+    },
+    "JubalecsTTV": {
+      "id": "JubalecsTTV",
+      "name": "JubalecsTTV",
+      "team": "Natus Vintchere",
+      "pot": "Pote 2",
+      "maps": 8,
+      "rounds": 177,
+      "rating": 1.18,
+      "adr": 83.5,
+      "kd": 1.04,
+      "kast": 79.1,
+      "hs": 46.3,
+      "fk": 15,
+      "fd": 16,
+      "ud": 1187,
+      "flashAssists": 8,
+      "clutchWins": 1,
+      "clutchAttempts": 25,
+      "clutchRate": 4,
+      "swing": 4.1,
+      "killSwing": 10.88,
+      "damageSwing": 9.88,
+      "supportSwing": 2.15,
+      "objectiveSwing": 2.16
+    },
+    "SnalpinhA": {
+      "id": "SnalpinhA",
+      "name": "SnalpinhA",
+      "team": "PINA GAMING",
+      "pot": "Pote 5",
+      "maps": 10,
+      "rounds": 242,
+      "rating": 1.01,
+      "adr": 68.7,
+      "kd": 0.86,
+      "kast": 72.3,
+      "hs": 30,
+      "fk": 23,
+      "fd": 32,
+      "ud": 1611,
+      "flashAssists": 2,
+      "clutchWins": 7,
+      "clutchAttempts": 34,
+      "clutchRate": 20.6,
+      "swing": 0.13,
+      "killSwing": 11.64,
+      "damageSwing": 11.37,
+      "supportSwing": 2.83,
+      "objectiveSwing": 1.96
+    },
+    "rogeriN-xddd": {
+      "id": "rogeriN-xddd",
+      "name": "rogeriN-xddd",
+      "team": "Natus Vintchere",
+      "pot": "Capitão",
+      "maps": 10,
+      "rounds": 219,
+      "rating": 0.83,
+      "adr": 62.2,
+      "kd": 0.74,
+      "kast": 67.1,
+      "hs": 40.5,
+      "fk": 20,
+      "fd": 34,
+      "ud": 463,
+      "flashAssists": 2,
+      "clutchWins": 1,
+      "clutchAttempts": 17,
+      "clutchRate": 5.9,
+      "swing": -3.89,
+      "killSwing": 9.2,
+      "damageSwing": 9.04,
+      "supportSwing": 1.38,
+      "objectiveSwing": 2.63
+    },
+    "zorKk": {
+      "id": "zorKk",
+      "name": "zorKk",
+      "team": "Natus Vintchere",
+      "pot": "Pote 5",
+      "maps": 10,
+      "rounds": 219,
+      "rating": 0.87,
+      "adr": 64.4,
+      "kd": 0.76,
+      "kast": 67.6,
+      "hs": 49.6,
+      "fk": 23,
+      "fd": 34,
+      "ud": 352,
+      "flashAssists": 0,
+      "clutchWins": 2,
+      "clutchAttempts": 19,
+      "clutchRate": 10.5,
+      "swing": -1.27,
+      "killSwing": 11.16,
+      "damageSwing": 9.98,
+      "supportSwing": 1.69,
+      "objectiveSwing": 4.72
+    },
+    "bobz1k4hs": {
+      "id": "bobz1k4hs",
+      "name": "bobz1k4hs",
+      "team": "PINA GAMING",
+      "pot": "Pote 1",
+      "maps": 10,
+      "rounds": 242,
+      "rating": 1.32,
+      "adr": 94.1,
+      "kd": 1.3,
+      "kast": 77.7,
+      "hs": 52.5,
+      "fk": 34,
+      "fd": 19,
+      "ud": 1796,
+      "flashAssists": 2,
+      "clutchWins": 6,
+      "clutchAttempts": 23,
+      "clutchRate": 26.1,
+      "swing": 8.06,
+      "killSwing": 16.69,
+      "damageSwing": 15.25,
+      "supportSwing": 2.36,
+      "objectiveSwing": 3.92
+    },
+    "Snoop-D0gg": {
+      "id": "Snoop-D0gg",
+      "name": "Snoop-D0gg",
+      "team": "PINA GAMING",
+      "pot": "Pote 2",
+      "maps": 10,
+      "rounds": 242,
+      "rating": 1.39,
+      "adr": 95,
+      "kd": 1.2,
+      "kast": 77.3,
+      "hs": 47.1,
+      "fk": 37,
+      "fd": 34,
+      "ud": 1368,
+      "flashAssists": 1,
+      "clutchWins": 5,
+      "clutchAttempts": 22,
+      "clutchRate": 22.7,
+      "swing": 8.4,
+      "killSwing": 17.13,
+      "damageSwing": 15.53,
+      "supportSwing": 2.34,
+      "objectiveSwing": 2.14
+    },
+    "LBasqueira": {
+      "id": "LBasqueira",
+      "name": "LBasqueira",
+      "team": "PINA GAMING",
+      "pot": "Pote 3",
+      "maps": 10,
+      "rounds": 242,
+      "rating": 1.07,
+      "adr": 71.3,
+      "kd": 0.92,
+      "kast": 80.2,
+      "hs": 44.9,
+      "fk": 10,
+      "fd": 16,
+      "ud": 1347,
+      "flashAssists": 9,
+      "clutchWins": 2,
+      "clutchAttempts": 33,
+      "clutchRate": 6.1,
+      "swing": -0.24,
+      "killSwing": 12.55,
+      "damageSwing": 11.1,
+      "supportSwing": 2.32,
+      "objectiveSwing": 2.99
+    },
+    "rhandreco": {
+      "id": "rhandreco",
+      "name": "rhandreco",
+      "team": "Natus Vintchere",
+      "pot": "Pote 1",
+      "maps": 10,
+      "rounds": 219,
+      "rating": 1.46,
+      "adr": 99.9,
+      "kd": 1.54,
+      "kast": 74.9,
+      "hs": 60.1,
+      "fk": 14,
+      "fd": 14,
+      "ud": 1145,
+      "flashAssists": 2,
+      "clutchWins": 9,
+      "clutchAttempts": 35,
+      "clutchRate": 25.7,
+      "swing": 11.98,
+      "killSwing": 17.96,
+      "damageSwing": 14.35,
+      "supportSwing": 1.64,
+      "objectiveSwing": 3.21
+    },
+    "tohru_sc": {
+      "id": "tohru_sc",
+      "name": "tohru_sc",
+      "team": "Luminoia Gaming",
+      "pot": "Pote 3",
+      "maps": 10,
+      "rounds": 214,
+      "rating": 1.19,
+      "adr": 77.8,
+      "kd": 1.06,
+      "kast": 76.2,
+      "hs": 47,
+      "fk": 29,
+      "fd": 22,
+      "ud": 612,
+      "flashAssists": 5,
+      "clutchWins": 3,
+      "clutchAttempts": 13,
+      "clutchRate": 23.1,
+      "swing": 1.16,
+      "killSwing": 13.62,
+      "damageSwing": 11.33,
+      "supportSwing": 1.81,
+      "objectiveSwing": 0.5
+    },
+    "Leo1800": {
+      "id": "Leo1800",
+      "name": "Leo1800",
+      "team": "Luminoia Gaming",
+      "pot": "Pote 5",
+      "maps": 10,
+      "rounds": 214,
+      "rating": 0.84,
+      "adr": 62.5,
+      "kd": 0.66,
+      "kast": 72.9,
+      "hs": 32.4,
+      "fk": 16,
+      "fd": 26,
+      "ud": 416,
+      "flashAssists": 2,
+      "clutchWins": 2,
+      "clutchAttempts": 12,
+      "clutchRate": 16.7,
+      "swing": -3.92,
+      "killSwing": 9.61,
+      "damageSwing": 9.57,
+      "supportSwing": 2.24,
+      "objectiveSwing": 1.61
+    },
+    "umone1": {
+      "id": "umone1",
+      "name": "umone1",
+      "team": "Luminoia Gaming",
+      "pot": "Pote 2",
+      "maps": 10,
+      "rounds": 214,
+      "rating": 1.05,
+      "adr": 72.6,
+      "kd": 0.94,
+      "kast": 71,
+      "hs": 59.6,
+      "fk": 22,
+      "fd": 21,
+      "ud": 681,
+      "flashAssists": 2,
+      "clutchWins": 2,
+      "clutchAttempts": 25,
+      "clutchRate": 8,
+      "swing": 2.3,
+      "killSwing": 12.13,
+      "damageSwing": 10.52,
+      "supportSwing": 1.94,
+      "objectiveSwing": 4.19
+    },
+    "dhigo92": {
+      "id": "dhigo92",
+      "name": "dhigo92",
+      "team": "Luminoia Gaming",
+      "pot": "Pote 3",
+      "maps": 10,
+      "rounds": 214,
+      "rating": 1.08,
+      "adr": 79.6,
+      "kd": 0.97,
+      "kast": 71,
+      "hs": 40.7,
+      "fk": 19,
+      "fd": 22,
+      "ud": 1081,
+      "flashAssists": 4,
+      "clutchWins": 4,
+      "clutchAttempts": 24,
+      "clutchRate": 16.7,
+      "swing": 7.01,
+      "killSwing": 13.08,
+      "damageSwing": 11.69,
+      "supportSwing": 1.88,
+      "objectiveSwing": 3.98
+    },
+    "Roxu__": {
+      "id": "Roxu__",
+      "name": "Roxu__",
+      "team": "Luminoia Gaming",
+      "pot": "Pote 1",
+      "maps": 10,
+      "rounds": 214,
+      "rating": 1.28,
+      "adr": 90.9,
+      "kd": 1.35,
+      "kast": 71.5,
+      "hs": 41.7,
+      "fk": 26,
+      "fd": 11,
+      "ud": 1703,
+      "flashAssists": 0,
+      "clutchWins": 6,
+      "clutchAttempts": 43,
+      "clutchRate": 14,
+      "swing": 9.27,
+      "killSwing": 14.26,
+      "damageSwing": 13.1,
+      "supportSwing": 2.27,
+      "objectiveSwing": 4.11
+    },
+    "pedr0bear": {
+      "id": "pedr0bear",
+      "name": "pedr0bear",
+      "team": "REFX",
+      "pot": "Pote 4",
+      "maps": 10,
+      "rounds": 222,
+      "rating": 1.01,
+      "adr": 75.4,
+      "kd": 0.85,
+      "kast": 71.2,
+      "hs": 49,
+      "fk": 18,
+      "fd": 18,
+      "ud": 884,
+      "flashAssists": 7,
+      "clutchWins": 4,
+      "clutchAttempts": 19,
+      "clutchRate": 21.1,
+      "swing": 2.34,
+      "killSwing": 12.83,
+      "damageSwing": 11.15,
+      "supportSwing": 1.83,
+      "objectiveSwing": 2.13
+    },
+    "daftzera": {
+      "id": "daftzera",
+      "name": "daftzera",
+      "team": "REFX",
+      "pot": "Pote 3",
+      "maps": 10,
+      "rounds": 222,
+      "rating": 1.21,
+      "adr": 77.8,
+      "kd": 1.26,
+      "kast": 72.1,
+      "hs": 20.4,
+      "fk": 40,
+      "fd": 18,
+      "ud": 1037,
+      "flashAssists": 5,
+      "clutchWins": 7,
+      "clutchAttempts": 41,
+      "clutchRate": 17.1,
+      "swing": 6.7,
+      "killSwing": 15.53,
+      "damageSwing": 12.15,
+      "supportSwing": 1.63,
+      "objectiveSwing": 3.97
+    },
+    "Pauletovski": {
+      "id": "Pauletovski",
+      "name": "Pauletovski",
+      "team": "REFX",
+      "pot": "Pote 1",
+      "maps": 10,
+      "rounds": 222,
+      "rating": 1.31,
+      "adr": 92.9,
+      "kd": 1.26,
+      "kast": 75.2,
+      "hs": 34.6,
+      "fk": 15,
+      "fd": 16,
+      "ud": 1467,
+      "flashAssists": 3,
+      "clutchWins": 9,
+      "clutchAttempts": 31,
+      "clutchRate": 29,
+      "swing": 9.95,
+      "killSwing": 17.87,
+      "damageSwing": 13.23,
+      "supportSwing": 1.97,
+      "objectiveSwing": 2.56
+    },
+    "mwtheus": {
+      "id": "mwtheus",
+      "name": "mwtheus",
+      "team": "REFX",
+      "pot": "Pote 5",
+      "maps": 10,
+      "rounds": 222,
+      "rating": 0.79,
+      "adr": 61.4,
+      "kd": 0.66,
+      "kast": 65.3,
+      "hs": 54,
+      "fk": 12,
+      "fd": 21,
+      "ud": 717,
+      "flashAssists": 3,
+      "clutchWins": 1,
+      "clutchAttempts": 20,
+      "clutchRate": 5,
+      "swing": -3.81,
+      "killSwing": 9.95,
+      "damageSwing": 9.44,
+      "supportSwing": 1.84,
+      "objectiveSwing": 3.92
+    },
+    "Mromanino": {
+      "id": "Mromanino",
+      "name": "Mromanino",
+      "team": "REFX",
+      "pot": "Pote 2",
+      "maps": 10,
+      "rounds": 222,
+      "rating": 1.13,
+      "adr": 84.6,
+      "kd": 0.91,
+      "kast": 76.6,
+      "hs": 37.6,
+      "fk": 32,
+      "fd": 32,
+      "ud": 795,
+      "flashAssists": 3,
+      "clutchWins": 2,
+      "clutchAttempts": 16,
+      "clutchRate": 12.5,
+      "swing": -0.96,
+      "killSwing": 11.38,
+      "damageSwing": 12.56,
+      "supportSwing": 2.8,
+      "objectiveSwing": 1.47
+    },
+    "iago complete": {
+      "id": "iago complete",
+      "name": "iago complete",
+      "team": "Natus Vintchere",
+      "pot": "Capitão",
+      "maps": 2,
+      "rounds": 42,
+      "rating": 0.71,
+      "adr": 72.3,
+      "kd": 0.57,
+      "kast": 54.8,
+      "hs": 55,
+      "fk": 2,
+      "fd": 7,
+      "ud": 147,
+      "flashAssists": 0,
+      "clutchWins": 1,
+      "clutchAttempts": 7,
+      "clutchRate": 14.3,
+      "swing": -0.08,
+      "killSwing": 2.03,
+      "damageSwing": 2.14,
+      "supportSwing": 0.4,
+      "objectiveSwing": 0.74
+    },
+    "jungee-": {
+      "id": "jungee-",
+      "name": "jungee-",
+      "team": "Sem Xocah",
+      "pot": "Pote 4",
+      "maps": 8,
+      "rounds": 169,
+      "rating": 0.86,
+      "adr": 61.3,
+      "kd": 0.74,
+      "kast": 72.8,
+      "hs": 38.1,
+      "fk": 11,
+      "fd": 19,
+      "ud": 923,
+      "flashAssists": 6,
+      "clutchWins": 2,
+      "clutchAttempts": 16,
+      "clutchRate": 12.5,
+      "swing": -0.78,
+      "killSwing": 7.22,
+      "damageSwing": 6.86,
+      "supportSwing": 1.8,
+      "objectiveSwing": 4.31
+    }
+  },
+  "h2h": {
+    "iAgoLas|LEON1D4S": {
+      "a": 3,
+      "b": 7,
+      "kdA": 0.43,
+      "kdB": 2.33,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 4
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 1,
+          "scoreB": 3
+        }
+      ]
+    },
+    "iAgoLas|imb4": {
+      "a": 9,
+      "b": 5,
+      "kdA": 1.8,
+      "kdB": 0.56,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "iAgoLas|MedzR": {
+      "a": 10,
+      "b": 7,
+      "kdA": 1.43,
+      "kdB": 0.7,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 5
+        }
+      ]
+    },
+    "iAgoLas|polippera": {
+      "a": 10,
+      "b": 3,
+      "kdA": 3.33,
+      "kdB": 0.3,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 7,
+          "scoreB": 1
+        }
+      ]
+    },
+    "LEON1D4S|iAgoLas": {
+      "a": 7,
+      "b": 3,
+      "kdA": 2.33,
+      "kdB": 0.43,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    "LEON1D4S|nollan9": {
+      "a": 15,
+      "b": 6,
+      "kdA": 2.5,
+      "kdB": 0.4,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 9,
+          "scoreB": 4
+        }
+      ]
+    },
+    "LEON1D4S|Cissuu": {
+      "a": 8,
+      "b": 3,
+      "kdA": 2.67,
+      "kdB": 0.38,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 1
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "LEON1D4S|R1tzx": {
+      "a": 9,
+      "b": 6,
+      "kdA": 1.5,
+      "kdB": 0.67,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 4
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "LEON1D4S|KgAdOo": {
+      "a": 6,
+      "b": 4,
+      "kdA": 1.5,
+      "kdB": 0.67,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 1
+        }
+      ]
+    },
+    "nollan9|LEON1D4S": {
+      "a": 6,
+      "b": 15,
+      "kdA": 0.4,
+      "kdB": 2.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 6
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 9
+        }
+      ]
+    },
+    "nollan9|imb4": {
+      "a": 6,
+      "b": 5,
+      "kdA": 1.2,
+      "kdB": 0.83,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 3
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 6,
+          "scoreB": 2
+        }
+      ]
+    },
+    "nollan9|MedzR": {
+      "a": 4,
+      "b": 5,
+      "kdA": 0.8,
+      "kdB": 1.25,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "nollan9|polippera": {
+      "a": 5,
+      "b": 4,
+      "kdA": 1.25,
+      "kdB": 0.8,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "imb4|iAgoLas": {
+      "a": 5,
+      "b": 9,
+      "kdA": 0.56,
+      "kdB": 1.8,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 6
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "imb4|nollan9": {
+      "a": 5,
+      "b": 6,
+      "kdA": 0.83,
+      "kdB": 1.2,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 2,
+          "scoreB": 6
+        }
+      ]
+    },
+    "imb4|Cissuu": {
+      "a": 4,
+      "b": 8,
+      "kdA": 0.5,
+      "kdB": 2,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 7
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 1
+        }
+      ]
+    },
+    "imb4|R1tzx": {
+      "a": 9,
+      "b": 5,
+      "kdA": 1.8,
+      "kdB": 0.56,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 7,
+          "scoreB": 3
+        }
+      ]
+    },
+    "imb4|KgAdOo": {
+      "a": 10,
+      "b": 2,
+      "kdA": 5,
+      "kdB": 0.2,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 0
+        }
+      ]
+    },
+    "MedzR|iAgoLas": {
+      "a": 7,
+      "b": 10,
+      "kdA": 0.7,
+      "kdB": 1.43,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 6
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 5,
+          "scoreB": 4
+        }
+      ]
+    },
+    "MedzR|nollan9": {
+      "a": 5,
+      "b": 4,
+      "kdA": 1.25,
+      "kdB": 0.8,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "MedzR|Cissuu": {
+      "a": 7,
+      "b": 4,
+      "kdA": 1.75,
+      "kdB": 0.57,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 3
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 2,
+          "scoreB": 1
+        }
+      ]
+    },
+    "MedzR|R1tzx": {
+      "a": 4,
+      "b": 8,
+      "kdA": 0.5,
+      "kdB": 2,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 5
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 1,
+          "scoreB": 3
+        }
+      ]
+    },
+    "MedzR|KgAdOo": {
+      "a": 9,
+      "b": 4,
+      "kdA": 2.25,
+      "kdB": 0.44,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 1
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Cissuu|LEON1D4S": {
+      "a": 3,
+      "b": 8,
+      "kdA": 0.38,
+      "kdB": 2.67,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 5
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Cissuu|imb4": {
+      "a": 8,
+      "b": 4,
+      "kdA": 2,
+      "kdB": 0.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 7,
+          "scoreB": 0
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 1,
+          "scoreB": 4
+        }
+      ]
+    },
+    "Cissuu|MedzR": {
+      "a": 4,
+      "b": 7,
+      "kdA": 0.57,
+      "kdB": 1.75,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 5
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 1,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Cissuu|polippera": {
+      "a": 6,
+      "b": 7,
+      "kdA": 0.86,
+      "kdB": 1.17,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 3
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "polippera|iAgoLas": {
+      "a": 3,
+      "b": 10,
+      "kdA": 0.3,
+      "kdB": 3.33,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 1,
+          "scoreB": 7
+        }
+      ]
+    },
+    "polippera|nollan9": {
+      "a": 4,
+      "b": 5,
+      "kdA": 0.8,
+      "kdB": 1.25,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "polippera|Cissuu": {
+      "a": 7,
+      "b": 6,
+      "kdA": 1.17,
+      "kdB": 0.86,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 4
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "polippera|R1tzx": {
+      "a": 5,
+      "b": 5,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 3,
+          "scoreB": 0
+        }
+      ]
+    },
+    "polippera|KgAdOo": {
+      "a": 6,
+      "b": 7,
+      "kdA": 0.86,
+      "kdB": 1.17,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 4
+        }
+      ]
+    },
+    "R1tzx|LEON1D4S": {
+      "a": 6,
+      "b": 9,
+      "kdA": 0.67,
+      "kdB": 1.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 5
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "R1tzx|imb4": {
+      "a": 5,
+      "b": 9,
+      "kdA": 0.56,
+      "kdB": 1.8,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 3,
+          "scoreB": 7
+        }
+      ]
+    },
+    "R1tzx|MedzR": {
+      "a": 8,
+      "b": 4,
+      "kdA": 2,
+      "kdB": 0.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 3
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    "R1tzx|polippera": {
+      "a": 5,
+      "b": 5,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 0,
+          "scoreB": 3
+        }
+      ]
+    },
+    "KgAdOo|LEON1D4S": {
+      "a": 4,
+      "b": 6,
+      "kdA": 0.67,
+      "kdB": 1.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 1,
+          "scoreB": 4
+        }
+      ]
+    },
+    "KgAdOo|imb4": {
+      "a": 2,
+      "b": 10,
+      "kdA": 0.2,
+      "kdB": 5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 0,
+          "scoreB": 5
+        }
+      ]
+    },
+    "KgAdOo|MedzR": {
+      "a": 4,
+      "b": 9,
+      "kdA": 0.44,
+      "kdB": 2.25,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 5
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 3,
+          "scoreB": 4
+        }
+      ]
+    },
+    "KgAdOo|polippera": {
+      "a": 7,
+      "b": 6,
+      "kdA": 1.17,
+      "kdB": 0.86,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Nuke",
+          "scoreA": 4,
+          "scoreB": 4
+        }
+      ]
+    },
+    "caiosergioo|_hoTz": {
+      "a": 11,
+      "b": 5,
+      "kdA": 2.2,
+      "kdB": 0.45,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 7,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "caiosergioo|SnalpinhA": {
+      "a": 5,
+      "b": 6,
+      "kdA": 0.83,
+      "kdB": 1.2,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "caiosergioo|bobz1k4hs": {
+      "a": 6,
+      "b": 7,
+      "kdA": 0.86,
+      "kdB": 1.17,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "caiosergioo|Snoop-D0gg": {
+      "a": 11,
+      "b": 7,
+      "kdA": 1.57,
+      "kdB": 0.64,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 4
+        }
+      ]
+    },
+    "caiosergioo|LBasqueira": {
+      "a": 7,
+      "b": 6,
+      "kdA": 1.17,
+      "kdB": 0.86,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "_hoTz|caiosergioo": {
+      "a": 5,
+      "b": 11,
+      "kdA": 0.45,
+      "kdB": 2.2,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 7
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "_hoTz|JubalecsTTV": {
+      "a": 4,
+      "b": 6,
+      "kdA": 0.67,
+      "kdB": 1.5,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 2
+        }
+      ]
+    },
+    "_hoTz|L1TTLE-xddd": {
+      "a": 6,
+      "b": 5,
+      "kdA": 1.2,
+      "kdB": 0.83,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "_hoTz|zorKk": {
+      "a": 6,
+      "b": 6,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "_hoTz|rhandreco": {
+      "a": 2,
+      "b": 8,
+      "kdA": 0.25,
+      "kdB": 4,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 5
+        }
+      ]
+    },
+    "JubalecsTTV|_hoTz": {
+      "a": 6,
+      "b": 4,
+      "kdA": 1.5,
+      "kdB": 0.67,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 1
+        }
+      ]
+    },
+    "JubalecsTTV|SnalpinhA": {
+      "a": 11,
+      "b": 4,
+      "kdA": 2.75,
+      "kdB": 0.36,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 3
+        }
+      ]
+    },
+    "JubalecsTTV|bobz1k4hs": {
+      "a": 3,
+      "b": 6,
+      "kdA": 0.5,
+      "kdB": 2,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 4
+        }
+      ]
+    },
+    "JubalecsTTV|Snoop-D0gg": {
+      "a": 4,
+      "b": 9,
+      "kdA": 0.44,
+      "kdB": 2.25,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "JubalecsTTV|LBasqueira": {
+      "a": 8,
+      "b": 5,
+      "kdA": 1.6,
+      "kdB": 0.63,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 2
+        }
+      ]
+    },
+    "SnalpinhA|caiosergioo": {
+      "a": 6,
+      "b": 5,
+      "kdA": 1.2,
+      "kdB": 0.83,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "SnalpinhA|JubalecsTTV": {
+      "a": 4,
+      "b": 11,
+      "kdA": 0.36,
+      "kdB": 2.75,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 6
+        }
+      ]
+    },
+    "SnalpinhA|L1TTLE-xddd": {
+      "a": 8,
+      "b": 4,
+      "kdA": 2,
+      "kdB": 0.5,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "SnalpinhA|zorKk": {
+      "a": 9,
+      "b": 9,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 7,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "SnalpinhA|rhandreco": {
+      "a": 5,
+      "b": 3,
+      "kdA": 1.67,
+      "kdB": 0.6,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 1
+        }
+      ]
+    },
+    "L1TTLE-xddd|_hoTz": {
+      "a": 5,
+      "b": 6,
+      "kdA": 0.83,
+      "kdB": 1.2,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "L1TTLE-xddd|SnalpinhA": {
+      "a": 4,
+      "b": 8,
+      "kdA": 0.5,
+      "kdB": 2,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "L1TTLE-xddd|bobz1k4hs": {
+      "a": 7,
+      "b": 9,
+      "kdA": 0.78,
+      "kdB": 1.29,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 4
+        }
+      ]
+    },
+    "L1TTLE-xddd|Snoop-D0gg": {
+      "a": 5,
+      "b": 4,
+      "kdA": 1.25,
+      "kdB": 0.8,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "L1TTLE-xddd|LBasqueira": {
+      "a": 7,
+      "b": 3,
+      "kdA": 2.33,
+      "kdB": 0.43,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    "zorKk|_hoTz": {
+      "a": 6,
+      "b": 6,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "zorKk|SnalpinhA": {
+      "a": 9,
+      "b": 9,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 7
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "zorKk|bobz1k4hs": {
+      "a": 6,
+      "b": 8,
+      "kdA": 0.75,
+      "kdB": 1.33,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 4
+        }
+      ]
+    },
+    "zorKk|Snoop-D0gg": {
+      "a": 9,
+      "b": 6,
+      "kdA": 1.5,
+      "kdB": 0.67,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 6,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 4
+        }
+      ]
+    },
+    "zorKk|LBasqueira": {
+      "a": 4,
+      "b": 4,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "bobz1k4hs|caiosergioo": {
+      "a": 7,
+      "b": 6,
+      "kdA": 1.17,
+      "kdB": 0.86,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "bobz1k4hs|JubalecsTTV": {
+      "a": 6,
+      "b": 3,
+      "kdA": 2,
+      "kdB": 0.5,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 1
+        }
+      ]
+    },
+    "bobz1k4hs|L1TTLE-xddd": {
+      "a": 9,
+      "b": 7,
+      "kdA": 1.29,
+      "kdB": 0.78,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 4
+        }
+      ]
+    },
+    "bobz1k4hs|zorKk": {
+      "a": 8,
+      "b": 6,
+      "kdA": 1.33,
+      "kdB": 0.75,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 4
+        }
+      ]
+    },
+    "bobz1k4hs|rhandreco": {
+      "a": 8,
+      "b": 11,
+      "kdA": 0.73,
+      "kdB": 1.38,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 7
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 4
+        }
+      ]
+    },
+    "Snoop-D0gg|caiosergioo": {
+      "a": 7,
+      "b": 11,
+      "kdA": 0.64,
+      "kdB": 1.57,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 6
+        }
+      ]
+    },
+    "Snoop-D0gg|JubalecsTTV": {
+      "a": 9,
+      "b": 4,
+      "kdA": 2.25,
+      "kdB": 0.44,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Snoop-D0gg|L1TTLE-xddd": {
+      "a": 4,
+      "b": 5,
+      "kdA": 0.8,
+      "kdB": 1.25,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Snoop-D0gg|zorKk": {
+      "a": 6,
+      "b": 9,
+      "kdA": 0.67,
+      "kdB": 1.5,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Snoop-D0gg|rhandreco": {
+      "a": 6,
+      "b": 8,
+      "kdA": 0.75,
+      "kdB": 1.33,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 4
+        }
+      ]
+    },
+    "LBasqueira|caiosergioo": {
+      "a": 6,
+      "b": 7,
+      "kdA": 0.86,
+      "kdB": 1.17,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "LBasqueira|JubalecsTTV": {
+      "a": 5,
+      "b": 8,
+      "kdA": 0.63,
+      "kdB": 1.6,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 5
+        }
+      ]
+    },
+    "LBasqueira|L1TTLE-xddd": {
+      "a": 3,
+      "b": 7,
+      "kdA": 0.43,
+      "kdB": 2.33,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 3
+        }
+      ]
+    },
+    "LBasqueira|zorKk": {
+      "a": 4,
+      "b": 4,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "LBasqueira|rhandreco": {
+      "a": 5,
+      "b": 11,
+      "kdA": 0.45,
+      "kdB": 2.2,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 7
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 4
+        }
+      ]
+    },
+    "rhandreco|_hoTz": {
+      "a": 8,
+      "b": 2,
+      "kdA": 4,
+      "kdB": 0.25,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 1
+        }
+      ]
+    },
+    "rhandreco|SnalpinhA": {
+      "a": 3,
+      "b": 5,
+      "kdA": 0.6,
+      "kdB": 1.67,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 0
+        }
+      ]
+    },
+    "rhandreco|bobz1k4hs": {
+      "a": 11,
+      "b": 8,
+      "kdA": 1.38,
+      "kdB": 0.73,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 7,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 6
+        }
+      ]
+    },
+    "rhandreco|Snoop-D0gg": {
+      "a": 8,
+      "b": 6,
+      "kdA": 1.33,
+      "kdB": 0.75,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 3
+        }
+      ]
+    },
+    "rhandreco|LBasqueira": {
+      "a": 11,
+      "b": 5,
+      "kdA": 2.2,
+      "kdB": 0.45,
+      "maps": [
+        {
+          "map": "Ancient",
+          "scoreA": 7,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 4
+        }
+      ]
+    },
+    "iAgoLas|tohru_sc": {
+      "a": 3,
+      "b": 3,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 1
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 2
+        }
+      ]
+    },
+    "iAgoLas|Léo": {
+      "a": 7,
+      "b": 7,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 2
+        }
+      ]
+    },
+    "iAgoLas|Umone1": {
+      "a": 5,
+      "b": 7,
+      "kdA": 0.71,
+      "kdB": 1.4,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 4
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 3
+        }
+      ]
+    },
+    "iAgoLas|Dhigo": {
+      "a": 2,
+      "b": 6,
+      "kdA": 0.33,
+      "kdB": 3,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 1
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 5
+        }
+      ]
+    },
+    "iAgoLas|Roxu__": {
+      "a": 6,
+      "b": 8,
+      "kdA": 0.75,
+      "kdB": 1.33,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 5
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "tohru_sc|iAgoLas": {
+      "a": 3,
+      "b": 3,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 1
+        }
+      ]
+    },
+    "tohru_sc|nollan9": {
+      "a": 7,
+      "b": 13,
+      "kdA": 0.54,
+      "kdB": 1.86,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 6
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 7
+        }
+      ]
+    },
+    "tohru_sc|Cissuu": {
+      "a": 9,
+      "b": 9,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 3
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 6
+        }
+      ]
+    },
+    "tohru_sc|R1tzx": {
+      "a": 3,
+      "b": 5,
+      "kdA": 0.6,
+      "kdB": 1.67,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "tohru_sc|KgAdOo": {
+      "a": 7,
+      "b": 3,
+      "kdA": 2.33,
+      "kdB": 0.43,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 1
+        }
+      ]
+    },
+    "nollan9|tohru_sc": {
+      "a": 13,
+      "b": 7,
+      "kdA": 1.86,
+      "kdB": 0.54,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 7,
+          "scoreB": 5
+        }
+      ]
+    },
+    "nollan9|Léo": {
+      "a": 5,
+      "b": 1,
+      "kdA": 5,
+      "kdB": 0.2,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 0
+        }
+      ]
+    },
+    "nollan9|Umone1": {
+      "a": 9,
+      "b": 2,
+      "kdA": 4.5,
+      "kdB": 0.22,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 0
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 6,
+          "scoreB": 2
+        }
+      ]
+    },
+    "nollan9|Dhigo": {
+      "a": 7,
+      "b": 5,
+      "kdA": 1.4,
+      "kdB": 0.71,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 4
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 1
+        }
+      ]
+    },
+    "nollan9|Roxu__": {
+      "a": 4,
+      "b": 7,
+      "kdA": 0.57,
+      "kdB": 1.75,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Léo|iAgoLas": {
+      "a": 7,
+      "b": 7,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 5
+        }
+      ]
+    },
+    "Léo|nollan9": {
+      "a": 1,
+      "b": 5,
+      "kdA": 0.2,
+      "kdB": 5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 0,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Léo|Cissuu": {
+      "a": 2,
+      "b": 11,
+      "kdA": 0.18,
+      "kdB": 5.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 6
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 5
+        }
+      ]
+    },
+    "Léo|R1tzx": {
+      "a": 5,
+      "b": 6,
+      "kdA": 0.83,
+      "kdB": 1.2,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 4
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Léo|KgAdOo": {
+      "a": 6,
+      "b": 4,
+      "kdA": 1.5,
+      "kdB": 0.67,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 1
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Umone1|iAgoLas": {
+      "a": 7,
+      "b": 5,
+      "kdA": 1.4,
+      "kdB": 0.71,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 1
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 4
+        }
+      ]
+    },
+    "Umone1|nollan9": {
+      "a": 2,
+      "b": 9,
+      "kdA": 0.22,
+      "kdB": 4.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 3
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 6
+        }
+      ]
+    },
+    "Umone1|Cissuu": {
+      "a": 8,
+      "b": 4,
+      "kdA": 2,
+      "kdB": 0.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 3
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 1
+        }
+      ]
+    },
+    "Umone1|R1tzx": {
+      "a": 8,
+      "b": 4,
+      "kdA": 2,
+      "kdB": 0.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 1
+        }
+      ]
+    },
+    "Umone1|KgAdOo": {
+      "a": 5,
+      "b": 7,
+      "kdA": 0.71,
+      "kdB": 1.4,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 4
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Cissuu|tohru_sc": {
+      "a": 9,
+      "b": 9,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 5
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 6,
+          "scoreB": 4
+        }
+      ]
+    },
+    "Cissuu|Léo": {
+      "a": 11,
+      "b": 2,
+      "kdA": 5.5,
+      "kdB": 0.18,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 0
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Cissuu|Umone1": {
+      "a": 4,
+      "b": 8,
+      "kdA": 0.5,
+      "kdB": 2,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 4
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 4
+        }
+      ]
+    },
+    "Cissuu|Dhigo": {
+      "a": 8,
+      "b": 3,
+      "kdA": 2.67,
+      "kdB": 0.38,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 6,
+          "scoreB": 1
+        }
+      ]
+    },
+    "Cissuu|Roxu__": {
+      "a": 4,
+      "b": 7,
+      "kdA": 0.57,
+      "kdB": 1.75,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 4
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Dhigo|iAgoLas": {
+      "a": 6,
+      "b": 2,
+      "kdA": 3,
+      "kdB": 0.33,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 0
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Dhigo|nollan9": {
+      "a": 5,
+      "b": 7,
+      "kdA": 0.71,
+      "kdB": 1.4,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 5
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Dhigo|Cissuu": {
+      "a": 3,
+      "b": 8,
+      "kdA": 0.38,
+      "kdB": 2.67,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 6
+        }
+      ]
+    },
+    "Dhigo|R1tzx": {
+      "a": 6,
+      "b": 6,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 3
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Dhigo|KgAdOo": {
+      "a": 6,
+      "b": 4,
+      "kdA": 1.5,
+      "kdB": 0.67,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Roxu__|iAgoLas": {
+      "a": 8,
+      "b": 6,
+      "kdA": 1.33,
+      "kdB": 0.75,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 4
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Roxu__|nollan9": {
+      "a": 7,
+      "b": 4,
+      "kdA": 1.75,
+      "kdB": 0.57,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Roxu__|Cissuu": {
+      "a": 7,
+      "b": 4,
+      "kdA": 1.75,
+      "kdB": 0.57,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 1
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Roxu__|R1tzx": {
+      "a": 10,
+      "b": 7,
+      "kdA": 1.43,
+      "kdB": 0.7,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 9,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 5
+        }
+      ]
+    },
+    "Roxu__|KgAdOo": {
+      "a": 5,
+      "b": 4,
+      "kdA": 1.25,
+      "kdB": 0.8,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 2
+        }
+      ]
+    },
+    "R1tzx|tohru_sc": {
+      "a": 5,
+      "b": 3,
+      "kdA": 1.67,
+      "kdB": 0.6,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 1
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "R1tzx|Léo": {
+      "a": 6,
+      "b": 5,
+      "kdA": 1.2,
+      "kdB": 0.83,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 1
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "R1tzx|Umone1": {
+      "a": 4,
+      "b": 8,
+      "kdA": 0.5,
+      "kdB": 2,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 5
+        }
+      ]
+    },
+    "R1tzx|Dhigo": {
+      "a": 6,
+      "b": 6,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 4
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "R1tzx|Roxu__": {
+      "a": 7,
+      "b": 10,
+      "kdA": 0.7,
+      "kdB": 1.43,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 9
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 5,
+          "scoreB": 1
+        }
+      ]
+    },
+    "KgAdOo|tohru_sc": {
+      "a": 3,
+      "b": 7,
+      "kdA": 0.43,
+      "kdB": 2.33,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 1,
+          "scoreB": 4
+        }
+      ]
+    },
+    "KgAdOo|Léo": {
+      "a": 4,
+      "b": 6,
+      "kdA": 0.67,
+      "kdB": 1.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 5
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    "KgAdOo|Umone1": {
+      "a": 7,
+      "b": 5,
+      "kdA": 1.4,
+      "kdB": 0.71,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "KgAdOo|Dhigo": {
+      "a": 4,
+      "b": 6,
+      "kdA": 0.67,
+      "kdB": 1.5,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "KgAdOo|Roxu__": {
+      "a": 4,
+      "b": 5,
+      "kdA": 0.8,
+      "kdB": 1.25,
+      "maps": [
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 4
+        },
+        {
+          "map": "Ancient",
+          "scoreA": 2,
+          "scoreB": 1
+        }
+      ]
+    },
+    "pedr0bear|tohru_sc": {
+      "a": 5,
+      "b": 8,
+      "kdA": 0.63,
+      "kdB": 1.6,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 5
+        }
+      ]
+    },
+    "pedr0bear|Léo": {
+      "a": 11,
+      "b": 6,
+      "kdA": 1.83,
+      "kdB": 0.55,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 7,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 5
+        }
+      ]
+    },
+    "pedr0bear|Umone1": {
+      "a": 7,
+      "b": 6,
+      "kdA": 1.17,
+      "kdB": 0.86,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "pedr0bear|Dhigo": {
+      "a": 6,
+      "b": 4,
+      "kdA": 1.5,
+      "kdB": 0.67,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 0
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 4
+        }
+      ]
+    },
+    "pedr0bear|Roxu__": {
+      "a": 2,
+      "b": 11,
+      "kdA": 0.18,
+      "kdB": 5.5,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 5
+        }
+      ]
+    },
+    "daftzera|tohru_sc": {
+      "a": 7,
+      "b": 10,
+      "kdA": 0.7,
+      "kdB": 1.43,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 4
+        }
+      ]
+    },
+    "daftzera|Léo": {
+      "a": 7,
+      "b": 5,
+      "kdA": 1.4,
+      "kdB": 0.71,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 4
+        }
+      ]
+    },
+    "daftzera|Umone1": {
+      "a": 8,
+      "b": 3,
+      "kdA": 2.67,
+      "kdB": 0.38,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 1
+        }
+      ]
+    },
+    "daftzera|Dhigo": {
+      "a": 5,
+      "b": 5,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "daftzera|Roxu__": {
+      "a": 11,
+      "b": 6,
+      "kdA": 1.83,
+      "kdB": 0.55,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 4
+        }
+      ]
+    },
+    "tohru_sc|pedr0bear": {
+      "a": 8,
+      "b": 5,
+      "kdA": 1.6,
+      "kdB": 0.63,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 2
+        }
+      ]
+    },
+    "tohru_sc|daftzera": {
+      "a": 10,
+      "b": 7,
+      "kdA": 1.43,
+      "kdB": 0.7,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 6,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 5
+        }
+      ]
+    },
+    "tohru_sc|Pauletovski": {
+      "a": 8,
+      "b": 5,
+      "kdA": 1.6,
+      "kdB": 0.63,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 4
+        }
+      ]
+    },
+    "tohru_sc|mwtheus": {
+      "a": 5,
+      "b": 3,
+      "kdA": 1.67,
+      "kdB": 0.6,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 0
+        }
+      ]
+    },
+    "tohru_sc|Mromanino": {
+      "a": 6,
+      "b": 10,
+      "kdA": 0.6,
+      "kdB": 1.67,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 7
+        }
+      ]
+    },
+    "Léo|pedr0bear": {
+      "a": 6,
+      "b": 11,
+      "kdA": 0.55,
+      "kdB": 1.83,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 7
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 4
+        }
+      ]
+    },
+    "Léo|daftzera": {
+      "a": 5,
+      "b": 7,
+      "kdA": 0.71,
+      "kdB": 1.4,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 6
+        }
+      ]
+    },
+    "Léo|Pauletovski": {
+      "a": 8,
+      "b": 8,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 5
+        }
+      ]
+    },
+    "Léo|mwtheus": {
+      "a": 9,
+      "b": 7,
+      "kdA": 1.29,
+      "kdB": 0.78,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 5
+        }
+      ]
+    },
+    "Léo|Mromanino": {
+      "a": 4,
+      "b": 4,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    "Umone1|pedr0bear": {
+      "a": 6,
+      "b": 7,
+      "kdA": 0.86,
+      "kdB": 1.17,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Umone1|daftzera": {
+      "a": 3,
+      "b": 8,
+      "kdA": 0.38,
+      "kdB": 2.67,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 6
+        }
+      ]
+    },
+    "Umone1|Pauletovski": {
+      "a": 6,
+      "b": 10,
+      "kdA": 0.6,
+      "kdB": 1.67,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 5
+        }
+      ]
+    },
+    "Umone1|mwtheus": {
+      "a": 10,
+      "b": 6,
+      "kdA": 1.67,
+      "kdB": 0.6,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 4
+        }
+      ]
+    },
+    "Umone1|Mromanino": {
+      "a": 9,
+      "b": 8,
+      "kdA": 1.13,
+      "kdB": 0.89,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 6,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 5
+        }
+      ]
+    },
+    "Pauletovski|tohru_sc": {
+      "a": 5,
+      "b": 8,
+      "kdA": 0.63,
+      "kdB": 1.6,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 5
+        }
+      ]
+    },
+    "Pauletovski|Léo": {
+      "a": 8,
+      "b": 8,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 6
+        }
+      ]
+    },
+    "Pauletovski|Umone1": {
+      "a": 10,
+      "b": 6,
+      "kdA": 1.67,
+      "kdB": 0.6,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 4
+        }
+      ]
+    },
+    "Pauletovski|Dhigo": {
+      "a": 11,
+      "b": 4,
+      "kdA": 2.75,
+      "kdB": 0.36,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 7,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Pauletovski|Roxu__": {
+      "a": 10,
+      "b": 7,
+      "kdA": 1.43,
+      "kdB": 0.7,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 4
+        }
+      ]
+    },
+    "mwtheus|tohru_sc": {
+      "a": 3,
+      "b": 5,
+      "kdA": 0.6,
+      "kdB": 1.67,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 3
+        }
+      ]
+    },
+    "mwtheus|Léo": {
+      "a": 7,
+      "b": 9,
+      "kdA": 0.78,
+      "kdB": 1.29,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 6
+        }
+      ]
+    },
+    "mwtheus|Umone1": {
+      "a": 6,
+      "b": 10,
+      "kdA": 0.6,
+      "kdB": 1.67,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 5
+        }
+      ]
+    },
+    "mwtheus|Dhigo": {
+      "a": 6,
+      "b": 10,
+      "kdA": 0.6,
+      "kdB": 1.67,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 6
+        }
+      ]
+    },
+    "mwtheus|Roxu__": {
+      "a": 4,
+      "b": 5,
+      "kdA": 0.8,
+      "kdB": 1.25,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Dhigo|pedr0bear": {
+      "a": 4,
+      "b": 6,
+      "kdA": 0.67,
+      "kdB": 1.5,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 0,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 4
+        }
+      ]
+    },
+    "Dhigo|daftzera": {
+      "a": 5,
+      "b": 5,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Dhigo|Pauletovski": {
+      "a": 4,
+      "b": 11,
+      "kdA": 0.36,
+      "kdB": 2.75,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 7
+        }
+      ]
+    },
+    "Dhigo|mwtheus": {
+      "a": 10,
+      "b": 6,
+      "kdA": 1.67,
+      "kdB": 0.6,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Dhigo|Mromanino": {
+      "a": 11,
+      "b": 6,
+      "kdA": 1.83,
+      "kdB": 0.55,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 8,
+          "scoreB": 4
+        }
+      ]
+    },
+    "Roxu__|pedr0bear": {
+      "a": 11,
+      "b": 2,
+      "kdA": 5.5,
+      "kdB": 0.18,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 6,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 1
+        }
+      ]
+    },
+    "Roxu__|daftzera": {
+      "a": 6,
+      "b": 11,
+      "kdA": 0.55,
+      "kdB": 1.83,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 6
+        }
+      ]
+    },
+    "Roxu__|Pauletovski": {
+      "a": 7,
+      "b": 10,
+      "kdA": 0.7,
+      "kdB": 1.43,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 5
+        }
+      ]
+    },
+    "Roxu__|mwtheus": {
+      "a": 5,
+      "b": 4,
+      "kdA": 1.25,
+      "kdB": 0.8,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Roxu__|Mromanino": {
+      "a": 9,
+      "b": 3,
+      "kdA": 3,
+      "kdB": 0.33,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Mromanino|tohru_sc": {
+      "a": 10,
+      "b": 6,
+      "kdA": 1.67,
+      "kdB": 0.6,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 7,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Mromanino|Léo": {
+      "a": 4,
+      "b": 4,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Mromanino|Umone1": {
+      "a": 8,
+      "b": 9,
+      "kdA": 0.89,
+      "kdB": 1.13,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Mromanino|Dhigo": {
+      "a": 6,
+      "b": 11,
+      "kdA": 0.55,
+      "kdB": 1.83,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 8
+        }
+      ]
+    },
+    "Mromanino|Roxu__": {
+      "a": 3,
+      "b": 9,
+      "kdA": 0.33,
+      "kdB": 3,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 6
+        }
+      ]
+    },
+    "iAgoLas|pedr0bear": {
+      "a": 6,
+      "b": 10,
+      "kdA": 0.6,
+      "kdB": 1.67,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "iAgoLas|daftzera": {
+      "a": 3,
+      "b": 5,
+      "kdA": 0.6,
+      "kdB": 1.67,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 0,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    "iAgoLas|Pauletovski": {
+      "a": 5,
+      "b": 4,
+      "kdA": 1.25,
+      "kdB": 0.8,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "iAgoLas|mwtheus": {
+      "a": 2,
+      "b": 7,
+      "kdA": 0.29,
+      "kdB": 3.5,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 5
+        }
+      ]
+    },
+    "iAgoLas|Mromanino": {
+      "a": 4,
+      "b": 9,
+      "kdA": 0.44,
+      "kdB": 2.25,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 3
+        }
+      ]
+    },
+    "pedr0bear|iAgoLas": {
+      "a": 10,
+      "b": 6,
+      "kdA": 1.67,
+      "kdB": 0.6,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 6,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "pedr0bear|caiosergioo": {
+      "a": 3,
+      "b": 3,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 0,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "pedr0bear|L1TTLE-xddd": {
+      "a": 9,
+      "b": 1,
+      "kdA": 9,
+      "kdB": 0.11,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 0
+        }
+      ]
+    },
+    "pedr0bear|zorKk": {
+      "a": 7,
+      "b": 6,
+      "kdA": 1.17,
+      "kdB": 0.86,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "pedr0bear|rhandreco": {
+      "a": 5,
+      "b": 11,
+      "kdA": 0.45,
+      "kdB": 2.2,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 5
+        }
+      ]
+    },
+    "daftzera|iAgoLas": {
+      "a": 5,
+      "b": 3,
+      "kdA": 1.67,
+      "kdB": 0.6,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 0
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 3
+        }
+      ]
+    },
+    "daftzera|caiosergioo": {
+      "a": 9,
+      "b": 5,
+      "kdA": 1.8,
+      "kdB": 0.56,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 0
+        }
+      ]
+    },
+    "daftzera|L1TTLE-xddd": {
+      "a": 12,
+      "b": 4,
+      "kdA": 3,
+      "kdB": 0.33,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 7,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 2
+        }
+      ]
+    },
+    "daftzera|zorKk": {
+      "a": 10,
+      "b": 7,
+      "kdA": 1.43,
+      "kdB": 0.7,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 3
+        }
+      ]
+    },
+    "daftzera|rhandreco": {
+      "a": 8,
+      "b": 4,
+      "kdA": 2,
+      "kdB": 0.5,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 6,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "caiosergioo|pedr0bear": {
+      "a": 3,
+      "b": 3,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 0
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 3
+        }
+      ]
+    },
+    "caiosergioo|daftzera": {
+      "a": 5,
+      "b": 9,
+      "kdA": 0.56,
+      "kdB": 1.8,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 5
+        }
+      ]
+    },
+    "caiosergioo|Pauletovski": {
+      "a": 4,
+      "b": 10,
+      "kdA": 0.4,
+      "kdB": 2.5,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 4
+        }
+      ]
+    },
+    "caiosergioo|mwtheus": {
+      "a": 2,
+      "b": 5,
+      "kdA": 0.4,
+      "kdB": 2.5,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 2
+        }
+      ]
+    },
+    "caiosergioo|Mromanino": {
+      "a": 5,
+      "b": 5,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Pauletovski|iAgoLas": {
+      "a": 4,
+      "b": 5,
+      "kdA": 0.8,
+      "kdB": 1.25,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Pauletovski|caiosergioo": {
+      "a": 10,
+      "b": 4,
+      "kdA": 2.5,
+      "kdB": 0.4,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 6,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 1
+        }
+      ]
+    },
+    "Pauletovski|L1TTLE-xddd": {
+      "a": 6,
+      "b": 5,
+      "kdA": 1.2,
+      "kdB": 0.83,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Pauletovski|zorKk": {
+      "a": 10,
+      "b": 2,
+      "kdA": 5,
+      "kdB": 0.2,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 7,
+          "scoreB": 1
+        }
+      ]
+    },
+    "Pauletovski|rhandreco": {
+      "a": 7,
+      "b": 10,
+      "kdA": 0.7,
+      "kdB": 1.43,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 5
+        }
+      ]
+    },
+    "mwtheus|iAgoLas": {
+      "a": 7,
+      "b": 2,
+      "kdA": 3.5,
+      "kdB": 0.29,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 1
+        }
+      ]
+    },
+    "mwtheus|caiosergioo": {
+      "a": 5,
+      "b": 2,
+      "kdA": 2.5,
+      "kdB": 0.4,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 0
+        }
+      ]
+    },
+    "mwtheus|L1TTLE-xddd": {
+      "a": 4,
+      "b": 8,
+      "kdA": 0.5,
+      "kdB": 2,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 4
+        }
+      ]
+    },
+    "mwtheus|zorKk": {
+      "a": 3,
+      "b": 6,
+      "kdA": 0.5,
+      "kdB": 2,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "mwtheus|rhandreco": {
+      "a": 2,
+      "b": 9,
+      "kdA": 0.22,
+      "kdB": 4.5,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 4
+        }
+      ]
+    },
+    "L1TTLE-xddd|pedr0bear": {
+      "a": 1,
+      "b": 9,
+      "kdA": 0.11,
+      "kdB": 9,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 4
+        }
+      ]
+    },
+    "L1TTLE-xddd|daftzera": {
+      "a": 4,
+      "b": 12,
+      "kdA": 0.33,
+      "kdB": 3,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 7
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 5
+        }
+      ]
+    },
+    "L1TTLE-xddd|Pauletovski": {
+      "a": 5,
+      "b": 6,
+      "kdA": 0.83,
+      "kdB": 1.2,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "L1TTLE-xddd|mwtheus": {
+      "a": 8,
+      "b": 4,
+      "kdA": 2,
+      "kdB": 0.5,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 2
+        }
+      ]
+    },
+    "L1TTLE-xddd|Mromanino": {
+      "a": 5,
+      "b": 4,
+      "kdA": 1.25,
+      "kdB": 0.8,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 0,
+          "scoreB": 2
+        }
+      ]
+    },
+    "zorKk|pedr0bear": {
+      "a": 6,
+      "b": 7,
+      "kdA": 0.86,
+      "kdB": 1.17,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "zorKk|daftzera": {
+      "a": 7,
+      "b": 10,
+      "kdA": 0.7,
+      "kdB": 1.43,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 5
+        }
+      ]
+    },
+    "zorKk|Pauletovski": {
+      "a": 2,
+      "b": 10,
+      "kdA": 0.2,
+      "kdB": 5,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 7
+        }
+      ]
+    },
+    "zorKk|mwtheus": {
+      "a": 6,
+      "b": 3,
+      "kdA": 2,
+      "kdB": 0.5,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 1
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 2
+        }
+      ]
+    },
+    "zorKk|Mromanino": {
+      "a": 4,
+      "b": 7,
+      "kdA": 0.57,
+      "kdB": 1.75,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 3,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 1,
+          "scoreB": 2
+        }
+      ]
+    },
+    "Mromanino|iAgoLas": {
+      "a": 9,
+      "b": 4,
+      "kdA": 2.25,
+      "kdB": 0.44,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 6,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 1
+        }
+      ]
+    },
+    "Mromanino|caiosergioo": {
+      "a": 5,
+      "b": 5,
+      "kdA": 1,
+      "kdB": 1,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 3
+        }
+      ]
+    },
+    "Mromanino|L1TTLE-xddd": {
+      "a": 4,
+      "b": 5,
+      "kdA": 0.8,
+      "kdB": 1.25,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 2,
+          "scoreB": 5
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 0
+        }
+      ]
+    },
+    "Mromanino|zorKk": {
+      "a": 7,
+      "b": 4,
+      "kdA": 1.75,
+      "kdB": 0.57,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 2,
+          "scoreB": 1
+        }
+      ]
+    },
+    "Mromanino|rhandreco": {
+      "a": 8,
+      "b": 10,
+      "kdA": 0.8,
+      "kdB": 1.25,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 6
+        }
+      ]
+    },
+    "rhandreco|pedr0bear": {
+      "a": 11,
+      "b": 5,
+      "kdA": 2.2,
+      "kdB": 0.45,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 6,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 3
+        }
+      ]
+    },
+    "rhandreco|daftzera": {
+      "a": 4,
+      "b": 8,
+      "kdA": 0.5,
+      "kdB": 2,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 1,
+          "scoreB": 6
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 3,
+          "scoreB": 2
+        }
+      ]
+    },
+    "rhandreco|Pauletovski": {
+      "a": 10,
+      "b": 7,
+      "kdA": 1.43,
+      "kdB": 0.7,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 3
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 5,
+          "scoreB": 4
+        }
+      ]
+    },
+    "rhandreco|mwtheus": {
+      "a": 9,
+      "b": 2,
+      "kdA": 4.5,
+      "kdB": 0.22,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 5,
+          "scoreB": 2
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 4,
+          "scoreB": 0
+        }
+      ]
+    },
+    "rhandreco|Mromanino": {
+      "a": 10,
+      "b": 8,
+      "kdA": 1.25,
+      "kdB": 0.8,
+      "maps": [
+        {
+          "map": "Cache",
+          "scoreA": 4,
+          "scoreB": 4
+        },
+        {
+          "map": "Anubis",
+          "scoreA": 6,
+          "scoreB": 4
+        }
+      ]
+    }
+  },
+  "presets": [
+    {
+      "id": "top-rating",
+      "title": "Top 2 Rating Léo",
+      "p1": "rhandreco",
+      "p2": "iAgoLas",
+      "desc": "Líderes isolados de rating na CJ7"
+    },
+    {
+      "id": "clutch-kings",
+      "title": "Clutch Kings da CJ7",
+      "p1": "Pauletovski",
+      "p2": "rhandreco",
+      "desc": "Os dois maiores vencedores de clutches (9 vitórias cada)"
+    },
+    {
+      "id": "pot1-duel",
+      "title": "Duelo Pote 1",
+      "p1": "Pauletovski",
+      "p2": "LEON1D4S",
+      "desc": "Confronto direto de destaques do Pote 1"
+    },
+    {
+      "id": "rivalry-h2h",
+      "title": "Duelo Direto H2H",
+      "p1": "Pauletovski",
+      "p2": "Roxu__",
+      "desc": "10 abates a 7 no confronto direto apurado"
+    }
+  ]
+}

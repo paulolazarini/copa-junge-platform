@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Histórico das Copas &amp; Hall of Fame | Copa Junge</title>
+  <meta name="description" content="Arquivo histórico oficial da Copa Junge. Galeria dos campeões, chaveamentos, dados da Fase de Grupos, estatísticas da FACEIT e elencos da Copa Junge 5, Copa Junge 6 e Copa Junge 7.">
+  <link rel="icon" href="/assets/favicon.ico">
+  
+  <!-- FONTES CANÔNICAS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- DESIGN SYSTEM & ESTILOS -->
+  <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <link rel="stylesheet" href="/styles/historico.css">
+  
+  <script src="https://browser.sentry-cdn.com/11.7.0/bundle.tracing.min.js" integrity="sha384-IA8Pp7Ivj9Oxc0mcsyMNkWT3ukPtFlLvNVcclfNaxR3x4Rvk/i5vuAAA4WlCYyJm" crossorigin="anonymous"></script>
+  <script src="/services/sentry-init.js"></script>
+</head>
+<body>
+  <!-- HEADER CANÔNICO GLOBAL (PORTAL-HEADER) -->
+  <header class="portal-header" data-competition-type="tournament">
+    <div class="shell portal-bar">
+      <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início">
+        <img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ">
+        <span>
+          <strong class="font-display">Copa Junge</strong>
+          <span class="portal-kicker">A casa dos bagres</span>
+        </span>
+      </a>
+      <div class="portal-context-switcher" role="group" aria-label="Competição">
+        <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+        <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="true">Copa Junge</button>
+      </div>
+      <div class="portal-season-control">
+        <label>
+          <span class="sr-only">Temporada ou edição</span>
+          <select id="portal-season" class="input" disabled>
+            <option>Carregando temporadas…</option>
+          </select>
+        </label>
+        <span id="portal-season-status" class="portal-status">—</span>
+      </div>
+      <nav class="portal-utilities" aria-label="Ferramentas">
+        <div class="portal-menu">
+          <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+          <div class="portal-menu-panel" id="portal-more-menu" hidden>
+            <a class="portal-menu-item" href="/historico">Histórico das Copas</a>
+            <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+            <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+            <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+            <a class="portal-menu-item" href="/admin">Admin</a>
+          </div>
+        </div>
+        <button class="text-button" id="auth-nav-btn" type="button" onclick="if(typeof openAuthModal==='function')openAuthModal();else{const url=new URL('/?auth=true',location.origin);const season=document.getElementById('portal-season')?.value;if(season)url.searchParams.set('season',season);location.href=url;}">Entrar</button>
+        <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+          <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+          <span id="user-nav-email"></span>
+          <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+        </div>
+      </nav>
+    </div>
+    <nav class="shell portal-nav" aria-label="Áreas da competição">
+      <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+        <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+        <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+        <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+        <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+      </div>
+      <span class="portal-nav-divider" aria-hidden="true"></span>
+      <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+        <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+        <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+        <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+        <div class="portal-menu portal-nav-menu">
+          <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+          <div class="portal-menu-panel" id="portal-community-menu" hidden>
+            <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+            <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+          </div>
+        </div>
+        <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+        <div class="portal-menu portal-nav-menu">
+          <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+          <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+            <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+            <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+            <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <script type="module" src="/modules/portal-header.js"></script>
+  </header>
+
+  <!-- BREADCRUMB CANÔNICO -->
+  <nav class="portal-breadcrumb shell" aria-label="Breadcrumb">
+    <a class="breadcrumb-item" href="/?tab=ranking">CJ League</a>
+    <span class="breadcrumb-separator" aria-hidden="true">/</span>
+    <a class="breadcrumb-item" href="/?tab=grupos-playoffs">Copa Junge</a>
+    <span class="breadcrumb-separator" aria-hidden="true">/</span>
+    <span class="breadcrumb-current" aria-current="page">Histórico das Copas &amp; Hall of Fame</span>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL (SPA REATIVO) -->
+  <main id="history-app">
+    <div class="shell history-container" aria-busy="true">
+      <div id="history-switcher-slot">
+        <div style="display:flex; gap:8px; margin-bottom:1.5rem; flex-wrap:wrap;">
+          <div class="hud-skeleton" style="width:110px; height:40px; border-radius:8px;"></div>
+          <div class="hud-skeleton" style="width:110px; height:40px; border-radius:8px;"></div>
+          <div class="hud-skeleton" style="width:110px; height:40px; border-radius:8px;"></div>
+          <div class="hud-skeleton" style="width:130px; height:40px; border-radius:8px;"></div>
+        </div>
+      </div>
+      <div id="history-hero-slot">
+        <div class="history-hero is-skeleton" style="display:flex; flex-direction:column; gap:1.25rem; padding:2rem 1.5rem; background:var(--bg-surface, #13131A); border:1px solid var(--border-subtle, rgba(255,255,255,0.08)); border-radius:12px; margin-bottom:2rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div class="hud-skeleton" style="width:140px; height:16px; border-radius:4px;"></div>
+              <div class="hud-skeleton" style="width:260px; height:36px; border-radius:6px;"></div>
+            </div>
+            <div class="hud-skeleton" style="width:100px; height:32px; border-radius:20px;"></div>
+          </div>
+          <div class="history-podium-grid" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:1rem;">
+            <div class="history-podium-card is-skeleton" style="min-height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:1.5rem; background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius:10px;">
+              <div class="hud-skeleton" style="width:48px; height:48px; border-radius:50%;"></div>
+              <div class="hud-skeleton" style="width:130px; height:22px; border-radius:4px;"></div>
+              <div class="hud-skeleton" style="width:90px; height:14px; border-radius:4px;"></div>
+            </div>
+            <div class="history-podium-card is-skeleton" style="min-height:240px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:1.5rem; background:rgba(255,255,255,0.03); border:1px solid rgba(245,158,11,0.2); border-radius:10px;">
+              <div class="hud-skeleton" style="width:64px; height:64px; border-radius:50%;"></div>
+              <div class="hud-skeleton" style="width:160px; height:28px; border-radius:4px;"></div>
+              <div class="hud-skeleton" style="width:110px; height:16px; border-radius:4px;"></div>
+            </div>
+            <div class="history-podium-card is-skeleton" style="min-height:220px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:12px; padding:1.5rem; background:rgba(255,255,255,0.02); border:1px solid var(--border-subtle, rgba(255,255,255,0.06)); border-radius:10px;">
+              <div class="hud-skeleton" style="width:48px; height:48px; border-radius:50%;"></div>
+              <div class="hud-skeleton" style="width:130px; height:22px; border-radius:4px;"></div>
+              <div class="hud-skeleton" style="width:90px; height:14px; border-radius:4px;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="history-tabs-slot">
+        <div style="display:flex; gap:8px; margin-bottom:1.5rem;">
+          <div class="hud-skeleton" style="width:90px; height:36px; border-radius:6px;"></div>
+          <div class="hud-skeleton" style="width:90px; height:36px; border-radius:6px;"></div>
+          <div class="hud-skeleton" style="width:90px; height:36px; border-radius:6px;"></div>
+          <div class="hud-skeleton" style="width:110px; height:36px; border-radius:6px;"></div>
+        </div>
+      </div>
+      <div id="history-content-slot" aria-busy="true">
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:1.25rem;">
+          <div class="pr-summary-card"><div class="hud-skeleton" style="width:120px; height:14px; margin-bottom:8px;"></div><div class="hud-skeleton" style="width:60px; height:32px;"></div></div>
+          <div class="pr-summary-card"><div class="hud-skeleton" style="width:120px; height:14px; margin-bottom:8px;"></div><div class="hud-skeleton" style="width:60px; height:32px;"></div></div>
+          <div class="pr-summary-card"><div class="hud-skeleton" style="width:120px; height:14px; margin-bottom:8px;"></div><div class="hud-skeleton" style="width:120px; height:32px;"></div></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL DE PERFIL DO JOGADOR -->
+  <div id="player-profile-modal-container" class="hidden"></div>
+
+  <!-- SCRIPTS -->
+  <script src="/modules/cj7-player-photos.js"></script>
+  <script src="/modules/player-profile.js"></script>
+  <script type="module" src="/modules/historico.js"></script>
+</body>
+</html>

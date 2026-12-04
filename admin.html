@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>@view-transition { navigation: auto; }</style>
+  <title>CJ League · Painel Administrativo de Backoffice</title>
+  <meta name="description" content="Painel de controle administrativo da CJ League para governança de potes e gestão de partidas.">
+  <meta name="theme-color" content="#0A0A0F">
+
+  <!-- Design System Canônico -->
+  <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+
+  <style>
+    :root {
+      --bg: var(--bg-canvas, #0A0A0F);
+      --surface: var(--bg-surface, #13131A);
+      --card: var(--bg-card, #1F1F2E);
+      --border: var(--border-default, #2D2D3D);
+      --orange: var(--color-faceit-orange, #FF5500);
+      --cyan: var(--color-hud-cyan, #0EA5E9);
+      --success: var(--status-success, #10B981);
+      --danger: var(--status-danger, #EF4444);
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text-primary, #FFFFFF);
+      font-family: var(--font-sans, 'Inter', sans-serif);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Estilos do Painel de Admin */
+    .admin-container {
+      margin: 28px auto 60px;
+      flex: 1;
+    }
+
+    .admin-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .admin-title-group h1 {
+      font-family: var(--font-display, 'Bebas Neue', sans-serif);
+      font-size: 36px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin: 0;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .admin-badge {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 85, 0, 0.15);
+      border: 1px solid rgba(255, 85, 0, 0.4);
+      color: var(--orange);
+      text-transform: uppercase;
+    }
+
+    .admin-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary, #9CA3AF);
+      margin-top: 4px;
+    }
+
+    /* Cards de Estatísticas / Resumo */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color .2s ease;
+    }
+
+    .stat-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--border);
+    }
+
+    .stat-card.pote-1::before { background: var(--orange); }
+    .stat-card.pote-2::before { background: var(--cyan); }
+    .stat-card.pote-3::before { background: #A855F7; }
+    .stat-card.pote-4::before { background: #F59E0B; }
+    .stat-card.pote-5::before { background: var(--success); }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary, #9CA3AF);
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 750;
+      margin-top: 6px;
+      font-variant-numeric: tabular-nums;
+      color: #FFFFFF;
+    }
+
+    /* Abas do Painel */
+    .admin-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .admin-tab-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 8px 18px;
+      color: var(--text-secondary, #9CA3AF);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .18s ease;
+    }
+
+    .admin-tab-btn:hover {
+      color: #FFFFFF;
+      background: var(--surface);
+    }
+
+    .admin-tab-btn.active {
+      color: #FFFFFF;
+      background: var(--surface);
+      border-color: var(--orange);
+      box-shadow: 0 0 12px rgba(255, 85, 0, 0.2);
+    }
+
+    /* Barra de Ações e Filtros */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .search-input-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px 10px 36px;
+      color: #FFFFFF;
+      font-size: 13px;
+      outline: none;
+      box-sizing: border-box;
+      transition: border-color .18s;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-secondary, #9CA3AF);
+      pointer-events: none;
+    }
+
+    .pot-filters {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pot-filter-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary, #9CA3AF);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+
+    .pot-filter-chip:hover {
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .pot-filter-chip.active {
+      background: rgba(255, 85, 0, 0.15);
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all .18s ease;
+      box-shadow: 0 4px 14px rgba(255, 85, 0, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: #FF6B1A;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(255, 85, 0, 0.45);
+    }
+
+    /* Tabela de Jogadores */
+    .table-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    th {
+      background: rgba(10, 10, 15, 0.6);
+      color: var(--text-secondary, #9CA3AF);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid rgba(45, 45, 61, 0.5);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .player-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .player-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .player-name {
+      font-weight: 700;
+      color: #FFFFFF;
+      font-size: 14px;
+    }
+
+    .player-status-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    /* Pote Badges & Buttons */
+    .pot-buttons {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .pot-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary, #9CA3AF);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+
+    .pot-btn:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .pot-btn.active.pote-1 { background: var(--orange); color: #FFFFFF; border-color: var(--orange); box-shadow: 0 0 10px rgba(255, 85, 0, 0.5); }
+    .pot-btn.active.pote-2 { background: var(--cyan); color: #FFFFFF; border-color: var(--cyan); box-shadow: 0 0 10px rgba(14, 165, 233, 0.5); }
+    .pot-btn.active.pote-3 { background: #A855F7; color: #FFFFFF; border-color: #A855F7; box-shadow: 0 0 10px rgba(168, 85, 247, 0.5); }
+    .pot-btn.active.pote-4 { background: #F59E0B; color: #FFFFFF; border-color: #F59E0B; box-shadow: 0 0 10px rgba(245, 158, 11, 0.5); }
+    .pot-btn.active.pote-5 { background: var(--success); color: #FFFFFF; border-color: var(--success); box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); }
+
+    .btn-action-del {
+      background: transparent;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: var(--danger);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s ease;
+    }
+
+    .btn-action-del:hover {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: var(--danger);
+    }
+
+    /* Modal de Adicionar Jogador */
+    .admin-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 15, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .admin-modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: min(480px, 100%);
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.7);
+    }
+
+    .modal-title {
+      font-family: var(--font-display, 'Bebas Neue', sans-serif);
+      font-size: 26px;
+      letter-spacing: 0.05em;
+      margin: 0 0 8px;
+      text-transform: uppercase;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary, #9CA3AF);
+      margin-bottom: 6px;
+    }
+
+    input.form-control, textarea.form-control {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #FFFFFF;
+      font-size: 13px;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    input.form-control:focus, textarea.form-control:focus {
+      border-color: var(--orange);
+    }
+
+    /* Gate de Autenticação */
+    .auth-gate-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 60vh;
+      padding: 24px;
+    }
+
+    .auth-gate-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      width: min(440px, 100%);
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-gate-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--orange), var(--cyan));
+    }
+
+    /* Toast Notification */
+    #admin-toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 999;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--orange);
+      border-radius: 8px;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      transform: translateY(120%);
+      transition: transform .25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    #admin-toast.show {
+      transform: translateY(0);
+    }
+
+    #admin-toast.success {
+      border-left-color: var(--success);
+    }
+
+    #admin-toast.error {
+      border-left-color: var(--danger);
+    }
+  </style>
+  <script src="https://browser.sentry-cdn.com/11.7.0/bundle.tracing.min.js" integrity="sha384-IA8Pp7Ivj9Oxc0mcsyMNkWT3ukPtFlLvNVcclfNaxR3x4Rvk/i5vuAAA4WlCYyJm" crossorigin="anonymous"></script>
+  <script src="/services/sentry-init.js"></script>
+</head>
+<body>
+
+  <!-- PORTAL HEADER CANÔNICO -->
+  <header class="portal-header">
+  <div class="shell portal-bar">
+    <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início"><img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ"><span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span></a>
+    <div class="portal-context-switcher" role="group" aria-label="Competição">
+      <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+      <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="false">Copa Junge</button>
+    </div>
+    <div class="portal-season-control"><label><span class="sr-only">Temporada ou edição</span><select id="portal-season" class="input" disabled><option>Carregando temporadas…</option></select></label><span id="portal-season-status" class="portal-status">—</span></div>
+    <nav class="portal-utilities" aria-label="Ferramentas">
+      <div class="portal-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-more-menu" hidden>
+          <a class="portal-menu-item" href="/historico">Histórico das Copas</a>
+          <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+          <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+          <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+          <a class="portal-menu-item" href="/admin">Admin</a>
+        </div>
+      </div>
+      <button class="text-button" id="auth-nav-btn" type="button" onclick="if(typeof openAuthModal==='function')openAuthModal();else{const url=new URL('/?auth=true',location.origin);const season=document.getElementById('portal-season')?.value;if(season)url.searchParams.set('season',season);location.href=url;}">Entrar</button>
+      <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+        <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+        <span id="user-nav-email"></span>
+        <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+      </div>
+    </nav>
+  </div>
+  <nav class="shell portal-nav" aria-label="Áreas da competição">
+    <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+      <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+      <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+      <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+      <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+    </div>
+    <span class="portal-nav-divider" aria-hidden="true"></span>
+    <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+      <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+      <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+      <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-community-menu" hidden>
+          <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+          <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+        </div>
+      </div>
+      <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+          <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <script type="module" src="/modules/portal-header.js"></script>
+</header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="shell admin-container">
+
+    <!-- 1. TELA DE AUTENTICAÇÃO / GATE ADMINISTRATIVO -->
+    <div id="admin-auth-gate" class="auth-gate-wrap" style="display: none;">
+      <div class="auth-gate-card">
+        <img src="/assets/CJL-logo-color-s1.png" alt="CJL" style="width: 54px; height: 54px; margin-bottom: 12px;">
+        <h2 style="font-family: var(--font-display); font-size: 28px; margin: 0 0 6px; text-transform: uppercase;">
+          Backoffice Administrativo
+        </h2>
+        <p style="font-size: 12px; color: var(--text-secondary); margin: 0 0 24px;">
+          Área restrita à diretoria da Copa Junge para gestão de potes e integridade de confrontos.
+        </p>
+
+        <form id="admin-login-form" onsubmit="handleAdminLogin(event)">
+          <div style="text-align: left; margin-bottom: 16px;">
+            <label style="display: block; font-size: 11px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 6px;">
+              Chave de Acesso / Admin Bearer Token
+            </label>
+            <input 
+              type="password" 
+              id="admin-token-input" 
+              class="form-control" 
+              placeholder="Digite o Bearer Token (Ex: CJ2026)" 
+              required
+              autocomplete="current-password"
+            >
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; padding: 12px;">
+            Desbloquear Painel Admin →
+          </button>
+        </form>
+        <p id="gate-error" style="color: var(--danger); font-size: 12px; font-weight: 600; margin-top: 14px; display: none;"></p>
+      </div>
+    </div>
+
+    <!-- 2. PAINEL DESBLOQUEADO -->
+    <div id="admin-panel-content" style="display: none;">
+      <div class="admin-header-row">
+        <div class="admin-title-group">
+          <h1>
+            Governança da Liga
+            <span class="admin-badge">Admin Oficial</span>
+          </h1>
+          <p class="admin-subtitle">
+            Gerencie a distribuição de potes (1 a 5) para balanceamento do Draft e audite partidas ocultadas.
+          </p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="font-size: 12px; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px;">
+            Chave: <strong id="active-token-label" style="color: var(--orange);">CJ2026</strong>
+          </span>
+          <button type="button" class="btn-action-del" onclick="handleLogoutAdmin()">
+            Sair do Admin ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Resumo / Cards de Potes -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total Atletas</div>
+          <div class="stat-value" id="count-total">0</div>
+        </div>
+        <div class="stat-card pote-1">
+          <div class="stat-label">Pote 1 (Estrelas)</div>
+          <div class="stat-value" id="count-pote-1">0</div>
+        </div>
+        <div class="stat-card pote-2">
+          <div class="stat-label">Pote 2</div>
+          <div class="stat-value" id="count-pote-2">0</div>
+        </div>
+        <div class="stat-card pote-3">
+          <div class="stat-label">Pote 3</div>
+          <div class="stat-value" id="count-pote-3">0</div>
+        </div>
+        <div class="stat-card pote-4">
+          <div class="stat-label">Pote 4</div>
+          <div class="stat-value" id="count-pote-4">0</div>
+        </div>
+        <div class="stat-card pote-5">
+          <div class="stat-label">Pote 5 (Âncoras)</div>
+          <div class="stat-value" id="count-pote-5">0</div>
+        </div>
+      </div>
+
+      <!-- Abas de Navegação do Painel -->
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" id="tab-btn-players" onclick="switchAdminTab('players')">
+          👥 Gerenciamento de Atletas &amp; Potes
+        </button>
+        <button class="admin-tab-btn" id="tab-btn-hidden" onclick="switchAdminTab('hidden')">
+          🚫 Partidas Ocultadas (<span id="count-hidden-badge">0</span>)
+        </button>
+        <button class="admin-tab-btn" id="tab-btn-polls" onclick="switchAdminTab('polls')">
+          📊 Enquetes MVP / PTW &amp; Participação (<span id="count-polls-badge">0</span>)
+        </button>
+      </div>
+
+      <!-- ABA 1: GERENCIAMENTO DE POTES -->
+      <div id="section-players">
+        <div class="filter-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon">🔍</span>
+            <input 
+              type="text" 
+              id="player-search" 
+              class="search-input" 
+              placeholder="Buscar atleta por nickname..."
+              oninput="filterPlayersTable()"
+            >
+          </div>
+
+          <div class="pot-filters">
+            <button class="pot-filter-chip active" data-filter="all" onclick="setPotFilter('all', this)">Todos</button>
+            <button class="pot-filter-chip" data-filter="1" onclick="setPotFilter(1, this)">Pote 1</button>
+            <button class="pot-filter-chip" data-filter="2" onclick="setPotFilter(2, this)">Pote 2</button>
+            <button class="pot-filter-chip" data-filter="3" onclick="setPotFilter(3, this)">Pote 3</button>
+            <button class="pot-filter-chip" data-filter="4" onclick="setPotFilter(4, this)">Pote 4</button>
+            <button class="pot-filter-chip" data-filter="5" onclick="setPotFilter(5, this)">Pote 5</button>
+          </div>
+
+          <button class="btn-primary" onclick="openAddPlayerModal()">
+            <span>+ Adicionar Atleta</span>
+          </button>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Atleta</th>
+                <th>Status</th>
+                <th>Rating Atual</th>
+                <th>Definir Pote (1 a 5)</th>
+                <th style="text-align: right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="players-tbody">
+              <!-- Renderizado via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ABA 2: PARTIDAS OCULTADAS -->
+      <div id="section-hidden" style="display: none;">
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+          <h3 style="margin: 0 0 6px; font-size: 15px; font-weight: 700;">Diretrizes de Partidas Desconsideradas</h3>
+          <p style="margin: 0; font-size: 12px; color: var(--text-secondary); line-height: 1.6;">
+            Partidas registradas nesta lista são ignoradas na contabilização de vitórias, derrotas, ratings e recordistas do ranking geral da CJ League (ex: partidas canceladas por W.O., testes técnicos ou erros de servidor).
+          </p>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>ID da Partida FACEIT</th>
+                <th>Status</th>
+                <th>Motivo Cadastrado</th>
+                <th style="text-align: right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="hidden-matches-tbody">
+              <!-- Renderizado via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ABA 3: ENQUETES MVP / PTW & PARTICIPAÇÃO POR USUÁRIO (CJ-004) -->
+      <div id="section-polls" style="display: none;">
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px;">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
+            <div>
+              <h3 style="margin: 0 0 4px; font-size: 16px; font-weight: 700;">Enquetes MVP / PTW &amp; Participação por Usuário</h3>
+              <p style="margin: 0; font-size: 12px; color: var(--text-secondary);">
+                Auditoria em tempo real das votações do HUD de transmissão e engajamento individual por conta Copa Junge.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
+              <label style="font-size: 11px; color: var(--text-secondary);">
+                <span class="sr-only">Edição</span>
+                <select id="polls-admin-edition-select" class="input">
+                  <option value="COPA_JUNGE_7">Copa Junge 7 (CJ7)</option>
+                  <option value="ALL">Todas as Edições</option>
+                </select>
+              </label>
+              <label style="font-size: 11px; color: var(--text-secondary);">
+                <span class="sr-only">Filtrar Enquete</span>
+                <select id="polls-admin-poll-select" class="input">
+                  <option value="all">Todas as enquetes</option>
+                </select>
+              </label>
+              <button type="button" id="polls-admin-refresh-btn" class="btn-primary" style="min-height: 44px;">
+                Atualizar Enquetes
+              </button>
+            </div>
+          </div>
+
+          <div class="stats-grid" style="margin-bottom: 0;">
+            <div class="stat-card pote-1">
+              <div class="stat-label">Enquetes Criadas</div>
+              <div class="stat-value" id="polls-admin-total-polls">0</div>
+            </div>
+            <div class="stat-card pote-2">
+              <div class="stat-label">Total de Votos Auditados</div>
+              <div class="stat-value" id="polls-admin-total-votes">0</div>
+            </div>
+            <div class="stat-card pote-5">
+              <div class="stat-label">Eleitores Únicos (Contas CJ)</div>
+              <div class="stat-value" id="polls-admin-unique-voters">0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrapper" style="margin-bottom: 24px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Enquete (MVP / PTW)</th>
+                <th>Tipo</th>
+                <th>Status</th>
+                <th>Total de Votos</th>
+                <th>Link Curto (/v/:pollId)</th>
+                <th style="text-align: right;">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="polls-admin-list-tbody">
+              <!-- Renderizado via modules/polls-admin.js -->
+            </tbody>
+          </table>
+        </div>
+
+        <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 20px; margin-bottom: 14px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;">
+          <div>
+            <h4 style="margin: 0 0 2px; font-size: 14px; font-weight: 700;">Participação Consolidada por Usuário</h4>
+            <p style="margin: 0; font-size: 12px; color: var(--text-secondary);">
+              Contabilização individual de votos registrados por conta autenticada para critérios de presença nas próximas Copas.
+            </p>
+          </div>
+          <div class="search-input-wrap" style="max-width: 320px;">
+            <span class="search-icon">🔍</span>
+            <input
+              type="search"
+              id="polls-admin-user-search"
+              class="search-input"
+              placeholder="Filtrar eleitor por nickname ou SteamID..."
+            >
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Usuário / Nickname</th>
+                <th style="text-align: right;">Total de Enquetes Votadas</th>
+                <th style="text-align: right;">Votos MVP</th>
+                <th style="text-align: right;">Votos PTW</th>
+                <th>Último Voto</th>
+                <th>Detalhamento por Enquete</th>
+              </tr>
+            </thead>
+            <tbody id="polls-admin-users-tbody">
+              <!-- Renderizado via modules/polls-admin.js -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL: ADICIONAR ATLETA -->
+  <div id="add-player-modal" class="admin-modal-backdrop" style="display: none;">
+    <div class="admin-modal-card">
+      <h3 class="modal-title">Adicionar Novo Atleta</h3>
+      <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: 20px;">
+        Cadastre um jogador no banco de dados administrativo da liga.
+      </p>
+
+      <form id="add-player-form" onsubmit="submitAddPlayer(event)">
+        <div class="form-group">
+          <label>Nickname FACEIT</label>
+          <input type="text" id="new-player-nickname" class="form-control" placeholder="Ex: Fallen" required>
+        </div>
+
+        <div class="form-group">
+          <label>Pote Inicial (1 a 5)</label>
+          <select id="new-player-pot" class="form-control input" required>
+            <option value="1">Pote 1 (Estrelas / Capitães)</option>
+            <option value="2">Pote 2 (Táticos)</option>
+            <option value="3" selected>Pote 3 (Suportes)</option>
+            <option value="4">Pote 4 (Coringas)</option>
+            <option value="5">Pote 5 (Âncoras / Fechamento)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Rating de Referência (Opcional)</label>
+          <input type="number" step="0.01" id="new-player-rating" class="form-control" placeholder="1.00" value="1.00">
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;">
+          <button type="button" class="btn-action-del" onclick="closeAddPlayerModal()">Cancelar</button>
+          <button type="submit" class="btn-primary">Salvar Atleta ✓</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="admin-toast">Operação realizada com sucesso!</div>
+
+  <!-- MÓDULO JS -->
+  <script type="module">
+    import { api } from './services/api.js';
+    import { verifyAdminSession } from './modules/admin-access.js';
+
+    // Constantes de Storage
+    const ADMIN_TOKEN_KEY = 'cj7_admin_bearer_token';
+    const SUPABASE_AUTH_KEY = 'cj7_supabase_auth_session';
+    const DEFAULT_TOKEN = 'CJ2026';
+
+    // Estado Local
+    let currentAdminToken = null;
+    let allPlayers = [];
+    let hiddenMatchesList = [];
+    let currentPotFilter = 'all';
+
+    // Inicialização ao carregar página
+    function hasAccountSession() {
+      try { return Boolean(JSON.parse(localStorage.getItem(SUPABASE_AUTH_KEY) || 'null')?.access_token); } catch { return false; }
+    }
+
+    async function bootAdmin() {
+      // Sem login: modal padrão "Entrar na Conta"; após logar, segue a verificação.
+      // Logado sem permissão de admin: mantém o comportamento de falta de permissão.
+      if (!hasAccountSession()) {
+        window.CJ7RequireLogin?.(() => void bootAdmin());
+        return;
+      }
+      if (!await verifyAdminSession()) {
+        window.location.replace('/');
+        return;
+      }
+      syncHeaderAuth();
+      checkAuthAndInitialize();
+    }
+
+    if (document.readyState === 'loading') window.addEventListener('DOMContentLoaded', () => void bootAdmin());
+    else void bootAdmin();
+
+    async function enforceAdminAccount() {
+      if (!hasAccountSession()) return;
+      if (!await verifyAdminSession()) window.location.replace('/');
+    }
+
+    window.addEventListener('storage', event => {
+      if (event.key === SUPABASE_AUTH_KEY) void enforceAdminAccount();
+    });
+    window.addEventListener('cj7:account-updated', () => void enforceAdminAccount());
+
+    function syncHeaderAuth() {
+      try {
+        const raw = localStorage.getItem(SUPABASE_AUTH_KEY);
+        if (raw) {
+          const session = JSON.parse(raw);
+          if (session && session.user) {
+            const btn = document.getElementById('auth-nav-btn');
+            const chip = document.getElementById('user-nav-chip');
+            const emailSpan = document.getElementById('user-nav-email');
+            if (btn) btn.style.display = 'none';
+            if (chip && emailSpan) {
+              chip.style.display = 'inline-flex';
+              emailSpan.textContent = session.user.email || 'Admin';
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    async function checkAuthAndInitialize() {
+      const storedToken = localStorage.getItem(ADMIN_TOKEN_KEY);
+      
+      // Se houver token salvo, testa validade
+      if (storedToken) {
+        currentAdminToken = storedToken;
+        await loadBackofficeData();
+      } else {
+        // Exibe tela de Gate de Login
+        showAuthGate();
+      }
+    }
+
+    function showAuthGate() {
+      document.getElementById('admin-auth-gate').style.display = 'flex';
+      document.getElementById('admin-panel-content').style.display = 'none';
+    }
+
+    function showAdminPanel() {
+      document.getElementById('admin-auth-gate').style.display = 'none';
+      document.getElementById('admin-panel-content').style.display = 'block';
+      const label = document.getElementById('active-token-label');
+      if (label) label.textContent = currentAdminToken || DEFAULT_TOKEN;
+    }
+
+    // Login com Token
+    window.handleAdminLogin = async function(event) {
+      event.preventDefault();
+      const input = document.getElementById('admin-token-input');
+      const errBox = document.getElementById('gate-error');
+      const token = (input.value || '').trim();
+
+      if (!token) return;
+
+      try {
+        errBox.style.display = 'none';
+        // Valida token com o adapter
+        const res = await api.getAdminPlayers({ token });
+        if (res && res.players) {
+          currentAdminToken = token;
+          localStorage.setItem(ADMIN_TOKEN_KEY, token);
+          showToast('Acesso de Administrador concedido!', 'success');
+          await loadBackofficeData();
+        } else {
+          throw new Error('Chave de acesso não autorizada.');
+        }
+      } catch (err) {
+        errBox.textContent = 'Token de administrador inválido ou não autorizado.';
+        errBox.style.display = 'block';
+      }
+    };
+
+    window.handleLogoutAdmin = function() {
+      localStorage.removeItem(ADMIN_TOKEN_KEY);
+      currentAdminToken = null;
+      showToast('Sessão administrativa encerrada.');
+      showAuthGate();
+    };
+
+    // Carregamento de Dados
+    async function loadBackofficeData() {
+      try {
+        showAdminPanel();
+
+        // 1. Carrega jogadores
+        const playersRes = await api.getAdminPlayers({ token: currentAdminToken });
+        allPlayers = playersRes.players || [];
+        updateStats();
+        renderPlayersTable();
+
+        // 2. Carrega partidas ocultadas
+        const hiddenRes = await api.getHiddenMatches({ token: currentAdminToken });
+        hiddenMatchesList = hiddenRes.hiddenMatches || [];
+        renderHiddenMatchesTable();
+      } catch (err) {
+        console.error('Erro ao carregar dados do backoffice:', err);
+        showToast('Erro ao carregar atletas: ' + err.message, 'error');
+      }
+    }
+
+    function updateStats() {
+      const counts = { total: allPlayers.length, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
+      allPlayers.forEach(p => {
+        const pot = Number(p.pot) || 3;
+        if (counts[pot] !== undefined) counts[pot]++;
+      });
+
+      document.getElementById('count-total').textContent = counts.total;
+      document.getElementById('count-pote-1').textContent = counts[1];
+      document.getElementById('count-pote-2').textContent = counts[2];
+      document.getElementById('count-pote-3').textContent = counts[3];
+      document.getElementById('count-pote-4').textContent = counts[4];
+      document.getElementById('count-pote-5').textContent = counts[5];
+      document.getElementById('count-hidden-badge').textContent = hiddenMatchesList.length;
+    }
+
+    // Renderização da Tabela de Jogadores
+    function renderPlayersTable() {
+      const tbody = document.getElementById('players-tbody');
+      const search = (document.getElementById('player-search').value || '').trim().toLowerCase();
+
+      const filtered = allPlayers.filter(p => {
+        if (currentPotFilter !== 'all' && Number(p.pot) !== Number(currentPotFilter)) {
+          return false;
+        }
+        if (search && !p.nickname.toLowerCase().includes(search)) {
+          return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" style="text-align: center; padding: 36px; color: var(--text-secondary);">
+              Nenhum atleta encontrado com os filtros selecionados.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(p => {
+        const currentPot = Number(p.pot) || 3;
+        const avatar = p.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(p.nickname)}&background=1F1F2E&color=FF5500`;
+
+        return `
+          <tr id="row-player-${p.nickname}">
+            <td>
+              <div class="player-cell">
+                <img src="${avatar}" alt="${p.nickname}" class="player-avatar" onerror="this.src='/assets/CJL-logo-color-s1.png'">
+                <div>
+                  <div class="player-name">${p.nickname}</div>
+                  <span class="player-status-tag">${p.status || 'paid'}</span>
+                </div>
+              </div>
+            </td>
+            <td>
+              <span style="font-size: 12px; color: var(--text-secondary);">Ativo</span>
+            </td>
+            <td>
+              <strong style="color: var(--cyan); font-variant-numeric: tabular-nums;">
+                ${Number(p.rating || 1.0).toFixed(2)}
+              </strong>
+            </td>
+            <td>
+              <div class="pot-buttons">
+                ${[1, 2, 3, 4, 5].map(potNum => `
+                  <button 
+                    type="button" 
+                    class="pot-btn pote-${potNum} ${currentPot === potNum ? 'active' : ''}"
+                    onclick="handleUpdatePot('${p.nickname}', ${potNum})"
+                    title="Definir para Pote ${potNum}"
+                  >
+                    P${potNum}
+                  </button>
+                `).join('')}
+              </div>
+            </td>
+            <td style="text-align: right;">
+              <button 
+                type="button" 
+                class="btn-action-del" 
+                onclick="handleRemovePlayer('${p.nickname}')"
+                title="Remover atleta da liga"
+              >
+                Remover
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Alteração de Pote Dinâmica
+    window.handleUpdatePot = async function(nickname, newPot) {
+      try {
+        const res = await api.manageAdminPlayer({
+          action: 'updatePot',
+          nickname,
+          pot: newPot
+        }, { token: currentAdminToken });
+
+        if (res.success) {
+          // Atualiza estado em memória
+          const idx = allPlayers.findIndex(p => p.nickname?.toLowerCase() === nickname.toLowerCase());
+          if (idx !== -1) {
+            allPlayers[idx].pot = newPot;
+          }
+          updateStats();
+          renderPlayersTable();
+          showToast(`Pote de ${nickname} atualizado para Pote ${newPot}!`, 'success');
+        } else {
+          throw new Error(res.message || 'Falha ao atualizar pote.');
+        }
+      } catch (err) {
+        showToast('Erro ao alterar pote: ' + err.message, 'error');
+      }
+    };
+
+    // Remoção de Atleta
+    window.handleRemovePlayer = async function(nickname) {
+      if (!confirm(`Tem certeza que deseja remover o atleta "${nickname}" do backoffice?`)) {
+        return;
+      }
+
+      try {
+        const res = await api.manageAdminPlayer({
+          action: 'remove',
+          nickname
+        }, { token: currentAdminToken });
+
+        if (res.success) {
+          allPlayers = allPlayers.filter(p => p.nickname?.toLowerCase() !== nickname.toLowerCase());
+          updateStats();
+          renderPlayersTable();
+          showToast(`Atleta "${nickname}" removido com sucesso.`, 'success');
+        } else {
+          throw new Error(res.message || 'Falha ao remover atleta.');
+        }
+      } catch (err) {
+        showToast('Erro ao remover atleta: ' + err.message, 'error');
+      }
+    };
+
+    // Adição de Atleta
+    window.openAddPlayerModal = function() {
+      document.getElementById('add-player-modal').style.display = 'flex';
+      document.getElementById('new-player-nickname').focus();
+    };
+
+    window.closeAddPlayerModal = function() {
+      document.getElementById('add-player-modal').style.display = 'none';
+      document.getElementById('add-player-form').reset();
+    };
+
+    window.submitAddPlayer = async function(event) {
+      event.preventDefault();
+      const nick = document.getElementById('new-player-nickname').value.trim();
+      const pot = Number(document.getElementById('new-player-pot').value) || 3;
+      const rating = Number(document.getElementById('new-player-rating').value) || 1.0;
+
+      if (!nick) return;
+
+      try {
+        const res = await api.manageAdminPlayer({
+          action: 'add',
+          nickname: nick,
+          pot,
+          rating
+        }, { token: currentAdminToken });
+
+        if (res.success) {
+          allPlayers.push({
+            playerId: `gen-${Date.now()}`,
+            nickname: nick,
+            pot,
+            rating,
+            status: 'paid'
+          });
+          updateStats();
+          renderPlayersTable();
+          closeAddPlayerModal();
+          showToast(`Atleta "${nick}" cadastrado no Pote ${pot}!`, 'success');
+        } else {
+          throw new Error(res.message || 'Falha ao adicionar atleta.');
+        }
+      } catch (err) {
+        showToast('Erro ao cadastrar atleta: ' + err.message, 'error');
+      }
+    };
+
+    // Renderização de Partidas Ocultadas
+    function renderHiddenMatchesTable() {
+      const tbody = document.getElementById('hidden-matches-tbody');
+
+      if (!hiddenMatchesList || hiddenMatchesList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="4" style="text-align: center; padding: 36px; color: var(--text-secondary);">
+              Nenhuma partida ocultada ou desconsiderada até o momento.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = hiddenMatchesList.map(matchId => {
+        const faceitUrl = `https://www.faceit.com/en/cs2/room/${encodeURIComponent(matchId)}`;
+
+        return `
+          <tr>
+            <td>
+              <code style="font-family: monospace; background: var(--card); padding: 4px 8px; border-radius: 4px; font-size: 12px; color: var(--cyan);">
+                ${matchId}
+              </code>
+            </td>
+            <td>
+              <span style="font-size: 10px; font-weight: 700; text-transform: uppercase; padding: 2px 8px; border-radius: 4px; background: rgba(239, 68, 68, 0.15); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.3);">
+                Desconsiderada
+              </span>
+            </td>
+            <td style="color: var(--text-secondary); font-size: 12px;">
+              W.O. / Cancelada pela Administração
+            </td>
+            <td style="text-align: right;">
+              <a 
+                href="${faceitUrl}" 
+                target="_blank" 
+                rel="noopener noreferrer" 
+                class="pot-filter-chip"
+                style="display: inline-flex; align-items: center; gap: 4px; text-decoration: none;"
+              >
+                Abrir na FACEIT ↗
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Filtros e Abas
+    window.filterPlayersTable = function() {
+      renderPlayersTable();
+    };
+
+    window.setPotFilter = function(pot, element) {
+      currentPotFilter = pot;
+      document.querySelectorAll('.pot-filter-chip').forEach(c => c.classList.remove('active'));
+      element.classList.add('active');
+      renderPlayersTable();
+    };
+
+    window.switchAdminTab = function(tab) {
+      const isPlayers = tab === 'players';
+      const isHidden = tab === 'hidden';
+      const isPolls = tab === 'polls';
+      document.getElementById('section-players').style.display = isPlayers ? 'block' : 'none';
+      document.getElementById('section-hidden').style.display = isHidden ? 'block' : 'none';
+      const pollsSection = document.getElementById('section-polls');
+      if (pollsSection) pollsSection.style.display = isPolls ? 'block' : 'none';
+
+      document.getElementById('tab-btn-players').classList.toggle('active', isPlayers);
+      document.getElementById('tab-btn-hidden').classList.toggle('active', isHidden);
+      const pollsTabBtn = document.getElementById('tab-btn-polls');
+      if (pollsTabBtn) pollsTabBtn.classList.toggle('active', isPolls);
+    };
+
+    // Helper Toast
+    function showToast(msg, type = 'normal') {
+      const toast = document.getElementById('admin-toast');
+      toast.textContent = msg;
+      toast.className = `show ${type}`;
+
+      setTimeout(() => {
+        toast.className = '';
+      }, 3500);
+    }
+  </script>
+  <script type="module" src="/modules/polls-admin.js"></script>
+</body>
+</html>

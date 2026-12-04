@@ -1,0 +1,35 @@
+/* Route-only adaptation; the team palette and primitives live in cj7-team-theme.css. */
+#cj7-team-page[data-cj7-team] .cj7-team-hero h1 {
+  color: var(--cj7-team-heading-color, var(--text-primary));
+}
+#cj7-team-page[data-cj7-team] .cj7-team-hero-brand {
+  align-items: center;
+}
+#cj7-team-page[data-cj7-team] .cj7-player-stats > .cj7-team-stat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  border: 1px solid var(--cj7-team-color, var(--border-default));
+  background: transparent;
+}
+#cj7-team-page[data-cj7-team] .cj7-player-stats dt {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 480px) {
+  #cj7-team-page[data-cj7-team] .cj7-team-hero-brand {
+    flex-direction: row;
+    gap: var(--space-3);
+  }
+  #cj7-team-page[data-cj7-team] .cj7-team-hero-brand > div {
+    width: auto;
+    flex: 1;
+  }
+  #cj7-team-page[data-cj7-team] .cj7-team-hero h1 {
+    font-size: clamp(30px, 10vw, 48px);
+  }
+}
+
+#cj7-team-page[data-cj7-team] .cj7-player-detail > .cj-disclosure {
+  padding: var(--control-padding);
+  color: var(--text-primary);
+}

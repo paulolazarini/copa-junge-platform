@@ -1,0 +1,28 @@
+(node:34766) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authenticated client forwards only terms and stable idempotency key, no actor ID (27.109709ms)
+✔ logged-out mutation is rejected before network; public listing uses public key (0.463125ms)
+✔ local clients reject remote/privileged config and network errors retain uncertainty (0.216667ms)
+✔ expiring session refreshes against the configured local gateway before protected RPC (1.437042ms)
+✔ 401 renewal retries the same RPC and idempotency key once on the configured gateway (0.8655ms)
+✔ revoked refresh rejects a protected RPC and clears only the expired synthetic session (0.437541ms)
+✔ meter is public CJ7; results require auth and never submit an actor ID (0.403541ms)
+✔ local email preview stays disabled, generic and accepts only known event kinds (0.833167ms)
+✔ result notices are visible with trusted proposal links for local and global inboxes (1.052333ms)
+✔ creator receives base on victory; delivers base × odds on defeat, without deposit (1.957041ms)
+✔ no rounding, fractional final amounts and unbounded/invalid input rejected (0.165208ms)
+✔ public identity rendering escapes HTML and rejects executable/non Steam avatar URLs (0.153ms)
+✔ open odds have no initial quantity and both multiplier directions show exact obligations (0.26825ms)
+(node:34770) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ notification links use trusted routes and source-specific keys, never arbitrary payload links (1.260417ms)
+✔ global client reads only notification RPCs; guests and remote local-QA requests fail closed (27.768667ms)
+✔ 401 refresh after account replacement cannot retry a read mutation with the new account (1.125167ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.869542

@@ -1,0 +1,81 @@
+{
+  "edition": "COPA_JUNGE_7",
+  "matchId": "1-7629a8de-427a-45fa-a883-d12cfcd9fd65",
+  "round": 1,
+  "finishedAtUtc": "2026-10-20T01:57:42.000Z",
+  "sourceUrl": "https://www.statscj.com/api/faceit/match/1-7629a8de-427a-45fa-a883-d12cfcd9fd65/stats",
+  "sourceResponseSha256": "f33ff0a0e7a3e9519f56b8e45c99c914c33544708c15a5b006b74edbfe838179",
+  "faceitUrl": "https://www.faceit.com/pt/cs2/room/1-7629a8de-427a-45fa-a883-d12cfcd9fd65",
+  "teams": [
+    {
+      "teamId": "umone1",
+      "officialTeamName": "LUMINOIA",
+      "sourceLabel": "Luminoia Gaming",
+      "faceitPlayerIds": [
+        "01a68b16-a24d-4513-971f-9134cd620cad",
+        "5412ce50-08e8-476a-ac22-89ac98d90550",
+        "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+        "b5074e20-1de3-4b2e-92c9-1580823d5262",
+        "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b"
+      ]
+    },
+    {
+      "teamId": "daftzera",
+      "officialTeamName": "REFLUXO",
+      "sourceLabel": "REFX",
+      "faceitPlayerIds": [
+        "5554f418-e424-4727-a208-cb9b3bfbd0de",
+        "72e8945a-7488-4544-91e0-85286f29b25c",
+        "227222a3-8112-4135-89aa-68b2173728a6",
+        "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+        "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8"
+      ]
+    }
+  ],
+  "maps": [
+    {
+      "index": 1,
+      "mapId": "de_cache",
+      "scoreA": 7,
+      "scoreB": 13,
+      "playersByTeamId": {
+        "umone1": [
+          "01a68b16-a24d-4513-971f-9134cd620cad",
+          "5412ce50-08e8-476a-ac22-89ac98d90550",
+          "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+          "b5074e20-1de3-4b2e-92c9-1580823d5262",
+          "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b"
+        ],
+        "daftzera": [
+          "5554f418-e424-4727-a208-cb9b3bfbd0de",
+          "72e8945a-7488-4544-91e0-85286f29b25c",
+          "227222a3-8112-4135-89aa-68b2173728a6",
+          "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+          "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8"
+        ]
+      }
+    },
+    {
+      "index": 2,
+      "mapId": "de_anubis",
+      "scoreA": 16,
+      "scoreB": 13,
+      "playersByTeamId": {
+        "umone1": [
+          "5412ce50-08e8-476a-ac22-89ac98d90550",
+          "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+          "b5074e20-1de3-4b2e-92c9-1580823d5262",
+          "01a68b16-a24d-4513-971f-9134cd620cad",
+          "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac"
+        ],
+        "daftzera": [
+          "5554f418-e424-4727-a208-cb9b3bfbd0de",
+          "227222a3-8112-4135-89aa-68b2173728a6",
+          "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+          "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+          "72e8945a-7488-4544-91e0-85286f29b25c"
+        ]
+      }
+    }
+  ]
+}

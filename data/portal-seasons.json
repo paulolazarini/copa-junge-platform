@@ -1,0 +1,8 @@
+[
+  {"key":"SEASON_2","name":"Season 2","status":"active","type":"league","order":0},
+  {"key":"SEASON_1","name":"Season 1","status":"finished","type":"league","order":1},
+  {"key":"COPA_JUNGE_7","name":"Copa Junge 7","status":"active","type":"tournament","order":2},
+  {"key":"COPA_JUNGE_6","name":"Copa Junge 6","status":"finished","type":"tournament","order":3},
+  {"key":"COPA_JUNGE_5","name":"Copa Junge 5","status":"finished","type":"tournament","order":4},
+  {"key":"SEASON_0","name":"Season 0","status":"finished","type":"league","order":5}
+]

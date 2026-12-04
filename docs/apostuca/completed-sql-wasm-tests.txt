@@ -1,0 +1,16 @@
+▶ completed read projection: final only, unchanged visibility/identities/data/privileges
+  ✔ final bilateral and Admin outcomes appear, pending/disputed/undecided never leak (10.722709ms)
+  ✔ helper/table remain private, public projection has no new actor access (2.875625ms)
+  ✔ existing 30-day window and participant retention remain intact (5.944166ms)
+  ✔ guarded rollback restores reads, preserves data/ACL and allows coordinated reapply (12.267709ms)
+  ✔ guards reject repeat; maintenance still hides data (1.133125ms)
+✔ completed read projection: final only, unchanged visibility/identities/data/privileges (961.979708ms)
+ℹ PostgreSQL 18.6 (PGlite 0.5.10) on wasm32-unknown-emscripten, compiled by emcc (Emscripten gcc/clang-like replacement + linker emulating GNU ld) 6.0.5 (1db513782be24469589d7cb8a1f1834e9a33f271), 32-bit
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1049.340458

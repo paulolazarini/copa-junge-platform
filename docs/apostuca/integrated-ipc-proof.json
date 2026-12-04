@@ -1,0 +1,25 @@
+{
+  "row": [
+    "m",
+    "39911434",
+    "0x0cd51687",
+    "--rw-------",
+    "paulolazarini",
+    "staff",
+    "paulolazarini",
+    "staff",
+    "0",
+    "56",
+    "38008",
+    "0",
+    "no-entry",
+    "no-entry",
+    "21:22:14"
+  ],
+  "error_key_decimal": 215291527,
+  "error_time": "2026-10-19 21:22:14.866 -03",
+  "fixture_dir": "apostuca-synthetic-DbfcEh",
+  "log": "/tmp/apostuca-integrated-light.tap",
+  "evidence": "chave exata,mesmo hor\u00e1rio,segmento novo frente aos31anteriores,NATTCH0,CPIDmorto;stderrfilho38055,semassertarigualdadeCPID",
+  "removed_only_id": 39911434
+}

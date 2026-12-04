@@ -1,0 +1,189 @@
+{
+  "project": "ofutztjbepyurgcvhegn",
+  "migration": {
+    "name": "portal_persistent_internal_notifications",
+    "version": "20261019190754"
+  },
+  "sql_sha256": "1da260487bd5f4d5f5dfc4ea559bfe82eff7be9bd3e804614bb1a5f03125a636",
+  "proposal_count": 6,
+  "proposals_preserved": true,
+  "terms_preserved": true,
+  "existing_grants_policies_functions_preserved": true,
+  "apostuca_enabled": true,
+  "new_tables": [
+    {
+      "rls": true,
+      "table": "notifications",
+      "schema": "apostuca_private",
+      "anon_select": false,
+      "authenticated_delete": false,
+      "authenticated_select": true
+    },
+    {
+      "rls": true,
+      "table": "notification_events",
+      "schema": "portal_private",
+      "anon_select": false,
+      "authenticated_delete": false,
+      "authenticated_select": true
+    },
+    {
+      "rls": true,
+      "table": "notification_reads",
+      "schema": "portal_private",
+      "anon_select": false,
+      "authenticated_delete": false,
+      "authenticated_select": true
+    }
+  ],
+  "initial_private_notices": 0,
+  "initial_public_events": 0,
+  "new_security_advisories": 0,
+  "existing_security_advisories": [
+    {
+      "name": "rls_enabled_no_policy",
+      "level": "INFO",
+      "count": 16,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0008_rls_enabled_no_policy",
+      "entities": [
+        {
+          "name": "matches",
+          "type": "table",
+          "schema": "apostuca_private"
+        },
+        {
+          "name": "settings",
+          "type": "table",
+          "schema": "apostuca_private"
+        },
+        {
+          "name": "pre_upgrade_snapshot",
+          "type": "table",
+          "schema": "apostuca_release_backup_20261019_v4"
+        },
+        {
+          "name": "snapshot",
+          "type": "table",
+          "schema": "apostuca_release_backup_20261019_v4"
+        },
+        {
+          "name": "admins",
+          "type": "table",
+          "schema": "fantasy_private"
+        },
+        {
+          "name": "eliminations",
+          "type": "table",
+          "schema": "fantasy_private"
+        },
+        {
+          "name": "imports",
+          "type": "table",
+          "schema": "fantasy_private"
+        },
+        {
+          "name": "ledger",
+          "type": "table",
+          "schema": "fantasy_private"
+        },
+        {
+          "name": "partial_snapshots",
+          "type": "table",
+          "schema": "fantasy_private"
+        },
+        {
+          "name": "fantasy_audit_log",
+          "type": "table",
+          "schema": "public"
+        },
+        {
+          "name": "fantasy_player_prices",
+          "type": "table",
+          "schema": "public"
+        },
+        {
+          "name": "fantasy_player_results",
+          "type": "table",
+          "schema": "public"
+        },
+        {
+          "name": "fantasy_settlements",
+          "type": "table",
+          "schema": "public"
+        },
+        {
+          "name": "fantasy_snapshot_players",
+          "type": "table",
+          "schema": "public"
+        },
+        {
+          "name": "fantasy_snapshots",
+          "type": "table",
+          "schema": "public"
+        },
+        {
+          "name": "fantasy_user_round_scores",
+          "type": "table",
+          "schema": "public"
+        }
+      ]
+    },
+    {
+      "name": "security_definer_view",
+      "level": "ERROR",
+      "count": 1,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0010_security_definer_view",
+      "entities": [
+        {
+          "name": "cj7_pickem_public_entries",
+          "type": "view",
+          "schema": "public"
+        }
+      ]
+    },
+    {
+      "name": "anon_security_definer_function_executable",
+      "level": "WARN",
+      "count": 1,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0028_anon_security_definer_function_executable",
+      "entities": [
+        {
+          "name": "rls_auto_enable",
+          "schema": "public",
+          "language": "plpgsql",
+          "arguments": "",
+          "security_definer": true
+        }
+      ]
+    },
+    {
+      "name": "authenticated_security_definer_function_executable",
+      "level": "WARN",
+      "count": 1,
+      "remediation": "https://supabase.com/docs/guides/database/database-linter?lint=0029_authenticated_security_definer_function_executable",
+      "entities": [
+        {
+          "name": "rls_auto_enable",
+          "schema": "public",
+          "language": "plpgsql",
+          "arguments": "",
+          "security_definer": true
+        }
+      ]
+    },
+    {
+      "name": "auth_leaked_password_protection",
+      "level": "WARN",
+      "count": 1,
+      "remediation": "https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection",
+      "entities": [
+        {
+          "type": "auth",
+          "entity": "Auth"
+        }
+      ]
+    }
+  ],
+  "real_bets_changed_by_qa": false,
+  "email_or_whatsapp_sent": false
+}

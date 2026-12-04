@@ -1,0 +1,24 @@
+{
+  "results": [
+    {
+      "mode": "fixed",
+      "counts": {
+        "inapplicable": 68,
+        "incomplete": 1,
+        "passes": 20,
+        "violations": 0
+      }
+    },
+    {
+      "mode": "odds",
+      "counts": {
+        "inapplicable": 68,
+        "incomplete": 1,
+        "passes": 20,
+        "violations": 0
+      }
+    }
+  ],
+  "keyboard_trap": true,
+  "escape_restores_focus": true
+}

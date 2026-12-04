@@ -1,0 +1,20 @@
+{
+  "publicUppercasePermalink": true,
+  "shareOnlyAgreedTerms": true,
+  "noPrivateCounter": true,
+  "accountSwitchClearsDraftAndHref": true,
+  "shareWidths": [
+    320,
+    390,
+    768,
+    1280
+  ],
+  "manualModalWidths": [
+    320,
+    1280
+  ],
+  "errors": [],
+  "newBackendWrites": 0,
+  "adminPaginationHiddenUnder30": true,
+  "whatsappNavigation": false
+}

@@ -1,0 +1,45 @@
+/* Redesign Rifas (copajunge-design-parte2 §4). Grade dinâmica: o total vem de raffles.total_numbers (Supabase);
+   reservas/sorteio seguem services/cj7-raffles.mjs. Aqui só apresentação. */
+#raffles-main { font-variant-numeric: tabular-nums; }
+#raffles-main h1, #raffles-main .raffle-detail-title { font-family: var(--font-display, "Bebas Neue"), Impact, sans-serif; letter-spacing: .5px; }
+.raffle-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 12px; padding: 0; list-style: none; font-size: 13px; color: #9CA3AF; }
+.raffle-legend li { display: inline-flex; align-items: center; gap: 6px; }
+.raffle-legend-swatch { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; font-size: 12px; }
+.raffle-legend-swatch.is-free { background: #1F1F2E; border: 1px solid #3D3D4D; color: #fff; }
+.raffle-legend-swatch.is-reserved { background: rgba(245,158,11,.14); color: #F59E0B; }
+.raffle-legend-swatch.is-paid { background: #2D2D3D; color: #9CA3AF; }
+.raffle-legend-swatch.is-mine { background: rgba(255,85,0,.12); color: #FF5500; }
+
+.raffle-numbers-grid { display: grid !important; grid-template-columns: repeat(10, 56px) !important; gap: 8px !important; justify-content: start; }
+.raffle-num-cell { position: relative; width: 56px !important; height: 56px !important; min-height: 44px; padding: 0 !important; border-radius: 10px !important; font: 600 16px/1 var(--font-inter, Inter), sans-serif !important; font-variant-numeric: tabular-nums; }
+@media (max-width: 679px) {
+  .raffle-numbers-grid { grid-template-columns: repeat(7, 44px) !important; gap: 6px !important; justify-content: center; }
+  .raffle-num-cell { width: 44px !important; height: 44px !important; font-size: 15px !important; }
+}
+.raffle-num-cell.status-free { background: #1F1F2E !important; border: 1px solid #3D3D4D !important; color: #fff !important; }
+.raffle-num-cell.status-free:hover, .raffle-num-cell.status-free:focus-visible { border-color: #FF5500 !important; }
+.raffle-num-cell.status-selected { background: rgba(255,85,0,.12) !important; border: 2px solid #FF5500 !important; color: #fff !important; animation: rfSel .22s cubic-bezier(.34,1.56,.64,1); }
+.raffle-num-cell.status-selected::after { content: "✓"; position: absolute; top: 2px; right: 5px; font-size: 11px; color: #FF5500; font-weight: 800; }
+.raffle-num-cell.status-reserved { background: rgba(245,158,11,.14) !important; border: 1px solid rgba(245,158,11,.35) !important; color: #F59E0B !important; }
+.raffle-num-cell.status-reserved::after { content: "◐"; position: absolute; top: 2px; right: 5px; font-size: 10px; }
+.raffle-num-cell.status-confirmed { background: #2D2D3D !important; border: 1px solid #2D2D3D !important; color: #9CA3AF !important; }
+.raffle-num-cell.status-confirmed::after { content: "■"; position: absolute; top: 3px; right: 5px; font-size: 8px; }
+.raffle-num-cell.status-my-reserved::after { content: "★"; position: absolute; top: 2px; right: 4px; font-size: 11px; color: #FF5500; }
+.raffle-num-cell.status-winner { border: 2px solid #10B981 !important; color: #10B981 !important; }
+.raffle-num-cell:disabled { cursor: not-allowed; }
+@keyframes rfSel { from { transform: scale(.94); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .raffle-num-cell.status-selected { animation: none; } }
+
+/* Botões primários AA */
+#raffles-main .btn-primary, #btn-create-raffle, #raffles-main [id*="reserve"] { min-height: 48px; background: var(--action-orange-bg, #D44400) !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
+#raffles-main .btn-primary:hover, #btn-create-raffle:hover { background: var(--action-orange-hover, #BF3F00) !important; }
+#raffles-main .btn-primary:disabled { background: var(--action-orange-disabled, #71341C) !important; }
+#raffles-main .btn-secondary { min-height: 44px; }
+
+/* Cards da lista: 1 col mobile, 3 col desktop */
+#raffles-main .raffle-card { border-radius: 16px; background: #13131A; }
+@media (min-width: 900px) { #raffles-main .raffles-grid, #raffles-main #raffles-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; } }
+
+/* Histórico de giros: linhas 48px */
+#roulette-history-list > * { min-height: 48px; }
+#raffles-main .raffles-tab-btn { min-height: 44px; }

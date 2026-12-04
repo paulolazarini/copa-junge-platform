@@ -1,0 +1,279 @@
+{
+  "environment": "Disposable local PostgreSQL; synthetic identities/proposals only; no production/email/WhatsApp",
+  "checks": [
+    "Public complete CJ7 meter, local table scroll at320px, shared guest login modal",
+    "Creator proposes exact agreed terms with explicit selection, cannot self-confirm; cancellation removed after result",
+    "Other participant confirms +3/-3 then disputes separate agreement; no automatic result during dispute",
+    "Existing server-authorized Admin queue and justified inconclusive decision without forcing winner",
+    "Account replacement clears Admin queue and participant actions; third party cannot access results",
+    "Keyboard wraps inside modal; hot login reloads Admin deep link; account switch closes private dialog and clears queue"
+  ],
+  "layouts": [
+    {
+      "name": "meter",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 61,
+        "incomplete": 0,
+        "passes": 27,
+        "violations": 0
+      }
+    },
+    {
+      "name": "meter",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 61,
+        "incomplete": 0,
+        "passes": 27,
+        "violations": 0
+      }
+    },
+    {
+      "name": "meter",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 62,
+        "incomplete": 0,
+        "passes": 26,
+        "violations": 0
+      }
+    },
+    {
+      "name": "meter",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 62,
+        "incomplete": 0,
+        "passes": 26,
+        "violations": 0
+      }
+    },
+    {
+      "name": "propose",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 65,
+        "incomplete": 1,
+        "passes": 23,
+        "violations": 0
+      }
+    },
+    {
+      "name": "propose",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 66,
+        "incomplete": 1,
+        "passes": 22,
+        "violations": 0
+      }
+    },
+    {
+      "name": "propose",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 66,
+        "incomplete": 1,
+        "passes": 22,
+        "violations": 0
+      }
+    },
+    {
+      "name": "propose",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 66,
+        "incomplete": 1,
+        "passes": 22,
+        "violations": 0
+      }
+    },
+    {
+      "name": "pending",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "pending",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "pending",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "pending",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "final",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "final",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "final",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 0,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "final",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 0,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "disputed",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "disputed",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "disputed",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "disputed",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 0,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "name": "admin-queue",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 72,
+        "incomplete": 0,
+        "passes": 16,
+        "violations": 0
+      }
+    },
+    {
+      "name": "admin-queue",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 72,
+        "incomplete": 0,
+        "passes": 16,
+        "violations": 0
+      }
+    },
+    {
+      "name": "admin-queue",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 72,
+        "incomplete": 0,
+        "passes": 16,
+        "violations": 0
+      }
+    },
+    {
+      "name": "admin-queue",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 72,
+        "incomplete": 0,
+        "passes": 16,
+        "violations": 0
+      }
+    }
+  ],
+  "errors": [],
+  "resultCommands": 4
+}

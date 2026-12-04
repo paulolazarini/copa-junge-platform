@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>@view-transition { navigation: auto; }</style>
+  <meta name="description" content="CJ Wrapped — A retrospectiva visual imersiva da Copa Junge e CJ League. Momentos épicos, recordes e estatísticas da comunidade.">
+  <title>CJ Wrapped · Retrospectiva da Temporada</title>
+  <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <style>
+    body {
+      background-color: var(--bg-canvas);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    .wrapped-viewport {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem 3rem;
+    }
+    .story-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      background: rgba(19, 19, 26, 0.75);
+      border: 1px solid var(--border-default);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 40;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+    }
+    .story-nav-btn:hover {
+      background: var(--color-faceit-orange);
+      border-color: var(--color-faceit-orange);
+      box-shadow: 0 0 15px var(--color-faceit-glow);
+    }
+    .story-nav-btn.prev {
+      left: -60px;
+    }
+    .story-nav-btn.next {
+      right: -60px;
+    }
+    .wrapped-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+    }
+    .wrapped-avatar-lg {
+      width: 80px;
+      height: 80px;
+      border-radius: 9999px;
+      border: 3px solid var(--color-faceit-orange);
+      object-fit: cover;
+      box-shadow: 0 0 20px var(--color-faceit-glow);
+      margin-bottom: 0.75rem;
+    }
+    .map-preview-tag {
+      width: 100%;
+      height: 120px;
+      border-radius: 1rem;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border-light);
+    }
+    .map-preview-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 0%, rgba(10, 10, 15, 0.85) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 0.75rem 1rem;
+    }
+    @media (max-width: 640px) {
+      .story-nav-btn {
+        display: none;
+      }
+      .wrapped-viewport {
+        padding: 0;
+      }
+    }
+  </style>
+  <script src="https://browser.sentry-cdn.com/11.7.0/bundle.tracing.min.js" integrity="sha384-IA8Pp7Ivj9Oxc0mcsyMNkWT3ukPtFlLvNVcclfNaxR3x4Rvk/i5vuAAA4WlCYyJm" crossorigin="anonymous"></script>
+  <script src="/services/sentry-init.js"></script>
+</head>
+<body>
+  <!-- HEADER CANÔNICO GLOBAL (PORTAL-HEADER) -->
+  <header class="portal-header">
+  <div class="shell portal-bar">
+    <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início"><img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ"><span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span></a>
+    <div class="portal-context-switcher" role="group" aria-label="Competição">
+      <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+      <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="false">Copa Junge</button>
+    </div>
+    <div class="portal-season-control"><label><span class="sr-only">Temporada ou edição</span><select id="portal-season" class="input" disabled><option>Carregando temporadas…</option></select></label><span id="portal-season-status" class="portal-status">—</span></div>
+    <nav class="portal-utilities" aria-label="Ferramentas">
+      <div class="portal-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-more-menu" hidden>
+          <a class="portal-menu-item" href="/historico">Histórico das Copas</a>
+          <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+          <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+          <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+          <a class="portal-menu-item" href="/admin">Admin</a>
+        </div>
+      </div>
+      <button class="text-button" id="auth-nav-btn" type="button" onclick="if(typeof openAuthModal==='function')openAuthModal();else{const url=new URL('/?auth=true',location.origin);const season=document.getElementById('portal-season')?.value;if(season)url.searchParams.set('season',season);location.href=url;}">Entrar</button>
+      <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+        <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+        <span id="user-nav-email"></span>
+        <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+      </div>
+    </nav>
+  </div>
+  <nav class="shell portal-nav" aria-label="Áreas da competição">
+    <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+      <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+      <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+      <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+      <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+    </div>
+    <span class="portal-nav-divider" aria-hidden="true"></span>
+    <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+      <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+      <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+      <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-community-menu" hidden>
+          <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+          <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+        </div>
+      </div>
+      <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+          <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <script type="module" src="/modules/portal-header.js"></script>
+</header>
+
+  <!-- VIEWPORT DO WRAPPED -->
+  <main class="wrapped-viewport">
+    <div class="wrapped-wrapper">
+      <!-- BOTÕES LATERAIS DE NAVEGAÇÃO DESKTOP -->
+      <button type="button" class="story-nav-btn prev" id="btn-prev-story" aria-label="Slide anterior">❮</button>
+      <button type="button" class="story-nav-btn next" id="btn-next-story" aria-label="Próximo slide">❯</button>
+
+      <!-- CONTAINER IMERSIVO COM STORIES -->
+      <div class="wrapped-container" id="wrapped-box">
+        <!-- BARRA DE PROGRESSO MULTI-SEGMENTO -->
+        <div class="wrapped-progress-bar" id="wrapped-progress">
+          <!-- Gerado dinamicamente -->
+        </div>
+
+        <!-- OVERLAY DE TOQUE LATERAL (MOBILE/CLICK) -->
+        <div class="wrapped-nav-overlay">
+          <div class="wrapped-nav-prev" id="touch-prev" title="Toque para voltar"></div>
+          <div class="wrapped-nav-next" id="touch-next" title="Toque para avançar"></div>
+        </div>
+
+        <!-- ==========================================
+             SLIDE 1: ABERTURA (BEM-VINDO AO WRAPPED)
+             ========================================== -->
+        <div class="wrapped-slide theme-orange active" data-slide="0">
+          <div class="wrapped-slide-header">
+            <div class="wrapped-brand-tag">
+              <img src="/assets/CJL-logo-color-s1.png" alt="CJL" class="wrapped-brand-logo">
+              <span>CJ Wrapped</span>
+            </div>
+            <span class="wrapped-season-tag">Season 2026</span>
+          </div>
+
+          <div class="wrapped-slide-body">
+            <span class="wrapped-subtitle">A retrospectiva oficial</span>
+            <h2 class="wrapped-headline">O ano da Copa Junge em números</h2>
+            <div class="wrapped-stat-card">
+              <span class="wrapped-stat-value">15.062</span>
+              <p class="wrapped-stat-caption">Partidas computadas no ecossistema e confrontos decisivos</p>
+              <span class="wrapped-stat-subtext">30 atletas avaliados · 5 edições consolidadas</span>
+            </div>
+          </div>
+
+          <div class="wrapped-slide-footer">
+            <span style="font-size:0.6875rem; color:var(--text-muted);">Toque ou clique à direita para avançar →</span>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SLIDE 2: ARTILHEIRO DA TEMPORADA (THEME ORANGE)
+             ========================================== -->
+        <div class="wrapped-slide theme-orange" data-slide="1">
+          <div class="wrapped-slide-header">
+            <div class="wrapped-brand-tag">
+              <img src="/assets/CJL-logo-color-s1.png" alt="CJL" class="wrapped-brand-logo">
+              <span>Prêmio Artilheiro</span>
+            </div>
+            <span class="wrapped-season-tag">Frag Leader</span>
+          </div>
+
+          <div class="wrapped-slide-body">
+            <img src="https://distribution.faceit-cdn.net/images/95c89501-2379-4425-b5e4-684b536df851.jpg" alt="umone1" class="wrapped-avatar-lg" id="frag-avatar" onerror="this.src='/assets/icons/user.svg'">
+            <span class="wrapped-subtitle">Maior impacto de eliminações</span>
+            <h2 class="wrapped-headline" id="frag-player-name">umone1</h2>
+            <div class="wrapped-stat-card">
+              <span class="wrapped-stat-value" id="frag-stat-val">4.620</span>
+              <p class="wrapped-stat-caption">Abates totais com K/D de <b>1.18</b> e 16.5 kills/jogo</p>
+              <span class="wrapped-stat-subtext">Constância absoluta na linha de frente</span>
+            </div>
+          </div>
+
+          <div class="wrapped-slide-footer">
+            <span style="font-size:0.6875rem; color:var(--text-muted);">Inimigo número 1 dos defensores</span>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SLIDE 3: CLUTCHES DECISIVOS (THEME PURPLE)
+             ========================================== -->
+        <div class="wrapped-slide theme-purple" data-slide="2">
+          <div class="wrapped-slide-header">
+            <div class="wrapped-brand-tag">
+              <img src="/assets/CJL-logo-color-s1.png" alt="CJL" class="wrapped-brand-logo">
+              <span>Mestre dos Clutches</span>
+            </div>
+            <span class="wrapped-season-tag">Frio &amp; Calculista</span>
+          </div>
+
+          <div class="wrapped-slide-body">
+            <div style="font-size: 3rem; margin-bottom:0.5rem;">👑</div>
+            <span class="wrapped-subtitle">1 contra o mundo</span>
+            <h2 class="wrapped-headline">Sangue Frio nas Decisões</h2>
+            <div class="wrapped-stat-card">
+              <span class="wrapped-stat-value" style="color:var(--color-special);">74</span>
+              <p class="wrapped-stat-caption">Situações de 1v1 e 1v2 vencidas nos momentos de pressão</p>
+              <span class="wrapped-stat-subtext">50 clutches de 1v1 convertidos com taxa de 25.7%</span>
+            </div>
+          </div>
+
+          <div class="wrapped-slide-footer">
+            <span style="font-size:0.6875rem; color:var(--text-muted);">Nunca dê uma vantagem de 1v1 para ele</span>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SLIDE 4: MAPA FAVORITO (THEME CYAN)
+             ========================================== -->
+        <div class="wrapped-slide theme-cyan" data-slide="3">
+          <div class="wrapped-slide-header">
+            <div class="wrapped-brand-tag">
+              <img src="/assets/CJL-logo-color-s1.png" alt="CJL" class="wrapped-brand-logo">
+              <span>Arena Oficial</span>
+            </div>
+            <span class="wrapped-season-tag">Mapa Favorito</span>
+          </div>
+
+          <div class="wrapped-slide-body">
+            <div class="map-preview-tag" style="background-image: url('/assets/maps/de_mirage.png');">
+              <div class="map-preview-overlay">
+                <span class="font-display" style="font-size:1.75rem; color:#FFFFFF;">DE_MIRAGE</span>
+              </div>
+            </div>
+            <span class="wrapped-subtitle">O território mais disputado</span>
+            <h2 class="wrapped-headline">O lar da comunidade</h2>
+            <div class="wrapped-stat-card">
+              <span class="wrapped-stat-value" style="color:var(--color-hud-cyan);">42%</span>
+              <p class="wrapped-stat-caption">De todas as partidas da temporada foram travadas na Mirage</p>
+              <span class="wrapped-stat-subtext">Seguido por Inferno (26%) e Anubis (14%)</span>
+            </div>
+          </div>
+
+          <div class="wrapped-slide-footer">
+            <span style="font-size:0.6875rem; color:var(--text-muted);">Smoke no meio e ligação cravada</span>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SLIDE 5: RIVALIDADES & MEMÓRIAS (THEME ORANGE)
+             ========================================== -->
+        <div class="wrapped-slide theme-orange" data-slide="4">
+          <div class="wrapped-slide-header">
+            <div class="wrapped-brand-tag">
+              <img src="/assets/CJL-logo-color-s1.png" alt="CJL" class="wrapped-brand-logo">
+              <span>Dossiê de Rivalidades</span>
+            </div>
+            <span class="wrapped-season-tag">Pato &amp; Carrasco</span>
+          </div>
+
+          <div class="wrapped-slide-body">
+            <span class="wrapped-subtitle">A rivalidade mais quente</span>
+            <h2 class="wrapped-headline">O Pato e o Carrasco</h2>
+            <div class="wrapped-stat-card" style="text-align:left; width:100%;">
+              <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid rgba(45,45,61,0.6); padding-bottom:0.75rem; margin-bottom:0.75rem;">
+                <div>
+                  <span style="font-size:0.6875rem; color:var(--status-success); font-weight:700; text-transform:uppercase;">🦆 Maior Pato (Freguês)</span>
+                  <div class="font-display" style="font-size:1.5rem; color:#FFFFFF;">daftzera</div>
+                </div>
+                <span style="font-size:1.25rem; font-family:var(--font-display); color:var(--status-success);">20 Vitórias</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <span style="font-size:0.6875rem; color:var(--status-danger); font-weight:700; text-transform:uppercase;">⚔️ Maior Carrasco</span>
+                  <div class="font-display" style="font-size:1.5rem; color:#FFFFFF;">Snoop-D0gg</div>
+                </div>
+                <span style="font-size:1.25rem; font-family:var(--font-display); color:var(--status-danger);">29 Derrotas</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="wrapped-slide-footer">
+            <span style="font-size:0.6875rem; color:var(--text-muted);">Amizades à parte na hora do defuse</span>
+          </div>
+        </div>
+
+        <!-- ==========================================
+             SLIDE 6: CARD CONSOLIDADO DE COMPARTILHAMENTO
+             ========================================== -->
+        <div class="wrapped-slide theme-emerald" data-slide="5">
+          <div class="wrapped-slide-header">
+            <div class="wrapped-brand-tag">
+              <img src="/assets/CJL-logo-color-s1.png" alt="CJL" class="wrapped-brand-logo">
+              <span>Card Oficial CJ</span>
+            </div>
+            <span class="wrapped-season-tag" style="color:var(--status-success); border-color:var(--status-success);">Consolidado</span>
+          </div>
+
+          <div class="wrapped-slide-body">
+            <span class="wrapped-subtitle">Meu Resumo Competitivo</span>
+            <h2 class="wrapped-headline" style="font-size:2.25rem; margin-bottom:0.75rem;">Copa Junge 2026</h2>
+            
+            <div class="wrapped-stat-card" style="padding:1rem; gap:0.5rem; margin-bottom:1rem;">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; width:100%; text-align:left;">
+                <div style="border-right:1px solid rgba(45,45,61,0.6); padding-right:0.5rem;">
+                  <span style="font-size:0.625rem; color:var(--text-secondary); text-transform:uppercase;">Rating Médio</span>
+                  <div class="font-display" style="font-size:1.75rem; color:#FFFFFF;">1.04</div>
+                </div>
+                <div>
+                  <span style="font-size:0.625rem; color:var(--text-secondary); text-transform:uppercase;">ADR Global</span>
+                  <div class="font-display" style="font-size:1.75rem; color:var(--color-hud-cyan);">78.4</div>
+                </div>
+                <div style="border-right:1px solid rgba(45,45,61,0.6); padding-right:0.5rem;">
+                  <span style="font-size:0.625rem; color:var(--text-secondary); text-transform:uppercase;">HS Rate</span>
+                  <div class="font-display" style="font-size:1.75rem; color:var(--color-faceit-orange);">57.2%</div>
+                </div>
+                <div>
+                  <span style="font-size:0.625rem; color:var(--text-secondary); text-transform:uppercase;">Tier Atribuído</span>
+                  <div class="font-display" style="font-size:1.75rem; color:var(--status-success);">Tier S</div>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="wrapped-share-cta" id="btn-share-card">
+              <span>Compartilhar Retrospectiva</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+            </button>
+          </div>
+
+          <div class="wrapped-slide-footer">
+            <span style="font-size:0.6875rem; color:var(--text-muted); cursor:pointer;" onclick="goToSlide(0)">↺ Rever Stories</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- CONTROLE DE STORIES VIA JAVASCRIPT -->
+  <script>
+    const slides = document.querySelectorAll('.wrapped-slide');
+    const totalSlides = slides.length;
+    let currentSlide = 0;
+    let slideTimer = null;
+    const SLIDE_DURATION = 6000; // 6 segundos por story
+
+    const progressContainer = document.getElementById('wrapped-progress');
+
+    // Inicializar barras de progresso
+    function initProgressBars() {
+      progressContainer.innerHTML = '';
+      for (let i = 0; i < totalSlides; i++) {
+        const seg = document.createElement('div');
+        seg.className = `wrapped-progress-segment ${i === 0 ? 'active' : ''}`;
+        seg.innerHTML = '<span class="wrapped-progress-fill"></span>';
+        progressContainer.appendChild(seg);
+      }
+    }
+
+    function updateProgressBars() {
+      const segments = progressContainer.querySelectorAll('.wrapped-progress-segment');
+      segments.forEach((seg, idx) => {
+        const fill = seg.querySelector('.wrapped-progress-fill');
+        seg.classList.remove('active', 'completed');
+        if (idx < currentSlide) {
+          seg.classList.add('completed');
+          fill.style.width = '100%';
+        } else if (idx === currentSlide) {
+          seg.classList.add('active');
+          fill.style.width = '0%';
+          // Animação de preenchimento suave
+          requestAnimationFrame(() => {
+            fill.style.transition = `width ${SLIDE_DURATION}ms linear`;
+            fill.style.width = '100%';
+          });
+        } else {
+          fill.style.transition = 'none';
+          fill.style.width = '0%';
+        }
+      });
+    }
+
+    function showSlide(index) {
+      if (index < 0) index = 0;
+      if (index >= totalSlides) index = totalSlides - 1;
+
+      currentSlide = index;
+
+      slides.forEach((s, idx) => {
+        s.classList.toggle('active', idx === currentSlide);
+      });
+
+      updateProgressBars();
+      resetTimer();
+    }
+
+    function nextSlide() {
+      if (currentSlide < totalSlides - 1) {
+        showSlide(currentSlide + 1);
+      } else {
+        // Chegou ao fim, para timer
+        clearTimeout(slideTimer);
+      }
+    }
+
+    function prevSlide() {
+      if (currentSlide > 0) {
+        showSlide(currentSlide - 1);
+      }
+    }
+
+    function resetTimer() {
+      clearTimeout(slideTimer);
+      if (currentSlide < totalSlides - 1) {
+        slideTimer = setTimeout(nextSlide, SLIDE_DURATION);
+      }
+    }
+
+    window.goToSlide = function(idx) {
+      showSlide(idx);
+    };
+
+    // Eventos de toque / click
+    document.getElementById('touch-prev').addEventListener('click', (e) => {
+      e.stopPropagation();
+      prevSlide();
+    });
+    document.getElementById('touch-next').addEventListener('click', (e) => {
+      e.stopPropagation();
+      nextSlide();
+    });
+
+    // Botões físicos no desktop
+    document.getElementById('btn-prev-story').addEventListener('click', prevSlide);
+    document.getElementById('btn-next-story').addEventListener('click', nextSlide);
+
+    // Teclas de atalho (setas)
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === 'ArrowRight') nextSlide();
+    });
+
+    // Botão de compartilhamento
+    document.getElementById('btn-share-card').addEventListener('click', () => {
+      if (navigator.share) {
+        navigator.share({
+          title: 'Meu CJ Wrapped 2026',
+          text: 'Confira minhas estatísticas e retrospectiva oficial da Copa Junge!',
+          url: window.location.href,
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          alert('Link do CJ Wrapped copiado para a área de transferência! Compartilhe nos grupos!');
+        });
+      }
+    });
+
+    // Inicialização
+    initProgressBars();
+    showSlide(0);
+  </script>
+</body>
+</html>

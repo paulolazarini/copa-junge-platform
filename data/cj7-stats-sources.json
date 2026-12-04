@@ -1,0 +1,147 @@
+{
+  "edition": "COPA_JUNGE_7",
+  "matches": [
+    {
+      "matchId": "1-53532e21-cdad-42ab-9d65-acabe3c08549",
+      "round": 1,
+      "teams": [
+        "SEMXOCAH",
+        "GNUS GLADIATORS"
+      ]
+    },
+    {
+      "matchId": "1-60e17d36-0e3a-40d2-af02-0cfee29302d5",
+      "round": 1,
+      "teams": [
+        "NATUS VINTCHERE",
+        "PINA"
+      ]
+    },
+    {
+      "matchId": "1-7629a8de-427a-45fa-a883-d12cfcd9fd65",
+      "round": 1,
+      "teams": [
+        "LUMINOIA",
+        "REFLUXO"
+      ]
+    },
+    {
+      "matchId": "1-8f78f554-9ccb-4355-8047-de13dfea8364",
+      "round": 2,
+      "teams": [
+        "REFLUXO",
+        "NATUS VINTCHERE"
+      ],
+      "substitutes": [
+        {
+          "playerId": "76561197975307019",
+          "team": "NATUS VINTCHERE"
+        }
+      ]
+    },
+    {
+      "matchId": "1-63325c77-038d-4523-9bed-fa8913b6ba0a",
+      "round": 2,
+      "teams": [
+        "LUMINOIA",
+        "GNUS GLADIATORS"
+      ]
+    },
+    {
+      "matchId": "1-e159c56d-af29-4e8b-bace-7a8ab0249c01",
+      "round": 2,
+      "teams": [
+        "SEMXOCAH",
+        "PINA"
+      ]
+    },
+    {
+      "matchId": "1-6e2591f3-3389-4ff8-8390-1e426e81ae91",
+      "round": 3,
+      "teams": [
+        "SEMXOCAH",
+        "NATUS VINTCHERE"
+      ]
+    },
+    {
+      "matchId": "1-d77157b1-7d59-42b5-9d16-29957c7a5bed",
+      "round": 3,
+      "teams": [
+        "REFLUXO",
+        "GNUS GLADIATORS"
+      ]
+    },
+    {
+      "matchId": "1-daf13184-ed64-41c5-848d-44d9b008515a",
+      "round": 3,
+      "teams": [
+        "LUMINOIA",
+        "PINA"
+      ]
+    },
+    {
+      "matchId": "1-e94efdd7-9e0d-4bd1-a25f-1e82c5949f66",
+      "round": 4,
+      "teams": [
+        "REFLUXO",
+        "PINA"
+      ]
+    },
+    {
+      "matchId": "1-1f2c0a95-c6a2-443a-a31d-f0aabccdc5ae",
+      "round": 4,
+      "teams": [
+        "LUMINOIA",
+        "SEMXOCAH"
+      ]
+    },
+    {
+      "matchId": "1-4fbb9c20-a3a5-4a32-ab53-122bf20f32d3",
+      "round": 4,
+      "teams": [
+        "GNUS GLADIATORS",
+        "NATUS VINTCHERE"
+      ]
+    },
+    {
+      "matchId": "1-777f2a37-f3ba-4e27-b6ff-af6420d47bf2",
+      "round": 5,
+      "teams": [
+        "LUMINOIA",
+        "NATUS VINTCHERE"
+      ]
+    },
+    {
+      "matchId": "1-09bbe0be-bf52-4202-9027-a3b2672e388a",
+      "round": 5,
+      "teams": [
+        "SEMXOCAH",
+        "REFLUXO"
+      ]
+    },
+    {
+      "matchId": "1-85f52785-8ee7-4d5c-a79b-7777f9fda77f",
+      "round": 5,
+      "teams": [
+        "GNUS GLADIATORS",
+        "PINA"
+      ]
+    },
+    {
+      "matchId": "1-ba8e24ea-8d91-48b4-871b-00a59d3c478a",
+      "round": 6,
+      "teams": [
+        "SEMXOCAH",
+        "NATUS VINTCHERE"
+      ]
+    },
+    {
+      "matchId": "1-7baab68b-ff5c-465f-af22-a7f326781429",
+      "round": 6,
+      "teams": [
+        "GNUS GLADIATORS",
+        "PINA"
+      ]
+    }
+  ]
+}

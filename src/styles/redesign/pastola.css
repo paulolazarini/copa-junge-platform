@@ -1,0 +1,399 @@
+/* Redesign Pastola (copajunge-design-parte1 §4). Só apresentação: regras (5 jogadores, capitão,
+   teto, potes, preços) continuam no módulo legado e no Supabase (fantasy_trade/fantasy_captain). */
+#fantasy-main { font-variant-numeric: tabular-nums; max-width: 1280px; margin-inline: auto; }
+#fantasy-main .fantasy-heading h1 { font-family: var(--font-display, "Bebas Neue"), Impact, sans-serif; font-size: 40px; line-height: 44px; letter-spacing: .5px; }
+@media (max-width: 679px) { #fantasy-main .fantasy-heading h1 { font-size: 32px; line-height: 36px; } }
+#fantasy-main .fantasy-heading p { color: #9CA3AF; font-size: 15px; line-height: 22px; }
+
+/* Badge de mercado: verde aberto / vermelho fechado, sempre com texto */
+#fantasy-main .fantasy-deadline { border-radius: 12px; border: 1px solid rgba(16,185,129,.45); background: rgba(16,185,129,.08); }
+#fantasy-main .fantasy-deadline:not([data-state="open"]) { border-color: rgba(239,68,68,.45); background: rgba(239,68,68,.08); }
+#fantasy-main #fantasy-deadline-title { display: inline-flex; align-items: center; gap: 6px; width: fit-content; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #10B981; background: rgba(16,185,129,.12); }
+#fantasy-main .fantasy-deadline:not([data-state="open"]) #fantasy-deadline-title { color: #EF4444; background: rgba(239,68,68,.12); }
+#fantasy-main .fantasy-countdown strong { font-family: var(--font-display, "Bebas Neue"), Impact, sans-serif; font-size: 28px; letter-spacing: .5px; color: #fff; }
+@media (max-width: 679px) { #fantasy-main .fantasy-deadline { position: sticky; top: 56px; z-index: 20; backdrop-filter: blur(10px); } }
+
+/* Abas Meu time | Mercado | …: alvo 44px, ativo com borda laranja */
+#fantasy-main .fantasy-nav { display: flex; gap: 4px; padding: 4px; border: 1px solid #2D2D3D; border-radius: 12px; background: #0A0A0F; overflow-x: auto; scroll-snap-type: x mandatory; }
+#fantasy-main .fantasy-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 9px; color: #9CA3AF; font-weight: 600; white-space: nowrap; text-decoration: none; scroll-snap-align: start; border: 0; }
+#fantasy-main .fantasy-nav a[aria-current="page"] { background: #1F1F2E; color: #fff; box-shadow: inset 0 0 0 1px #FF5500; }
+
+/* Botão primário AA */
+#fantasy-main .fantasy-primary, #fantasy-main [data-action="login"], #fantasy-main [data-action="share"] { min-height: 48px; padding: 0 20px; border-radius: 10px; border: 0; background: var(--action-orange-bg, #D44400) !important; color: #fff !important; font-weight: 700; box-shadow: none !important; }
+#fantasy-main .fantasy-primary:hover, #fantasy-main [data-action="login"]:hover { background: var(--action-orange-hover, #BF3F00) !important; }
+#fantasy-main .fantasy-primary:disabled { background: var(--action-orange-disabled, #71341C) !important; }
+
+/* Mercado: linhas 56px, [+]/[−] 44px */
+#fantasy-main .fantasy-filters input, #fantasy-main .fantasy-filters select { min-height: 44px; border-color: #3D3D4D; font-size: 16px; }
+@media (min-width: 680px) { #fantasy-main .fantasy-filters input, #fantasy-main .fantasy-filters select { font-size: 15px; } }
+#fantasy-main .fantasy-table tbody tr { height: 56px; }
+#fantasy-main .fantasy-table button[data-action] { min-height: 44px; min-width: 44px; border-radius: 10px; }
+#fantasy-main .fantasy-table button[data-action="buy"]:not(:disabled) { background: var(--action-orange-bg, #D44400); color: #fff; border: 0; }
+#fantasy-main .fantasy-table button[data-action="sell"] { background: transparent; color: #EF4444; border: 1px solid #EF4444; }
+#fantasy-main .fantasy-table button:disabled { cursor: not-allowed; }
+
+/* Badge de pote: pastel + texto escuro e prefixo "P" (o pote nunca só pela cor) */
+#fantasy-main [class*="badge-pot-"] { color: #0A0A0F; font: 700 12px/16px var(--font-inter, Inter), sans-serif; border-radius: 999px; }
+#fantasy-main td > [class*="badge-pot-"]::before { content: "P"; }
+
+/* Meu time: slots e capitão */
+#fantasy-main .fantasy-pick-card, #fantasy-main .fantasy-roster-list > * { background: #1F1F2E; border-radius: 12px; min-height: 64px; }
+@media (max-width: 679px) { #fantasy-main .fantasy-pick-card, #fantasy-main .fantasy-roster-list > * { min-height: 72px; } }
+#fantasy-main .fantasy-empty { border: 1px dashed #3D3D4D; border-radius: 12px; }
+#fantasy-main [data-action="captain"] { min-width: 44px; min-height: 44px; border-radius: 999px; }
+#fantasy-main .fantasy-view-btn { min-height: 44px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #fantasy-main .fantasy-pitch-node { animation: paSlot .24s cubic-bezier(.34,1.56,.64,1) both; }
+  @keyframes paSlot { from { transform: scale(.94); opacity: 0; } to { transform: none; opacity: 1; } }
+}
+
+/* Meu time: trio circular canônico de botões de ação (.pitch-action-group) e selo de mercado fechado (.pitch-locked-notice). */
+#fantasy-main .pitch-action-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+#fantasy-main .pitch-action-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0;
+  border-radius: 9999px;
+  border: 1px solid #2D2D3D;
+  background: rgba(19, 19, 26, 0.95);
+  backdrop-filter: blur(8px);
+  color: #9CA3AF;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.15s,
+              border-color 0.15s,
+              box-shadow 0.15s;
+  outline: none;
+}
+
+#fantasy-main .pitch-action-btn::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: inherit;
+}
+
+#fantasy-main .pitch-action-btn:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.08);
+}
+
+#fantasy-main .pitch-action-btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.94);
+}
+
+#fantasy-main .pitch-action-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#fantasy-main .pitch-action-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-hud-cyan, #0EA5E9);
+  outline: 2px solid var(--color-hud-cyan, #0EA5E9);
+  outline-offset: 2px;
+}
+
+#fantasy-main .pitch-action-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  pointer-events: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+#fantasy-main .pitch-action-btn.btn-captain {
+  color: #FACC15;
+  background: rgba(250, 204, 21, 0.12);
+  border-color: rgba(250, 204, 21, 0.35);
+}
+
+#fantasy-main .pitch-action-btn.btn-captain svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+#fantasy-main .pitch-action-btn.btn-captain:hover:not(:disabled) {
+  background: rgba(250, 204, 21, 0.25);
+  border-color: #FACC15;
+  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.35);
+}
+
+#fantasy-main .pitch-action-btn.btn-captain.is-active {
+  background: #EAB308;
+  color: #000;
+  border-color: #FDE047;
+  box-shadow: 0 0 16px rgba(234, 179, 8, 0.6);
+}
+
+#fantasy-main .pitch-action-btn.btn-swap {
+  color: var(--color-hud-cyan, #0EA5E9);
+  background: rgba(14, 165, 233, 0.12);
+  border-color: rgba(14, 165, 233, 0.35);
+}
+
+#fantasy-main .pitch-action-btn.btn-swap:hover:not(:disabled) {
+  background: rgba(14, 165, 233, 0.25);
+  border-color: var(--color-hud-cyan, #0EA5E9);
+  box-shadow: 0 4px 14px rgba(14, 165, 233, 0.35);
+}
+
+#fantasy-main .pitch-action-btn.btn-sell {
+  color: var(--status-danger, #EF4444);
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+#fantasy-main .pitch-action-btn.btn-sell:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.25);
+  border-color: var(--status-danger, #EF4444);
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.35);
+}
+
+#fantasy-main .pitch-locked-notice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--status-warning, #F59E0B);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 4px 8px;
+  border-radius: 6px;
+  width: 100%;
+  text-align: center;
+  margin-top: 8px;
+  white-space: nowrap;
+}
+
+#fantasy-main .market-closed .pitch-action-group {
+  display: none !important;
+}
+
+#fantasy-main .fantasy-btn-pitch-market { min-height: 44px !important; min-width: 44px; }
+
+/* Jogadores: tabela no desktop, linhas compactas em cartões no celular. */
+#fantasy-main .fantasy-players-card { display: grid; gap: 16px; }
+#fantasy-main .fantasy-players-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+#fantasy-main .fantasy-players-heading h2 { color: var(--text-primary, #fff); font-size: 20px; font-weight: 700; }
+#fantasy-main .fantasy-players-heading p, #fantasy-main .fantasy-players-progress { color: #D1D5DB; font-size: 13px; line-height: 1.5; }
+#fantasy-main .fantasy-players-heading > span { flex: none; color: #D1D5DB; font-size: 12px; }
+#fantasy-main .fantasy-players-progress { padding: 10px 12px; border: 1px solid #2D2D3D; border-radius: 8px; background: #1F1F2E; }
+#fantasy-main .fantasy-players-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+#fantasy-main .fantasy-players-table-wrap { min-width: 0; }
+#fantasy-main .fantasy-players-table { width: 100%; min-width: 0; table-layout: fixed; border-collapse: collapse; font-size: 14px; }
+#fantasy-main .fantasy-players-table thead th { padding: 10px 12px; color: #D1D5DB; font-size: 11px; font-weight: 700; text-align: right; text-transform: uppercase; letter-spacing: .04em; }
+#fantasy-main .fantasy-players-table thead th:first-child { width: 36%; text-align: left; }
+#fantasy-main .fantasy-players-table tbody tr { height: 84px; border-top: 1px solid #2D2D3D; }
+#fantasy-main .fantasy-players-table tbody th, #fantasy-main .fantasy-players-table tbody td { padding: 10px 12px; vertical-align: middle; }
+#fantasy-main .fantasy-players-table tbody th { text-align: left; font-weight: 400; }
+#fantasy-main .fantasy-players-table tbody td { color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+#fantasy-main .fantasy-players-table tbody td small { display: none; }
+#fantasy-main .fantasy-players-table tbody td strong { display: block; font-size: 16px; line-height: 1.3; }
+#fantasy-main .fantasy-players-table tbody td em { display: block; overflow: hidden; color: #D1D5DB; font-size: 11px; font-style: normal; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; }
+#fantasy-main .fantasy-player-identity { display: flex; align-items: center; min-width: 0; gap: 12px; }
+#fantasy-main .fantasy-player-person { display: grid; min-width: 0; gap: 5px; }
+#fantasy-main .fantasy-player-person > strong { overflow: hidden; color: #fff; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+#fantasy-main .fantasy-player-team { display: flex; align-items: center; min-width: 0; gap: 5px; color: #D1D5DB; font-size: 12px; white-space: nowrap; }
+#fantasy-main .fantasy-player-team > img { flex: none; width: 18px; height: 18px; object-fit: contain; }
+#fantasy-main .fantasy-player-team-name { overflow: hidden; text-overflow: ellipsis; }
+#fantasy-main .fantasy-player-team > span:last-child { flex: none; }
+#fantasy-main .fantasy-player-variation.is-positive strong { color: #6EE7B7; }
+#fantasy-main .fantasy-player-variation.is-negative strong { color: #FCA5A5; }
+#fantasy-main .fantasy-players-empty { padding: 24px; border: 1px dashed #3D3D4D; border-radius: 10px; color: #D1D5DB; text-align: center; }
+@media (max-width: 900px) {
+  #fantasy-main .fantasy-players-table, #fantasy-main .fantasy-players-table tbody { display: block; }
+  #fantasy-main .fantasy-players-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #fantasy-main .fantasy-players-table tbody { display: grid; gap: 10px; }
+  #fantasy-main .fantasy-players-table tbody tr { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px 12px; min-height: 146px; height: auto; padding: 12px; border: 1px solid #2D2D3D; border-radius: 10px; background: #13131A; }
+  #fantasy-main .fantasy-players-table tbody th, #fantasy-main .fantasy-players-table tbody td { display: block; min-width: 0; padding: 0; }
+  #fantasy-main .fantasy-players-table tbody th { grid-column: span 4; }
+  #fantasy-main .fantasy-players-table tbody td { text-align: left; }
+  #fantasy-main .fantasy-players-table tbody td small { display: block; color: #D1D5DB; font-size: 10px; line-height: 1.2; }
+  #fantasy-main .fantasy-players-table tbody td strong { margin-top: 3px; font-size: 15px; }
+  #fantasy-main .fantasy-player-price { grid-column: span 2; text-align: right !important; }
+  #fantasy-main .fantasy-player-projection, #fantasy-main .fantasy-player-rating, #fantasy-main .fantasy-player-variation { grid-column: span 2; padding-top: 8px !important; border-top: 1px solid #2D2D3D; }
+  #fantasy-main .fantasy-players-table tbody td em { white-space: normal; }
+  #fantasy-main .fantasy-players-table tbody td.fantasy-player-rating em { overflow: visible; font-size: 10.5px; text-overflow: clip; }
+}
+@media (max-width: 520px) {
+  #fantasy-main .fantasy-players-heading { align-items: start; }
+  #fantasy-main .fantasy-players-heading > span { margin-top: 4px; }
+  #fantasy-main .fantasy-players-filters { grid-template-columns: minmax(0, 1fr); }
+  #fantasy-main .fantasy-player-person > strong { font-size: 14px; }
+}
+
+/* Popularidade: a base de escalações é fechada por rodada; zeros continuam visíveis. */
+#fantasy-main .fantasy-popular-card { display: grid; gap: 16px; }
+#fantasy-main .fantasy-popular-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+#fantasy-main .fantasy-popular-heading h2 { color: #fff; font-size: 20px; font-weight: 700; }
+#fantasy-main .fantasy-popular-heading p, #fantasy-main .fantasy-popular-help { color: #9CA3AF; font-size: 13px; line-height: 1.5; }
+#fantasy-main .fantasy-popular-total { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 1px solid #3D3D4D; border-radius: 10px; background: #1F1F2E; }
+#fantasy-main .fantasy-popular-total strong { color: #fff; font-size: 28px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+#fantasy-main .fantasy-popular-total span { color: #D1D5DB; font-size: 12px; line-height: 1.3; }
+#fantasy-main .fantasy-popular-empty { padding: 12px; border: 1px solid #3D3D4D; border-radius: 8px; color: #D1D5DB; font-size: 13px; }
+#fantasy-main .fantasy-popular-list { display: grid; gap: 8px; list-style: none; padding: 0; margin: 0; }
+#fantasy-main .fantasy-popular-row { display: grid; grid-template-columns: 32px minmax(130px, 1fr) minmax(220px, 1fr); align-items: center; gap: 8px 12px; padding: 12px 14px; border: 1px solid #2D2D3D; border-radius: 10px; background: #13131A; }
+#fantasy-main .fantasy-popular-position { color: #9CA3AF; font-size: 13px; font-variant-numeric: tabular-nums; }
+#fantasy-main .fantasy-popular-person, #fantasy-main .fantasy-popular-metrics > span { display: grid; min-width: 0; gap: 2px; }
+#fantasy-main .fantasy-popular-person strong { overflow: hidden; color: #fff; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+#fantasy-main .fantasy-popular-person small, #fantasy-main .fantasy-popular-metrics small { color: #9CA3AF; font-size: 11px; line-height: 1.3; }
+#fantasy-main .fantasy-popular-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+#fantasy-main .fantasy-popular-metrics strong { color: #fff; font-size: 15px; font-variant-numeric: tabular-nums; }
+#fantasy-main .fantasy-popular-track { grid-column: 2 / -1; height: 5px; overflow: hidden; border-radius: 999px; background: #2D2D3D; }
+#fantasy-main .fantasy-popular-track > span { display: block; height: 100%; border-radius: inherit; background: #D44400; }
+@media (max-width: 679px) {
+  #fantasy-main .fantasy-popular-row { grid-template-columns: 24px minmax(0, 1fr); }
+  #fantasy-main .fantasy-popular-metrics, #fantasy-main .fantasy-popular-track { grid-column: 2; }
+}
+
+/* Mercado: identidade do atleta, indicadores da rodada e ação sempre legíveis. */
+#fantasy-main .fantasy-market-intro h2 { color: #fff; font-size: 20px; font-weight: 700; }
+#fantasy-main .fantasy-market-intro p { margin-top: 4px; color: #9CA3AF; font-size: 13px; line-height: 1.5; }
+#fantasy-main .fantasy-market-list { display: grid; gap: 10px; list-style: none; padding: 0; margin: 0; }
+#fantasy-main .fantasy-market-row { display: grid; grid-template-columns: minmax(185px, 1.25fr) minmax(300px, 2fr) minmax(120px, .65fr); align-items: center; gap: 16px; padding: 14px; border: 1px solid #2D2D3D; border-radius: 12px; background: #13131A; }
+#fantasy-main .fantasy-market-identity { display: flex; align-items: center; min-width: 0; gap: 12px; }
+#fantasy-main .fantasy-market-avatar { width: 52px; height: 52px; flex: none; border: 1px solid #3D3D4D; border-radius: 50%; object-fit: cover; background: #1F1F2E; }
+#fantasy-main .fantasy-market-person { display: grid; min-width: 0; gap: 3px; }
+#fantasy-main .fantasy-market-person > strong { overflow: hidden; color: #fff; font-size: 15px; text-overflow: ellipsis; white-space: nowrap; }
+#fantasy-main .fantasy-market-team { display: flex; align-items: center; gap: 5px; min-width: 0; color: #D1D5DB; font-size: 12px; }
+#fantasy-main .fantasy-market-team img { width: 18px; height: 18px; object-fit: contain; }
+#fantasy-main .fantasy-market-person > small { color: #9CA3AF; font-size: 11px; }
+#fantasy-main .fantasy-market-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+#fantasy-main .fantasy-market-stats > span { display: grid; align-content: center; gap: 5px; min-width: 0; }
+#fantasy-main .fantasy-market-stats small, #fantasy-main .fantasy-market-purchase small { color: #9CA3AF; font-size: 11px; line-height: 1.3; }
+#fantasy-main .fantasy-market-stats strong { color: #fff; font-size: 15px; font-variant-numeric: tabular-nums; }
+#fantasy-main .fantasy-market-purchase { display: grid; justify-items: end; gap: 8px; }
+#fantasy-main .fantasy-market-purchase > span { display: grid; justify-items: end; gap: 2px; }
+#fantasy-main .fantasy-market-purchase strong { color: #fff; font-size: 17px; font-variant-numeric: tabular-nums; }
+#fantasy-main .fantasy-market-purchase button { min-width: 104px; min-height: 44px; }
+#fantasy-main .fantasy-market-row .is-positive { color: #6EE7B7; }
+#fantasy-main .fantasy-market-row .is-negative { color: #FCA5A5; }
+#fantasy-main .fantasy-market-empty { display: grid; justify-items: center; gap: 12px; padding: 24px; color: #D1D5DB; text-align: center; }
+
+/* Mercado: barra fixa com saldo, vagas e escalação (aparece quando o card do topo sai). */
+#fantasy-main .pastola-dock-fixed { position: fixed; left: 0; right: 0; z-index: 40; padding: 0 16px; pointer-events: none; }
+@media (min-width: 640px) { #fantasy-main .pastola-dock-fixed { padding: 0 24px; } }
+#fantasy-main .pastola-dock { pointer-events: auto; max-width: 1200px; margin: 8px auto 0; overflow: auto; border: 1px solid #2D2D3D; border-radius: 16px; background: rgba(10, 10, 15, .96); box-shadow: 0 10px 28px rgba(0, 0, 0, .35); backdrop-filter: blur(12px); }
+#fantasy-main .pastola-dock-toggle { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr) auto; align-items: center; gap: 8px; width: 100%; min-height: 64px; padding: 10px 12px; border: 0; background: transparent; color: inherit; text-align: left; cursor: pointer; }
+#fantasy-main .pastola-dock-toggle.is-full { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+#fantasy-main .pastola-dock-stat { display: grid; gap: 2px; min-width: 0; }
+#fantasy-main .pastola-dock-stat + .pastola-dock-stat { border-left: 1px solid #2D2D3D; padding-left: 10px; }
+#fantasy-main .pastola-dock-stat small { color: #9CA3AF; font-size: 11px; font-weight: 600; }
+#fantasy-main .pastola-dock-stat strong { display: flex; align-items: center; gap: 4px; min-width: 0; color: #fff; font-size: 15px; font-weight: 700; }
+#fantasy-main .pastola-dock-stat strong span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#fantasy-main .pastola-dock-chevron { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #3D3D4D; border-radius: 10px; color: #9CA3AF; }
+#fantasy-main .pastola-dock-chevron.is-open { border-color: #FF5500; color: #FF5500; }
+#fantasy-main .pastola-dock-panel { border-top: 1px solid #2D2D3D; padding-top: 10px; }
+#fantasy-main .pastola-dock-panel[hidden] { display: none; }
+#fantasy-main .pastola-dock-wealth { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0 12px 8px; color: #9CA3AF; font-size: 13px; }
+#fantasy-main .pastola-dock-wealth strong { display: inline-flex; align-items: center; gap: 4px; color: #fff; font-weight: 700; }
+#fantasy-main .pastola-dock-lineup-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 2px 12px 8px; }
+#fantasy-main .pastola-dock-lineup-head strong { color: #fff; font-size: 14px; }
+#fantasy-main .pastola-dock-lineup-head span { color: #9CA3AF; font-size: 12px; }
+#fantasy-main .pastola-slots { display: flex; gap: 4px; overflow-x: auto; margin: 0; padding: 0 8px 4px; list-style: none; }
+#fantasy-main .pastola-slots > li { flex: 1 0 64px; min-width: 64px; max-width: 96px; }
+#fantasy-main .pastola-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; cursor: pointer; }
+#fantasy-main .pastola-slot:disabled { cursor: not-allowed; }
+#fantasy-main .pastola-slot-mark { display: grid; width: 48px; height: 48px; place-items: center; border: 2px solid #3D3D4D; border-radius: 50%; background: #1F1F2E; color: #fff; font-size: 13px; font-weight: 800; }
+#fantasy-main .pastola-slot-mark[data-slot="DF"] { border-color: #E7C8A0; color: #E7C8A0; }
+#fantasy-main .pastola-slot-mark[data-slot="LE"] { border-color: #C4A574; color: #C4A574; }
+#fantasy-main .pastola-slot-mark[data-slot="LD"] { border-color: #7DD3FC; color: #7DD3FC; }
+#fantasy-main .pastola-slot-mark[data-slot="ATA"] { border-color: #FB923C; color: #FB923C; }
+#fantasy-main .pastola-slot-mark[data-slot="AWP"] { border-color: #C4B5FD; color: #C4B5FD; }
+#fantasy-main .pastola-slot.is-empty .pastola-slot-mark { border-style: dashed; border-color: #3D3D4D; background: transparent; color: #6B7280; font-size: 22px; font-weight: 500; }
+#fantasy-main .pastola-slot.is-target .pastola-slot-mark { border-style: dashed; border-color: #FF5500; color: #FF5500; }
+#fantasy-main .pastola-slot.is-target:not(.is-empty) .pastola-slot-mark { border-style: solid; box-shadow: 0 0 0 2px #FF5500; }
+#fantasy-main .pastola-slot-name, #fantasy-main .pastola-slot-meta { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 1.3; }
+#fantasy-main .pastola-slot-name { color: #fff; font-weight: 600; }
+#fantasy-main .pastola-slot-meta { color: #9CA3AF; }
+#fantasy-main .pastola-slot.is-target .pastola-slot-name, #fantasy-main .pastola-slot.is-target .pastola-slot-meta { color: #FF5500; }
+#fantasy-main .pastola-slot.is-empty .pastola-slot-name { overflow: visible; white-space: normal; text-align: center; line-height: 1.2; }
+#fantasy-main .pastola-dock-hint { margin: 0; padding: 4px 12px 12px; color: #9CA3AF; font-size: 12px; text-align: center; }
+@media (prefers-reduced-motion: no-preference) {
+  #fantasy-main .pastola-dock { animation: pastolaDockIn .15s ease-out; }
+  @keyframes pastolaDockIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 1040px) {
+  #fantasy-main .fantasy-market-row { grid-template-columns: minmax(0, 1fr) auto; }
+  #fantasy-main .fantasy-market-stats { grid-column: 1 / -1; grid-row: 2; padding-top: 10px; border-top: 1px solid #2D2D3D; }
+  #fantasy-main .fantasy-market-purchase { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 520px) {
+  #fantasy-main .fantasy-market-row { gap: 12px; }
+  #fantasy-main .fantasy-market-avatar { width: 44px; height: 44px; }
+  #fantasy-main .fantasy-market-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #fantasy-main .fantasy-market-purchase button { min-width: 88px; }
+}
+
+/* Badges de pote do design-system.css legado (o React não carrega esse arquivo inteiro) */
+#fantasy-main [class*="badge-pot-"] { color: #000; font-weight: 700; border-radius: 9999px; padding: 2px 8px; font-size: 11px; }
+#fantasy-main .badge-pot-1 { background-color: var(--pot-1-pastel); }
+#fantasy-main .badge-pot-2 { background-color: var(--pot-2-pastel); }
+#fantasy-main .badge-pot-3 { background-color: var(--pot-3-pastel); }
+#fantasy-main .badge-pot-4 { background-color: var(--pot-4-pastel); }
+#fantasy-main .badge-pot-5 { background-color: var(--pot-5-pastel); }
+#fantasy-main .fantasy-pitch-pot { font-size: 10px; font-weight: 800; padding: 1px 4px; border-radius: 3px; line-height: 1; }
+
+/* Ranking: identidade do time e da conta criadora, com linhas legíveis em qualquer largura. */
+#fantasy-main .fantasy-ranking-card { min-width: 0; }
+#fantasy-main .fantasy-ranking-list { width: 100%; table-layout: fixed; border-collapse: collapse; }
+#fantasy-main .fantasy-ranking-list-position { width: 40px; }
+#fantasy-main .fantasy-ranking-list-points { width: 104px; }
+#fantasy-main .fantasy-ranking-list-wealth { width: 112px; }
+#fantasy-main .fantasy-ranking-list thead th { padding: 8px 10px; color: #9CA3AF; font-size: 12px; font-weight: 600; text-align: left; }
+#fantasy-main .fantasy-ranking-list thead th:nth-child(n+3) { text-align: right; }
+#fantasy-main .fantasy-ranking-list tbody tr { height: 64px; border-top: 1px solid #1F1F2E; }
+#fantasy-main .fantasy-ranking-list tbody th, #fantasy-main .fantasy-ranking-list tbody td { min-width: 0; padding: 10px; vertical-align: middle; }
+#fantasy-main .fantasy-ranking-list-place { color: #9CA3AF; font-size: 13px; font-variant-numeric: tabular-nums; }
+#fantasy-main .fantasy-ranking-list-team { font-weight: 400; text-align: left; }
+#fantasy-main .fantasy-ranking-list-identity { display: flex; align-items: center; min-width: 0; gap: 10px; }
+#fantasy-main .fantasy-ranking-owner-avatar { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; flex: none; overflow: hidden; border: 1px solid #3D3D4D; border-radius: 50%; background: #1F1F2E; color: #fff; font-size: 13px; font-weight: 700; }
+#fantasy-main .fantasy-ranking-owner-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+#fantasy-main .fantasy-ranking-list-names { display: grid; min-width: 0; gap: 2px; }
+#fantasy-main .fantasy-ranking-list-names strong, #fantasy-main .fantasy-ranking-list-names small { overflow-wrap: anywhere; }
+#fantasy-main .fantasy-ranking-list-names strong { color: #fff; font-size: 14px; font-weight: 600; line-height: 20px; }
+#fantasy-main .fantasy-ranking-list-names small { color: #9CA3AF; font-size: 12px; line-height: 16px; }
+#fantasy-main .fantasy-ranking-list-score, #fantasy-main .fantasy-ranking-list-wealth-value { color: #fff; font-size: 14px; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+#fantasy-main .fantasy-ranking-list-wealth-value { color: #D1D5DB; }
+#fantasy-main .fantasy-ranking-list-score small, #fantasy-main .fantasy-ranking-list-wealth-value small { display: none; }
+#fantasy-main .fantasy-ranking-loading { display: grid; gap: 1px; background: #1F1F2E; }
+#fantasy-main .fantasy-ranking-loading-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) 104px 112px; align-items: center; gap: 10px; min-height: 64px; padding: 10px; background: #13131A; }
+#fantasy-main .fantasy-ranking-loading-row span { height: 14px; border-radius: 5px; background: #2D2D3D; }
+#fantasy-main .fantasy-ranking-loading-row span:first-child { width: 36px; height: 36px; border-radius: 50%; }
+@media (max-width: 767px) {
+  #fantasy-main .fantasy-ranking-list, #fantasy-main .fantasy-ranking-list tbody { display: block; }
+  #fantasy-main .fantasy-ranking-list colgroup, #fantasy-main .fantasy-ranking-list thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #fantasy-main .fantasy-ranking-list tbody tr { display: grid; grid-template-columns: 22px minmax(0, 1fr) 84px; grid-template-rows: auto auto; align-items: center; gap: 2px 8px; min-height: 80px; padding: 10px 0; }
+  #fantasy-main .fantasy-ranking-list tbody th, #fantasy-main .fantasy-ranking-list tbody td { display: block; min-width: 0; padding: 0; }
+  #fantasy-main .fantasy-ranking-list-place, #fantasy-main .fantasy-ranking-list-team { grid-row: 1 / 3; }
+  #fantasy-main .fantasy-ranking-owner-avatar { width: 32px; height: 32px; }
+  #fantasy-main .fantasy-ranking-list-identity { gap: 8px; }
+  #fantasy-main .fantasy-ranking-list-names strong { line-height: 18px; }
+  #fantasy-main .fantasy-ranking-list-score { grid-column: 3; grid-row: 1; }
+  #fantasy-main .fantasy-ranking-list-wealth-value { grid-column: 3; grid-row: 2; }
+  #fantasy-main .fantasy-ranking-list-score small, #fantasy-main .fantasy-ranking-list-wealth-value small { display: block; color: #9CA3AF; font-size: 10px; line-height: 13px; }
+  #fantasy-main .fantasy-ranking-loading-row { grid-template-columns: 32px minmax(0, 1fr) 84px; min-height: 80px; }
+  #fantasy-main .fantasy-ranking-loading-row span:first-child { width: 32px; height: 32px; }
+  #fantasy-main .fantasy-ranking-loading-row span:nth-child(4) { display: none; }
+}

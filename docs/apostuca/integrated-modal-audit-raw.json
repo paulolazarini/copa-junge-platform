@@ -1,0 +1,1284 @@
+{
+  "environment": "integrated local PostgreSQL synthetic; read only; no WhatsApp navigation",
+  "audits": [
+    {
+      "kind": "share",
+      "width": 320,
+      "a11y": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 69,
+          "incomplete": 1,
+          "passes": 19,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 3,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+                "html": "<h2 id=\"apostuca-share-title\">Compartilhar Apostuca</h2>",
+                "target": [
+                  "#apostuca-share-title"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+                "html": "<p>Revise a mensagem. Você escolhe a conversa e confirma o envio no WhatsApp.</p>",
+                "target": [
+                  "#apostuca-share-dialog > p:nth-child(2)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+                "html": "<p>O link público fica disponível por até 30 dias após o prazo da proposta. Participantes mantêm o histórico na conta.</p>",
+                "target": [
+                  "#apostuca-share-dialog > p:nth-child(3)"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?proposal=9dcedb02-f4ec-4673-8bb0-53181bef5f4c&season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "computed": {
+        "dialogBackground": "rgb(19, 19, 26)",
+        "dialogRect": {
+          "bottom": 933.359375,
+          "height": 866.734375,
+          "left": 17,
+          "right": 303,
+          "top": 66.625,
+          "width": 286,
+          "x": 17,
+          "y": 66.625
+        },
+        "nodes": [
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 179.625,
+              "height": 96,
+              "left": 34,
+              "right": 286,
+              "top": 83.625,
+              "width": 252,
+              "x": 34,
+              "y": 83.625
+            },
+            "tag": "H2",
+            "text": "Compartilhar Apostuca"
+          },
+          {
+            "background": "rgb(26, 26, 36)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 239.625,
+              "height": 44,
+              "left": 34,
+              "right": 113.921875,
+              "top": 195.625,
+              "width": 79.921875,
+              "x": 34,
+              "y": 195.625
+            },
+            "tag": "BUTTON",
+            "text": "Fechar"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 320.796875,
+              "height": 67.171875,
+              "left": 34,
+              "right": 286,
+              "top": 253.625,
+              "width": 252,
+              "x": 34,
+              "y": 253.625
+            },
+            "tag": "P",
+            "text": "Revise a mensagem. Você escolhe a conversa e confirma o envio no WhatsApp."
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 424.359375,
+              "height": 89.5625,
+              "left": 34,
+              "right": 286,
+              "top": 334.796875,
+              "width": 252,
+              "x": 34,
+              "y": 334.796875
+            },
+            "tag": "P",
+            "text": "O link público fica disponível por até 30 dias após o prazo da proposta. Participantes mantêm o hist"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 461.359375,
+              "height": 21,
+              "left": 34,
+              "right": 286,
+              "top": 440.359375,
+              "width": 252,
+              "x": 34,
+              "y": 440.359375
+            },
+            "tag": "LABEL",
+            "text": "Mensagem para compartilhar"
+          },
+          {
+            "background": "rgb(19, 19, 26)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 688.359375,
+              "height": 211,
+              "left": 34,
+              "right": 286,
+              "top": 477.359375,
+              "width": 252,
+              "x": 34,
+              "y": 477.359375
+            },
+            "tag": "TEXTAREA",
+            "text": "textarea"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 730.359375,
+              "height": 21,
+              "left": 34,
+              "right": 286,
+              "top": 709.359375,
+              "width": 252,
+              "x": 34,
+              "y": 709.359375
+            },
+            "tag": "LABEL",
+            "text": "Link público da proposta"
+          },
+          {
+            "background": "rgb(19, 19, 26)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 790.359375,
+              "height": 44,
+              "left": 34,
+              "right": 286,
+              "top": 746.359375,
+              "width": 252,
+              "x": 34,
+              "y": 746.359375
+            },
+            "tag": "INPUT",
+            "text": "text"
+          },
+          {
+            "background": "rgb(212, 68, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "700",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 850.359375,
+              "height": 44,
+              "left": 34,
+              "right": 184.125,
+              "top": 806.359375,
+              "width": 150.125,
+              "x": 34,
+              "y": 806.359375
+            },
+            "tag": "A",
+            "text": "Abrir WhatsApp"
+          },
+          {
+            "background": "rgb(26, 26, 36)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 902.359375,
+              "height": 44,
+              "left": 34,
+              "right": 140.359375,
+              "top": 858.359375,
+              "width": 106.359375,
+              "x": 34,
+              "y": 858.359375
+            },
+            "tag": "BUTTON",
+            "text": "Copiar link"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 916.359375,
+              "height": 0,
+              "left": 34,
+              "right": 286,
+              "top": 916.359375,
+              "width": 252,
+              "x": 34,
+              "y": 916.359375
+            },
+            "tag": "P",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "share",
+      "width": 1280,
+      "a11y": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 69,
+          "incomplete": 1,
+          "passes": 19,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 1,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+                "html": "<p>O link público fica disponível por até 30 dias após o prazo da proposta. Participantes mantêm o histórico na conta.</p>",
+                "target": [
+                  "#apostuca-share-dialog > p:nth-child(3)"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?proposal=9dcedb02-f4ec-4673-8bb0-53181bef5f4c&season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "computed": {
+        "dialogBackground": "rgb(19, 19, 26)",
+        "dialogRect": {
+          "bottom": 816.578125,
+          "height": 633.171875,
+          "left": 320,
+          "right": 960,
+          "top": 183.40625,
+          "width": 640,
+          "x": 320,
+          "y": 183.40625
+        },
+        "nodes": [
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 256.40625,
+              "height": 48,
+              "left": 345,
+              "right": 695.0625,
+              "top": 208.40625,
+              "width": 350.0625,
+              "x": 345,
+              "y": 208.40625
+            },
+            "tag": "H2",
+            "text": "Compartilhar Apostuca"
+          },
+          {
+            "background": "rgb(26, 26, 36)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 254.40625,
+              "height": 44,
+              "left": 855.078125,
+              "right": 935,
+              "top": 210.40625,
+              "width": 79.921875,
+              "x": 855.078125,
+              "y": 210.40625
+            },
+            "tag": "BUTTON",
+            "text": "Fechar"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 292.796875,
+              "height": 22.390625,
+              "left": 345,
+              "right": 935,
+              "top": 270.40625,
+              "width": 590,
+              "x": 345,
+              "y": 270.40625
+            },
+            "tag": "P",
+            "text": "Revise a mensagem. Você escolhe a conversa e confirma o envio no WhatsApp."
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 351.578125,
+              "height": 44.78125,
+              "left": 345,
+              "right": 935,
+              "top": 306.796875,
+              "width": 590,
+              "x": 345,
+              "y": 306.796875
+            },
+            "tag": "P",
+            "text": "O link público fica disponível por até 30 dias após o prazo da proposta. Participantes mantêm o hist"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 388.578125,
+              "height": 21,
+              "left": 345,
+              "right": 935,
+              "top": 367.578125,
+              "width": 590,
+              "x": 345,
+              "y": 367.578125
+            },
+            "tag": "LABEL",
+            "text": "Mensagem para compartilhar"
+          },
+          {
+            "background": "rgb(19, 19, 26)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 615.578125,
+              "height": 211,
+              "left": 345,
+              "right": 935,
+              "top": 404.578125,
+              "width": 590,
+              "x": 345,
+              "y": 404.578125
+            },
+            "tag": "TEXTAREA",
+            "text": "textarea"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 657.578125,
+              "height": 21,
+              "left": 345,
+              "right": 935,
+              "top": 636.578125,
+              "width": 590,
+              "x": 345,
+              "y": 636.578125
+            },
+            "tag": "LABEL",
+            "text": "Link público da proposta"
+          },
+          {
+            "background": "rgb(19, 19, 26)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 717.578125,
+              "height": 44,
+              "left": 345,
+              "right": 935,
+              "top": 673.578125,
+              "width": 590,
+              "x": 345,
+              "y": 673.578125
+            },
+            "tag": "INPUT",
+            "text": "text"
+          },
+          {
+            "background": "rgb(212, 68, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "700",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 777.578125,
+              "height": 44,
+              "left": 345,
+              "right": 495.125,
+              "top": 733.578125,
+              "width": 150.125,
+              "x": 345,
+              "y": 733.578125
+            },
+            "tag": "A",
+            "text": "Abrir WhatsApp"
+          },
+          {
+            "background": "rgb(26, 26, 36)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 777.578125,
+              "height": 44,
+              "left": 503.125,
+              "right": 609.484375,
+              "top": 733.578125,
+              "width": 106.359375,
+              "x": 503.125,
+              "y": 733.578125
+            },
+            "tag": "BUTTON",
+            "text": "Copiar link"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 791.578125,
+              "height": 0,
+              "left": 345,
+              "right": 935,
+              "top": 791.578125,
+              "width": 590,
+              "x": 345,
+              "y": 791.578125
+            },
+            "tag": "P",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "result",
+      "width": 320,
+      "a11y": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 65,
+          "incomplete": 1,
+          "passes": 23,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 1,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"outcome\" required=\"\">",
+                "target": [
+                  "select[name=\"outcome\"]"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?proposal=fffe73a2-1676-4be8-bf71-42bfbb81a490&season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "computed": {
+        "dialogBackground": "rgb(19, 19, 26)",
+        "dialogRect": {
+          "bottom": 988,
+          "height": 976,
+          "left": 17,
+          "right": 303,
+          "top": 12,
+          "width": 286,
+          "x": 17,
+          "y": 12
+        },
+        "nodes": [
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 125,
+              "height": 96,
+              "left": 34,
+              "right": 286,
+              "top": 29,
+              "width": 252,
+              "x": 34,
+              "y": 29
+            },
+            "tag": "H2",
+            "text": "Resultado da Apostuca"
+          },
+          {
+            "background": "rgb(26, 26, 36)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 185,
+              "height": 44,
+              "left": 34,
+              "right": 113.921875,
+              "top": 141,
+              "width": 79.921875,
+              "x": 34,
+              "y": 141
+            },
+            "tag": "BUTTON",
+            "text": "Fechar"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 376.046875,
+              "height": 67.171875,
+              "left": 34,
+              "right": 286,
+              "top": 308.875,
+              "width": 252,
+              "x": 34,
+              "y": 308.875
+            },
+            "tag": "P",
+            "text": "Critério: Conferir somente o placar sintético local. Não existe resultado real."
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 648.109375,
+              "height": 89.5625,
+              "left": 34,
+              "right": 286,
+              "top": 558.546875,
+              "width": 252,
+              "x": 34,
+              "y": 558.546875
+            },
+            "tag": "P",
+            "text": "Sem ganho ou perda enquanto houver confirmação pendente ou contestação. Empate, cancelado e inconclu"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 737.109375,
+              "height": 73,
+              "left": 34,
+              "right": 286,
+              "top": 664.109375,
+              "width": 252,
+              "x": 34,
+              "y": 664.109375
+            },
+            "tag": "LABEL",
+            "text": "ResultadoSelecione o resultado@teste_alfa · O enunciado se confirma@teste_beta · O enunciado não se "
+          },
+          {
+            "background": "rgb(19, 19, 26)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 737.109375,
+              "height": 44,
+              "left": 34,
+              "right": 286,
+              "top": 693.109375,
+              "width": 252,
+              "x": 34,
+              "y": 693.109375
+            },
+            "tag": "SELECT",
+            "text": "Selecione o resultado@teste_alfa · O enunciado se confirma@teste_beta · O enunciado não se confirmaE"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 870.109375,
+              "height": 117,
+              "left": 34,
+              "right": 286,
+              "top": 753.109375,
+              "width": 252,
+              "x": 34,
+              "y": 753.109375
+            },
+            "tag": "LABEL",
+            "text": "Justificativa"
+          },
+          {
+            "background": "rgb(19, 19, 26)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 870.109375,
+              "height": 88,
+              "left": 34,
+              "right": 286,
+              "top": 782.109375,
+              "width": 252,
+              "x": 34,
+              "y": 782.109375
+            },
+            "tag": "TEXTAREA",
+            "text": "textarea"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 954.109375,
+              "height": 68,
+              "left": 34,
+              "right": 286,
+              "top": 886.109375,
+              "width": 252,
+              "x": 34,
+              "y": 886.109375
+            },
+            "tag": "LABEL",
+            "text": " Conferi os termos aceitos e o resultado. O cancelamento ficará bloqueado após enviar."
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 909.109375,
+              "height": 20,
+              "left": 38,
+              "right": 58,
+              "top": 889.109375,
+              "width": 20,
+              "x": 38,
+              "y": 889.109375
+            },
+            "tag": "INPUT",
+            "text": "checkbox"
+          },
+          {
+            "background": "rgb(212, 68, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "700",
+            "inViewport": false,
+            "opacity": "1",
+            "rect": {
+              "bottom": 1014.109375,
+              "height": 44,
+              "left": 34,
+              "right": 237.40625,
+              "top": 970.109375,
+              "width": 203.40625,
+              "x": 34,
+              "y": 970.109375
+            },
+            "tag": "BUTTON",
+            "text": "Enviar para confirmação"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": false,
+            "opacity": "1",
+            "rect": {
+              "bottom": 1028.109375,
+              "height": 0,
+              "left": 34,
+              "right": 286,
+              "top": 1028.109375,
+              "width": 252,
+              "x": 34,
+              "y": 1028.109375
+            },
+            "tag": "P",
+            "text": ""
+          }
+        ]
+      }
+    },
+    {
+      "kind": "result",
+      "width": 1280,
+      "a11y": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 66,
+          "incomplete": 1,
+          "passes": 22,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 2,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+                "html": "<p>Sem ganho ou perda enquanto houver confirmação pendente ou contestação. Empate, cancelado e inconclusivo têm saldo zero.</p>",
+                "target": [
+                  "#apostuca-result-dialog > p:nth-child(6)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"outcome\" required=\"\">",
+                "target": [
+                  "select[name=\"outcome\"]"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?proposal=fffe73a2-1676-4be8-bf71-42bfbb81a490&season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "computed": {
+        "dialogBackground": "rgb(19, 19, 26)",
+        "dialogRect": {
+          "bottom": 880.484375,
+          "height": 760.984375,
+          "left": 320,
+          "right": 960,
+          "top": 119.5,
+          "width": 640,
+          "x": 320,
+          "y": 119.5
+        },
+        "nodes": [
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "32px",
+            "fontWeight": "700",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 192.5,
+              "height": 48,
+              "left": 345,
+              "right": 693.078125,
+              "top": 144.5,
+              "width": 348.078125,
+              "x": 345,
+              "y": 144.5
+            },
+            "tag": "H2",
+            "text": "Resultado da Apostuca"
+          },
+          {
+            "background": "rgb(26, 26, 36)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "600",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 190.5,
+              "height": 44,
+              "left": 855.078125,
+              "right": 935,
+              "top": 146.5,
+              "width": 79.921875,
+              "x": 855.078125,
+              "y": 146.5
+            },
+            "tag": "BUTTON",
+            "text": "Fechar"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 308.203125,
+              "height": 22.390625,
+              "left": 345,
+              "right": 935,
+              "top": 285.8125,
+              "width": 590,
+              "x": 345,
+              "y": 285.8125
+            },
+            "tag": "P",
+            "text": "Critério: Conferir somente o placar sintético local. Não existe resultado real."
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 496.484375,
+              "height": 44.78125,
+              "left": 345,
+              "right": 935,
+              "top": 451.703125,
+              "width": 590,
+              "x": 345,
+              "y": 451.703125
+            },
+            "tag": "P",
+            "text": "Sem ganho ou perda enquanto houver confirmação pendente ou contestação. Empate, cancelado e inconclu"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 585.484375,
+              "height": 73,
+              "left": 345,
+              "right": 935,
+              "top": 512.484375,
+              "width": 590,
+              "x": 345,
+              "y": 512.484375
+            },
+            "tag": "LABEL",
+            "text": "ResultadoSelecione o resultado@teste_alfa · O enunciado se confirma@teste_beta · O enunciado não se "
+          },
+          {
+            "background": "rgb(19, 19, 26)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 585.484375,
+              "height": 44,
+              "left": 345,
+              "right": 935,
+              "top": 541.484375,
+              "width": 590,
+              "x": 345,
+              "y": 541.484375
+            },
+            "tag": "SELECT",
+            "text": "Selecione o resultado@teste_alfa · O enunciado se confirma@teste_beta · O enunciado não se confirmaE"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 718.484375,
+              "height": 117,
+              "left": 345,
+              "right": 935,
+              "top": 601.484375,
+              "width": 590,
+              "x": 345,
+              "y": 601.484375
+            },
+            "tag": "LABEL",
+            "text": "Justificativa"
+          },
+          {
+            "background": "rgb(19, 19, 26)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 718.484375,
+              "height": 88,
+              "left": 345,
+              "right": 935,
+              "top": 630.484375,
+              "width": 590,
+              "x": 345,
+              "y": 630.484375
+            },
+            "tag": "TEXTAREA",
+            "text": "textarea"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 781.484375,
+              "height": 47,
+              "left": 345,
+              "right": 935,
+              "top": 734.484375,
+              "width": 590,
+              "x": 345,
+              "y": 734.484375
+            },
+            "tag": "LABEL",
+            "text": " Conferi os termos aceitos e o resultado. O cancelamento ficará bloqueado após enviar."
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "13.3333px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 757.484375,
+              "height": 20,
+              "left": 349,
+              "right": 369,
+              "top": 737.484375,
+              "width": 20,
+              "x": 349,
+              "y": 737.484375
+            },
+            "tag": "INPUT",
+            "text": "checkbox"
+          },
+          {
+            "background": "rgb(212, 68, 0)",
+            "color": "rgb(255, 255, 255)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "700",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 841.484375,
+              "height": 44,
+              "left": 345,
+              "right": 548.40625,
+              "top": 797.484375,
+              "width": 203.40625,
+              "x": 345,
+              "y": 797.484375
+            },
+            "tag": "BUTTON",
+            "text": "Enviar para confirmação"
+          },
+          {
+            "background": "rgba(0, 0, 0, 0)",
+            "color": "rgb(156, 163, 175)",
+            "disabled": false,
+            "fontSize": "14px",
+            "fontWeight": "400",
+            "inViewport": true,
+            "opacity": "1",
+            "rect": {
+              "bottom": 855.484375,
+              "height": 0,
+              "left": 345,
+              "right": 935,
+              "top": 855.484375,
+              "width": 590,
+              "x": 345,
+              "y": 855.484375
+            },
+            "tag": "P",
+            "text": ""
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "segment": [
+    "m",
+    "34603018",
+    "0x0cd39063",
+    "--rw-------",
+    "paulolazarini",
+    "staff",
+    "paulolazarini",
+    "staff",
+    "0",
+    "56",
+    "25548",
+    "0",
+    "no-entry",
+    "no-entry",
+    "20:30:45"
+  ],
+  "fixture_error_key_decimal": 215191651,
+  "fixture_error_at": "2026-10-19 20:30:46.161 -03",
+  "fixture_dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-ELLvWY/data",
+  "reason": "chave id\u00eantica e hor\u00e1rio da primeira fixture; antes31/depois32 segmentos; NATTCH0 e CPID morto",
+  "unknown_segments_untouched": 31
+}

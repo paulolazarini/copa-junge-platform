@@ -1,0 +1,4 @@
+{"event":"start","at":"2026-10-19T23:38:10.797Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-od3tiJ","pid":27979,"segments":[{"id":"35258378","key":"0x0cd3a430","attachments":6}]}
+{"event":"stop","at":"2026-10-19T23:38:12.298Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-od3tiJ","pid":27979,"segments":[]}
+{"event":"start","at":"2026-10-19T23:38:42.005Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-bgWQNn","pid":28327,"segments":[{"id":"35586058","key":"0x0cd3a8c2","attachments":6}]}
+{"event":"stop","at":"2026-10-19T23:38:43.709Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-bgWQNn","pid":28327,"segments":[]}

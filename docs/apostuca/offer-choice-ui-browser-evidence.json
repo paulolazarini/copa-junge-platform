@@ -1,0 +1,100 @@
+{
+  "environment": "static synthetic loopback state and request capture; no backend transitions claimed",
+  "widths": [
+    {
+      "mode": "quantity-only",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 64,
+        "incomplete": 0,
+        "passes": 24,
+        "violations": 0
+      }
+    },
+    {
+      "mode": "quantity-only",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 64,
+        "incomplete": 0,
+        "passes": 24,
+        "violations": 0
+      }
+    },
+    {
+      "mode": "quantity-only",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 65,
+        "incomplete": 1,
+        "passes": 23,
+        "violations": 0
+      }
+    },
+    {
+      "mode": "quantity-only",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 65,
+        "incomplete": 1,
+        "passes": 23,
+        "violations": 0
+      }
+    },
+    {
+      "mode": "editable-counter",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 63,
+        "incomplete": 1,
+        "passes": 25,
+        "violations": 0
+      }
+    },
+    {
+      "mode": "editable-counter",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 63,
+        "incomplete": 1,
+        "passes": 25,
+        "violations": 0
+      }
+    },
+    {
+      "mode": "editable-counter",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 64,
+        "incomplete": 1,
+        "passes": 24,
+        "violations": 0
+      }
+    },
+    {
+      "mode": "editable-counter",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 64,
+        "incomplete": 1,
+        "passes": 24,
+        "violations": 0
+      }
+    }
+  ],
+  "checks": [
+    "Both guest actions open shared login",
+    "Quantity-only UI fixes original odd/direction, rejects fractional result, resets consent and sends only base through existing offer command",
+    "Counter UI edits odd/base with original orientation prefilled, exact 8/2 preview, consent reset and separate request key",
+    "Fixed path keeps direct review/accept and 2/6 preview; keyboard trap/Escape focus restoration preserved"
+  ],
+  "errors": []
+}

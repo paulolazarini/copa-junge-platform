@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rating Léo — Filtros Visuais &amp; Abates por Arma (Protótipo UI/UX)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #0A0A0F;
+      --bg-surface: #13131A;
+      --bg-card: #1F1F2E;
+      --bg-card-hover: #262638;
+      --bg-elevated: #2D2D3D;
+      --border-default: #2D2D3D;
+      --border-light: #3D3D4D;
+      --color-faceit-orange: #FF5500;
+      --action-orange-bg: #D44400;
+      --action-orange-hover: #BF3F00;
+      --action-orange-text: #FFFFFF;
+      --color-hud-cyan: #0EA5E9;
+      --status-success: #10B981;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    :focus-visible { outline: 2px solid var(--color-hud-cyan); outline-offset: 2px; }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .cj-icon {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask-image: var(--icon-url);
+      mask-image: var(--icon-url);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+    }
+
+    .shell { width: min(1360px, calc(100% - 80px)); margin-inline: auto; }
+    @media (max-width: 900px) { .shell { width: calc(100% - 48px); } }
+    @media (max-width: 680px) { .shell { width: calc(100% - 32px); } }
+    @media (max-width: 480px) { .shell { width: calc(100% - 24px); } }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(19, 19, 26, 0.86);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-default);
+    }
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding-block: 10px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--color-faceit-orange), #9A2F00);
+      display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 20px; color: #fff;
+    }
+    .brand-title { font-family: var(--font-display); font-size: 24px; letter-spacing: 0.05em; line-height: 1; }
+    .brand-sub { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+
+    .page-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding-block: 20px 56px;
+    }
+
+    .proto-notice {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      font-size: 12px;
+      color: #BAE6FD;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+      white-space: nowrap; border: 1px solid var(--border-default); background: var(--bg-elevated);
+    }
+    .chip-cyan { background: rgba(14,165,233,0.16); border-color: rgba(14,165,233,0.45); color: #38BDF8; }
+    .chip-orange { background: rgba(255,85,0,0.16); border-color: rgba(255,85,0,0.45); color: #FF8C52; }
+
+    /* Rating Leo Section Tabs */
+    .leo-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 6px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+    }
+    .leo-tab {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .leo-tab:hover { background: var(--bg-card); color: var(--text-primary); }
+    .leo-tab.active {
+      background: var(--action-orange-bg);
+      color: var(--action-orange-text);
+    }
+
+    /* Global Visual Filter Bar (all tabs) */
+    .filter-panel {
+      background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.12), transparent 55%), var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .filter-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 820px) { .filter-grid { grid-template-columns: 1fr; } }
+
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+    .filter-select {
+      min-height: 44px;
+      padding: 0 2.5rem 0 14px;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      background-color: var(--bg-card);
+      background-image: url("../../public/assets/chevron-select.svg");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 12px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+      transition: border-color 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .filter-select:focus {
+      border-color: var(--color-hud-cyan);
+      box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3);
+    }
+    .round-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .pill-btn {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+    .pill-btn:hover { background: var(--bg-card-hover); color: var(--text-primary); }
+    .pill-btn.active {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: var(--color-hud-cyan);
+      color: #7DD3FC;
+    }
+
+    /* Weapon Picker Section */
+    .weapon-picker-card {
+      background: radial-gradient(circle at top right, rgba(255, 85, 0, 0.14), transparent 55%), var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .picker-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+    }
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-btn {
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .cat-btn.active {
+      background: var(--action-orange-bg);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .weapon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 12px;
+    }
+    .weapon-tile {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      color: var(--text-primary);
+      transition: transform 150ms var(--ease-out), border-color 150ms var(--ease-out), background 150ms var(--ease-out);
+    }
+    .weapon-tile:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+      transform: translateY(-2px);
+    }
+    .weapon-tile.selected {
+      border-color: var(--color-faceit-orange);
+      background: linear-gradient(180deg, rgba(255, 85, 0, 0.16), var(--bg-card));
+      box-shadow: 0 0 0 1px rgba(255, 85, 0, 0.45);
+    }
+    .weapon-img-wrap {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 10, 15, 0.55);
+      border-radius: 10px;
+      padding: 6px;
+    }
+    .weapon-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+    }
+    .weapon-meta {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .weapon-name { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .weapon-kills { font-family: var(--font-mono); font-size: 12px; color: var(--color-hud-cyan); font-weight: 700; }
+
+    /* Table */
+    .table-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .table-head-bar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-default);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 13px 18px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 13px; }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-secondary); background: rgba(10,10,15,0.45); }
+    td.num, th.num { text-align: right; }
+    .weapon-cell { display: flex; align-items: center; gap: 10px; }
+    .weapon-cell img { width: 44px; height: 26px; object-fit: contain; }
+
+    .btn-clear {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-clear:hover { background: var(--bg-card-hover); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">CJ7</div>
+        <div>
+          <div class="brand-title">RATING LÉO • FILTROS VISUAIS</div>
+          <div class="brand-sub">Copa Junge 7 &bull; Abates por Arma com Skins Default CS2</div>
+        </div>
+      </div>
+      <span class="chip chip-cyan">Protótipo UI/UX • Dados ilustrativos</span>
+    </div>
+  </header>
+
+  <main class="shell page-stack">
+    <!-- RATING LEO TABS -->
+    <nav class="leo-tabs" aria-label="Abas do Rating Léo">
+      <button class="leo-tab" type="button">Ranking</button>
+      <button class="leo-tab" type="button">Times</button>
+      <button class="leo-tab" type="button">Jogadores</button>
+      <button class="leo-tab active" type="button">Abates por arma</button>
+      <button class="leo-tab" type="button">Pistol</button>
+      <button class="leo-tab" type="button">Classificação</button>
+      <button class="leo-tab" type="button">Partidas</button>
+      <button class="leo-tab" type="button">Utilidades</button>
+      <button class="leo-tab" type="button">Impacto</button>
+    </nav>
+
+    <!-- GLOBAL VISUAL FILTERS (PERSIST ACROSS ALL TABS) -->
+    <section class="filter-panel" aria-label="Filtros globais do Rating Léo">
+      <div class="filter-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="chip chip-cyan">Filtros Globais (Todas as Abas)</span>
+          <span style="font-size:13px;color:var(--text-secondary);">Time, Jogador e Rodada aplicam-se instantaneamente em qualquer aba selecionada.</span>
+        </div>
+        <button class="btn-clear" id="btnClearAll" type="button">Limpar todos os filtros</button>
+      </div>
+
+      <div class="filter-grid">
+        <div class="filter-group">
+          <label class="filter-label" for="selTeam">Time</label>
+          <select class="filter-select" id="selTeam">
+            <option value="all">Todos os times (6 equipes)</option>
+            <option value="Time Alpha">Time Alpha</option>
+            <option value="Time Beta">Time Beta</option>
+            <option value="Time Gamma">Time Gamma</option>
+            <option value="Time Delta">Time Delta</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="selPlayer">Jogador</label>
+          <select class="filter-select" id="selPlayer">
+            <option value="all">Todos os jogadores</option>
+            <option value="KAZE_BR">KAZE_BR (Time Alpha)</option>
+            <option value="VORTEX">VORTEX (Time Beta)</option>
+            <option value="LUKINHAS">LUKINHAS (Time Gamma)</option>
+            <option value="DRACO_CS">DRACO_CS (Time Delta)</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Rodada</span>
+          <div class="round-pills" id="roundPills">
+            <button class="pill-btn active" data-round="all" type="button">Todas</button>
+            <button class="pill-btn" data-round="R1" type="button">R1</button>
+            <button class="pill-btn" data-round="R2" type="button">R2</button>
+            <button class="pill-btn" data-round="R3" type="button">R3</button>
+            <button class="pill-btn" data-round="R4" type="button">R4</button>
+            <button class="pill-btn" data-round="R5" type="button">R5</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISUAL WEAPON PICKER (DEFAULT CS2 SKINS) -->
+    <section class="weapon-picker-card" aria-label="Seletor visual de armas CS2">
+      <div class="picker-top">
+        <div>
+          <h1 class="section-title">SELETOR VISUAL DE ARMAS</h1>
+          <p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">Filtre por categoria ou clique em uma ou mais armas para cruzar os abates da CJ7.</p>
+        </div>
+        <div class="cat-pills" id="catPills">
+          <button class="cat-btn active" data-cat="all" type="button">Todas (22)</button>
+          <button class="cat-btn" data-cat="rifles" type="button">Rifles</button>
+          <button class="cat-btn" data-cat="pistols" type="button">Pistolas</button>
+          <button class="cat-btn" data-cat="smgs" type="button">Submetralhadoras</button>
+          <button class="cat-btn" data-cat="heavy" type="button">Pesadas</button>
+        </div>
+      </div>
+
+      <div class="weapon-grid" id="weaponGrid"></div>
+    </section>
+
+    <!-- FILTERED KILLS TABLE -->
+    <section class="table-card">
+      <div class="table-head-bar">
+        <div style="font-family:var(--font-display);font-size:24px;letter-spacing:0.04em;">ABATES POR ARMA (RESULTADO FILTRADO)</div>
+        <span class="chip chip-orange tabular" id="resultCount">0 registros</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Jogador</th>
+            <th>Time</th>
+            <th>Rodada</th>
+            <th>Arma</th>
+            <th class="num">Abates</th>
+          </tr>
+        </thead>
+        <tbody id="killsTbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const WEAPONS = [{"id": "weapon_ak47", "name": "AK-47", "cat": "rifles", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnh9nYMoaCvMfxudKGVC2bIwLku5bFsHn2xzU1w4W_Tm9-ucn2eaQZxWcYmR-IU8k7vea-fOvM", "kills": 842}, {"id": "weapon_m4a1_silencer", "name": "M4A1-S", "cat": "rifles", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKntqSMK0OGnZKFjI_WBQD_Cleh0teA_F37qkERy52rWm9yhdynGblMgD5AkQrZeuhXtkt3iMOv8p1uJZpwq8Vo", "kills": 514}, {"id": "weapon_m4a1", "name": "M4A4", "cat": "rifles", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKntqSMKofH_O_Y-JfSVV2XBkLolsbZvTCqxx0sk4DjUnNipdSiQagcgXJQlRLEU8k7vIDSSpqI", "kills": 318}, {"id": "weapon_awp", "name": "AWP", "cat": "rifles", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnh6jIVtqr4PqBoI_ORVjXFkeguseMwGXGwwUV_4GmHyd2qdH-WbFAmApsiQPlK7EcMn7y-CQ", "kills": 296}, {"id": "weapon_galilar", "name": "Galil AR", "cat": "rifles", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnn_C5S4_O8JvZrIaPKV2ORx7d3trg7Gnjmlxl04WTTyoyqeXKUPFVzCsN1FuMJuxam0oqwr0aqT-w", "kills": 112}, {"id": "weapon_famas", "name": "FAMAS", "cat": "rifles", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnm_C9a_Lz4OvY8dKLGXDKRmOtw5ORrTni3lhl06mqAn4ypJHvBalQlC8AhE-ICrFDmxTHPFtPP", "kills": 84}, {"id": "weapon_ssg08", "name": "SSG 08", "cat": "rifles", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnz7iULt7z2MPY1eaWVCDHGlrgksuQ_HS3lxhkh4m-Gm9b6ICjCPQ4hDMF3EOJerFDmxXJ24aAg", "kills": 41}, {"id": "weapon_usp_silencer", "name": "USP-S", "cat": "pistols", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKn17jJk_PuibapuJeLdWGLFwL8i4eVsFiqxxUt34jmHnoysJ3qVOAYgCJZwQrRb5EPul4XlYvSiuVIHgy4Xvg", "kills": 248}, {"id": "weapon_glock", "name": "Glock-18", "cat": "pistols", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnn8S1Y5Lz9O_M5d_LHDz6WmOp04-U8THmwzU0l6ziDyd__IC3DO1IgXJJwE7NfrFDmxU9v5GXb", "kills": 194}, {"id": "weapon_deagle", "name": "Desert Eagle", "cat": "pistols", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnk-CNc4_fgOfA8cfGRDTfGku13seI4Fyq2wUQm5DjWzo38IH3BO1N2W5MmTe5etw74zINmLLSKdA", "kills": 162}, {"id": "weapon_p250", "name": "P250", "cat": "pistols", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnwr3cLoaf4avNvJqKXXmKUlrp0s-U9HCvgw0V05WSDw96pIC6VOw92X8QkROAU8k7vNwsvFQ4", "kills": 78}, {"id": "weapon_tec9", "name": "Tec-9", "cat": "pistols", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKn0-CECofb2MKY9IvPGWjPAkrwi5Lk4Tn3nzUwlsGnVzI6pdymQbVAjW8d0F-IU8k7vdMx23Ho", "kills": 52}, {"id": "weapon_fiveseven", "name": "Five-SeveN", "cat": "pistols", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnm9DRe_Pe4baojePHHWz7GwL4jsbVvTHnilE1w5WrVzo39JH6QOFUnC8RxROMN4ESwlMqnab24YkBbtQ", "kills": 44}, {"id": "weapon_mp9", "name": "MP9", "cat": "smgs", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnt7XsVv6T9OvE9dKLKCD_Ex74h5bY6Tnrgl0hzt2rXm4qseXyWaAMgWJJ2EflK7Ec0i602wg", "kills": 186}, {"id": "weapon_mac10", "name": "MAC-10", "cat": "smgs", "image": "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/weapons/base_weapons/weapon_mac10_png.png", "kills": 142}, {"id": "weapon_mp7", "name": "MP7", "cat": "smgs", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnt7XUVvfOoPqA1eKHEVjXFlr0ituM_SnqwwR9w4mXVyIn6dnKRblV1D5AhTPlK7EelyO1yEg", "kills": 38}, {"id": "weapon_ump45", "name": "UMP-45", "cat": "smgs", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKn18DIPurz6MPducqDGCDPIw7l05LA7SXyylkh25z-Dm9agJHKSZgciDZt3F7JerFDmxeILsNGi", "kills": 29}, {"id": "weapon_p90", "name": "P90", "cat": "smgs", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnwpHIVvfOsPfI9dqDCWDDGkb4j5OU_Fy_kx0l1tj6DnoqseC2TP1cpAsF2QPlK7EcMYXqtDg", "kills": 22}, {"id": "weapon_xm1014", "name": "XM1014", "cat": "heavy", "image": "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/weapons/base_weapons/weapon_xm1014_png.png", "kills": 48}, {"id": "weapon_mag7", "name": "MAG-7", "cat": "heavy", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnt_CUMoav3MP1oeanBXWLAmeoitbk-HHrjl0hztW7Xy4n7dirDag4hXJB4EeUU8k7vG_ZoUEk", "kills": 31}, {"id": "weapon_nova", "name": "Nova", "cat": "heavy", "image": "https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/weapons/base_weapons/weapon_nova_png.png", "kills": 18}, {"id": "weapon_negev", "name": "Negev", "cat": "heavy", "image": "https://community.akamai.steamstatic.com/economy/image/i0CoZ81Ui0m-9KwlBY1L_18myuGuq1wfhWSaZgMttyVfPaERSR0Wqmu7LAocGJKz2lu_XuWbwcuyMESA4Fdl-4nnpU7iQA3-kKnu-CVe-bz3P6I1caTGDzTFk7gh5rg6Tn3rkBwm4zjSwo3_Ii-fZgIjA8dwELFZrFDmxWhBRARX", "kills": 9}];
+
+    const SAMPLE_ROWS = [
+      { player: 'KAZE_BR', team: 'Time Alpha', round: 'R1', weaponId: 'weapon_ak47', kills: 34 },
+      { player: 'KAZE_BR', team: 'Time Alpha', round: 'R2', weaponId: 'weapon_awp', kills: 19 },
+      { player: 'VORTEX', team: 'Time Beta', round: 'R1', weaponId: 'weapon_m4a1_silencer', kills: 28 },
+      { player: 'VORTEX', team: 'Time Beta', round: 'R3', weaponId: 'weapon_deagle', kills: 14 },
+      { player: 'LUKINHAS', team: 'Time Gamma', round: 'R2', weaponId: 'weapon_ak47', kills: 26 },
+      { player: 'LUKINHAS', team: 'Time Gamma', round: 'R4', weaponId: 'weapon_mp9', kills: 18 },
+      { player: 'DRACO_CS', team: 'Time Delta', round: 'R3', weaponId: 'weapon_awp', kills: 24 },
+      { player: 'DRACO_CS', team: 'Time Delta', round: 'R5', weaponId: 'weapon_usp_silencer', kills: 16 },
+      { player: 'KAZE_BR', team: 'Time Alpha', round: 'R4', weaponId: 'weapon_m4a1', kills: 21 },
+      { player: 'VORTEX', team: 'Time Beta', round: 'R5', weaponId: 'weapon_xm1014', kills: 9 }
+    ];
+
+    let activeCat = 'all';
+    let selectedWeapons = new Set();
+    let activeTeam = 'all';
+    let activePlayer = 'all';
+    let activeRound = 'all';
+
+    const weaponMap = Object.fromEntries(WEAPONS.map(x => [x.id, x]));
+
+    function renderWeapons() {
+      const grid = document.getElementById('weaponGrid');
+      const list = activeCat === 'all' ? WEAPONS : WEAPONS.filter(x => x.cat === activeCat);
+      grid.innerHTML = list.map(item => `
+        <button class="weapon-tile ${selectedWeapons.has(item.id) ? 'selected' : ''}" type="button" onclick="toggleWeapon('${item.id}')">
+          <div class="weapon-img-wrap">
+            <img src="${item.image}" alt="${item.name}" loading="lazy" />
+          </div>
+          <div class="weapon-meta">
+            <span class="weapon-name">${item.name}</span>
+            <span class="weapon-kills tabular">${item.kills}</span>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('killsTbody');
+      const filtered = SAMPLE_ROWS.filter(r => {
+        if (activeTeam !== 'all' && r.team !== activeTeam) return false;
+        if (activePlayer !== 'all' && r.player !== activePlayer) return false;
+        if (activeRound !== 'all' && r.round !== activeRound) return false;
+        if (activeCat !== 'all' && weaponMap[r.weaponId]?.cat !== activeCat) return false;
+        if (selectedWeapons.size > 0 && !selectedWeapons.has(r.weaponId)) return false;
+        return true;
+      });
+      document.getElementById('resultCount').textContent = `${filtered.length} registros`;
+      tbody.innerHTML = filtered.length ? filtered.map(r => {
+        const w = weaponMap[r.weaponId];
+        return `
+          <tr>
+            <td><strong>${r.player}</strong></td>
+            <td style="color:var(--text-secondary);">${r.team}</td>
+            <td><span class="chip">${r.round}</span></td>
+            <td>
+              <div class="weapon-cell">
+                <img src="${w.image}" alt="${w.name}" />
+                <span>${w.name}</span>
+              </div>
+            </td>
+            <td class="num tabular" style="font-family:var(--font-display);font-size:24px;color:var(--color-faceit-orange);">${r.kills}</td>
+          </tr>
+        `;
+      }).join('') : `<tr><td colspan="5" style="text-align:center;color:var(--text-secondary);padding:24px;">Nenhum abate encontrado para essa combinação de filtros.</td></tr>`;
+    }
+
+    function toggleWeapon(id) {
+      if (selectedWeapons.has(id)) selectedWeapons.delete(id);
+      else selectedWeapons.add(id);
+      renderWeapons();
+      renderTable();
+    }
+
+    document.getElementById('catPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      activeCat = btn.dataset.cat;
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderWeapons();
+      renderTable();
+    });
+
+    document.getElementById('roundPills').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill-btn');
+      if (!btn) return;
+      activeRound = btn.dataset.round;
+      document.querySelectorAll('#roundPills .pill-btn').forEach(b => b.classList.toggle('active', b === btn));
+      renderTable();
+    });
+
+    document.getElementById('selTeam').addEventListener('change', (e) => { activeTeam = e.target.value; renderTable(); });
+    document.getElementById('selPlayer').addEventListener('change', (e) => { activePlayer = e.target.value; renderTable(); });
+    document.getElementById('btnClearAll').addEventListener('click', () => {
+      activeCat = 'all'; selectedWeapons.clear(); activeTeam = 'all'; activePlayer = 'all'; activeRound = 'all';
+      document.getElementById('selTeam').value = 'all';
+      document.getElementById('selPlayer').value = 'all';
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+      document.querySelectorAll('#roundPills .pill-btn').forEach(b => b.classList.toggle('active', b.dataset.round === 'all'));
+      renderWeapons();
+      renderTable();
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('cat')) {
+      activeCat = params.get('cat');
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === activeCat));
+    }
+    if (params.get('weapon')) selectedWeapons.add(params.get('weapon'));
+
+    renderWeapons();
+    renderTable();
+  </script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "environment": "Loopback fixture, ephemeral PostgreSQL, synthetic users only",
+  "checks": [
+    "Logged-out creation opens shared login modal",
+    "Initial proposal has no quantity and starts disabled",
+    "Keyboard stays in modal; Escape returns focus",
+    "Valid fields without signed checkbox stay disabled",
+    "Past deadline disables registration",
+    "Invalid odd disables registration",
+    "Direction change clears consent; valid complete proposal enables native button",
+    "Double submit is blocked while busy; server error preserves valid values and permits retry",
+    "Retry creates exactly one synthetic proposal",
+    "Private offer, reversed counter, recipient review and agreement work on mobile",
+    "Standard multiplier agreement works on desktop",
+    "Both agreed directions: 320/390/768/1280, canonical margins, no horizontal overflow, zero axe violations",
+    "Justified cancellation moves agreement to CANCELADO; whitespace blocked and XSS rendered as text",
+    "Acceptor also cancels unilaterally on mobile; both records remain in CANCELADO",
+    "Nonparticipant sees frozen participant names, never themselves as a party"
+  ],
+  "widths": [
+    {
+      "dues": [
+        "Se o palpite acontecer 10 pastucas@teste_beta entrega para Você (@teste_alfa).Se o palpite não acontecer 30 pastucasVocê (@teste_alfa) entrega para @teste_beta.",
+        "Se o palpite acontecer 30 pastucas@teste_beta entrega para Você (@teste_alfa).Se o palpite não acontecer 10 pastucasVocê (@teste_alfa) entrega para @teste_beta."
+      ],
+      "people": [
+        "Criador@teste_alfaVSQuem aceitou@teste_beta",
+        "Criador@teste_alfaVSQuem aceitou@teste_beta"
+      ],
+      "scrollWidth": 320,
+      "shell": 12,
+      "width": 320,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      }
+    },
+    {
+      "dues": [
+        "Se o palpite acontecer 10 pastucas@teste_beta entrega para Você (@teste_alfa).Se o palpite não acontecer 30 pastucasVocê (@teste_alfa) entrega para @teste_beta.",
+        "Se o palpite acontecer 30 pastucas@teste_beta entrega para Você (@teste_alfa).Se o palpite não acontecer 10 pastucasVocê (@teste_alfa) entrega para @teste_beta."
+      ],
+      "people": [
+        "TCriador@teste_alfaVSTQuem aceitou@teste_beta",
+        "Criador@teste_alfaVSQuem aceitou@teste_beta"
+      ],
+      "scrollWidth": 390,
+      "shell": 12,
+      "width": 390,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      }
+    },
+    {
+      "dues": [
+        "Se o palpite acontecer 10 pastucas@teste_beta entrega para Você (@teste_alfa).Se o palpite não acontecer 30 pastucasVocê (@teste_alfa) entrega para @teste_beta.",
+        "Se o palpite acontecer 30 pastucas@teste_beta entrega para Você (@teste_alfa).Se o palpite não acontecer 10 pastucasVocê (@teste_alfa) entrega para @teste_beta."
+      ],
+      "people": [
+        "TCriador@teste_alfaVSTQuem aceitou@teste_beta",
+        "TCriador@teste_alfaVSTQuem aceitou@teste_beta"
+      ],
+      "scrollWidth": 768,
+      "shell": 24,
+      "width": 768,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      }
+    },
+    {
+      "dues": [
+        "Se o palpite acontecer 10 pastucas@teste_beta entrega para Você (@teste_alfa).Se o palpite não acontecer 30 pastucasVocê (@teste_alfa) entrega para @teste_beta.",
+        "Se o palpite acontecer 30 pastucas@teste_beta entrega para Você (@teste_alfa).Se o palpite não acontecer 10 pastucasVocê (@teste_alfa) entrega para @teste_beta."
+      ],
+      "people": [
+        "TCriador@teste_alfaVSTQuem aceitou@teste_beta",
+        "TCriador@teste_alfaVSTQuem aceitou@teste_beta"
+      ],
+      "scrollWidth": 1280,
+      "shell": 40,
+      "width": 1280,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      }
+    }
+  ],
+  "registration_a11y": {
+    "inapplicable": 68,
+    "incomplete": 1,
+    "passes": 20,
+    "violations": 0
+  },
+  "registration_select_contrast_review": {
+    "automatic_incomplete": "Background image is the existing shared decorative chevron.",
+    "text": "#FFFFFF",
+    "background": "#13131A",
+    "contrast_ratio": 18.49,
+    "review": "Shared select.input uses solid background and reserves 2.5rem right padding for 12px chevron; screenshots inspected."
+  }
+}

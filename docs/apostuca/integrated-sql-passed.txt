@@ -1,0 +1,40 @@
+▶ initial odds offer: optional overrides, explicit consent boundary and existing notification transaction
+  ✔ omitted knobs default independently; original never changes and owner must explicitly accept each offer (900.858583ms)
+  ✔ explicit invalid/null overrides never fall back; fractional final quantities and identity injection rejected (236.968625ms)
+  ✔ owner may counter the edited initial offer; author cannot accept their own or superseded terms (115.203959ms)
+  ✔ replay deduplicates edited terms and recipient notices; producer failure rolls back and same request can retry (112.249ms)
+  ✔ competing edited offers still serialize to exactly one agreement and one acceptance notice (78.457416ms)
+✔ initial odds offer: optional overrides, explicit consent boundary and existing notification transaction (2226.913709ms)
+▶ instalação conjunta: public30d, resultados, ledgerCJ7, convites e emailOFF
+  ✔ falha no fim do terceiro componente reverte todoDDL/grants sem tocar acordos (112.038791ms)
+  ✔ projeção pública mínima não herda contrapartes privadas ou autorização de resultado (50.974917ms)
+  ✔ confirmação bilateral e replay contabilizam uma vez sem mudar permalink/agreed terms (77.553958ms)
+  ✔ histórico antigo permanece próprio; agregado edição não amplia o permalink30d (85.936916ms)
+  ✔ convite exclusivo e Admin não ganham permissões pelo compartilhamento (153.952667ms)
+✔ instalação conjunta: public30d, resultados, ledgerCJ7, convites e emailOFF (1426.235083ms)
+✔ instalação preserva acordos/termos anteriores e não cria saldo por backfill (1007.337834ms)
+▶ Pastucômetro CJ7: edição, identidade, risco próprio e saldo homologado sem dupla contagem
+  ✔ v3/v4/v5 preservam valores assimétricos e nenhuma proposta aberta conta (125.206792ms)
+  ✔ saldo apenas bilateral/Admin, risco próprio e contagem por identidade estável (165.336791ms)
+  ✔ cancelados excluídos, inconclusivo zero, contestação permanece sem saldo até Admin (290.175083ms)
+  ✔ agregados usam toda edição sem janela30dias/LIMIT200 e não expõem versões privadas (126.103084ms)
+  ✔ falha de lançamento reverte homologação, request, evento e notificação (114.5ms)
+  ✔ ledger etermos imutáveis, permissões, corridas e replay não duplicam saldo (172.314917ms)
+✔ Pastucômetro CJ7: edição, identidade, risco próprio e saldo homologado sem dupla contagem (1851.925542ms)
+▶ public proposal lookup: bounded read,30-day public window and no private data or write bypass
+  ✔ displaced within-window record resolves; expired public window stays hidden for everyone (119.670667ms)
+  ✔ public window uses proposal closing time, preserves recent expiry, and excludes past30days (98.701875ms)
+  ✔ visitor and authenticated get same public projection, with person fields allowlisted (44.766167ms)
+  ✔ unaccepted private offers never leak, including when caller is their author or recipient (60.345042ms)
+  ✔ agreement exposes only original/agreed versions and public cancellation remains accessible (47.214667ms)
+  ✔ exclusive invite snapshot stays public, never grants participation to another account (43.583541ms)
+  ✔ invalid, missing and maintenance return null; grants/RLS and replay guards remain strict (126.714833ms)
+✔ public proposal lookup: bounded read,30-day public window and no private data or write bypass (1595.320708ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8416.025

@@ -1,0 +1,40 @@
+(node:75728) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authenticated client forwards only terms and stable idempotency key, no actor ID (27.859666ms)
+✔ logged-out mutation is rejected before network; public listing uses public key (0.441375ms)
+✔ local clients reject remote/privileged config and network errors retain uncertainty (0.210209ms)
+✔ expiring session refreshes against the configured local gateway before protected RPC (0.69175ms)
+✔ 401 renewal retries the same RPC and idempotency key once on the configured gateway (0.62175ms)
+✔ revoked refresh rejects a protected RPC and clears only the expired synthetic session (0.369584ms)
+✔ meter is public CJ7; results require auth and never submit an actor ID (0.666084ms)
+(node:75729) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ public username picker normalizes query and escapes selected identity without rendering unrequested metadata (1.494958ms)
+✔ username lookup uses the authenticated RPC and never requests auth.users or email fields (25.169417ms)
+✔ invite and decline notices only open the proposal, never accept it or use an arbitrary link (0.192709ms)
+(node:75730) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ guest can request only public single-proposal RPC without actor ID or privileged credentials (29.096958ms)
+✔ share selects only original or agreed public terms, never private latest version (1.567042ms)
+✔ both odds orientations preserve quantity-open semantics and exclusive status (0.350292ms)
+✔ canonical link has no private tab/session fields and WhatsApp has only encoded user-chosen text (2.412542ms)
+✔ legacy and accepted odds share exact integers with retained numeric scale (0.318167ms)
+✔ all recovery landings route to account, normal login stays normal (2.756ms)
+✔ valid recovery verifies user, cleans hash before request and focuses form without writing password (1.32825ms)
+✔ normal login, recovery reload and forgot while signed in have distinct views (1.876834ms)
+✔ invalid, expired, used, unsupported and offline links never expose active reset form or erase prior login (2.329541ms)
+✔ password length and confirmation checked; explicit success clears recovery and fields (1.04475ms)
+✔ logout during callback or password update cannot resurrect session or form (0.726375ms)
+✔ renewed recovery token is adopted but replacement account cannot receive password update (0.971083ms)
+✔ refresh while callback is pending does not discard valid recovery (0.325542ms)
+✔ refresh while password update is pending preserves latest access and refresh tokens (2.58975ms)
+PASS: Steam username and profile URL normalize safely for optional signup metadata.
+✔ tests/steam-signup-profile.test.mjs (72.234709ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.701166

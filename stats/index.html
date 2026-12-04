@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stats CJ7 · Copa Junge</title><meta name="description" content="Estatísticas parciais dos 30 jogadores oficiais da CJ7, por time, rodada e mapa."><link rel="icon" href="/assets/favicon.ico"><link rel="stylesheet" href="/styles/design-system.css"><link rel="stylesheet" href="/styles/dashboard.css"><link rel="stylesheet" href="/styles/cj7-stats.css">
+<link rel="stylesheet" href="/styles/cj7-team-theme.css"></head>
+<body class="stats-page"><a class="stats-skip" href="#stats-main">Pular para estatísticas</a><header class="portal-header">
+  <div class="shell portal-bar">
+    <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início"><img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ"><span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span></a>
+    <div class="portal-context-switcher" role="group" aria-label="Competição">
+      <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+      <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="false">Copa Junge</button>
+    </div>
+    <div class="portal-season-control"><label><span class="sr-only">Temporada ou edição</span><select id="portal-season" class="input" disabled><option>Carregando temporadas…</option></select></label><span id="portal-season-status" class="portal-status">—</span></div>
+    <nav class="portal-utilities" aria-label="Ferramentas">
+      <div class="portal-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-more-menu" hidden>
+          <a class="portal-menu-item" href="/historico">Histórico das Copas</a>
+          <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+          <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+          <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+          <a class="portal-menu-item" href="/admin">Admin</a>
+        </div>
+      </div>
+      <button class="text-button" id="auth-nav-btn" type="button">Entrar</button>
+      <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+        <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+        <span id="user-nav-email"></span>
+        <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+      </div>
+    </nav>
+  </div>
+  <nav class="shell portal-nav" aria-label="Áreas da competição">
+    <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+      <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+      <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+      <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+      <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+    </div>
+    <span class="portal-nav-divider" aria-hidden="true"></span>
+    <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+      <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+      <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+      <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-community-menu" hidden>
+          <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+          <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+        </div>
+      </div>
+      <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+          <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <script type="module" src="/modules/portal-header.js"></script>
+</header>
+<main id="stats-main" class="shell stats-shell">
+<p class="stats-eyebrow">Copa Junge 7 · Dados parciais</p><h1>Stats CJ7</h1>
+<p class="stats-intro">Cada mapa conta. Compare o desempenho dos 30 jogadores oficiais da Copa.</p>
+<p id="stats-coverage" role="status">Carregando estatísticas…</p>
+<section aria-label="Filtros de estatísticas" class="stats-controls" inert>
+<label>Buscar jogador<input id="stats-query" class="input" type="search" placeholder="Nome ou alias" autocomplete="off"></label>
+<label>Time<select id="stats-team" class="input"><option value="">Todos os times</option></select></label>
+<label>Rodada<select id="stats-round" class="input"><option value="">Todas as rodadas</option></select></label>
+<label>Mapa<select id="stats-map" class="input"><option value="">Todos os mapas</option></select></label>
+<label>Ordenar por<select id="stats-sort" class="input"></select></label>
+<button id="stats-direction" class="btn-secondary" type="button" aria-label="Ordem decrescente; ativar ordem crescente">Decrescente</button>
+<label class="stats-played"><input type="checkbox" id="stats-played"> Somente quem jogou</label>
+<div class="stats-views" role="group" aria-label="Visualização"><button id="stats-team-view" class="btn-secondary" type="button" aria-pressed="true">Times</button><button id="stats-table-view" class="btn-secondary" type="button" aria-pressed="false">Tabela</button></div>
+<button class="btn-secondary" type="button" id="stats-reset">Limpar filtros</button>
+</section>
+<p id="stats-result-count" role="status"></p>
+<div id="stats-output" aria-busy="true"></div>
+<details class="stats-method"><summary>Como ler os números e a cobertura</summary>
+<p id="stats-matches-method">Partidas conta salas FACEIT/MD2 distintas em que o jogador participou no recorte selecionado. Mapas conta mapas jogados; uma MD2 pode somar dois mapas e uma partida. A referência não esclarece essa distinção na Stats da Copa, por isso ambas as contagens são explícitas aqui.</p>
+<p>Kills, deaths e assists são somados. KDR (kill/death ratio) divide a soma de kills pela soma de deaths. Se deaths = 0, aparece N/D para quem jogou. ADR é ponderado pelos rounds de cada mapa. Rating FACEIT de uma MD2 completa é o valor observado em Todos os mapas no scoreboard oficial. Ao filtrar um mapa, usamos o rating oficial desse mapa. Não reconstruímos o rating oficial da série por média dos números arredondados dos mapas. Se o recorte abranger várias MD2, não criamos um rating total próprio: ele fica N/D e os valores oficiais individuais continuam no histórico. Filtre a rodada para consultar uma MD2. Rating sem evidência oficial fica N/D. Os outros campos herdados da API StatsCJ mantêm origem e limites separados; não são autenticados como extração direta do scoreboard. Nenhum rating é Elo ou pontuação Pastola por equivalência.</p>
+<p id="stats-hs-method">HS% = soma (HS% do mapa × kills) / soma kills. A fonte fornece percentuais inteiros por mapa, sem headshots absolutos. A ponderação não recupera a precisão perdida na origem: o valor é aproximado e exibido com uma casa decimal. Com kills ou percentual ausentes, ou soma de kills igual a zero, aparece N/D para quem jogou.</p>
+<p>Quem ainda não participou no recorte aparece com 0 nas métricas FACEIT de apresentação e com o rótulo Sem participação. Informação indisponível em mapa jogado aparece como N/D. Os zeros de apresentação não criam participações. Com dados parciais, 0 partidas não comprova ausência no torneio completo.</p>
+<p>Somente o elenco oficial da CJ7 entra nos totais. Estatísticas de completes não são atribuídas ao titular. FK (First Kills) conta primeiras eliminações dos rounds e FD (First Deaths) conta primeiras mortes. Se não fornecidos pela fonte em todos os mapas do recorte, ficam N/D para quem jogou. MVPs de rounds soma o campo mvps dos mapas, contando rounds em que o jogador foi MVP; não é MVP da rodada de campeonato nem pontuação Pastola. Contagens indisponíveis não são substituídas por zero. Inimigos cegados (contagem de ocorrências, não jogadores únicos) e Dano de utilitários (total em HP, não média) aparecem no detalhe como N/D para quem jogou quando não fornecidos pela fonte em todos os mapas do recorte. Nenhum é inferido de assistências, ADR ou flashes lançadas. Métricas avançadas ficam agrupadas no detalhe; as linhas principais mantêm as métricas primárias.</p>
+</details>
+<section class="stats-sources" aria-labelledby="stats-sources-title"><h2 id="stats-sources-title">Fontes e mapas importados</h2><p>FACEIT, via endpoint público StatsCJ. Atualização revisada a cada importação de salas; sem coleta no navegador do visitante.</p><div id="stats-sources"></div></section>
+<noscript>Ative JavaScript para consultar os filtros e as estatísticas da CJ7.</noscript>
+</main><script src="/modules/cj7-player-photos.js"></script><script type="module" src="/modules/player-auth.js"></script><script type="module" src="/modules/cj7-stats.js"></script></body></html>

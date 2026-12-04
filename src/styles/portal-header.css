@@ -1,0 +1,629 @@
+/* ==========================================================================
+   PORTAL HEADER — Copa Junge / CJ League (porta React/Next do header global)
+   CSS consolidado verbatim de:
+     - styles/design-system.css (tokens, .cj-icon, .input/select.input,
+       .portal-control-icon, .portal-loading-bar, keyframes BeUI Motion,
+       reset prefers-reduced-motion)
+     - styles/dashboard.css (.portal-header/.portal-bar/.portal-nav/.portal-menu/
+       .portal-account/.portal-edition/.portal-team/.portal-mobile-nav,
+       badges, chevrons, drawer, media queries)
+   Única seção com regras NOVAS é "PORT ADDITIONS" (ícones lucide-react SVG),
+   marcada ao final do arquivo. Não alterar tokens nem seletores legados.
+   ========================================================================== */
+
+/* --- Tokens canônicos (design-system.css, verbatim) --- */
+:root {
+  color-scheme: dark;
+
+  /* Canvas e Camadas de Fundo */
+  --bg-darker: #0A0A0F;
+  --bg-dark: #13131A;
+  --bg-medium: #1A1A24;
+  --bg-card: #1F1F2E;
+  --bg-card-hover: #262638;
+  --bg-canvas: #0A0A0F;
+  --bg-surface: #13131A;
+  --bg-input: #13131A;
+  --bg-elevated: #2D2D3D;
+
+  /* Bordas e Hairlines */
+  --border-default: #2D2D3D;
+  --border-subtle: #2D2D3D;
+  --border-light: #3D3D4D;
+  --border-interactive: #FF5500;
+
+  /* Acentos de Marca e Identidade */
+  --color-primary: #0EA5E9;
+  --color-primary-dark: #0284C7;
+  --color-primary-light: #38BDF8;
+  --color-faceit-orange: #FF5500;
+  --color-faceit-hover: #FF6B1A;
+  /* Solid orange actions: white text at AA; brand orange remains unchanged. */
+  --action-orange-bg: #D44400;
+  --action-orange-hover: #BF3F00;
+  --action-orange-active: #AA3800;
+  --action-orange-disabled: #71341C;
+  --action-orange-text: #FFFFFF;
+  --color-faceit-glow: rgba(255, 85, 0, 0.35);
+  --color-hud-cyan: #0EA5E9;
+  --color-cjl-red: #e31e24;
+  --color-accent-orange: #FF5500;
+  --color-accent-red: #e31e24;
+  --color-accent-red-dark: #b51419;
+
+  /* Tipografia */
+  --text-primary: #FFFFFF;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --text-disabled: rgba(255, 255, 255, 0.3);
+  --text-on-accent: #0A0A0F;
+
+  /* Status Semânticos */
+  --color-success: #10B981;
+  --color-success-dark: #059669;
+  --status-success: #10B981;
+  --status-success-bg: rgba(16, 185, 129, 0.12);
+  --status-danger: #EF4444;
+  --status-danger-bg: rgba(239, 68, 68, 0.12);
+  --warning: #F59E0B;
+  --status-warning: #F59E0B;
+  --status-warning-bg: rgba(245, 158, 11, 0.12);
+  --status-info: #0EA5E9;
+  --status-info-bg: rgba(14, 165, 233, 0.12);
+  --color-special: #A855F7;
+  --color-special-dark: #9333EA;
+  --status-special: #A855F7;
+  --status-special-bg: rgba(168, 85, 247, 0.12);
+
+  /* Sistema Cromático de Potes (Pastel para Tabela / Sólido para Drafts) */
+  --pot-1-pastel: #FCA5A5; --pot-1-solid: #C0392B;
+  --pot-2-pastel: #D8B4FE; --pot-2-solid: #9A58B5;
+  --pot-3-pastel: #86EFAC; --pot-3-solid: #2ECC71;
+  --pot-4-pastel: #FDBA74; --pot-4-solid: #3498DB;
+  --pot-5-pastel: #FDE68A; --pot-5-solid: #F0C30F;
+
+  /* Tipografia */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Escala espacial (1 rem = 16 px). */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* Raios compartilhados. */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-2xl: 20px;
+  --radius-full: 9999px;
+
+  /* Tamanho e traço padrão da família Lucide local. */
+  --icon-size-sm: 16px;
+  --icon-size: 20px;
+  --icon-size-lg: 24px;
+  --icon-stroke-width: 2;
+
+  /* Motion tokens; component transitions remain brief and purposeful. Inspired by BeUI Motion. */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.1);
+
+  /* Breakpoint reference values; media queries use the matching literals below. */
+  --breakpoint-compact: 480px;
+  --breakpoint-mobile: 680px;
+  --breakpoint-tablet: 900px;
+  --breakpoint-wide: 1360px;
+
+  /* Sombras */
+  --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.2);
+  --shadow-hover: 0 0 20px rgba(14, 165, 233, 0.12);
+  --shadow-orange-glow: 0 0 20px rgba(255, 85, 0, 0.25);
+  --shadow-modal: 0 20px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(0, 0, 0, 0.7);
+
+  --shell-max-width: 1360px;
+}
+
+/* --- Scroll anchor do header sticky + sr-only (dashboard.css, verbatim) --- */
+html { scroll-padding-top:145px; }
+.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+/* --- Fail closed before module boot; one central flag restores these surfaces. (dashboard.css, verbatim) --- */
+html:not([data-cj-league-public-enabled="true"]) [data-competition-context="league"],
+html:not([data-cj-league-public-enabled="true"]) .portal-nav-group-league,
+html:not([data-cj-league-public-enabled="true"]) a[href="/?tab=ranking"],
+html:not([data-cj-league-public-enabled="true"]) #portal-ranking,
+html:not([data-cj-league-public-enabled="true"]) #portal-destaques,
+html:not([data-cj-league-public-enabled="true"]) #portal-global-stats { display:none !important; }
+
+/* --- Dropdowns canônicos (design-system.css, verbatim) --- */
+.input {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-dark);
+  padding: 0.625rem 1rem;
+  color: var(--text-primary);
+  font-size: 0.875rem;
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.3);
+}
+
+select.input {
+  min-height: 44px;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("/assets/chevron-select.svg");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  background-size: 12px 8px;
+  padding-right: 2.5rem;
+}
+
+/* --- Base de ícones .cj-icon (design-system.css, verbatim) --- */
+.cj-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: var(--icon-size, 20px);
+  height: var(--icon-size, 20px);
+  flex: 0 0 auto;
+  color: currentColor;
+  background-color: currentColor;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  pointer-events: none;
+}
+
+svg.cj-icon {
+  display: block;
+  background-color: transparent;
+  fill: currentColor;
+}
+
+/* --- Layout do header global (dashboard.css, verbatim) --- */
+.portal-header { position:sticky; top:0; z-index:50; border-bottom:1px solid var(--border-subtle); background:color-mix(in srgb, var(--bg-surface) 88%, transparent); backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); }
+.portal-header, .portal-header * { box-sizing:border-box; }
+.portal-header { color:var(--text-primary); font-family:var(--font-sans); }
+.portal-header .shell { width:min(var(--shell-max-width, 1360px), calc(100% - 80px)); margin-inline:auto; box-sizing:border-box; }
+@media (max-width:900px) { .portal-header .shell { width:calc(100% - 48px); } }
+.portal-header a { color:inherit; text-decoration:none; }
+.portal-header a:hover { text-decoration:none; }
+.portal-header :focus-visible { outline:2px solid var(--color-hud-cyan); outline-offset:2px; }
+.portal-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:85px; min-width:0; }
+.portal-brand { display:flex; align-items:center; gap:14px; min-width:0; }
+.portal-logo { width:54px; height:54px; object-fit:contain; }
+.portal-brand strong { display:block; font-size:24px; letter-spacing:.08em; }
+.portal-kicker { color:var(--text-secondary); font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.13em; }
+.portal-season-control { display:flex; align-items:center; gap:12px; margin-left:auto; min-width:0; }
+.portal-header .portal-season-control .input { min-width:225px; height:44px; min-height:44px; }
+.portal-context-switcher { display:inline-flex; flex:0 0 auto; gap:2px; padding:3px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-canvas); }
+.portal-context-option { min-height:38px; padding:0 11px; border:1px solid transparent; border-radius:7px; background:transparent; color:var(--text-secondary); font:700 11px/1 var(--font-sans); white-space:nowrap; cursor:pointer; transition:all .15s ease; }
+.portal-context-option:hover { color:var(--text-primary); background:var(--bg-card); }
+.portal-context-option:active { transform:scale(0.97); }
+.portal-context-option:disabled { opacity:.5; cursor:not-allowed; }
+.portal-header[data-competition-type="league"] .portal-context-option[data-competition-context="league"][aria-pressed="true"] { color:var(--color-hud-cyan); background:var(--status-info-bg); border-color:color-mix(in srgb, var(--color-hud-cyan) 45%, transparent); }
+.portal-header[data-competition-type="tournament"] .portal-context-option[data-competition-context="tournament"][aria-pressed="true"] { color:var(--color-faceit-orange); background:rgba(255,85,0,.12); border-color:rgba(255,85,0,.45); }
+/* Ocultação temporária do botão Copa Junge no seletor de contexto (desktop e mobile) sem apagar código */
+.portal-context-option[data-competition-context="tournament"] { display:none !important; }
+.portal-header .text-button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 16px; border:1px solid var(--border-subtle); border-radius:8px; background:transparent; color:var(--text-secondary); font-family:inherit; font-size:12px; font-weight:600; line-height:1; cursor:pointer; transition:all .15s ease; }
+.portal-header .text-button:hover { background:var(--bg-card); border-color:var(--border-light); color:var(--text-primary); }
+.portal-header .text-button:active { transform:scale(0.97); }
+.portal-status { color:var(--status-success); background:var(--status-success-bg); border:1px solid var(--status-success); border-radius:var(--radius-full); padding:4px 10px; font-size:11px; white-space:nowrap; }
+.season-finished { color:var(--text-secondary); background:var(--bg-card); border-color:var(--border-light); }
+.portal-utilities { display:flex; align-items:center; gap:8px; min-width:0; color:var(--text-secondary); font-size:12px; }
+.portal-utilities a:hover, .portal-menu-toggle:hover { color:var(--color-hud-cyan); }
+.portal-menu { position:relative; flex:0 0 auto; }
+.portal-menu-toggle { min-height:44px; min-width:44px; padding:0 10px; border:1px solid transparent; border-radius:8px; background:none; color:var(--text-secondary); font:inherit; font-weight:700; cursor:pointer; transition:color var(--duration-fast, 120ms) var(--ease-standard), background-color var(--duration-fast, 120ms) var(--ease-standard); }
+.portal-menu.is-active > .portal-menu-toggle, .portal-menu-toggle[aria-expanded="true"] { color:var(--color-faceit-orange); }
+.portal-menu-panel { position:absolute; top:calc(100% + 8px); right:0; z-index:60; display:grid; min-width:220px; padding:6px; border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-surface); box-shadow:0 14px 32px rgba(0,0,0,.4); transform-origin:top right; animation:cj-motion-scale-in var(--duration-fast, 120ms) var(--ease-out-cubic, ease-out) forwards; }
+.portal-menu-panel[hidden] { display:none; }
+.portal-nav-menu .portal-menu-toggle { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; min-width:44px; }
+.portal-nav-menu:not(.portal-team-menu) > .portal-menu-toggle { min-height:50px; min-width:44px; padding:15px 0; border:0; border-bottom:2px solid transparent; border-radius:0; font-size:12px; font-weight:600; line-height:normal; transition:color var(--duration-fast, 120ms) var(--ease-standard), border-color var(--duration-fast, 120ms) var(--ease-standard); }
+.portal-nav-menu:not(.portal-team-menu) > .portal-menu-toggle > span[aria-hidden="true"] { display:inline-block; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; font-size:0; line-height:0; transform:translateY(-2px) rotate(45deg); transition:transform var(--duration-fast, 120ms) var(--ease-standard); }
+.portal-nav-menu:not(.portal-team-menu) > .portal-menu-toggle[aria-expanded="true"] > span[aria-hidden="true"] { transform:translateY(1px) rotate(-135deg); }
+.portal-nav-menu > .portal-menu-panel { position:fixed; inset:auto; z-index:100; max-width:calc(100vw - 16px); margin:0; transform-origin:top center; }
+.portal-menu-item { display:flex; align-items:center; min-height:44px; padding:8px 12px; border-radius:6px; color:var(--text-secondary); transition:color var(--duration-fast, 120ms) var(--ease-standard), background-color var(--duration-fast, 120ms) var(--ease-standard), transform var(--duration-fast, 120ms) var(--ease-standard); }
+.portal-header .portal-menu-item[href^="/admin"] { display:none !important; }
+.portal-header[data-admin-authorized="true"] .portal-menu-item[href^="/admin"] { display:flex !important; }
+.portal-menu-item:hover, .portal-menu-item[aria-current="page"] { color:var(--color-hud-cyan); background:var(--bg-card); transform:translateX(2px); }
+.portal-nav-group-tournament .portal-menu-item[aria-current="page"] { color:var(--color-faceit-orange); }
+.portal-user-chip { display:none; align-items:center; min-width:0; padding:0; border:0; background:none; }
+.portal-header .portal-account-toggle { display:grid; place-items:center; width:44px; height:44px; padding:5px; border-radius:var(--radius-full); }
+.portal-account-toggle:hover, .portal-account-toggle[aria-expanded="true"] { background:var(--bg-card); }
+.portal-account-avatar, .portal-account-initial { width:32px; height:32px; border:1px solid var(--border-light); border-radius:var(--radius-full); object-fit:cover; background:var(--bg-card); }
+.portal-account-initial { display:grid; place-items:center; color:var(--color-faceit-orange); font-size:12px; font-weight:800; }
+.portal-account-initial[hidden], .portal-account-avatar[hidden] { display:none; }
+.portal-header .portal-account-panel { position:absolute; left:auto; right:0; width:260px; min-width:0; max-width:calc(100vw - 24px); }
+.portal-account-identity { display:grid; gap:var(--space-1); padding:var(--space-3); border-bottom:1px solid var(--border-subtle); margin-bottom:var(--space-1); overflow-wrap:anywhere; }
+.portal-account-name { color:var(--text-primary); font-size:13px; font-weight:700; }
+.portal-account-email { color:var(--text-secondary); font-size:12px; }
+.portal-account-separator { height:1px; margin:var(--space-1) 0; background:var(--border-subtle); }
+.portal-account-signout { width:100%; padding-left:12px; border:0; background:none; font:inherit; cursor:pointer; text-align:left; }
+.portal-account-signout:hover { color:var(--text-primary); background:var(--bg-card); }
+.portal-account-menu { margin-left:auto; }
+#portal-notifications-slot:empty { display:none; }
+#portal-notifications-slot:not(:empty) { margin-left:auto; }
+#portal-notifications-slot:not(:empty) + .portal-account-menu { margin-left:0; }
+.portal-header button { min-height:44px; }
+.portal-nav { display:flex; align-items:stretch; width:100%; max-width:100%; min-width:0; box-sizing:border-box; gap:16px; overflow-x:auto; overscroll-behavior-x:contain; scrollbar-width:thin; }
+.portal-nav-group { --portal-nav-group-gap:16px; display:flex; flex:0 0 auto; align-items:center; gap:var(--portal-nav-group-gap); }
+.portal-header[data-competition-type="league"] .portal-nav-group-tournament,
+.portal-header[data-competition-type="league"] .portal-nav-divider { display:none; }
+.portal-header[data-competition-type="tournament"] .portal-nav-group-league,
+.portal-header[data-competition-type="tournament"] .portal-nav-divider { display:none; }
+.portal-nav-label { flex:0 0 auto; color:var(--text-secondary); font-size:9px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; white-space:nowrap; }
+.portal-nav-label-league { color:var(--color-hud-cyan); }
+.portal-nav-label-tournament { color:var(--color-faceit-orange); }
+.portal-season-control.has-edition-selector > label[hidden] { display:none; }
+.portal-header .portal-edition-menu > .portal-edition-toggle { min-height:44px; padding:0; border:0; border-radius:var(--radius-xs); font-size:9px; font-weight:800; letter-spacing:.1em; line-height:normal; }
+.portal-header .portal-edition-toggle.portal-nav-label-tournament { color:var(--color-faceit-orange); }
+.portal-header .portal-edition-toggle.portal-nav-label-league { color:var(--color-hud-cyan); }
+.portal-header .portal-edition-toggle > .portal-edition-name { display:inline; width:auto; height:auto; border:0; transform:none; }
+.portal-edition-option { width:100%; border:0; background:none; text-align:left; font:inherit; cursor:pointer; }
+.portal-edition-option[aria-pressed="true"] { color:var(--color-faceit-orange); background:var(--bg-card); font-weight:700; }
+.portal-nav-group-league .portal-edition-option[aria-pressed="true"] { color:var(--color-hud-cyan); }
+.portal-edition-panel { max-height:min(480px, 65vh); overflow-y:auto; }
+.portal-nav-divider { align-self:center; height:24px; border-left:1px solid var(--border-light); }
+.portal-tab { display:inline-flex; flex:0 0 auto; align-items:center; min-height:44px; background:none; border:0; border-bottom:2px solid transparent; padding:15px 0; font-size:12px; font-weight:600; color:var(--text-secondary); white-space:nowrap; }
+.portal-control-icon { gap:7px; }
+.portal-control-icon > .cj-icon { width:var(--icon-size-sm); height:var(--icon-size-sm); }
+.portal-menu-item.portal-control-icon { display:flex; }
+.portal-mobile-nav-toggle { display:none; }
+.portal-tab:hover { color:var(--text-primary); }
+.portal-tab[aria-current="page"] { color:var(--color-hud-cyan); border-color:var(--color-hud-cyan); }
+.portal-nav-group-tournament .portal-tab[aria-current="page"] { color:var(--color-faceit-orange); border-color:var(--color-faceit-orange); }
+.portal-nav-group-tournament .portal-nav-menu:not(.portal-team-menu).is-active > .portal-menu-toggle,
+.portal-nav-group-tournament .portal-nav-menu:not(.portal-team-menu) > .portal-menu-toggle[aria-expanded="true"] { color:var(--color-faceit-orange); border-bottom-color:var(--color-faceit-orange); }
+.portal-team-menu { display:flex; flex:0 0 auto; align-items:stretch; }
+.portal-team-menu-toggle { flex:0 0 auto; width:auto; min-height:50px; padding:15px 0; border-radius:0; font-size:12px; font-weight:600; }
+.portal-team-menu-toggle:hover, .portal-team-menu.is-open .portal-team-menu-toggle { color:var(--color-faceit-orange); }
+.portal-team-menu-toggle span { width:8px; height:8px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:translateY(-2px) rotate(45deg); }
+.portal-team-menu.is-open > .portal-team-menu-toggle { border-bottom-color:var(--color-faceit-orange); }
+.portal-team-shortcuts { min-width:200px; max-height:min(60vh, 420px); overflow-y:auto; }
+.portal-team-shortcut { display:flex; align-items:center; min-height:44px; padding:8px 12px; border-radius:6px; color:var(--text-secondary); font-size:12px; font-weight:600; text-decoration:none; }
+.portal-team-shortcut:hover, .portal-team-shortcut[aria-current="page"] { color:var(--color-faceit-orange); background:var(--bg-card); }
+.portal-tab:disabled { opacity:.5; cursor:not-allowed; }
+
+/* --- Logos de times nos atalhos do menu (dashboard.css, verbatim) --- */
+.portal-menu-team-logo {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+/* --- Ícones de controle + marca Pastuca (design-system.css, verbatim) --- */
+.portal-control-icon { display:inline-flex; align-items:center; gap:7px; }
+.portal-control-icon > .cj-icon { width:var(--icon-size-sm); height:var(--icon-size-sm); opacity:.82; }
+/* Keep the canonical Pastuca bitmap with transparent background and crisp containment. */
+.portal-pastuca-icon { background-color:transparent !important; mask:none !important; -webkit-mask:none !important; position:relative; overflow:visible; display:inline-flex; align-items:center; justify-content:center; }
+.portal-pastuca-icon > img { position:static; width:100%; height:100%; object-fit:contain; display:block; }
+.portal-pastola-icon { width:26px !important; height:24px !important; flex:0 0 26px; margin-block:-3px; margin-inline:-3px 0; }
+.portal-apostuca-icon { width:36px !important; height:20px !important; flex:0 0 36px; margin-inline:-8px -2px; }
+.portal-tab[aria-current="page"] > .cj-icon,
+.portal-menu-toggle[aria-expanded="true"] > .cj-icon { opacity:1; }
+
+/* --- Tab oculta (Pick'em fora da edição CJ7) (dashboard.css, verbatim) --- */
+.portal-tab[hidden] { display:none; }
+
+/* --- Media queries do header (dashboard.css, verbatim) --- */
+@media (min-width:1001px) and (max-width:1100px) { html { scroll-padding-top:200px; } .portal-bar { flex-wrap:wrap; } .portal-brand { flex:0 0 auto; } .portal-brand > span { white-space:nowrap; } .portal-utilities { width:100%; } }
+@media (max-width:1000px) { html { scroll-padding-top:300px; } .portal-bar { flex-wrap:wrap; gap:12px; padding:14px 0; } .portal-utilities { width:100%; flex-wrap:wrap; } .portal-menu-panel { left:0; right:auto; } .portal-nav { gap:20px; } }
+@media (max-width:900px) {
+  .portal-mobile-nav-toggle { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:44px; margin-bottom:8px; padding:0 12px; border:1px solid var(--border-default); border-radius:var(--radius-md); color:var(--text-primary); background:var(--bg-surface); font:700 12px/1 var(--font-sans); cursor:pointer; }
+  .portal-mobile-nav-state { margin-left:auto; color:var(--text-secondary); font-size:10px; font-weight:600; }
+  .portal-mobile-nav-glyph { display:grid; width:18px; gap:4px; }
+  .portal-mobile-nav-glyph i { display:block; width:18px; height:2px; border-radius:2px; background:currentColor; }
+  .portal-header.is-mobile-nav-open .portal-mobile-nav-toggle { border-color:var(--color-faceit-orange); }
+  .portal-nav { display:none; width:calc(100% - 48px); max-width:100%; flex-direction:column; align-items:stretch; gap:8px; padding:4px 0 12px; overflow:visible; }
+  .portal-header.is-mobile-nav-open .portal-nav { display:flex; animation:cj-motion-slide-up var(--duration-base, 180ms) var(--ease-out-cubic, ease-out) forwards; }
+  .portal-nav-group { display:flex; flex-direction:column; align-items:stretch; gap:3px; }
+  .portal-nav-label { display:block; padding:8px 8px 4px; font-size:9px; }
+  .portal-nav-divider { display:none; }
+  .portal-tab, .portal-nav-menu:not(.portal-team-menu) > .portal-menu-toggle, .portal-team-menu-toggle { display:flex; width:100%; min-height:44px; align-items:center; justify-content:flex-start; gap:8px; padding:8px 10px; border:1px solid transparent; border-radius:8px; }
+  .portal-tab[aria-current="page"], .portal-nav-menu.is-active > .portal-menu-toggle { border-color:var(--border-default); background:var(--bg-card); }
+  .portal-nav-menu, .portal-team-menu { width:100%; }
+  .portal-nav-menu .portal-menu-panel, .portal-header.is-mobile-nav-open .portal-nav .portal-nav-menu > .portal-menu-panel { position:static !important; inset:auto !important; width:100%; max-width:100%; margin:4px 0 8px; box-shadow:none; }
+  .portal-menu-panel { position:static; min-width:min(220px, calc(100vw - 48px)); }
+}
+@media (max-width:680px) {
+  .portal-header .shell, .portal-main.shell { width:calc(100% - 32px); max-width:100%; box-sizing:border-box; }
+  .portal-bar { gap:8px; } .portal-brand { flex:1 1 auto; gap:8px; } .portal-logo { width:40px; height:40px; } .portal-brand strong { font-size:20px; } .portal-brand .portal-kicker { font-size:8px; letter-spacing:.08em; }
+  .portal-context-switcher { flex:0 0 auto; } .portal-context-option { padding-inline:6px; font-size:9px; }
+  .portal-season-control { order:2; margin:0; width:100%; } .portal-season-control label { flex:1; } .portal-header .portal-season-control .input { min-width:0; }
+  .portal-utilities { order:3; align-items:flex-start; gap:8px; flex-wrap:wrap; } .portal-tab { padding:12px 0; }
+  .portal-nav { width:calc(100% - 32px); }
+  .portal-menu-panel { min-width:min(220px, calc(100vw - 32px)); }
+}
+@media (max-width:480px) {
+  .portal-header .shell, .portal-main.shell { width:calc(100% - 24px); }
+  .portal-nav { width:calc(100% - 24px); }
+  .portal-menu-panel { min-width:min(220px, calc(100vw - 24px)); }
+}
+@media (max-width:375px) {
+  .portal-header .shell, .portal-main.shell, .team-page-main { width:calc(100% - 24px); max-width:100%; box-sizing:border-box; }
+  .portal-menu-toggle[aria-controls="portal-cj7-menu"],
+  .portal-nav-menu:not(.portal-team-menu) > .portal-menu-toggle { min-height:44px; min-width:44px; }
+}
+@media print {
+  .portal-header,
+  .portal-nav,
+  .portal-bar { display:none !important; }
+}
+
+/* --- Barra de progresso global no header (design-system.css, verbatim) --- */
+.portal-loading-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 180ms ease;
+  z-index: 60;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.portal-header.is-loading .portal-loading-bar,
+body.is-fetching .portal-loading-bar,
+body.is-Fetching .portal-loading-bar {
+  opacity: 1;
+}
+
+.portal-loading-bar span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent 0%, var(--color-faceit-orange, #FF5500) 45%, var(--color-hud-cyan, #0EA5E9) 80%, transparent 100%);
+  transform: translateX(-100%);
+  animation: cj-loading-slide 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes cj-loading-slide {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+/* --- Keyframes BeUI Motion (design-system.css, verbatim) --- */
+@keyframes cj-motion-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes cj-motion-slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes cj-motion-scale-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* --- Reset prefers-reduced-motion (dashboard.css + design-system.css, verbatim) --- */
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .portal-main *, .portal-nav * { transition:none !important; transform:none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .motion-interactive:hover:not(:disabled),
+  .motion-interactive:active:not(:disabled) {
+    transform: none !important;
+  }
+}
+
+/* ==========================================================================
+   PORT ADDITIONS — ajustes mínimos exclusivos da porta React/lucide-react.
+   O legado renderiza ícones PNG via CSS mask; a porta usa SVG lucide-react
+   (stroke), mantendo os mesmos tokens e classes .cj-icon.
+   ========================================================================== */
+svg.cj-icon { fill: none; stroke: currentColor; stroke-width: var(--icon-stroke-width, 2); }
+.portal-header svg.cj-icon { width: var(--icon-size-sm); height: var(--icon-size-sm); }
+
+/* Chevron lucide do menu "Mais" (o legado usava o glifo ▾; nav menus mantêm o chevron CSS verbatim). */
+.portal-menu-chevron { width:14px; height:14px; flex:0 0 auto; transition:transform var(--duration-fast, 120ms) var(--ease-standard); }
+.portal-menu-toggle[aria-expanded="true"] > .portal-menu-chevron { transform:rotate(180deg); }
+
+/* Toggle "Mais" das utilidades: chevron inline à direita do texto, centralizado verticalmente. */
+.portal-utilities > .portal-menu > .portal-menu-toggle { display:inline-flex; flex-direction:row; align-items:center; justify-content:center; gap:5px; white-space:nowrap; }
+/* Badge de status removido do header (todas as larguras). */
+.portal-header .portal-status { display:none !important; }
+
+/* ==========================================================================
+   BOTÃO DESTAQUE: CJ REWIND (Fase de Grupos)
+   Botão chamativo na header bar para acesso à Retrospectiva da CJ7
+   ========================================================================== */
+.portal-rewind-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px 0 12px;
+  border-radius: var(--radius-full, 9999px);
+  background: linear-gradient(135deg, #FF5500 0%, #D44400 100%);
+  border: 1px solid rgba(255, 140, 60, 0.7);
+  box-shadow: 0 0 16px rgba(255, 85, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  color: #FFFFFF !important;
+  text-decoration: none !important;
+  cursor: pointer;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: transform var(--duration-fast, 120ms) var(--ease-standard),
+              box-shadow var(--duration-fast, 120ms) var(--ease-standard),
+              filter var(--duration-fast, 120ms) var(--ease-standard),
+              border-color var(--duration-fast, 120ms) var(--ease-standard);
+  animation: cj-rewind-pulse 3.2s infinite ease-in-out;
+}
+
+.portal-rewind-cta::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 55%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+  transform: skewX(-20deg);
+  animation: cj-rewind-shimmer 4.5s infinite ease-in-out;
+  pointer-events: none;
+}
+
+.portal-rewind-cta:hover {
+  transform: translateY(-1px) scale(1.02);
+  filter: brightness(1.08);
+  border-color: rgba(255, 200, 140, 0.95);
+  box-shadow: 0 0 28px rgba(255, 85, 0, 0.8), 0 4px 12px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.portal-rewind-cta:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.portal-rewind-cta.is-active {
+  border-color: #FFFFFF;
+  box-shadow: 0 0 24px rgba(255, 85, 0, 0.75), inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+
+.portal-rewind-cta:focus-visible {
+  outline: 2px solid var(--color-primary-light, #38BDF8);
+  outline-offset: 3px;
+}
+
+.portal-rewind-cta-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  color: #FFEADB;
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.65));
+  animation: cj-rewind-sparkle 2.6s infinite ease-in-out;
+}
+
+.portal-rewind-cta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.portal-rewind-cta-title {
+  font-family: var(--font-display, 'Bebas Neue', sans-serif);
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+.portal-rewind-cta-badge {
+  font-family: var(--font-sans, sans-serif);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(0, 0, 0, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFE6D5;
+  white-space: nowrap;
+}
+
+@keyframes cj-rewind-pulse {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(255, 85, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 140, 60, 0.65);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(255, 85, 0, 0.8), 0 0 10px rgba(255, 200, 100, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    border-color: rgba(255, 190, 100, 0.9);
+  }
+}
+
+@keyframes cj-rewind-shimmer {
+  0%, 65% { left: -100%; }
+  100% { left: 200%; }
+}
+
+@keyframes cj-rewind-sparkle {
+  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.9; }
+  50% { transform: scale(1.18) rotate(15deg); opacity: 1; filter: drop-shadow(0 0 8px #FFFFFF); }
+}
+
+@media (max-width: 900px) {
+  .portal-rewind-cta {
+    min-height: 38px;
+    padding: 0 12px 0 10px;
+    gap: 6px;
+  }
+  .portal-rewind-cta-title {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 680px) {
+  .portal-rewind-cta {
+    order: 1;
+    margin-left: auto;
+    min-height: 36px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+  .portal-rewind-cta-badge {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .portal-rewind-cta {
+    order: 2;
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .portal-rewind-cta-badge {
+    display: inline-block;
+  }
+  .portal-season-control {
+    order: 3;
+  }
+  .portal-utilities {
+    order: 4;
+  }
+}

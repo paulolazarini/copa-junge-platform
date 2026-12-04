@@ -1,0 +1,64 @@
+{
+  "status": "applied_verified",
+  "name": "apostuca_current_display",
+  "sqlSha256": "b6c8f7562770a9d3fb98de6b19ec807aa5bca244736687c6b79b74e92e634380",
+  "beforeSnapshot": "5510:5510:",
+  "afterSnapshot": "5513:5513:",
+  "counts": {
+    "terms": 14,
+    "ledger": 0,
+    "results": 1,
+    "proposals": 12
+  },
+  "dataFingerprintsUnchanged": true,
+  "authSecurityUnchanged": true,
+  "authPoliciesUnchanged": true,
+  "coreOwnerAclUnchanged": true,
+  "beforePayload": {
+    "meter_md5": "e1baebbc0cd75a0a086c33b7748a7bc2",
+    "payload_count": 13,
+    "namespace_absent": true,
+    "email_occurrences": 0,
+    "role_inventory_md5": "4e77daaeb6774b075540927d85f21630",
+    "auth_id_occurrences": 0,
+    "normalized_payload_md5": "5b77cdd8cdccadc00f73322e677f6c78"
+  },
+  "afterPayload": {
+    "meter_md5": "e1baebbc0cd75a0a086c33b7748a7bc2",
+    "payload_count": 13,
+    "namespace_absent": true,
+    "email_occurrences": 0,
+    "role_inventory_md5": "4e77daaeb6774b075540927d85f21630",
+    "auth_id_occurrences": 0,
+    "normalized_payload_md5": "5b77cdd8cdccadc00f73322e677f6c78"
+  },
+  "functions": [
+    {
+      "name": "apostuca_private.state()",
+      "owner": "postgres",
+      "acl": [
+        "postgres=X/postgres",
+        "anon=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "md5": "51bee41e7a44844beffedd6219e91b9f"
+    },
+    {
+      "name": "apostuca_private.public_proposal(text)",
+      "owner": "postgres",
+      "acl": [
+        "postgres=X/postgres",
+        "anon=X/postgres",
+        "authenticated=X/postgres"
+      ],
+      "md5": "81fb49774dc6d32688c109f419e7a80e"
+    }
+  ],
+  "settingsUnchanged": true,
+  "extra": {
+    "helper_invoker": true,
+    "migration_count": 1,
+    "current_name_mismatches": 0,
+    "helper_api_execute_denied": true
+  }
+}

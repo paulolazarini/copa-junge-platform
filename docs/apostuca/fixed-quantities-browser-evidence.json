@@ -1,0 +1,54 @@
+{
+  "environment": "Loopback only, disposable PostgreSQL, synthetic users",
+  "checks": [
+    "Guest creation uses the shared login modal",
+    "Pricing selector preserves subject, removes stale controls, clears consent and rejects fractional quantities",
+    "Fixed 2/6 is explicitly accepted with mirrored participant obligations",
+    "Private fixed counter freezes 4/9; cancellation retains accepted terms and history",
+    "Edited initial 1/6 offer reaches owner; owner counters 8/2 and recipient explicitly accepts latest version",
+    "Interested party changes original orientation and ODD immediately; owner explicitly accepts 1/5"
+  ],
+  "widths": [
+    {
+      "width": 320,
+      "overflow": false,
+      "acceptor_avatar": "right"
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "acceptor_avatar": "right"
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "acceptor_avatar": "right"
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "acceptor_avatar": "right"
+    }
+  ],
+  "initial_offer_a11y": [
+    {
+      "original_side": "taker",
+      "counts": {
+        "inapplicable": 63,
+        "incomplete": 1,
+        "passes": 25,
+        "violations": 0
+      }
+    },
+    {
+      "original_side": "creator",
+      "counts": {
+        "inapplicable": 63,
+        "incomplete": 1,
+        "passes": 25,
+        "violations": 0
+      }
+    }
+  ],
+  "errors": []
+}

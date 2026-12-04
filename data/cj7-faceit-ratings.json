@@ -1,0 +1,1115 @@
+{
+  "schemaVersion": 1,
+  "edition": "COPA_JUNGE_7",
+  "sourceKind": "faceit-public-scoreboard",
+  "metric": "FACEIT Rating",
+  "referenceSha256": "70c69f386d1e354832eb3db740f3b69dcc903ce05c239254ab40c4facea9c2f6",
+  "matches": [
+    {
+      "matchId": "1-09bbe0be-bf52-4202-9027-a3b2672e388a",
+      "source": "https://www.faceit.com/pt/cs2/room/1-09bbe0be-bf52-4202-9027-a3b2672e388a/scoreboard",
+      "observedAt": "2026-11-23T02:12:00Z",
+      "referenceSha256": "70c69f386d1e354832eb3db740f3b69dcc903ce05c239254ab40c4facea9c2f6",
+      "seriesRatings": [
+        {
+          "playerId": "76561197986221353",
+          "rating": 1.19
+        },
+        {
+          "playerId": "76561197986378536",
+          "rating": 1.21
+        },
+        {
+          "playerId": "76561197986709534",
+          "rating": 1.17
+        },
+        {
+          "playerId": "76561198002148532",
+          "rating": 1.28
+        },
+        {
+          "playerId": "76561198006845233",
+          "rating": 1.06
+        },
+        {
+          "playerId": "76561198020134748",
+          "rating": 0.82
+        },
+        {
+          "playerId": "76561198097906583",
+          "rating": 1.3
+        },
+        {
+          "playerId": "76561198100749499",
+          "rating": 0.8
+        },
+        {
+          "playerId": "76561198341745819",
+          "rating": 1.1
+        },
+        {
+          "playerId": "76561198386874942",
+          "rating": 1.16
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-1f2c0a95-c6a2-443a-a31d-f0aabccdc5ae",
+      "source": "https://www.faceit.com/pt/cs2/room/1-1f2c0a95-c6a2-443a-a31d-f0aabccdc5ae/scoreboard",
+      "observedAt": "2026-11-16T02:26:19Z",
+      "referenceSha256": "c04db9994fa3dc29d54790ce6e642aa67036642575319d7b9bbc719b2d0af95a",
+      "seriesRatings": [
+        {
+          "playerId": "76561197986221353",
+          "rating": 1.43
+        },
+        {
+          "playerId": "76561197986712351",
+          "rating": 1.12
+        },
+        {
+          "playerId": "76561198002148532",
+          "rating": 0.8
+        },
+        {
+          "playerId": "76561198006845233",
+          "rating": 0.9
+        },
+        {
+          "playerId": "76561198020134748",
+          "rating": 1.01
+        },
+        {
+          "playerId": "76561198049443654",
+          "rating": 0.98
+        },
+        {
+          "playerId": "76561198055609459",
+          "rating": 1.2
+        },
+        {
+          "playerId": "76561198287108482",
+          "rating": 1.25
+        },
+        {
+          "playerId": "76561198341745819",
+          "rating": 1.08
+        },
+        {
+          "playerId": "76561198342489386",
+          "rating": 1.35
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-4fbb9c20-a3a5-4a32-ab53-122bf20f32d3",
+      "source": "https://www.faceit.com/pt/cs2/room/1-4fbb9c20-a3a5-4a32-ab53-122bf20f32d3/scoreboard",
+      "observedAt": "2026-11-17T04:13:00Z",
+      "referenceSha256": "70294ab4d6b4686e975ae8aa3ba7eb28452d57020320fb1010d03d34c7aeba29",
+      "seriesRatings": [
+        {
+          "playerId": "76561197975307019",
+          "rating": 1.02
+        },
+        {
+          "playerId": "76561197988174997",
+          "rating": 1.17
+        },
+        {
+          "playerId": "76561197995960688",
+          "rating": 1.29
+        },
+        {
+          "playerId": "76561198067013481",
+          "rating": 1.22
+        },
+        {
+          "playerId": "76561198119199965",
+          "rating": 0.72
+        },
+        {
+          "playerId": "76561198201659327",
+          "rating": 1.29
+        },
+        {
+          "playerId": "76561198268005846",
+          "rating": 1.07
+        },
+        {
+          "playerId": "76561198992351468",
+          "rating": 1.56
+        },
+        {
+          "playerId": "76561199029694858",
+          "rating": 1.01
+        },
+        {
+          "playerId": "76561199549115679",
+          "rating": 0.74
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-53532e21-cdad-42ab-9d65-acabe3c08549",
+      "source": "https://www.faceit.com/pt/cs2/room/1-53532e21-cdad-42ab-9d65-acabe3c08549/scoreboard",
+      "observedAt": "2026-10-20T13:32:00Z",
+      "referenceSha256": "90ca8bc6fcd9c96a1f1c0a0316044622a01a1ea94345be57b1dd17ae0317cdc3",
+      "seriesRatings": [
+        {
+          "playerId": "76561197975307019",
+          "rating": 1.4
+        },
+        {
+          "playerId": "76561197986221353",
+          "rating": 1.49
+        },
+        {
+          "playerId": "76561197988174997",
+          "rating": 1.04
+        },
+        {
+          "playerId": "76561198006845233",
+          "rating": 1.15
+        },
+        {
+          "playerId": "76561198020134748",
+          "rating": 1.04
+        },
+        {
+          "playerId": "76561198201659327",
+          "rating": 0.94
+        },
+        {
+          "playerId": "76561198341745819",
+          "rating": 1.02
+        },
+        {
+          "playerId": "76561199029694858",
+          "rating": 1.08
+        },
+        {
+          "playerId": "76561199549115679",
+          "rating": 1.09
+        }
+      ],
+      "maps": [
+        {
+          "index": 1,
+          "map": "de_anubis",
+          "source": "https://www.faceit.com/pt/cs2/room/1-53532e21-cdad-42ab-9d65-acabe3c08549/scoreboard?matchRound=1",
+          "players": [
+            {
+              "playerId": "76561197975307019",
+              "rating": 1.63
+            },
+            {
+              "playerId": "76561197986221353",
+              "rating": 1.41
+            },
+            {
+              "playerId": "76561197988174997",
+              "rating": 1.12
+            },
+            {
+              "playerId": "76561198006845233",
+              "rating": 0.93
+            },
+            {
+              "playerId": "76561198020134748",
+              "rating": 0.98
+            },
+            {
+              "playerId": "76561198201659327",
+              "rating": 1.19
+            },
+            {
+              "playerId": "76561198341745819",
+              "rating": 0.75
+            },
+            {
+              "playerId": "76561199029694858",
+              "rating": 1.17
+            },
+            {
+              "playerId": "76561199549115679",
+              "rating": 1.18
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "map": "de_nuke",
+          "source": "https://www.faceit.com/pt/cs2/room/1-53532e21-cdad-42ab-9d65-acabe3c08549/scoreboard?matchRound=2",
+          "players": [
+            {
+              "playerId": "76561197975307019",
+              "rating": 1.15
+            },
+            {
+              "playerId": "76561197986221353",
+              "rating": 1.58
+            },
+            {
+              "playerId": "76561197988174997",
+              "rating": 0.96
+            },
+            {
+              "playerId": "76561198006845233",
+              "rating": 1.37
+            },
+            {
+              "playerId": "76561198020134748",
+              "rating": 1.09
+            },
+            {
+              "playerId": "76561198201659327",
+              "rating": 0.67
+            },
+            {
+              "playerId": "76561198341745819",
+              "rating": 1.3
+            },
+            {
+              "playerId": "76561199029694858",
+              "rating": 0.99
+            },
+            {
+              "playerId": "76561199549115679",
+              "rating": 0.99
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "1-60e17d36-0e3a-40d2-af02-0cfee29302d5",
+      "source": "https://www.faceit.com/pt/cs2/room/1-60e17d36-0e3a-40d2-af02-0cfee29302d5/scoreboard",
+      "observedAt": "2026-10-20T13:32:00Z",
+      "referenceSha256": "90ca8bc6fcd9c96a1f1c0a0316044622a01a1ea94345be57b1dd17ae0317cdc3",
+      "seriesRatings": [
+        {
+          "playerId": "76561197995960688",
+          "rating": 1.31
+        },
+        {
+          "playerId": "76561198050938067",
+          "rating": 0.92
+        },
+        {
+          "playerId": "76561198067013481",
+          "rating": 1.14
+        },
+        {
+          "playerId": "76561198097597208",
+          "rating": 1.19
+        },
+        {
+          "playerId": "76561198119199965",
+          "rating": 0.98
+        },
+        {
+          "playerId": "76561198268005846",
+          "rating": 1.06
+        },
+        {
+          "playerId": "76561198368617314",
+          "rating": 1.28
+        },
+        {
+          "playerId": "76561198749214505",
+          "rating": 0.88
+        },
+        {
+          "playerId": "76561198803363468",
+          "rating": 0.83
+        },
+        {
+          "playerId": "76561198992351468",
+          "rating": 1.36
+        }
+      ],
+      "maps": [
+        {
+          "index": 1,
+          "map": "de_ancient",
+          "source": "https://www.faceit.com/pt/cs2/room/1-60e17d36-0e3a-40d2-af02-0cfee29302d5/scoreboard?matchRound=1",
+          "players": [
+            {
+              "playerId": "76561197995960688",
+              "rating": 1.29
+            },
+            {
+              "playerId": "76561198050938067",
+              "rating": 1.01
+            },
+            {
+              "playerId": "76561198067013481",
+              "rating": 1.25
+            },
+            {
+              "playerId": "76561198097597208",
+              "rating": 1.57
+            },
+            {
+              "playerId": "76561198119199965",
+              "rating": 0.95
+            },
+            {
+              "playerId": "76561198268005846",
+              "rating": 0.93
+            },
+            {
+              "playerId": "76561198368617314",
+              "rating": 1.12
+            },
+            {
+              "playerId": "76561198749214505",
+              "rating": 0.76
+            },
+            {
+              "playerId": "76561198803363468",
+              "rating": 0.74
+            },
+            {
+              "playerId": "76561198992351468",
+              "rating": 1.37
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "map": "de_anubis",
+          "source": "https://www.faceit.com/pt/cs2/room/1-60e17d36-0e3a-40d2-af02-0cfee29302d5/scoreboard?matchRound=2",
+          "players": [
+            {
+              "playerId": "76561197995960688",
+              "rating": 1.33
+            },
+            {
+              "playerId": "76561198050938067",
+              "rating": 0.82
+            },
+            {
+              "playerId": "76561198067013481",
+              "rating": 1.04
+            },
+            {
+              "playerId": "76561198097597208",
+              "rating": 0.82
+            },
+            {
+              "playerId": "76561198119199965",
+              "rating": 1.02
+            },
+            {
+              "playerId": "76561198268005846",
+              "rating": 1.18
+            },
+            {
+              "playerId": "76561198368617314",
+              "rating": 1.43
+            },
+            {
+              "playerId": "76561198749214505",
+              "rating": 0.99
+            },
+            {
+              "playerId": "76561198803363468",
+              "rating": 0.92
+            },
+            {
+              "playerId": "76561198992351468",
+              "rating": 1.35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "1-63325c77-038d-4523-9bed-fa8913b6ba0a",
+      "source": "https://www.faceit.com/pt/cs2/room/1-63325c77-038d-4523-9bed-fa8913b6ba0a/scoreboard",
+      "observedAt": "2026-10-26T04:02:52Z",
+      "referenceSha256": "30fa78161f927fe379f77799a2c464b180d7101d18266fd1bf4e758baef1c319",
+      "seriesRatings": [
+        {
+          "playerId": "76561197975307019",
+          "rating": 1.08
+        },
+        {
+          "playerId": "76561197986712351",
+          "rating": 0.97
+        },
+        {
+          "playerId": "76561197988174997",
+          "rating": 1.28
+        },
+        {
+          "playerId": "76561198049443654",
+          "rating": 0.85
+        },
+        {
+          "playerId": "76561198055609459",
+          "rating": 1.35
+        },
+        {
+          "playerId": "76561198201659327",
+          "rating": 1.19
+        },
+        {
+          "playerId": "76561198287108482",
+          "rating": 1.05
+        },
+        {
+          "playerId": "76561198342489386",
+          "rating": 1.21
+        },
+        {
+          "playerId": "76561199029694858",
+          "rating": 1.04
+        },
+        {
+          "playerId": "76561199549115679",
+          "rating": 1.02
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-6e2591f3-3389-4ff8-8390-1e426e81ae91",
+      "source": "https://www.faceit.com/pt/cs2/room/1-6e2591f3-3389-4ff8-8390-1e426e81ae91/scoreboard",
+      "observedAt": "2026-11-08T21:20:29Z",
+      "referenceSha256": "b768a3f1c46bb4b6663595323c10c48da28ab034ddf3a8dc8cefc84119cdf2cc",
+      "seriesRatings": [
+        {
+          "playerId": "76561197986221353",
+          "rating": 1.55
+        },
+        {
+          "playerId": "76561197995960688",
+          "rating": 1.08
+        },
+        {
+          "playerId": "76561198002148532",
+          "rating": 0.89
+        },
+        {
+          "playerId": "76561198006845233",
+          "rating": 1.3
+        },
+        {
+          "playerId": "76561198020134748",
+          "rating": 0.93
+        },
+        {
+          "playerId": "76561198067013481",
+          "rating": 0.98
+        },
+        {
+          "playerId": "76561198119199965",
+          "rating": 1.14
+        },
+        {
+          "playerId": "76561198268005846",
+          "rating": 0.86
+        },
+        {
+          "playerId": "76561198341745819",
+          "rating": 1.18
+        },
+        {
+          "playerId": "76561198992351468",
+          "rating": 1.23
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-7629a8de-427a-45fa-a883-d12cfcd9fd65",
+      "source": "https://www.faceit.com/pt/cs2/room/1-7629a8de-427a-45fa-a883-d12cfcd9fd65/scoreboard",
+      "observedAt": "2026-10-20T13:32:00Z",
+      "referenceSha256": "90ca8bc6fcd9c96a1f1c0a0316044622a01a1ea94345be57b1dd17ae0317cdc3",
+      "seriesRatings": [
+        {
+          "playerId": "76561197986378536",
+          "rating": 1.09
+        },
+        {
+          "playerId": "76561197986709534",
+          "rating": 1.31
+        },
+        {
+          "playerId": "76561197986712351",
+          "rating": 1.14
+        },
+        {
+          "playerId": "76561198049443654",
+          "rating": 1.07
+        },
+        {
+          "playerId": "76561198055609459",
+          "rating": 0.88
+        },
+        {
+          "playerId": "76561198097906583",
+          "rating": 1.21
+        },
+        {
+          "playerId": "76561198100749499",
+          "rating": 0.99
+        },
+        {
+          "playerId": "76561198287108482",
+          "rating": 1.12
+        },
+        {
+          "playerId": "76561198342489386",
+          "rating": 1.29
+        },
+        {
+          "playerId": "76561198386874942",
+          "rating": 0.89
+        }
+      ],
+      "maps": [
+        {
+          "index": 1,
+          "map": "de_cache",
+          "source": "https://www.faceit.com/pt/cs2/room/1-7629a8de-427a-45fa-a883-d12cfcd9fd65/scoreboard?matchRound=1",
+          "players": [
+            {
+              "playerId": "76561197986378536",
+              "rating": 1.43
+            },
+            {
+              "playerId": "76561197986709534",
+              "rating": 1.17
+            },
+            {
+              "playerId": "76561197986712351",
+              "rating": 1.08
+            },
+            {
+              "playerId": "76561198049443654",
+              "rating": 0.72
+            },
+            {
+              "playerId": "76561198055609459",
+              "rating": 1.04
+            },
+            {
+              "playerId": "76561198097906583",
+              "rating": 1.44
+            },
+            {
+              "playerId": "76561198100749499",
+              "rating": 1.18
+            },
+            {
+              "playerId": "76561198287108482",
+              "rating": 0.91
+            },
+            {
+              "playerId": "76561198342489386",
+              "rating": 1.04
+            },
+            {
+              "playerId": "76561198386874942",
+              "rating": 0.93
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "map": "de_anubis",
+          "source": "https://www.faceit.com/pt/cs2/room/1-7629a8de-427a-45fa-a883-d12cfcd9fd65/scoreboard?matchRound=2",
+          "players": [
+            {
+              "playerId": "76561197986378536",
+              "rating": 0.86
+            },
+            {
+              "playerId": "76561197986709534",
+              "rating": 1.41
+            },
+            {
+              "playerId": "76561197986712351",
+              "rating": 1.18
+            },
+            {
+              "playerId": "76561198049443654",
+              "rating": 1.32
+            },
+            {
+              "playerId": "76561198055609459",
+              "rating": 0.76
+            },
+            {
+              "playerId": "76561198097906583",
+              "rating": 1.05
+            },
+            {
+              "playerId": "76561198100749499",
+              "rating": 0.86
+            },
+            {
+              "playerId": "76561198287108482",
+              "rating": 1.27
+            },
+            {
+              "playerId": "76561198342489386",
+              "rating": 1.47
+            },
+            {
+              "playerId": "76561198386874942",
+              "rating": 0.86
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "matchId": "1-777f2a37-f3ba-4e27-b6ff-af6420d47bf2",
+      "source": "https://www.faceit.com/pt/cs2/room/1-777f2a37-f3ba-4e27-b6ff-af6420d47bf2/scoreboard",
+      "observedAt": "2026-11-23T01:05:00Z",
+      "referenceSha256": "70c69f386d1e354832eb3db740f3b69dcc903ce05c239254ab40c4facea9c2f6",
+      "seriesRatings": [
+        {
+          "playerId": "76561197986712351",
+          "rating": 1.03
+        },
+        {
+          "playerId": "76561197995960688",
+          "rating": 0.95
+        },
+        {
+          "playerId": "76561198049443654",
+          "rating": 0.69
+        },
+        {
+          "playerId": "76561198055609459",
+          "rating": 0.81
+        },
+        {
+          "playerId": "76561198067013481",
+          "rating": 1.4
+        },
+        {
+          "playerId": "76561198119199965",
+          "rating": 0.86
+        },
+        {
+          "playerId": "76561198268005846",
+          "rating": 1.2
+        },
+        {
+          "playerId": "76561198287108482",
+          "rating": 0.94
+        },
+        {
+          "playerId": "76561198342489386",
+          "rating": 1.38
+        },
+        {
+          "playerId": "76561198992351468",
+          "rating": 1.81
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-7baab68b-ff5c-465f-af22-a7f326781429",
+      "source": "https://www.faceit.com/pt/cs2/room/1-7baab68b-ff5c-465f-af22-a7f326781429/scoreboard",
+      "observedAt": "2026-12-01T03:02:12Z",
+      "referenceSha256": "70c69f386d1e354832eb3db740f3b69dcc903ce05c239254ab40c4facea9c2f6",
+      "seriesRatings": [
+        {
+          "playerId": "76561197975307019",
+          "rating": 0.94
+        },
+        {
+          "playerId": "76561197988174997",
+          "rating": 1.2
+        },
+        {
+          "playerId": "76561198050938067",
+          "rating": 1.16
+        },
+        {
+          "playerId": "76561198097597208",
+          "rating": 0.82
+        },
+        {
+          "playerId": "76561198201659327",
+          "rating": 0.9
+        },
+        {
+          "playerId": "76561198368617314",
+          "rating": 1.5
+        },
+        {
+          "playerId": "76561198749214505",
+          "rating": 1.34
+        },
+        {
+          "playerId": "76561198803363468",
+          "rating": 1.3
+        },
+        {
+          "playerId": "76561199029694858",
+          "rating": 1.14
+        },
+        {
+          "playerId": "76561199549115679",
+          "rating": 0.77
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-85f52785-8ee7-4d5c-a79b-7777f9fda77f",
+      "source": "https://www.faceit.com/pt/cs2/room/1-85f52785-8ee7-4d5c-a79b-7777f9fda77f/scoreboard",
+      "observedAt": "2026-11-24T13:06:00Z",
+      "referenceSha256": "70c69f386d1e354832eb3db740f3b69dcc903ce05c239254ab40c4facea9c2f6",
+      "seriesRatings": [
+        {
+          "playerId": "76561197975307019",
+          "rating": 0.9
+        },
+        {
+          "playerId": "76561197988174997",
+          "rating": 1.3
+        },
+        {
+          "playerId": "76561198050938067",
+          "rating": 0.98
+        },
+        {
+          "playerId": "76561198097597208",
+          "rating": 0.96
+        },
+        {
+          "playerId": "76561198201659327",
+          "rating": 1.38
+        },
+        {
+          "playerId": "76561198368617314",
+          "rating": 1.2
+        },
+        {
+          "playerId": "76561198749214505",
+          "rating": 1.26
+        },
+        {
+          "playerId": "76561198803363468",
+          "rating": 1.03
+        },
+        {
+          "playerId": "76561199029694858",
+          "rating": 1.07
+        },
+        {
+          "playerId": "76561199549115679",
+          "rating": 1.04
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-8f78f554-9ccb-4355-8047-de13dfea8364",
+      "source": "https://www.faceit.com/pt/cs2/room/1-8f78f554-9ccb-4355-8047-de13dfea8364/scoreboard",
+      "observedAt": "2026-10-26T05:10:22Z",
+      "referenceSha256": "ddb75ea998bf05493bb99e3b7df17e2273a4fa18e48b36e1813cde24eeb62d70",
+      "seriesRatings": [
+        {
+          "playerId": "76561197975307019",
+          "rating": 0.9
+        },
+        {
+          "playerId": "76561197986378536",
+          "rating": 1.17
+        },
+        {
+          "playerId": "76561197986709534",
+          "rating": 1.47
+        },
+        {
+          "playerId": "76561197995960688",
+          "rating": 0.9
+        },
+        {
+          "playerId": "76561198097906583",
+          "rating": 1.29
+        },
+        {
+          "playerId": "76561198100749499",
+          "rating": 0.88
+        },
+        {
+          "playerId": "76561198119199965",
+          "rating": 0.96
+        },
+        {
+          "playerId": "76561198268005846",
+          "rating": 0.93
+        },
+        {
+          "playerId": "76561198386874942",
+          "rating": 1.09
+        },
+        {
+          "playerId": "76561198992351468",
+          "rating": 1.3
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-ba8e24ea-8d91-48b4-871b-00a59d3c478a",
+      "source": "https://www.faceit.com/pt/cs2/room/1-ba8e24ea-8d91-48b4-871b-00a59d3c478a/scoreboard",
+      "observedAt": "2026-11-29T22:09:35Z",
+      "referenceSha256": "70c69f386d1e354832eb3db740f3b69dcc903ce05c239254ab40c4facea9c2f6",
+      "seriesRatings": [
+        {
+          "playerId": "76561197986221353",
+          "rating": 0.9
+        },
+        {
+          "playerId": "76561197995960688",
+          "rating": 0.94
+        },
+        {
+          "playerId": "76561198002148532",
+          "rating": 0.75
+        },
+        {
+          "playerId": "76561198006845233",
+          "rating": 1.1
+        },
+        {
+          "playerId": "76561198020134748",
+          "rating": 0.81
+        },
+        {
+          "playerId": "76561198067013481",
+          "rating": 1.08
+        },
+        {
+          "playerId": "76561198119199965",
+          "rating": 0.97
+        },
+        {
+          "playerId": "76561198268005846",
+          "rating": 1.21
+        },
+        {
+          "playerId": "76561198341745819",
+          "rating": 1.24
+        },
+        {
+          "playerId": "76561198992351468",
+          "rating": 2.03
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-d77157b1-7d59-42b5-9d16-29957c7a5bed",
+      "source": "https://www.faceit.com/pt/cs2/room/1-d77157b1-7d59-42b5-9d16-29957c7a5bed/scoreboard",
+      "observedAt": "2026-11-08T23:30:00Z",
+      "referenceSha256": "645731bab39bbbad26c9b765fc7d62c505274a8881e932d5680889e57bfc3ce3",
+      "seriesRatings": [
+        {
+          "playerId": "76561197975307019",
+          "rating": 1.84
+        },
+        {
+          "playerId": "76561197986378536",
+          "rating": 0.69
+        },
+        {
+          "playerId": "76561197986709534",
+          "rating": 1.1
+        },
+        {
+          "playerId": "76561197988174997",
+          "rating": 1.28
+        },
+        {
+          "playerId": "76561198097906583",
+          "rating": 1.27
+        },
+        {
+          "playerId": "76561198100749499",
+          "rating": 0.83
+        },
+        {
+          "playerId": "76561198201659327",
+          "rating": 1.05
+        },
+        {
+          "playerId": "76561198386874942",
+          "rating": 0.89
+        },
+        {
+          "playerId": "76561199029694858",
+          "rating": 1.16
+        },
+        {
+          "playerId": "76561199549115679",
+          "rating": 1.1
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-daf13184-ed64-41c5-848d-44d9b008515a",
+      "source": "https://www.faceit.com/pt/cs2/room/1-daf13184-ed64-41c5-848d-44d9b008515a/scoreboard",
+      "observedAt": "2026-11-12T14:54:00Z",
+      "referenceSha256": "8438eb915f0e13954197b5333c7becb04a0e151a48f1a1554ba7e9851dc4d809",
+      "seriesRatings": [
+        {
+          "playerId": "76561197986712351",
+          "rating": 1.37
+        },
+        {
+          "playerId": "76561198049443654",
+          "rating": 0.96
+        },
+        {
+          "playerId": "76561198050938067",
+          "rating": 0.96
+        },
+        {
+          "playerId": "76561198055609459",
+          "rating": 0.97
+        },
+        {
+          "playerId": "76561198097597208",
+          "rating": 0.98
+        },
+        {
+          "playerId": "76561198287108482",
+          "rating": 1.05
+        },
+        {
+          "playerId": "76561198342489386",
+          "rating": 1.26
+        },
+        {
+          "playerId": "76561198368617314",
+          "rating": 1
+        },
+        {
+          "playerId": "76561198749214505",
+          "rating": 1.36
+        },
+        {
+          "playerId": "76561198803363468",
+          "rating": 1.14
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-e159c56d-af29-4e8b-bace-7a8ab0249c01",
+      "source": "https://www.faceit.com/pt/cs2/room/1-e159c56d-af29-4e8b-bace-7a8ab0249c01/scoreboard",
+      "observedAt": "2026-10-27T15:22:09Z",
+      "referenceSha256": "b8e6ef468cb76b9677db83de77a022453c231e936bfc93b03650e77bb8dffdbc",
+      "seriesRatings": [
+        {
+          "playerId": "76561197986221353",
+          "rating": 1.17
+        },
+        {
+          "playerId": "76561198002148532",
+          "rating": 0.87
+        },
+        {
+          "playerId": "76561198006845233",
+          "rating": 0.76
+        },
+        {
+          "playerId": "76561198020134748",
+          "rating": 0.93
+        },
+        {
+          "playerId": "76561198050938067",
+          "rating": 1.12
+        },
+        {
+          "playerId": "76561198097597208",
+          "rating": 1.21
+        },
+        {
+          "playerId": "76561198341745819",
+          "rating": 1.17
+        },
+        {
+          "playerId": "76561198368617314",
+          "rating": 1.33
+        },
+        {
+          "playerId": "76561198749214505",
+          "rating": 1.41
+        },
+        {
+          "playerId": "76561198803363468",
+          "rating": 1.17
+        }
+      ],
+      "maps": []
+    },
+    {
+      "matchId": "1-e94efdd7-9e0d-4bd1-a25f-1e82c5949f66",
+      "source": "https://www.faceit.com/pt/cs2/room/1-e94efdd7-9e0d-4bd1-a25f-1e82c5949f66/scoreboard",
+      "observedAt": "2026-11-16T02:26:05Z",
+      "referenceSha256": "1e9a66221e69211d5619c55ea2079695dfd5cfefb5724a480d74dcc86e3ed7dd",
+      "seriesRatings": [
+        {
+          "playerId": "76561197986378536",
+          "rating": 0.92
+        },
+        {
+          "playerId": "76561197986709534",
+          "rating": 1.1
+        },
+        {
+          "playerId": "76561198050938067",
+          "rating": 1.26
+        },
+        {
+          "playerId": "76561198097597208",
+          "rating": 1.05
+        },
+        {
+          "playerId": "76561198097906583",
+          "rating": 1.09
+        },
+        {
+          "playerId": "76561198100749499",
+          "rating": 0.91
+        },
+        {
+          "playerId": "76561198368617314",
+          "rating": 1.42
+        },
+        {
+          "playerId": "76561198386874942",
+          "rating": 0.98
+        },
+        {
+          "playerId": "76561198749214505",
+          "rating": 1.29
+        },
+        {
+          "playerId": "76561198803363468",
+          "rating": 1.03
+        }
+      ],
+      "maps": []
+    }
+  ]
+}

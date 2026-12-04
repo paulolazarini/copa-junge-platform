@@ -1,0 +1,80 @@
+{
+  "accountCommit": "4756b141d6732321a280d383b8e8a22528cd79c5",
+  "localCopiesOnly": true,
+  "slot": "portal-notifications-slot",
+  "event": "cj7:portal-panel-open",
+  "accountToBellClosesAccount": true,
+  "bellToAccountClosesBell": true,
+  "widths": [
+    {
+      "bellBeforeAvatar": true,
+      "bellHeight": 44,
+      "bellWidth": 44,
+      "panelBottom": 662.5,
+      "panelLeft": 788,
+      "panelRight": 92,
+      "scrollWidth": 1280,
+      "viewportHeight": 1000,
+      "width": 1280,
+      "a11y": {
+        "inapplicable": 67,
+        "incomplete": 1,
+        "passes": 21,
+        "violations": 0
+      }
+    },
+    {
+      "bellBeforeAvatar": true,
+      "bellHeight": 44,
+      "bellWidth": 44,
+      "panelBottom": 778,
+      "panelLeft": 292,
+      "panelRight": 76,
+      "scrollWidth": 768,
+      "viewportHeight": 1024,
+      "width": 768,
+      "a11y": {
+        "inapplicable": 67,
+        "incomplete": 1,
+        "passes": 21,
+        "violations": 0
+      }
+    },
+    {
+      "bellBeforeAvatar": true,
+      "bellHeight": 44,
+      "bellWidth": 44,
+      "panelBottom": 817,
+      "panelLeft": 12,
+      "panelRight": 12,
+      "scrollWidth": 390,
+      "viewportHeight": 844,
+      "width": 390,
+      "a11y": {
+        "inapplicable": 67,
+        "incomplete": 1,
+        "passes": 21,
+        "violations": 0
+      }
+    },
+    {
+      "bellBeforeAvatar": true,
+      "bellHeight": 44,
+      "bellWidth": 44,
+      "panelBottom": 788,
+      "panelLeft": 12,
+      "panelRight": 12,
+      "scrollWidth": 320,
+      "viewportHeight": 800,
+      "width": 320,
+      "a11y": {
+        "inapplicable": 66,
+        "incomplete": 1,
+        "passes": 22,
+        "violations": 0
+      }
+    }
+  ],
+  "escapeClosesBellBeforeMobileNavigation": true,
+  "accountLogoutClearsBell": true
+}

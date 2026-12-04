@@ -1,0 +1,29 @@
+{
+  "status": "prepared_local_approval_pending",
+  "base": "4a1aa3aa9a4f3dc305bfccf77f24e456f99fdc65",
+  "parents": [
+    "de8ea59495f3143f2a5ad6443af267c1ba031da6",
+    "f47b7172a171894ab88431a0eab8da498ebdcf66"
+  ],
+  "apply_only": "supabase/releases/migrate-apostuca-integrated.sql",
+  "component_order": [
+    "supabase/migrate-apostuca-public-proposal.sql",
+    "supabase/migrate-apostuca-results.sql",
+    "supabase/migrate-apostuca-meter.sql"
+  ],
+  "sha256": {
+    "supabase/releases/migrate-apostuca-integrated.sql": "61170f6505a30814eb90a111da81b296e28cf6935764cb1db8c9ca585a48bf8a",
+    "supabase/migrate-apostuca-public-proposal.sql": "dde61cabf0d283d544473cdcb50674e54c5346f7b24bdaedbe98c59ce79f39d8",
+    "supabase/migrate-apostuca-results.sql": "49c97b1c59de5a58174f07d6b399c7ce1f6382b2a6c8617d4a0adad91dc0c4b0",
+    "supabase/migrate-apostuca-meter.sql": "7389a9f54c396da162c9640baa2d000283d8045553d6aa5ecfb298c53a2502bc"
+  },
+  "tests": {
+    "atomic_sql": 28,
+    "results": 9,
+    "models": 28
+  },
+  "production_mutations": 0,
+  "publication": false,
+  "email_enabled": false,
+  "release_notes": "docs/apostuca/INTEGRACAO-RELEASE.md"
+}

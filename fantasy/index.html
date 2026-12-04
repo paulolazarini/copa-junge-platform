@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@view-transition { navigation: auto; }</style>
+<title>Pastola · CINCO AO MESMO TEMPO · EDIÇÃO CJ7 · Copa Junge</title>
+<meta name="description" content="Pastola · CINCO AO MESMO TEMPO · EDIÇÃO CJ7. Monte cinco jogadores e escolha um capitão na Copa Junge.">
+<link rel="icon" href="/assets/favicon.ico"><link rel="stylesheet" href="/styles/design-system.css">
+<link rel="stylesheet" href="/styles/dashboard.css"><link rel="stylesheet" href="/styles/fantasy.css">
+  <script src="https://browser.sentry-cdn.com/11.7.0/bundle.tracing.min.js" integrity="sha384-IA8Pp7Ivj9Oxc0mcsyMNkWT3ukPtFlLvNVcclfNaxR3x4Rvk/i5vuAAA4WlCYyJm" crossorigin="anonymous"></script>
+  <script src="/services/sentry-init.js"></script>
+</head>
+<body>
+<a class="fantasy-skip" href="#fantasy-main">Pular para a Pastola</a>
+<header class="portal-header" data-competition-type="tournament">
+  <div class="shell portal-bar">
+    <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início"><img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ"><span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span></a>
+    <div class="portal-context-switcher" role="group" aria-label="Competição">
+      <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+      <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="true">Copa Junge</button>
+    </div>
+    <div class="portal-season-control"><label><span class="sr-only">Temporada ou edição</span><select id="portal-season" class="input" disabled><option>Carregando temporadas…</option></select></label><span id="portal-season-status" class="portal-status">—</span></div>
+    <nav class="portal-utilities" aria-label="Ferramentas">
+      <div class="portal-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-more-menu" hidden>
+          <a class="portal-menu-item" href="/historico">Histórico das Copas</a>
+          <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+          <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+          <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+          <a class="portal-menu-item" href="/admin">Admin</a>
+        </div>
+      </div>
+      <button class="text-button" id="auth-nav-btn" type="button" onclick="if(typeof openAuthModal==='function')openAuthModal();else{const url=new URL('/?auth=true',location.origin);const season=document.getElementById('portal-season')?.value;if(season)url.searchParams.set('season',season);location.href=url;}">Entrar</button>
+      <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+        <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+        <span id="user-nav-email"></span>
+        <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+      </div>
+    </nav>
+  </div>
+  <nav class="shell portal-nav" aria-label="Áreas da competição">
+    <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+      <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+      <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+      <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+      <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+    </div>
+    <span class="portal-nav-divider" aria-hidden="true"></span>
+    <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+      <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+      <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+      <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-community-menu" hidden>
+          <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+          <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+        </div>
+      </div>
+      <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+          <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <script type="module" src="/modules/fantasy-assets/77e118fa301654a3/modules/portal-header.js"></script>
+</header>
+<main id="fantasy-main" class="fantasy-shell" tabindex="-1">
+  <div class="fantasy-heading"><p class="portal-kicker">Copa Junge 7 · sete rodadas</p><h1 class="font-display">Pastola</h1><p class="fantasy-brand-subtitle">CINCO AO MESMO TEMPO</p><small class="fantasy-brand-edition">EDIÇÃO CJ7</small><p>Escolha cinco jogadores. Defina seu capitão. Todo rating conta.</p></div>
+  <aside id="fantasy-deadline" class="fantasy-deadline" data-state="unavailable" aria-label="Prazo de edição da Pastola">
+    <div class="fantasy-deadline-copy"><span class="portal-kicker">Fechamento da rodada</span><strong id="fantasy-deadline-title">Prazo indisponível</strong><span id="fantasy-round-label">Aguardando rodada</span><time id="fantasy-round-deadline">Horário oficial ainda indisponível</time><small id="fantasy-deadline-note">Atualize a página para consultar o horário oficial da rodada.</small></div>
+    <div id="fantasy-countdown-timer" class="fantasy-countdown" role="timer" aria-label="Horário oficial da rodada indisponível"><span id="fantasy-countdown-label" class="portal-kicker">Horário do servidor</span><strong id="fantasy-countdown">00d 00h 00m 00s</strong></div>
+  </aside>
+  <div id="fantasy-statusbar" class="fantasy-statusbar"><div id="fantasy-wallet-indicator" class="fantasy-wallet-badge" role="status" aria-live="polite" hidden><img src="/assets/pastuca.png" alt="" aria-hidden="true"><strong id="fantasy-wallet-value"></strong><span>pastucas disponíveis</span></div><button id="fantasy-refresh" type="button">Atualizar</button></div>
+  <p id="fantasy-feedback" role="status" aria-live="polite">Carregando dados da Pastola…</p>
+  <nav class="fantasy-nav" aria-label="Áreas da Pastola">
+    <a href="?area=time" data-fantasy-area="time">Meu Time</a><a href="?area=mercado" data-fantasy-area="mercado">Mercado</a><a href="?area=rodadas" data-fantasy-area="rodadas">Rodadas</a><a href="?area=ranking" data-fantasy-area="ranking">Ranking</a><a href="?area=jogadores" data-fantasy-area="jogadores">Jogadores</a><a href="?area=populares" data-fantasy-area="populares">Mais escalados</a><a href="?area=regras" data-fantasy-area="regras">Regras</a>
+  </nav>
+  <section id="fantasy-time" class="fantasy-area" aria-labelledby="time-title"><h2 id="time-title">Meu Time</h2><div id="fantasy-entry"></div><div id="fantasy-team">
+    <div class="fantasy-team-profile-bar is-skeleton">
+      <div class="fantasy-profile-badge-row">
+        <div class="hud-skeleton" style="width:48px; height:48px; border-radius:50%;"></div>
+        <div class="hud-skeleton" style="width:140px; height:24px; border-radius:6px;"></div>
+      </div>
+      <dl class="fantasy-wallet">
+        <div><dt>Saldo disponível</dt><dd><span class="hud-skeleton" style="display:inline-block; width:80px; height:28px; border-radius:4px;"></span></dd></div>
+        <div><dt>Elenco</dt><dd><span class="hud-skeleton" style="display:inline-block; width:80px; height:28px; border-radius:4px;"></span></dd></div>
+        <div><dt>Patrimônio</dt><dd><span class="hud-skeleton" style="display:inline-block; width:80px; height:28px; border-radius:4px;"></span></dd></div>
+      </dl>
+    </div>
+    <div class="fantasy-soccer-pitch is-skeleton" aria-busy="true" aria-label="Carregando campo tático">
+      <span class="fantasy-pitch-watermark">Copa Junge 7</span>
+      <span class="fantasy-pitch-watermark-right">Formação 1-2-2</span>
+      <div class="fantasy-pitch-line-mid" aria-hidden="true"></div>
+      <div class="fantasy-pitch-circle-center" aria-hidden="true"></div>
+      <div class="fantasy-pitch-box-top" aria-hidden="true"></div>
+      <div class="fantasy-pitch-arc-top" aria-hidden="true"></div>
+      <div class="fantasy-pitch-box-bottom" aria-hidden="true"></div>
+      <div class="fantasy-pitch-arc-bottom" aria-hidden="true"></div>
+      <div class="fantasy-pitch-row fantasy-pitch-row-attack">
+        <div class="fantasy-pitch-node is-skeleton"><div class="hud-skeleton" style="width:68px; height:68px; border-radius:50%; margin:0 auto;"></div><div class="fantasy-pitch-info" style="align-items:center; gap:6px; padding:10px;"><div class="hud-skeleton" style="width:70px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:50px; height:12px; border-radius:4px;"></div></div></div>
+        <div class="fantasy-pitch-node is-skeleton"><div class="hud-skeleton" style="width:68px; height:68px; border-radius:50%; margin:0 auto;"></div><div class="fantasy-pitch-info" style="align-items:center; gap:6px; padding:10px;"><div class="hud-skeleton" style="width:70px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:50px; height:12px; border-radius:4px;"></div></div></div>
+      </div>
+      <div class="fantasy-pitch-row fantasy-pitch-row-mid">
+        <div class="fantasy-pitch-node is-skeleton"><div class="hud-skeleton" style="width:68px; height:68px; border-radius:50%; margin:0 auto;"></div><div class="fantasy-pitch-info" style="align-items:center; gap:6px; padding:10px;"><div class="hud-skeleton" style="width:70px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:50px; height:12px; border-radius:4px;"></div></div></div>
+        <div class="fantasy-pitch-node is-skeleton"><div class="hud-skeleton" style="width:68px; height:68px; border-radius:50%; margin:0 auto;"></div><div class="fantasy-pitch-info" style="align-items:center; gap:6px; padding:10px;"><div class="hud-skeleton" style="width:70px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:50px; height:12px; border-radius:4px;"></div></div></div>
+      </div>
+      <div class="fantasy-pitch-row fantasy-pitch-row-def">
+        <div class="fantasy-pitch-node is-skeleton"><div class="hud-skeleton" style="width:68px; height:68px; border-radius:50%; margin:0 auto;"></div><div class="fantasy-pitch-info" style="align-items:center; gap:6px; padding:10px;"><div class="hud-skeleton" style="width:70px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:50px; height:12px; border-radius:4px;"></div></div></div>
+      </div>
+    </div>
+  </div></section>
+  <section id="fantasy-mercado" class="fantasy-area" aria-labelledby="market-title" hidden>
+    <h2 id="market-title">Mercado</h2>
+    <div class="fantasy-market-layout">
+      <div class="fantasy-market-main">
+        <form id="fantasy-filters" class="fantasy-filters" role="search">
+          <label>Buscar jogador<input id="market-search" type="search" autocomplete="off" placeholder="Nickname"></label>
+          <label>Time<select id="market-team" class="input"><option value="">Todos os times</option></select></label>
+          <label>Pote<select id="market-pot" class="input"><option value="">Todos os potes</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+          <label>Preço máximo<input id="market-price" type="number" min="6" max="50" step="0.1" placeholder="50"></label>
+          <label>Ordenar<select id="market-sort" class="input"><option value="price">Menor preço</option><option value="-price">Maior preço</option><option value="-rating">Rating</option><option value="-pr">PR</option><option value="nickname">Nickname</option></select></label>
+        </form>
+        <p id="market-summary" role="status"></p><div id="fantasy-market" class="fantasy-table-wrap" role="region" aria-label="Jogadores do mercado" tabindex="0">
+          <table class="fantasy-table is-skeleton" aria-busy="true">
+            <caption>Carregando mercado CJ7…</caption>
+            <thead>
+              <tr><th>Jogador / time</th><th>Pote</th><th class="num">Preço</th><th class="num">Variação</th><th class="num">Rating</th><th class="num">PR</th><th class="num">Manutenção</th><th>Confronto</th><th>Ação</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="player"><div class="fantasy-player-cell"><div class="hud-skeleton" style="width:36px; height:36px; border-radius:8px; flex-shrink:0;"></div><div class="fantasy-player-info" style="gap:4px;"><div class="hud-skeleton" style="width:90px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:60px; height:10px; border-radius:4px;"></div></div></div></td><td><div class="hud-skeleton" style="width:24px; height:20px; border-radius:4px;"></div></td><td class="num"><div class="hud-skeleton" style="width:40px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td><div class="hud-skeleton" style="width:70px; height:16px; border-radius:4px;"></div></td><td><div class="hud-skeleton" style="width:64px; height:32px; border-radius:8px;"></div></td></tr>
+              <tr><td class="player"><div class="fantasy-player-cell"><div class="hud-skeleton" style="width:36px; height:36px; border-radius:8px; flex-shrink:0;"></div><div class="fantasy-player-info" style="gap:4px;"><div class="hud-skeleton" style="width:90px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:60px; height:10px; border-radius:4px;"></div></div></div></td><td><div class="hud-skeleton" style="width:24px; height:20px; border-radius:4px;"></div></td><td class="num"><div class="hud-skeleton" style="width:40px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td><div class="hud-skeleton" style="width:70px; height:16px; border-radius:4px;"></div></td><td><div class="hud-skeleton" style="width:64px; height:32px; border-radius:8px;"></div></td></tr>
+              <tr><td class="player"><div class="fantasy-player-cell"><div class="hud-skeleton" style="width:36px; height:36px; border-radius:8px; flex-shrink:0;"></div><div class="fantasy-player-info" style="gap:4px;"><div class="hud-skeleton" style="width:90px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:60px; height:10px; border-radius:4px;"></div></div></div></td><td><div class="hud-skeleton" style="width:24px; height:20px; border-radius:4px;"></div></td><td class="num"><div class="hud-skeleton" style="width:40px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td><div class="hud-skeleton" style="width:70px; height:16px; border-radius:4px;"></div></td><td><div class="hud-skeleton" style="width:64px; height:32px; border-radius:8px;"></div></td></tr>
+              <tr><td class="player"><div class="fantasy-player-cell"><div class="hud-skeleton" style="width:36px; height:36px; border-radius:8px; flex-shrink:0;"></div><div class="fantasy-player-info" style="gap:4px;"><div class="hud-skeleton" style="width:90px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:60px; height:10px; border-radius:4px;"></div></div></div></td><td><div class="hud-skeleton" style="width:24px; height:20px; border-radius:4px;"></div></td><td class="num"><div class="hud-skeleton" style="width:40px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td><div class="hud-skeleton" style="width:70px; height:16px; border-radius:4px;"></div></td><td><div class="hud-skeleton" style="width:64px; height:32px; border-radius:8px;"></div></td></tr>
+              <tr><td class="player"><div class="fantasy-player-cell"><div class="hud-skeleton" style="width:36px; height:36px; border-radius:8px; flex-shrink:0;"></div><div class="fantasy-player-info" style="gap:4px;"><div class="hud-skeleton" style="width:90px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:60px; height:10px; border-radius:4px;"></div></div></div></td><td><div class="hud-skeleton" style="width:24px; height:20px; border-radius:4px;"></div></td><td class="num"><div class="hud-skeleton" style="width:40px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td><div class="hud-skeleton" style="width:70px; height:16px; border-radius:4px;"></div></td><td><div class="hud-skeleton" style="width:64px; height:32px; border-radius:8px;"></div></td></tr>
+              <tr><td class="player"><div class="fantasy-player-cell"><div class="hud-skeleton" style="width:36px; height:36px; border-radius:8px; flex-shrink:0;"></div><div class="fantasy-player-info" style="gap:4px;"><div class="hud-skeleton" style="width:90px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:60px; height:10px; border-radius:4px;"></div></div></div></td><td><div class="hud-skeleton" style="width:24px; height:20px; border-radius:4px;"></div></td><td class="num"><div class="hud-skeleton" style="width:40px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td class="num"><div class="hud-skeleton" style="width:36px; height:16px; border-radius:4px; margin-left:auto;"></div></td><td><div class="hud-skeleton" style="width:70px; height:16px; border-radius:4px;"></div></td><td><div class="hud-skeleton" style="width:64px; height:32px; border-radius:8px;"></div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <aside id="fantasy-roster" class="fantasy-roster" aria-label="Sua escalação"></aside>
+    </div>
+  </section>
+  <section id="fantasy-rodadas" class="fantasy-area" aria-labelledby="rounds-title" hidden><h2 id="rounds-title">Rodadas</h2><div id="fantasy-rounds"></div><div id="fantasy-admin" hidden></div></section>
+  <section id="fantasy-ranking" class="fantasy-area" aria-labelledby="ranking-title" hidden><h2 id="ranking-title">Ranking</h2><div class="fantasy-ranking-controls"><label>Classificação<select id="ranking-mode" class="input"><option value="partial">Apuração parcial</option><option value="official">Homologado</option></select></label><button id="fantasy-ranking-refresh" type="button">Atualizar ranking</button><button id="ranking-sort-reset" type="button" hidden>Ordem do ranking</button></div><p id="ranking-sort-status" class="sr-only" role="status" aria-live="polite"></p><p id="fantasy-ranking-status" role="status" aria-live="polite">Consultando classificação pública…</p><div id="fantasy-leaderboard" class="fantasy-table-wrap" role="region" aria-label="Tabela de classificação da Pastola · Edição CJ7" tabindex="0"></div></section>
+  <div id="fantasy-public-controls" class="fantasy-public-controls" hidden><button type="button" id="fantasy-public-refresh">Atualizar dados públicos</button><p id="fantasy-public-status" role="status" aria-live="polite">Dados de atletas e agregados de escalações.</p></div>
+  <section id="fantasy-jogadores" class="fantasy-area" aria-labelledby="players-title" hidden>
+    <h2 id="players-title"><span class="cj-icon cj-icon-users-round" style="--icon-url:url('https://img.icons8.com/?id=11168&format=png&size=48');-webkit-mask-image:url('https://img.icons8.com/?id=11168&format=png&size=48');mask-image:url('https://img.icons8.com/?id=11168&format=png&size=48');" aria-hidden="true" focusable="false"></span> Jogadores</h2>
+    <p>Valor referente à rodada selecionada. Pontuação parcial é identificada; valorização homologada e estimada aparecem separadas. A estimativa usa o preço base e o rating oficial agregado da série; o rating histórico não é somado. Expanda um jogador para ver o histórico por rodada.</p>
+    <form id="fantasy-players-filters" class="fantasy-player-filters" aria-label="Filtros dos jogadores">
+      <label>Buscar jogador<input id="players-search" type="search" placeholder="Nome do jogador" autocomplete="off"></label>
+      <label>Time<select id="players-team" class="input"><option value="">Todos os times</option></select></label>
+      <label>Rodada<select id="players-round" class="input"><option value="">Rodada atual</option></select></label>
+      <label>Ordenar por<select id="players-sort" class="input"><option value="-price">Maior valor</option><option value="price">Menor valor</option><option value="-rating">Maior pontuação</option><option value="rating">Menor pontuação</option><option value="-variation">Maior valorização</option><option value="variation">Menor valorização</option><option value="-estimatedVariation">Maior valorização estimada</option><option value="estimatedVariation">Menor valorização estimada</option><option value="nickname">Nome A–Z</option></select></label>
+    </form>
+    <p id="fantasy-players-summary" role="status" aria-live="polite">Aguardando dados da rodada atual.</p>
+    <div id="fantasy-players-table" class="fantasy-table-wrap" role="region" aria-label="Jogadores e histórico por rodada" tabindex="0"></div>
+  </section>
+  <section id="fantasy-populares" class="fantasy-area" aria-labelledby="popularity-title" hidden><h2 id="popularity-title">Mais escalados</h2><p>Ranking agregado da última rodada cujo mercado efetivamente fechou. Ao fechar a rodada 2, ela passa a ser a referência. Rodadas futuras ainda não fechadas não entram; nomes e escolhas individuais não são exibidos.</p><p id="fantasy-popularity-summary" role="status" aria-live="polite">Aguardando dados agregados da rodada.</p><div id="fantasy-popularity-table" class="fantasy-table-wrap" role="region" aria-label="Jogadores mais escalados" tabindex="0"></div></section>
+  <section id="fantasy-regras" class="fantasy-area fantasy-rules" aria-labelledby="rules-title" hidden>
+    <h2 id="rules-title">Regras da Pastola · Edição CJ7</h2>
+    <p>Participação gratuita, uma liga clássica, sete rodadas e 90 pastucas iniciais. Não há compra de moeda, apostas, reservas, posições obrigatórias ou limite por time e pote.</p>
+    <h3>Escalação e fechamento</h3><p>São exatamente cinco jogadores e um capitão. Todas as alterações são salvas no servidor. O mercado fecha 30 minutos antes do primeiro confronto, pelo horário do servidor. A escalação válida gera uma cópia imutável; incompleta vale zero sem destruir saldo ou elenco.</p>
+    <h3>FACEIT Rating e capitão</h3><p>O rating da rodada é o FACEIT Rating oficial de “Todos os mapas”, publicado ao fim da MD2 e contado uma vez. Não calculamos média ou ponderação dos mapas. Sem esse agregado oficial, a apuração fica pendente. Somam-se os cinco ratings e mais uma vez o do capitão. O capitão repete apenas a pontuação validada; como os ratings homologados vão de 0 a 3, a pontuação não fica negativa. A apuração parcial mostra estimativas separadas. O ranking homologado recebe apenas resultados finais da rodada.</p>
+    <h3>Pastucas e preços</h3><p>Patrimônio = saldo + preço corrente dos jogadores possuídos. Compras e vendas usam o preço corrente. Piso de preço: 6; teto: 50 pastucas. O preço inicial usa somente o Power Ranking (PR); Rating e partidas históricas não entram nessa conta. O Rating FACEIT continua na pontuação e na valorização entre rodadas.</p>
+    <pre>projeção_PR = 0,111962 + 0,893872 × PR
+preço inicial = arredondar 0,1 [limitar(12 + 52,7 × (projeção_PR − 0,80)²; 6; 50)]
+manutenção(P) = 0,80 + √(max(P − 12; 0) / 55)
+variação bruta = 5 × (rating da rodada − manutenção)
+alta máxima = min(1,5; 15% de P)
+baixa máxima = min(1,5; 10% de P)
+novo preço = arredondar 0,1 [limitar(P + variação limitada; 6; 50)]</pre>
+    <p>Para manter preço de 13, 20, 30 e 40,6 pastucas, o rating aproximado é 0,93; 1,18; 1,37 e 1,52. Ausência confirmada ou partida cancelada gera zero ponto e preço congelado; ausência não é um rating zero. Valores guardados com quatro casas são exibidos com duas.</p>
+    <h3>Rodadas, eliminação e ranking</h3><p>Cinco rodadas classificatórias, uma de semifinais e uma final. Não existe disputa de terceiro lugar. Quinto e sexto colocados saem após a rodada 5; perdedores das semifinais, após a rodada 6. Seus jogadores são vendidos automaticamente pelo preço homologado e deixam vagas no elenco.</p><p>A próxima rodada exige abertura administrativa. Quem chega depois do fechamento participa a partir da próxima rodada com 90 pastucas e zero ponto. O ranking ordena por pontos homologados, depois patrimônio; empate total compartilha posição.</p>
+    <h3>Correções e transparência</h3><p>A homologação é única e transacional. Correção exige justificativa, preserva a versão anterior e recalcula todas as rodadas posteriores. O mercado permanece fechado durante o recálculo. Escalações alheias são reveladas após o lock.</p>
+    <h3>Compartilhamento</h3><p>Escalação completa pode gerar PNG vertical de 1080 × 1350. Antes do lock é uma prévia privada, com horário de geração. Depois usa exclusivamente a escalação oficial congelada. Compartilhar não publica seu rascunho no ranking.</p>
+    <a href="/CJ7_COMPETICAO.md">Consultar calendário e elencos oficiais</a>
+  </section>
+</main>
+<button id="fantasy-drawer-open" class="fantasy-bottom" type="button">Ver minha escalação</button>
+<dialog id="fantasy-drawer" aria-labelledby="drawer-title"><div class="fantasy-dialog-heading"><h2 id="drawer-title">Minha escalação</h2><button type="button" data-close-dialog>Fechar</button></div><div id="fantasy-drawer-roster"></div></dialog>
+<dialog id="fantasy-share" aria-labelledby="share-title">
+  <div class="fantasy-dialog-heading"><h2 id="share-title">Compartilhar escalação</h2><button type="button" data-close-dialog>Fechar</button></div>
+  <div class="fantasy-share-canvas-container">
+    <canvas id="fantasy-share-canvas" width="1080" height="1350" role="img"></canvas>
+    <div id="fantasy-share-overlay" class="fantasy-share-overlay" hidden>
+      <div class="hud-loading-state" style="background:transparent; border:none; padding:0;">
+        <span class="hud-spinner hud-spinner--lg" aria-hidden="true"></span>
+        <p style="margin-top:14px; font-weight:700; color:#FFFFFF; font-size:15px;">Gerando card oficial da escalação…</p>
+        <p style="color:var(--text-secondary); font-size:12px;">Renderizando PNG 1080 × 1350 em alta definição</p>
+      </div>
+    </div>
+  </div>
+  <div class="fantasy-share-actions"><button id="fantasy-share-native" type="button">Compartilhar</button><button id="fantasy-share-download" type="button">Baixar PNG</button><button id="fantasy-share-pdf" type="button">Baixar PDF</button></div>
+  <p id="fantasy-share-message" role="status"></p>
+</dialog>
+<script src="/modules/cj7-player-photos.js"></script>
+<script type="module" src="/modules/fantasy-assets/77e118fa301654a3/modules/fantasy-players.mjs"></script>
+<script type="module" src="/modules/fantasy-assets/77e118fa301654a3/modules/fantasy-user-ranking.mjs"></script>
+<script type="module" src="/modules/fantasy-assets/77e118fa301654a3/modules/fantasy-entry-e06410e6b5041fdd.js"></script>
+</body></html>

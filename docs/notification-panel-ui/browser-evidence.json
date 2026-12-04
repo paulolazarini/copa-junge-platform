@@ -1,0 +1,94 @@
+{
+  "syntheticOnly": true,
+  "externalTrafficBlocked": true,
+  "widths": [
+    {
+      "avatarSeparate": true,
+      "bottom": 544.5,
+      "height": 900,
+      "left": 788,
+      "right": 92,
+      "scrollWidth": 1280,
+      "smallTargets": 0,
+      "width": 1280,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "avatarSeparate": true,
+      "bottom": 604,
+      "height": 1024,
+      "left": 292,
+      "right": 76,
+      "scrollWidth": 768,
+      "smallTargets": 0,
+      "width": 768,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "avatarSeparate": true,
+      "bottom": 650.5,
+      "height": 844,
+      "left": 12,
+      "right": 12,
+      "scrollWidth": 390,
+      "smallTargets": 0,
+      "width": 390,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    },
+    {
+      "avatarSeparate": true,
+      "bottom": 642.5,
+      "height": 800,
+      "left": 12,
+      "right": 12,
+      "scrollWidth": 320,
+      "smallTargets": 0,
+      "width": 320,
+      "a11y": {
+        "inapplicable": 70,
+        "incomplete": 1,
+        "passes": 18,
+        "violations": 0
+      }
+    }
+  ],
+  "states": {
+    "empty": true,
+    "loading": true,
+    "error": true,
+    "recoveryWithoutReload": true
+  },
+  "keyboardAndAccountMenu": true,
+  "syntheticReadUnread": true,
+  "longList": {
+    "height": 494,
+    "panelBottom": 788,
+    "scrollHeight": 5394,
+    "top": 100,
+    "viewport": 800
+  },
+  "shortViewport": {
+    "bottom": 228,
+    "height": 240,
+    "listHeight": 5394,
+    "overflow": "auto",
+    "panelHeight": 146,
+    "panelScrollHeight": 5516,
+    "lastItemReachableByFocus": true
+  }
+}

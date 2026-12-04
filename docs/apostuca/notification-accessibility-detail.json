@@ -1,0 +1,117 @@
+{
+  "axeVersion": "4.12.1",
+  "counts": {
+    "inapplicable": 68,
+    "incomplete": 1,
+    "passes": 20,
+    "violations": 0
+  },
+  "incomplete": [
+    {
+      "help": "Elements must meet minimum color contrast ratio thresholds",
+      "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+      "id": "color-contrast",
+      "impact": "serious",
+      "nodeCount": 16,
+      "nodes": [
+        {
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+          "html": "<a href=\"/apostuca?area=mine&amp;proposal=4864e342-285e-4921-8ba6-f6cce33b07d2\" data-notice-action=\"open\" data-id=\"72dcc85e-18c9-4ec9-ac2d-6cd362b42c0c\">Você recebeu uma oferta.</a>",
+          "target": [
+            "li:nth-child(23) > a[data-notice-action=\"open\"]"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+          "html": "<time datetime=\"2026-10-19T15:28:23.935222-03:00\">Não lida · 19/10/2026, 15:28</time>",
+          "target": [
+            "li:nth-child(23) > time"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+          "html": "<a href=\"/apostuca?area=mine&amp;proposal=4864e342-285e-4921-8ba6-f6cce33b07d2\" data-notice-action=\"open\" data-id=\"6da9d532-3dec-421d-9544-55d86cfa90d9\">Você recebeu uma oferta.</a>",
+          "target": [
+            "li:nth-child(24) > a[data-notice-action=\"open\"]"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+          "html": "<time datetime=\"2026-10-19T15:28:23.921372-03:00\">Não lida · 19/10/2026, 15:28</time>",
+          "target": [
+            "li:nth-child(24) > time"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+          "html": "<a href=\"/apostuca?area=mine&amp;proposal=4864e342-285e-4921-8ba6-f6cce33b07d2\" data-notice-action=\"open\" data-id=\"2a5f1257-8319-4f20-afb1-994976922c7a\">Você recebeu uma oferta.</a>",
+          "target": [
+            "li:nth-child(25) > a[data-notice-action=\"open\"]"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+          "html": "<time datetime=\"2026-10-19T15:28:23.907562-03:00\">Não lida · 19/10/2026, 15:28</time>",
+          "target": [
+            "li:nth-child(25) > time"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+          "html": "<a href=\"/apostuca?area=mine&amp;proposal=4864e342-285e-4921-8ba6-f6cce33b07d2\" data-notice-action=\"open\" data-id=\"ea23e38a-7a4a-424e-8bbf-0f517005bbee\">Você recebeu uma oferta.</a>",
+          "target": [
+            "li:nth-child(26) > a[data-notice-action=\"open\"]"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+          "html": "<time datetime=\"2026-10-19T15:28:23.893699-03:00\">Não lida · 19/10/2026, 15:28</time>",
+          "target": [
+            "li:nth-child(26) > time"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+          "html": "<a href=\"/apostuca?area=mine&amp;proposal=4864e342-285e-4921-8ba6-f6cce33b07d2\" data-notice-action=\"open\" data-id=\"fb1b5c5f-1a0b-4ed9-a291-0e81ace04071\">Você recebeu uma oferta.</a>",
+          "target": [
+            "li:nth-child(27) > a[data-notice-action=\"open\"]"
+          ]
+        },
+        {
+          "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+          "html": "<time datetime=\"2026-10-19T15:28:23.879593-03:00\">Não lida · 19/10/2026, 15:28</time>",
+          "target": [
+            "li:nth-child(27) > time"
+          ]
+        }
+      ],
+      "tags": [
+        "cat.color",
+        "wcag2aa",
+        "wcag143",
+        "TTv5",
+        "TT13.c",
+        "EN-301-549",
+        "EN-9.1.4.3",
+        "ACT",
+        "RGAAv4",
+        "RGAA-3.2.1"
+      ]
+    }
+  ],
+  "lifecycle": {
+    "effectiveLaunch": {
+      "browserLaunched": true,
+      "engine": "chrome",
+      "launchHash": 11356512708933070000
+    },
+    "launched": false,
+    "relaunchedBrowser": false,
+    "restartedBackground": false,
+    "restoreStatus": "not_configured",
+    "reused": true,
+    "saveStatus": "not_attempted"
+  },
+  "url": "http://127.0.0.1:4517/apostuca?area=mine&proposal=4864e342-285e-4921-8ba6-f6cce33b07d2&season=COPA_JUNGE_7",
+  "violations": []
+}

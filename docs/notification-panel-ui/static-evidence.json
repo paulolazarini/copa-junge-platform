@@ -1,0 +1,28 @@
+{
+  "contrast": [
+    {
+      "foreground": "#FFFFFF",
+      "background": "#1F1F2E",
+      "ratio": 16.23
+    },
+    {
+      "foreground": "#9CA3AF",
+      "background": "#1F1F2E",
+      "ratio": 6.39
+    },
+    {
+      "foreground": "#9CA3AF",
+      "background": "#13131A",
+      "ratio": 7.28
+    },
+    {
+      "foreground": "#FFFFFF",
+      "background": "#D44400",
+      "ratio": 4.54
+    }
+  ],
+  "snapshotChangedFiles": [
+    "modules/apostuca-notifications.mjs",
+    "modules/portal-notifications.js"
+  ]
+}

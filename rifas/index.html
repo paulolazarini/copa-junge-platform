@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rifas da Comunidade · Copa Junge</title>
+  <meta name="description" content="Sorteios e rifas entre amigos da Copa Junge e CJ League. Participe com PIX direto sem taxas.">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <link rel="stylesheet" href="/styles/raffles.css">
+</head>
+<body>
+  <a class="sr-only sr-only-focusable" href="#raffles-main">Pular para o conteúdo de Rifas</a>
+
+  <header class="portal-header" data-competition-type="tournament">
+    <div class="shell portal-bar">
+      <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início">
+        <img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ">
+        <span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span>
+      </a>
+      <div class="portal-context-switcher" role="group" aria-label="Competição">
+        <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+        <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="true">Copa Junge</button>
+      </div>
+      <div class="portal-season-control">
+        <label>
+          <span class="sr-only">Temporada ou edição</span>
+          <select id="portal-season" class="input" disabled>
+            <option>Carregando temporadas…</option>
+          </select>
+        </label>
+        <span id="portal-season-status" class="portal-status">—</span>
+      </div>
+      <nav class="portal-utilities" aria-label="Ferramentas">
+        <div class="portal-menu">
+          <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+          <div class="portal-menu-panel" id="portal-more-menu" hidden>
+            <a class="portal-menu-item" href="/historico">Histórico das Copas</a>
+            <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+            <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+            <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+            <a class="portal-menu-item" href="/admin">Admin</a>
+          </div>
+        </div>
+        <button class="text-button" id="auth-nav-btn" type="button" onclick="if(typeof openAuthModal==='function')openAuthModal();else{const url=new URL('/?auth=true',location.origin);const season=document.getElementById('portal-season')?.value;if(season)url.searchParams.set('season',season);location.href=url;}">Entrar</button>
+        <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+          <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+          <span id="user-nav-email"></span>
+          <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+        </div>
+      </nav>
+    </div>
+    <nav class="shell portal-nav" aria-label="Áreas da competição">
+      <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+        <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+        <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+        <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+        <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+      </div>
+      <span class="portal-nav-divider" aria-hidden="true"></span>
+      <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+        <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+        <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+        <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+        <div class="portal-menu portal-nav-menu">
+          <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+          <div class="portal-menu-panel" id="portal-community-menu" hidden>
+            <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+            <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+            <a class="portal-menu-item" data-portal-route="/apostuca" href="/apostuca?season=COPA_JUNGE_7">Apostuca</a>
+            <a class="portal-menu-item" data-portal-route="/rifas" href="/rifas">Rifas</a>
+          </div>
+        </div>
+        <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+        <div class="portal-menu portal-nav-menu">
+          <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+          <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+            <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+            <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+            <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="raffles-main" class="shell raffles-shell" tabindex="-1">
+    <!-- Legal Disclaimer Banner -->
+    <aside class="raffles-legal-banner" aria-label="Aviso Legal de Rifas Informais">
+      <strong>Aviso da Comunidade — Rifa Informal entre Amigos:</strong>
+      Esta rifa é organizada de forma independente e voluntária por membros da comunidade da Copa Junge / CJ League.
+      O portal <strong>não retém valores, não custodia dinheiro, não processa pagamentos via PIX e não cobra comissões</strong>.
+      O pagamento e a entrega do prêmio são de responsabilidade exclusiva entre o criador e os participantes. Participe apenas com organizadores conhecidos e de sua confiança.
+    </aside>
+
+    <!-- Catalog View -->
+    <section id="raffles-catalog-view">
+      <div class="raffles-heading">
+        <div>
+          <p class="portal-kicker">Comunidade · Copa Junge</p>
+          <h1>Rifas da Comunidade</h1>
+          <p>Sorteios entre amigos da Copa Junge. Sem intermediação financeira, direto no PIX.</p>
+        </div>
+        <button class="btn btn-primary" id="btn-create-raffle" type="button">
+          + Criar Rifa
+        </button>
+      </div>
+
+      <nav class="raffles-tabs" aria-label="Filtrar rifas">
+        <button type="button" class="raffles-tab-btn" data-filter="active" aria-current="page">Ativas</button>
+        <button type="button" class="raffles-tab-btn" data-filter="mine">Minhas Rifas</button>
+        <button type="button" class="raffles-tab-btn" data-filter="finished">Encerradas</button>
+        <button type="button" class="raffles-tab-btn" data-filter="all">Todas</button>
+      </nav>
+
+      <p id="raffles-feedback" role="status" aria-live="polite"></p>
+
+      <div class="raffles-grid" id="raffles-grid"></div>
+    </section>
+
+    <!-- Detail View -->
+    <section id="raffle-detail-view" hidden>
+      <div id="raffle-detail-content"></div>
+    </section>
+  </main>
+
+  <!-- Modal: Criar Rifa -->
+  <dialog id="raffle-create-dialog" class="raffle-dialog" aria-labelledby="dialog-create-title">
+    <div class="raffle-dialog-header">
+      <h2 id="dialog-create-title">Criar Nova Rifa</h2>
+      <button type="button" class="btn btn-secondary" id="btn-close-create-dialog" aria-label="Fechar modal">✕</button>
+    </div>
+    <form id="raffle-create-form" class="raffle-form">
+      <div class="raffle-form-row">
+        <label for="create-title">Título da Rifa *</label>
+        <input type="text" id="create-title" class="input" required minlength="3" maxlength="100" placeholder="Ex: Rifa Desert Eagle Joinville">
+      </div>
+      <div class="raffle-form-row">
+        <label for="create-prize">Prêmio em Destaque *</label>
+        <input type="text" id="create-prize" class="input" required minlength="2" maxlength="150" placeholder="Ex: Desert Eagle | Cadeia de Caracteres (FN)">
+      </div>
+      <div class="raffle-form-row">
+        <label for="create-cause">Causa / Propósito (Opcional)</label>
+        <input type="text" id="create-cause" class="input" maxlength="500" placeholder="Ex: Ajudar nos custos da viagem para o CJ Weekend Joinville">
+      </div>
+      <div class="raffle-form-row">
+        <label for="create-description">Descrição Completa *</label>
+        <textarea id="create-description" class="input" rows="3" required maxlength="3000" placeholder="Explique os detalhes da rifa, entrega do prêmio..."></textarea>
+      </div>
+
+      <div class="raffle-form-grid">
+        <div class="raffle-form-row">
+          <label for="create-price">Preço por Número (R$) *</label>
+          <input type="number" id="create-price" class="input" required min="0" step="0.50" value="10.00">
+        </div>
+        <div class="raffle-form-row">
+          <label for="create-total">Total de Números (Imutável) *</label>
+          <select id="create-total" class="input" required>
+            <option value="20">20 números</option>
+            <option value="25">25 números</option>
+            <option value="30">30 números</option>
+            <option value="50">50 números</option>
+            <option value="70" selected>70 números</option>
+            <option value="75">75 números</option>
+            <option value="100">100 números</option>
+            <option value="150">150 números</option>
+            <option value="200">200 números</option>
+            <option value="500">500 números</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="raffle-form-grid">
+        <div class="raffle-form-row">
+          <label for="create-pix-key">Chave PIX *</label>
+          <input type="text" id="create-pix-key" class="input" required maxlength="120" placeholder="CPF, e-mail ou chave aleatória">
+        </div>
+        <div class="raffle-form-row">
+          <label for="create-pix-name">Nome do Beneficiário PIX *</label>
+          <input type="text" id="create-pix-name" class="input" required maxlength="120" placeholder="Nome completo do recebedor">
+        </div>
+      </div>
+
+      <div class="raffle-form-grid">
+        <div class="raffle-form-row">
+          <label for="create-contact">Contato para Comprovante *</label>
+          <input type="text" id="create-contact" class="input" required maxlength="150" placeholder="Ex: WhatsApp (11) 99999-9999 ou Discord @nick">
+        </div>
+        <div class="raffle-form-row">
+          <label for="create-location">Local do Sorteio</label>
+          <input type="text" id="create-location" class="input" maxlength="150" value="Ao vivo no Discord">
+        </div>
+      </div>
+
+      <div class="raffle-form-grid">
+        <div class="raffle-form-row">
+          <label for="create-draw-date">Data e Hora Prevista</label>
+          <input type="datetime-local" id="create-draw-date" class="input">
+        </div>
+        <div class="raffle-form-row">
+          <label for="create-image-file">Imagem do Prêmio (Até 5MB)</label>
+          <input type="file" id="create-image-file" class="input" accept="image/png, image/jpeg, image/webp">
+        </div>
+      </div>
+
+      <p id="raffle-create-feedback" role="alert" style="color: var(--color-faceit-orange);"></p>
+
+      <button type="submit" class="btn btn-primary" id="btn-submit-create-raffle">
+        Publicar Rifa
+      </button>
+    </form>
+  </dialog>
+
+  <!-- Modal: Editar Rifa -->
+  <dialog id="raffle-edit-dialog" class="raffle-dialog" aria-labelledby="dialog-edit-title">
+    <div class="raffle-dialog-header">
+      <h2 id="dialog-edit-title">Editar Informações da Rifa</h2>
+      <button type="button" class="btn btn-secondary" id="btn-close-edit-dialog" aria-label="Fechar modal">✕</button>
+    </div>
+    <form id="raffle-edit-form" class="raffle-form">
+      <div class="raffle-form-row">
+        <label for="edit-title">Título da Rifa</label>
+        <input type="text" id="edit-title" class="input" required maxlength="100">
+      </div>
+      <div class="raffle-form-row">
+        <label for="edit-prize">Prêmio</label>
+        <input type="text" id="edit-prize" class="input" required maxlength="150">
+      </div>
+      <div class="raffle-form-row">
+        <label for="edit-cause">Causa</label>
+        <input type="text" id="edit-cause" class="input" maxlength="500">
+      </div>
+      <div class="raffle-form-row">
+        <label for="edit-description">Descrição</label>
+        <textarea id="edit-description" class="input" rows="3" required maxlength="3000"></textarea>
+      </div>
+
+      <div class="raffle-form-grid">
+        <div class="raffle-form-row">
+          <label for="edit-pix-key">Chave PIX</label>
+          <input type="text" id="edit-pix-key" class="input" required maxlength="120">
+        </div>
+        <div class="raffle-form-row">
+          <label for="edit-pix-name">Nome do Beneficiário</label>
+          <input type="text" id="edit-pix-name" class="input" required maxlength="120">
+        </div>
+      </div>
+
+      <div class="raffle-form-grid">
+        <div class="raffle-form-row">
+          <label for="edit-contact">Contato</label>
+          <input type="text" id="edit-contact" class="input" required maxlength="150">
+        </div>
+        <div class="raffle-form-row">
+          <label for="edit-location">Local do Sorteio</label>
+          <input type="text" id="edit-location" class="input" maxlength="150">
+        </div>
+      </div>
+
+      <div class="raffle-form-row">
+        <label for="edit-total-numbers">Total de Números (Travado / Imutável)</label>
+        <input type="text" id="edit-total-numbers" class="input" disabled title="A quantidade de números não pode ser alterada após a criação">
+      </div>
+
+      <div class="raffle-form-row">
+        <label for="edit-change-reason">Motivo da Alteração (Exibido aos participantes se data/local mudarem)</label>
+        <input type="text" id="edit-change-reason" class="input" placeholder="Ex: Sorteio adiado para a grande final">
+      </div>
+
+      <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+    </form>
+  </dialog>
+
+  <!-- Modal: Lançamento Manual (Migração WhatsApp) -->
+  <dialog id="raffle-manual-dialog" class="raffle-dialog" aria-labelledby="dialog-manual-title">
+    <div class="raffle-dialog-header">
+      <h2 id="dialog-manual-title">Lançar Números Manualmente (WhatsApp)</h2>
+      <button type="button" class="btn btn-secondary" id="btn-close-manual-dialog" aria-label="Fechar modal">✕</button>
+    </div>
+    <form id="raffle-manual-form" class="raffle-form">
+      <p style="font-size: 0.85rem; color: var(--color-text-secondary);">
+        Atribua números a participantes que compraram pelo WhatsApp sem conta no site.
+      </p>
+      <div class="raffle-form-row">
+        <label for="manual-numbers">Números (separados por vírgula) *</label>
+        <input type="text" id="manual-numbers" class="input" required placeholder="Ex: 5, 12, 38">
+      </div>
+      <div class="raffle-form-row">
+        <label for="manual-nick">Apelido / Nome do Participante *</label>
+        <input type="text" id="manual-nick" class="input" required maxlength="100" placeholder="Ex: Leo Joinville ou @rhandres">
+      </div>
+      <div class="raffle-form-row">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+          <input type="checkbox" id="manual-paid" checked>
+          <span>Pagamento já confirmado via PIX</span>
+        </label>
+      </div>
+      <button type="submit" class="btn btn-primary">Gravar Lançamento Manual</button>
+    </form>
+  </dialog>
+
+  <!-- Modal: Roleta em Tela Cheia (Modo Palco Discord) -->
+  <div id="raffle-roulette-modal" class="raffle-roulette-modal" hidden role="dialog" aria-modal="true" aria-labelledby="roulette-raffle-title">
+    <button type="button" class="raffle-roulette-close-btn" id="btn-close-roulette-modal" aria-label="Fechar roleta">✕</button>
+    <div class="raffle-roulette-container">
+      <div class="raffle-roulette-header">
+        <h2 id="roulette-raffle-title">Sorteio da Rifa</h2>
+        <p id="roulette-raffle-prize"></p>
+      </div>
+
+      <div class="raffle-roulette-window" id="roulette-window">
+        <div class="raffle-roulette-needle"></div>
+        <div class="raffle-roulette-needle-bottom"></div>
+        <div class="raffle-roulette-track" id="roulette-track"></div>
+      </div>
+
+      <div class="raffle-roulette-outcome">
+        <h3 class="raffle-outcome-title" id="roulette-outcome-title" aria-live="polite">Rolete Pronto</h3>
+        <p class="raffle-outcome-subtitle" id="roulette-outcome-subtitle">Aguardando início do sorteio...</p>
+      </div>
+
+      <div class="raffle-form-row" style="width: min(400px, 100%);">
+        <input type="text" id="roulette-justification" class="input" placeholder="Justificativa (obrigatória em re-sorteios)">
+      </div>
+
+      <button type="button" class="btn btn-primary" id="btn-spin-roulette" style="font-size: 1.25rem; padding: 14px 32px; min-height: 52px;">
+        GIRAR ROLETA 🎲
+      </button>
+
+      <div class="raffle-roulette-history">
+        <strong>Histórico de Rodadas:</strong>
+        <div id="roulette-history-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/modules/raffles.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+{
+  "environment": "disposable PostgreSQL and synthetic loopback users only",
+  "checks": [
+    "Authenticated keyboard username selection, no self-result, unresolved query blocks creation, selection survives pricing switch",
+    "Public and third-party viewers see named Convidado plus exact waiting label and no participation buttons",
+    "Private bell invite opens review without accepting; only explicit invited consent starts fixed agreement",
+    "ODD invitation keeps two actions, requires base offer, hides private terms from third party and waits for owner acceptance",
+    "Invitee can decline without deleting/cancelling the public proposal or historical terms"
+  ],
+  "layouts": [
+    {
+      "name": "username-picker",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 1,
+        "passes": 29,
+        "violations": 0
+      }
+    },
+    {
+      "name": "username-picker",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 1,
+        "passes": 29,
+        "violations": 0
+      }
+    },
+    {
+      "name": "username-picker",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 1,
+        "passes": 29,
+        "violations": 0
+      }
+    },
+    {
+      "name": "username-picker",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 1,
+        "passes": 29,
+        "violations": 0
+      }
+    },
+    {
+      "name": "selected-invite",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 62,
+        "incomplete": 1,
+        "passes": 26,
+        "violations": 0
+      }
+    },
+    {
+      "name": "selected-invite",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 62,
+        "incomplete": 1,
+        "passes": 26,
+        "violations": 0
+      }
+    },
+    {
+      "name": "selected-invite",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 62,
+        "incomplete": 1,
+        "passes": 26,
+        "violations": 0
+      }
+    },
+    {
+      "name": "selected-invite",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 62,
+        "incomplete": 1,
+        "passes": 26,
+        "violations": 0
+      }
+    },
+    {
+      "name": "public-invitation",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 78,
+        "incomplete": 0,
+        "passes": 10,
+        "violations": 0
+      }
+    },
+    {
+      "name": "public-invitation",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 78,
+        "incomplete": 0,
+        "passes": 10,
+        "violations": 0
+      }
+    },
+    {
+      "name": "public-invitation",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 78,
+        "incomplete": 0,
+        "passes": 10,
+        "violations": 0
+      }
+    },
+    {
+      "name": "public-invitation",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 78,
+        "incomplete": 0,
+        "passes": 10,
+        "violations": 0
+      }
+    }
+  ],
+  "errors": []
+}

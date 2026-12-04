@@ -1,0 +1,35 @@
+{
+  "environment": "Disposable local PostgreSQL + synthetic API + isolated browser",
+  "roles": [
+    {
+      "actor": "anonymous",
+      "list_correct": true,
+      "expanded_details_correct": true,
+      "api_correct": true,
+      "xss_executable_nodes": 0
+    },
+    {
+      "actor": "nonparticipant",
+      "list_correct": true,
+      "expanded_details_correct": true,
+      "api_correct": true,
+      "xss_executable_nodes": 0
+    },
+    {
+      "actor": "creator",
+      "list_correct": true,
+      "expanded_details_correct": true,
+      "api_correct": true,
+      "xss_executable_nodes": 0
+    },
+    {
+      "actor": "acceptor",
+      "list_correct": true,
+      "expanded_details_correct": true,
+      "api_correct": true,
+      "xss_executable_nodes": 0
+    }
+  ],
+  "modal_audience_explained": true,
+  "tab_label": "Canceladas"
+}

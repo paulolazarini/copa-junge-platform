@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>@view-transition { navigation: auto; }</style>
+<meta name="theme-color" content="#0A0A0F">
+<title>CJ7 — Minhas Prioridades de Draft (Pote 5 &amp; Potão)</title>
+<link rel="stylesheet" href="/styles/design-system.css">
+<link rel="stylesheet" href="/styles/dashboard.css">
+<style>
+:root {
+  color-scheme: dark;
+  --bg: var(--bg-canvas); --surface: var(--bg-surface); --raised: var(--bg-card); --line: var(--border-default);
+  --text: var(--text-primary); --muted: var(--text-secondary); --coral: var(--color-faceit-orange); --lime: var(--status-success); --blue: var(--color-hud-cyan);
+  --amber: var(--status-warning); --purple: var(--color-special);
+  --font: var(--font-sans);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 190px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.5; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--color-hud-cyan); outline-offset: 3px; }
+
+.shell { width: min(var(--shell-max-width, 1360px), calc(100% - 80px)); margin-inline: auto; }
+main.shell { padding-bottom: 70px; }
+
+/* Header */
+.topbar { border-bottom: 1px solid var(--line); }
+.topbar-inner { min-height: 52px; display: flex; align-items: center; justify-content: flex-end; gap: 20px; }
+.header-actions { display: flex; align-items: center; gap: 12px; }
+.nav-link { color: var(--muted); font-size: 13px; font-weight: 600; padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; min-height: 44px; display: inline-flex; align-items: center; transition: .18s; }
+.nav-link:hover { color: var(--text); background: var(--raised); }
+
+/* Main layout */
+main { padding: 32px 0 0; }
+.page-heading { margin-bottom: 24px; }
+.eyebrow { color: var(--lime); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+h1 { font-size: clamp(26px, 3vw, 36px); font-weight: 750; letter-spacing: -1.2px; line-height: 1.2; }
+.subtitle { margin-top: 8px; color: var(--muted); font-size: 13px; max-width: 760px; }
+
+/* Summary banner */
+.summary-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 28px;
+}
+.summary-item { display: flex; flex-direction: column; gap: 4px; }
+.summary-label { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); font-weight: 600; }
+.summary-val { font-size: 22px; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; }
+.summary-val.highlight { color: var(--lime); }
+.summary-val.coral { color: var(--coral); }
+.summary-sub { font-size: 11px; color: var(--muted); }
+
+/* Controls & Toolbar */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.view-tabs { display: flex; gap: 6px; border: 1px solid var(--line); padding: 4px; border-radius: 9px; background: var(--surface); }
+.tab-btn {
+  border: 0; background: transparent; color: var(--muted); padding: 8px 16px;
+  border-radius: 6px; min-height: 44px; font-size: 12px; font-weight: 600; transition: .18s; display: flex; align-items: center; gap: 8px;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { background: var(--bg-elevated); color: var(--text); }
+.tab-count { font-size: 10px; padding: 2px 6px; border-radius: 10px; background: var(--raised); }
+
+.tools-group { display: flex; align-items: center; gap: 10px; }
+.tools-group .sort-select { width: auto; max-width: 100%; }
+.tool-btn {
+  border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+  border-radius: 8px; min-height: 44px; padding: 8px 12px; font-size: 12px; font-weight: 600; transition: .18s;
+}
+.tool-btn:hover { color: var(--text); background: var(--raised); }
+
+/* Grid & Cards */
+.players-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 14px;
+}
+
+.player-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color .18s, background .18s;
+  position: relative;
+}
+.player-card:hover {
+  border-color: var(--color-hud-cyan);
+  background: var(--bg-card-hover);
+}
+.player-card.drafted {
+  background: var(--bg-surface);
+  border-color: var(--border-subtle);
+}
+.player-card.is-target {
+  border-color: var(--status-success);
+  box-shadow: 0 0 0 1px var(--status-success), var(--shadow-card);
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rank-box { display: flex; align-items: center; gap: 8px; }
+.rank-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--muted);
+  background: var(--raised);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.rank-badge.top-pick {
+  background: var(--status-success-bg);
+  color: var(--lime);
+  border: 1px solid var(--status-success);
+}
+.pool-rank {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.pote-badge {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+.pote-badge.pote-5 { background: var(--bg-card); color: var(--pot-5-pastel); border: 1px solid var(--pot-5-solid); }
+.pote-badge.pote-2 { background: var(--bg-card); color: var(--pot-2-pastel); border: 1px solid var(--pot-2-solid); }
+.pote-badge.pote-3 { background: var(--bg-card); color: var(--pot-3-pastel); border: 1px solid var(--pot-3-solid); }
+.pote-badge.pote-4 { background: var(--bg-card); color: var(--pot-4-pastel); border: 1px solid var(--pot-4-solid); }
+
+.player-info { display: flex; align-items: baseline; justify-content: space-between; }
+.player-name { font-size: 19px; font-weight: 750; letter-spacing: -0.3px; }
+.player-card.drafted .player-name { text-decoration: line-through; }
+.player-pr { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.player-pr strong { color: var(--text); font-weight: 600; }
+
+/* Rating & Draft Status Section */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--raised);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  gap: 12px;
+}
+.rating-group { display: flex; flex-direction: column; gap: 2px; }
+.rating-label { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+.score-editor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.score-input {
+  width: 64px;
+  min-height: 44px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--line);
+  color: var(--lime);
+  border-radius: 6px;
+  padding: 4px 6px;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+.score-input:focus {
+  border-color: var(--color-hud-cyan);
+}
+.score-input:focus-visible { outline: 2px solid var(--color-hud-cyan); outline-offset: 2px; }
+.score-max { font-size: 11px; color: var(--muted); }
+
+/* Draft Toggle Button */
+.draft-toggle-btn {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 600;
+  transition: .15s;
+}
+.draft-toggle-btn:hover {
+  background: var(--bg-elevated);
+}
+.draft-toggle-btn.is-taken {
+  border-color: var(--status-danger);
+  background: var(--status-danger-bg);
+  color: var(--status-danger);
+}
+
+/* Round banner */
+.round-guide {
+  background: var(--status-success-bg);
+  border: 1px solid var(--status-success);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.round-guide-text { font-size: 12px; color: var(--text-primary); }
+.round-guide-text strong { color: var(--lime); font-size: 13px; display: block; margin-bottom: 2px; }
+</style>
+  <script src="https://browser.sentry-cdn.com/11.7.0/bundle.tracing.min.js" integrity="sha384-IA8Pp7Ivj9Oxc0mcsyMNkWT3ukPtFlLvNVcclfNaxR3x4Rvk/i5vuAAA4WlCYyJm" crossorigin="anonymous"></script>
+  <script src="/services/sentry-init.js"></script>
+</head>
+<body>
+<header class="portal-header">
+  <div class="shell portal-bar">
+    <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início"><img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ"><span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span></a>
+    <div class="portal-context-switcher" role="group" aria-label="Competição">
+      <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+      <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="false">Copa Junge</button>
+    </div>
+    <div class="portal-season-control"><label><span class="sr-only">Temporada ou edição</span><select id="portal-season" class="input" disabled><option>Carregando temporadas…</option></select></label><span id="portal-season-status" class="portal-status">—</span></div>
+    <nav class="portal-utilities" aria-label="Ferramentas">
+      <div class="portal-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-more-menu" hidden>
+          <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+          <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+          <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+          <a class="portal-menu-item" href="/admin">Admin</a>
+        </div>
+      </div>
+      <button class="text-button" id="auth-nav-btn" type="button" onclick="if(typeof openAuthModal==='function')openAuthModal();else{const url=new URL('/?auth=true',location.origin);const season=document.getElementById('portal-season')?.value;if(season)url.searchParams.set('season',season);location.href=url;}">Entrar</button>
+      <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+        <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+        <span id="user-nav-email"></span>
+        <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+      </div>
+    </nav>
+  </div>
+  <nav class="shell portal-nav" aria-label="Áreas da competição">
+    <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+      <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+      <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+      <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+      <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+    </div>
+    <span class="portal-nav-divider" aria-hidden="true"></span>
+    <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+      <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+      <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+      <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-community-menu" hidden>
+          <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+          <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+        </div>
+      </div>
+      <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+          <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <script type="module" src="/modules/portal-header.js"></script>
+</header>
+
+<nav class="topbar draft-local-nav" aria-label="Navegação da sala de draft">
+  <div class="shell topbar-inner">
+    <div class="header-actions">
+      <a href="/?tab=draft&amp;season=COPA_JUNGE_7" class="nav-link">← Voltar ao Simulador CJ7</a>
+    </div>
+  </div>
+</nav>
+
+<main class="shell">
+  <div class="page-heading">
+    <div class="eyebrow">Minhas Escolhas Desejadas</div>
+    <h1>Ordem de Preferência do Draft</h1>
+    <p class="subtitle">
+      Lista calibrada com as suas escolhas para o <strong>Pote 5</strong> (Rodada 2) e <strong>Potão</strong> (Rodadas 3 e 4). 
+      Capitães e Pote 1 ignorados. Você pode marcar quem já foi draftado para ver instantaneamente a sua próxima prioridade disponível.
+    </p>
+  </div>
+
+  <section class="summary-bar" aria-label="Resumo do ranking">
+    <div class="summary-item">
+      <span class="summary-label">Pote 5 (Rodada 2) · #1 Alvo</span>
+      <span class="summary-val highlight" id="top-pote5">-</span>
+      <span class="summary-sub" id="pote5-status">6 disponíveis</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Potão (Rodadas 3-4) · #1 Alvo</span>
+      <span class="summary-val highlight" id="top-potao">-</span>
+      <span class="summary-sub" id="potao-status">12 disponíveis</span>
+    </div>
+    <div class="summary-item">
+      <span class="summary-label">Total Draftados</span>
+      <span class="summary-val coral" id="drafted-count">0 / 18</span>
+      <span class="summary-sub">Jogadores indisponíveis</span>
+    </div>
+  </section>
+
+  <div id="round-guide" class="round-guide" hidden>
+    <div class="round-guide-text">
+      <strong id="round-guide-title">Modo de Rodada</strong>
+      <span id="round-guide-desc">Exibindo jogadores na ordem de preferência para o seu turno.</span>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="view-tabs" role="tablist" aria-label="Visualização por grupo">
+      <button type="button" class="tab-btn active" id="tab-all" onclick="setView('all')">
+        Todos <span class="tab-count" id="count-all">18</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-pote5" onclick="setView('5')">
+        Pote 5 (Rodada 2) <span class="tab-count" id="count-5">6</span>
+      </button>
+      <button type="button" class="tab-btn" id="tab-potao" onclick="setView('potao')">
+        Potão (Rodadas 3 &amp; 4) <span class="tab-count" id="count-potao">12</span>
+      </button>
+    </div>
+
+    <div class="tools-group">
+      <select class="sort-select input" id="sort-select" onchange="setSort(this.value)" aria-label="Ordenar por">
+        <option value="pref-asc">Ordem de Preferência (Minha Lista)</option>
+        <option value="score-desc">Nota (Maior → Menor)</option>
+        <option value="pr-desc">PR Oficial (Maior → Menor)</option>
+        <option value="name-asc">Nome (A → Z)</option>
+      </select>
+
+      <button type="button" class="tool-btn" onclick="resetDraftedMarks()" title="Desmarcar todos os jogadores draftados">
+        Limpar marcados
+      </button>
+    </div>
+  </div>
+
+  <div class="players-grid" id="players-grid"></div>
+</main>
+
+<script>
+// Dados oficiais com as ordens de preferência exatas definidas por Paulo:
+// Pote 5: SnalpinhA, KgAdOo, Medz, MT, Leo, Zork
+// Potão: roma, ritz, dhigo, caiosergio, pedrobear, jungee, tohru, LITTLE, cissu, snopp-dogg, polippera, hotz
+const players = [
+  // Pote 5 (Rodada 2)
+  { id: "SnalpinhA", name: "SnalpinhA", pr: 0.846, pote: 5, poolGroup: "5", poolOrder: 1, score: 10.0, drafted: false },
+  { id: "KgAdOo", name: "KgAdOo", pr: 0.883, pote: 5, poolGroup: "5", poolOrder: 2, score: 9.2, drafted: false },
+  { id: "MedzR", name: "MedzR", pr: 0.866, pote: 5, poolGroup: "5", poolOrder: 3, score: 8.5, drafted: false },
+  { id: "mwtheus", name: "mwtheus", pr: 0.885, pote: 5, poolGroup: "5", poolOrder: 4, score: 7.8, drafted: false },
+  { id: "Leo1800", name: "Leo1800", pr: 0.858, pote: 5, poolGroup: "5", poolOrder: 5, score: 7.0, drafted: false },
+  { id: "zorKk", name: "zorKk", pr: 0.887, pote: 5, poolGroup: "5", poolOrder: 6, score: 6.0, drafted: false },
+
+  // Potão (Rodadas 3 & 4)
+  { id: "Mromanino", name: "Mromanino", pr: 1.143, pote: 3, poolGroup: "potao", poolOrder: 1, score: 10.0, drafted: false },
+  { id: "R1tzx", name: "R1tzx", pr: 1.128, pote: 3, poolGroup: "potao", poolOrder: 2, score: 9.5, drafted: false },
+  { id: "dhigo92", name: "dhigo92", pr: 1.071, pote: 4, poolGroup: "potao", poolOrder: 3, score: 9.0, drafted: false },
+  { id: "caiosergioo", name: "caiosergioo", pr: 0.955, pote: 4, poolGroup: "potao", poolOrder: 4, score: 8.5, drafted: false },
+  { id: "pedr0bear", name: "pedr0bear", pr: 0.953, pote: 4, poolGroup: "potao", poolOrder: 5, score: 8.0, drafted: false },
+  { id: "jungee-", name: "jungee-", pr: 1.010, pote: 4, poolGroup: "potao", poolOrder: 6, score: 7.5, drafted: false },
+  { id: "tohru_sc", name: "tohru_sc", pr: 1.107, pote: 3, poolGroup: "potao", poolOrder: 7, score: 7.0, drafted: false },
+  { id: "L1TTLE-xddd", name: "L1TTLE-xddd", pr: 0.986, pote: 2, poolGroup: "potao", poolOrder: 8, score: 6.5, drafted: false },
+  { id: "Cissuu", name: "Cissuu", pr: 0.972, pote: 4, poolGroup: "potao", poolOrder: 9, score: 6.0, drafted: false },
+  { id: "Snoop-D0gg", name: "Snoop-D0gg", pr: 1.255, pote: 2, poolGroup: "potao", poolOrder: 10, score: 5.5, drafted: false },
+  { id: "polippera", name: "polippera", pr: 1.144, pote: 2, poolGroup: "potao", poolOrder: 11, score: 5.0, drafted: false },
+  { id: "_hoTz", name: "_hoTz", pr: 0.888, pote: 4, poolGroup: "potao", poolOrder: 12, score: 4.5, drafted: false }
+];
+
+let activeView = 'all';
+let activeSort = 'pref-asc';
+
+// Persistência local de notas e status de draft
+function loadState() {
+  try {
+    const saved = localStorage.getItem('cj7_preferences_state');
+    if (saved) {
+      const data = JSON.parse(saved);
+      if (data.scores) {
+        players.forEach(p => {
+          if (data.scores[p.id] !== undefined) p.score = Number(data.scores[p.id]);
+        });
+      }
+      if (data.drafted) {
+        players.forEach(p => {
+          if (data.drafted.includes(p.id)) p.drafted = true;
+        });
+      }
+    }
+  } catch (e) {
+    console.warn("Não foi possível carregar estado anterior", e);
+  }
+}
+
+function saveState() {
+  try {
+    const scores = {};
+    const drafted = [];
+    players.forEach(p => {
+      scores[p.id] = p.score;
+      if (p.drafted) drafted.push(p.id);
+    });
+    localStorage.setItem('cj7_preferences_state', JSON.stringify({ scores, drafted }));
+  } catch (e) {
+    console.warn("Não foi possível salvar estado", e);
+  }
+}
+
+function setView(view) {
+  activeView = view;
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  if (view === 'all') document.getElementById('tab-all').classList.add('active');
+  if (view === '5') document.getElementById('tab-pote5').classList.add('active');
+  if (view === 'potao') document.getElementById('tab-potao').classList.add('active');
+
+  const guide = document.getElementById('round-guide');
+  const title = document.getElementById('round-guide-title');
+  const desc = document.getElementById('round-guide-desc');
+
+  if (view === '5') {
+    guide.hidden = false;
+    title.textContent = 'Rodada 2 · Foco no Pote 5';
+    desc.textContent = 'Sua lista ordenada de escolhas para o Pote 5. A menor soma de PR escolhe primeiro.';
+  } else if (view === 'potao') {
+    guide.hidden = false;
+    title.textContent = 'Rodadas 3 & 4 · Foco no Potão (Potes 2, 3 e 4)';
+    desc.textContent = 'Sua lista ordenada de escolhas para fechar o elenco. A ordem recalculada favorece quem tiver menor soma de PR.';
+  } else {
+    guide.hidden = true;
+  }
+
+  render();
+}
+
+function setSort(sort) {
+  activeSort = sort;
+  render();
+}
+
+function updateScore(id, val) {
+  const p = players.find(x => x.id === id);
+  if (!p) return;
+  const num = Math.max(0, Math.min(10, parseFloat(val) || 0));
+  p.score = num;
+  saveState();
+  render();
+}
+
+function toggleDrafted(id) {
+  const p = players.find(x => x.id === id);
+  if (!p) return;
+  p.drafted = !p.drafted;
+  saveState();
+  render();
+}
+
+function resetDraftedMarks() {
+  players.forEach(p => p.drafted = false);
+  saveState();
+  render();
+}
+
+function render() {
+  const grid = document.getElementById('players-grid');
+
+  // Filtragem por aba
+  let list = players.filter(p => {
+    if (activeView === 'all') return true;
+    if (activeView === '5') return p.poolGroup === '5';
+    if (activeView === 'potao') return p.poolGroup === 'potao';
+    return true;
+  });
+
+  // Ordenação
+  list.sort((a, b) => {
+    // Jogadores draftados vão para o final para não atrapalhar a visão dos alvos
+    if (a.drafted !== b.drafted) return a.drafted ? 1 : -1;
+
+    if (activeSort === 'pref-asc') {
+      if (a.poolGroup !== b.poolGroup && activeView === 'all') {
+        // Se visualizando tudo, agrupar ou ordenar por nota
+        return b.score - a.score;
+      }
+      return a.poolOrder - b.poolOrder;
+    }
+    if (activeSort === 'score-desc') return b.score - a.score;
+    if (activeSort === 'pr-desc') return b.pr - a.pr;
+    if (activeSort === 'name-asc') return a.name.localeCompare(b.name);
+    return 0;
+  });
+
+  // Calcular status e melhores alvos disponíveis
+  const availablePote5 = players.filter(p => p.poolGroup === '5' && !p.drafted).sort((a, b) => a.poolOrder - b.poolOrder);
+  const availablePotao = players.filter(p => p.poolGroup === 'potao' && !p.drafted).sort((a, b) => a.poolOrder - b.poolOrder);
+  const totalDrafted = players.filter(p => p.drafted).length;
+
+  document.getElementById('top-pote5').textContent = availablePote5.length > 0 ? availablePote5[0].name : "Nenhum sobrando";
+  document.getElementById('pote5-status').textContent = `${availablePote5.length} de 6 disponíveis`;
+
+  document.getElementById('top-potao').textContent = availablePotao.length > 0 ? availablePotao[0].name : "Nenhum sobrando";
+  document.getElementById('potao-status').textContent = `${availablePotao.length} de 12 disponíveis`;
+
+  document.getElementById('drafted-count').textContent = `${totalDrafted} / 18`;
+
+  // Render cards
+  grid.innerHTML = list.map(p => {
+    const isPoteTarget = (!p.drafted && (
+      (p.poolGroup === '5' && availablePote5[0]?.id === p.id) ||
+      (p.poolGroup === 'potao' && availablePotao[0]?.id === p.id)
+    ));
+    const poteLabel = p.pote === 5 ? 'Pote 5' : `Potão (Pote ${p.pote})`;
+    const poteClass = `pote-${p.pote}`;
+
+    return `
+      <div class="player-card ${p.drafted ? 'drafted' : ''} ${isPoteTarget ? 'is-target' : ''}">
+        <div class="card-header">
+          <div class="rank-box">
+            <span class="rank-badge ${isPoteTarget ? 'top-pick' : ''}">
+              ${isPoteTarget ? '⭐ Alvo #1' : `#${p.poolOrder} no pote`}
+            </span>
+          </div>
+          <span class="pote-badge ${poteClass}">${poteLabel}</span>
+        </div>
+
+        <div class="player-info">
+          <span class="player-name">${p.name}</span>
+          <span class="player-pr">PR <strong>${p.pr.toFixed(3)}</strong></span>
+        </div>
+
+        <div class="card-footer">
+          <div class="rating-group">
+            <span class="rating-label">Sua Nota</span>
+            <div class="score-editor">
+              <input 
+                type="number" 
+                class="score-input" 
+                value="${p.score.toFixed(1)}" 
+                min="0" 
+                max="10" 
+                step="0.1"
+                onchange="updateScore('${p.id}', this.value)"
+                aria-label="Nota de ${p.name}"
+              />
+              <span class="score-max">/ 10</span>
+            </div>
+          </div>
+
+          <button 
+            type="button" 
+            class="draft-toggle-btn ${p.drafted ? 'is-taken' : ''}" 
+            onclick="toggleDrafted('${p.id}')"
+          >
+            ${p.drafted ? '✕ Escolhido' : 'Marcar como draftado'}
+          </button>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Inicializar
+loadState();
+render();
+</script>
+
+</body>
+</html>

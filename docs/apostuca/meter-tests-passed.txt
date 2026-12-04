@@ -1,0 +1,16 @@
+▶ Pastucômetro CJ7: edição, identidade, risco próprio e saldo homologado sem dupla contagem
+  ✔ v3/v4/v5 preservam valores assimétricos e nenhuma proposta aberta conta (137.821542ms)
+  ✔ saldo apenas bilateral/Admin, risco próprio e contagem por identidade estável (187.315958ms)
+  ✔ cancelados excluídos, inconclusivo zero, contestação permanece sem saldo até Admin (323.384417ms)
+  ✔ agregados usam toda edição sem janela30dias/LIMIT200 e não expõem versões privadas (133.535625ms)
+  ✔ falha de lançamento reverte homologação, request, evento e notificação (120.62175ms)
+  ✔ ledger etermos imutáveis, permissões, corridas e replay não duplicam saldo (179.549583ms)
+✔ Pastucômetro CJ7: edição, identidade, risco próprio e saldo homologado sem dupla contagem (2074.404583ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2143.32675

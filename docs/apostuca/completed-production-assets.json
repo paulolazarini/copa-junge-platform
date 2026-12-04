@@ -1,0 +1,60 @@
+{
+  "pages": [
+    {
+      "path": "/apostuca?season=COPA_JUNGE_7&area=completed",
+      "status": 200
+    },
+    {
+      "path": "/stats?season=COPA_JUNGE_7",
+      "status": 200
+    },
+    {
+      "path": "/fantasy?season=COPA_JUNGE_7",
+      "status": 200
+    }
+  ],
+  "assets": [
+    {
+      "path": "modules/apostuca.js",
+      "status": 200,
+      "matchesReviewedCommit": true,
+      "sha256": "ec113735ea3f5155ed110ae4b97dcef416310bc64d2fc9e13010bce7e858042f"
+    },
+    {
+      "path": "modules/apostuca-results.mjs",
+      "status": 200,
+      "matchesReviewedCommit": true,
+      "sha256": "6200c48fd645d5713db31ab3a800be24c356861918ee4fdff69f20dd618aacb3"
+    },
+    {
+      "path": "modules/apostuca-completed.mjs",
+      "status": 200,
+      "matchesReviewedCommit": true,
+      "sha256": "f1b682a734efa1a7434982d738f8b47b50269cfa383ad445dfe0c035ec9bff0b"
+    },
+    {
+      "path": "styles/apostuca.css",
+      "status": 200,
+      "matchesReviewedCommit": true,
+      "sha256": "ac025e01a2ac778226a2f29d0a5cbf78d14ffaf3c06c4e3057f3e84a949f42ec"
+    },
+    {
+      "path": "assets/pastuca.png",
+      "status": 200,
+      "matchesReviewedCommit": true,
+      "sha256": "7f240f41c517854b84060166e3ee471e96563e40fa792272f28c8cae5681adf1"
+    },
+    {
+      "path": "modules/fantasy.js",
+      "status": 200,
+      "matchesReviewedCommit": true,
+      "sha256": "b0ae5ddd46264837918c216d5d9b303a0e656b0260ff610bdd03b783a40c89da"
+    },
+    {
+      "path": "modules/cj7-hub.js",
+      "status": 200,
+      "matchesReviewedCommit": true,
+      "sha256": "e46c65d4e05246c66d5238f0423a450b6963a8b89be21d06d4b0120bf68c7269"
+    }
+  ]
+}

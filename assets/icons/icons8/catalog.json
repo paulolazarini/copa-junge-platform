@@ -1,0 +1,131 @@
+{
+  "platform": "ios7",
+  "icons": {
+    "trophy": {
+      "id": "2073",
+      "name": "Trophy",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=2073&format=png&size=48",
+      "local": "/assets/icons/icons8/trophy.png"
+    },
+    "swords": {
+      "id": "59335",
+      "name": "Battle",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=59335&format=png&size=48",
+      "local": "/assets/icons/icons8/swords.png"
+    },
+    "git-branch": {
+      "id": "34973",
+      "name": "Tournament",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=34973&format=png&size=48",
+      "local": "/assets/icons/icons8/git-branch.png"
+    },
+    "list-checks": {
+      "id": "3979",
+      "name": "Checklist",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=3979&format=png&size=48",
+      "local": "/assets/icons/icons8/list-checks.png"
+    },
+    "users-round": {
+      "id": "11168",
+      "name": "People",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=11168&format=png&size=48",
+      "local": "/assets/icons/icons8/users-round.png"
+    },
+    "user-round": {
+      "id": "23264",
+      "name": "User",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=23264&format=png&size=48",
+      "local": "/assets/icons/icons8/user-round.png"
+    },
+    "rotate-ccw-clock": {
+      "id": "58761",
+      "name": "Activity History",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=58761&format=png&size=48",
+      "local": "/assets/icons/icons8/rotate-ccw-clock.png"
+    },
+    "chevron-down": {
+      "id": "40026",
+      "name": "Chevron Down",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=40026&format=png&size=48",
+      "local": "/assets/icons/icons8/chevron-down.png"
+    },
+    "bell": {
+      "id": "11642",
+      "name": "Notification",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=11642&format=png&size=48",
+      "local": "/assets/icons/icons8/bell.png"
+    },
+    "chart-column": {
+      "id": "15",
+      "name": "Bar Chart",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=15&format=png&size=48",
+      "local": "/assets/icons/icons8/chart-column.png"
+    },
+    "clipboard-list": {
+      "id": "11698",
+      "name": "Clipboard",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=11698&format=png&size=48",
+      "local": "/assets/icons/icons8/clipboard-list.png"
+    },
+    "messages-square": {
+      "id": "11167",
+      "name": "Comments",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=11167&format=png&size=48",
+      "local": "/assets/icons/icons8/messages-square.png"
+    },
+    "shield": {
+      "id": "852",
+      "name": "Shield",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=852&format=png&size=48",
+      "local": "/assets/icons/icons8/shield.png"
+    },
+    "target": {
+      "id": "1304",
+      "name": "Target",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=1304&format=png&size=48",
+      "local": "/assets/icons/icons8/target.png"
+    },
+    "star": {
+      "id": "104",
+      "name": "Star",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=104&format=png&size=48",
+      "local": "/assets/icons/icons8/star.png"
+    },
+    "star-filled": {
+      "id": "39070",
+      "name": "Star Filled",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=39070&format=png&size=48",
+      "local": "/assets/icons/icons8/star-filled.png"
+    },
+    "swap": {
+      "id": "24864",
+      "name": "Swap",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=24864&format=png&size=48",
+      "local": "/assets/icons/icons8/swap.png"
+    },
+    "more": {
+      "id": "12579",
+      "name": "More",
+      "platform": "ios7",
+      "url": "https://img.icons8.com/?id=12579&format=png&size=48",
+      "local": "/assets/icons/icons8/more.png"
+    }
+  }
+}

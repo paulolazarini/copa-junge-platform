@@ -1,0 +1,10 @@
+{
+  "accountSwitchBeforeClientDoesNotWrite": true,
+  "burstDuringPagination": true,
+  "cursorRecovered": true,
+  "destroyDiscardsPendingNavigation": true,
+  "failedReadNotOptimistic": true,
+  "oldReadUnread": true,
+  "stalePageDiscarded": true,
+  "synthetic": true
+}

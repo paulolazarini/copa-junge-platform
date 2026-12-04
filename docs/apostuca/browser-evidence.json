@@ -1,0 +1,90 @@
+{
+  "environment": "isolated synthetic PostgreSQL + loopback API; no real users",
+  "widths": [
+    {
+      "identities": [
+        "@teste_alfa",
+        "@teste_beta"
+      ],
+      "scrollWidth": 1280,
+      "shellLeft": 40,
+      "shellRight": 40,
+      "shortButtons": [],
+      "width": 1280,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      }
+    },
+    {
+      "identities": [
+        "@teste_alfa",
+        "@teste_beta"
+      ],
+      "scrollWidth": 768,
+      "shellLeft": 24,
+      "shellRight": 24,
+      "shortButtons": [],
+      "width": 768,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      }
+    },
+    {
+      "identities": [
+        "@teste_alfa",
+        "@teste_beta"
+      ],
+      "scrollWidth": 390,
+      "shellLeft": 12,
+      "shellRight": 12,
+      "shortButtons": [],
+      "width": 390,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      }
+    },
+    {
+      "identities": [
+        "@teste_alfa",
+        "@teste_beta"
+      ],
+      "scrollWidth": 320,
+      "shellLeft": 12,
+      "shellRight": 12,
+      "shortButtons": [],
+      "width": 320,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      }
+    }
+  ],
+  "keyboard": {
+    "tabContainedInDialog": true,
+    "escapeClosesDialog": true,
+    "focusReturnedToTrigger": true
+  },
+  "freeForm": {
+    "criterion": true,
+    "deadline": true,
+    "noRequiredMatch": true,
+    "statement": true,
+    "keyboardContained": true
+  },
+  "leagueSwitch": {
+    "context": "league",
+    "path": "/",
+    "tab": "ranking"
+  }
+}

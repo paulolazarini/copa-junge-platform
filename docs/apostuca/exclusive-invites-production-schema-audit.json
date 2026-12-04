@@ -1,0 +1,193 @@
+{
+  "sql_sha256": "341031a5d2714ff236066ec30f3e15bc32c3f41211c19a4569f8817d24f07f6d",
+  "migrationResult": "success",
+  "fingerprintsUnchanged": true,
+  "installedFunctionBodiesMatchReviewedSQL": true,
+  "audit": {
+    "limits": {
+      "id": true,
+      "per_pair_day": 3,
+      "per_author_day": 20,
+      "pair_cooldown_seconds": 60
+    },
+    "policies": [
+      {
+        "cmd": "SELECT",
+        "qual": "((creator_id = ( SELECT auth.uid() AS uid)) OR (invitee_id = ( SELECT auth.uid() AS uid)))",
+        "roles": [
+          "authenticated"
+        ],
+        "tablename": "invitations",
+        "permissive": "PERMISSIVE",
+        "policyname": "own_invitations",
+        "schemaname": "apostuca_private",
+        "with_check": null
+      }
+    ],
+    "functions": [
+      {
+        "args": "p_action text, p_payload jsonb, p_request_key uuid",
+        "name": "apostuca_private.command",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": true,
+        "body_md5": "909494b963b5255a48e85389c2a34aec",
+        "anon_execute": false,
+        "authenticated_execute": true
+      },
+      {
+        "args": "p_user uuid",
+        "name": "apostuca_private.invitable_identity",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": true,
+        "body_md5": "1ed71e75926da0d0946b41d59de3b3a7",
+        "anon_execute": false,
+        "authenticated_execute": false
+      },
+      {
+        "args": "p_query text",
+        "name": "apostuca_private.invite_users",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": true,
+        "body_md5": "68438b6adac514baaeee12cc68f159c0",
+        "anon_execute": false,
+        "authenticated_execute": true
+      },
+      {
+        "args": "p_action text, p_payload jsonb, p_request_key uuid",
+        "name": "apostuca_private.legacy_command",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": true,
+        "body_md5": "b97ea330177b873bbb0480ec619bed42",
+        "anon_execute": false,
+        "authenticated_execute": false
+      },
+      {
+        "args": "",
+        "name": "apostuca_private.notify_event",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": true,
+        "body_md5": "a0f6c98135c1f9b0ee792d31cf44696c",
+        "anon_execute": false,
+        "authenticated_execute": false
+      },
+      {
+        "args": "",
+        "name": "apostuca_private.protect_invitation",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "body_md5": "72b85fba258953f603201a5b91436c5e",
+        "anon_execute": false,
+        "authenticated_execute": false
+      },
+      {
+        "args": "",
+        "name": "apostuca_private.state",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": true,
+        "body_md5": "f95fcd1fb133bfdef168c58860f5b330",
+        "anon_execute": true,
+        "authenticated_execute": true
+      },
+      {
+        "args": "p_action text, p_payload jsonb, p_request_key uuid",
+        "name": "public.apostuca_command",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "body_md5": "d70d6040904f7d79d1b9fd101bf2901d",
+        "anon_execute": false,
+        "authenticated_execute": true
+      },
+      {
+        "args": "p_query text",
+        "name": "public.apostuca_invite_users",
+        "config": [
+          "search_path=\"\""
+        ],
+        "definer": false,
+        "body_md5": "95832936458447da0e7bc06a5f6abb5f",
+        "anon_execute": false,
+        "authenticated_execute": true
+      }
+    ],
+    "migration": {
+      "name": "apostuca_exclusive_invites_v6",
+      "version": "20261019220950"
+    },
+    "invitations": 0,
+    "fingerprints": {
+      "terms": {
+        "count": 10,
+        "fingerprint": "90cc178dd1b68173a63610046b04955b"
+      },
+      "events": {
+        "count": 19,
+        "fingerprint": "5d251baf80baa5c712519c21cd1f0ae1"
+      },
+      "matches": {
+        "count": 13,
+        "fingerprint": "64340a9148b50d9be16f9afb57f1cfda"
+      },
+      "requests": {
+        "count": 19,
+        "fingerprint": "91d1292acb5c198726d74ad4bdc90871"
+      },
+      "settings": {
+        "count": 1,
+        "fingerprint": "0d1c01678832ecea9d6c9b9085ddf395"
+      },
+      "decisions": {
+        "count": 0,
+        "fingerprint": "d751713988987e9331980363e24189ce"
+      },
+      "proposals": {
+        "count": 10,
+        "fingerprint": "cb0c2d9655e9a2c49ff12a8ca3a8e1b0"
+      },
+      "notifications": {
+        "count": 3,
+        "fingerprint": "2d27ae1de218559e767a09e1ece9bebf"
+      }
+    },
+    "table_security": [
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "table": "invitations",
+        "anon_write": false,
+        "auth_write": false,
+        "anon_select": false,
+        "auth_select": false
+      },
+      {
+        "acl": [
+          "postgres=arwdDxtm/postgres"
+        ],
+        "rls": true,
+        "table": "invite_limits",
+        "anon_write": false,
+        "auth_write": false,
+        "anon_select": false,
+        "auth_select": false
+      }
+    ],
+    "email_related_functions_in_schema": null
+  }
+}

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>@view-transition { navigation: auto; }</style>
+  <title>Minha conta · CJ League</title>
+  <meta name="description" content="Gerencie seu perfil Copa Junge e as informações de acesso da sua conta.">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <link rel="stylesheet" href="/styles/account.css">
+  <script src="https://browser.sentry-cdn.com/11.7.0/bundle.tracing.min.js" integrity="sha384-IA8Pp7Ivj9Oxc0mcsyMNkWT3ukPtFlLvNVcclfNaxR3x4Rvk/i5vuAAA4WlCYyJm" crossorigin="anonymous"></script>
+  <script src="/services/sentry-init.js"></script>
+</head>
+<body>
+<header class="portal-header">
+  <div class="shell portal-bar">
+    <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início"><img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ"><span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span></a>
+    <div class="portal-context-switcher" role="group" aria-label="Competição">
+      <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+      <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="false">Copa Junge</button>
+    </div>
+    <div class="portal-season-control"><label><span class="sr-only">Temporada ou edição</span><select id="portal-season" class="input" disabled><option>Carregando temporadas</option></select></label><span id="portal-season-status" class="portal-status">Carregando</span></div>
+    <nav class="portal-utilities" aria-label="Ferramentas">
+      <div class="portal-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-more-menu" hidden>
+          <a class="portal-menu-item" href="/historico">Histórico das Copas</a>
+          <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+          <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+          <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+          <a class="portal-menu-item" href="/admin">Admin</a>
+        </div>
+      </div>
+      <button class="text-button" id="auth-nav-btn" type="button" data-auth-open="login">Entrar</button>
+      <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+        <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+        <span id="user-nav-email"></span>
+        <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+      </div>
+    </nav>
+  </div>
+  <nav class="shell portal-nav" aria-label="Áreas da competição">
+    <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+      <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+      <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+      <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+      <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+    </div>
+    <span class="portal-nav-divider" aria-hidden="true"></span>
+    <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+      <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+      <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+      <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-community-menu" hidden>
+          <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+          <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+        </div>
+      </div>
+      <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+          <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main class="account-shell">
+  <section id="account-loading" class="account-loading" role="status" aria-live="polite">
+    <span class="account-loading-mark" aria-hidden="true"></span>
+    <span>Carregando sua conta</span>
+  </section>
+
+  <section id="account-gate" class="account-gate" hidden aria-labelledby="account-gate-title">
+    <div class="account-gate-copy">
+      <p class="account-eyebrow">Copa Junge · sua identidade</p>
+      <h1 id="account-gate-title">Entre para ver sua conta</h1>
+      <p>Entre para ajustar seu username, conectar a Steam e cuidar da segurança do acesso.</p>
+      <p id="account-gate-message" class="account-message" role="status" aria-live="polite" hidden></p>
+      <button type="button" class="account-button account-button-primary" data-auth-open="login">Entrar ou criar conta</button>
+    </div>
+    <form id="reset-request-form" class="account-reset-form">
+      <span class="account-kicker">Acesso</span>
+      <h2>Esqueceu sua senha?</h2>
+      <p>Solicite a recuperação e confirme o código recebido antes de definir sua nova senha.</p>
+      <label class="account-field" for="reset-email">E-mail da conta
+        <input id="reset-email" class="input" type="email" name="email" autocomplete="email" placeholder="seu@email.com" required>
+      </label>
+      <button class="account-button account-button-secondary" id="reset-send" type="submit">Enviar recuperação</button>
+      <button id="recovery-otp-open" class="account-button account-button-secondary" type="button">Já tenho um código</button>
+      <p id="reset-request-message" class="account-message" role="status" aria-live="polite" hidden></p>
+    </form>
+    <form id="recovery-otp-form" class="account-reset-form" hidden aria-labelledby="recovery-otp-title">
+      <span class="account-kicker">Confirme sua identidade</span>
+      <h2 id="recovery-otp-title">Código do e-mail</h2>
+      <p>Use o código de recuperação mais recente. Ele expira e só pode ser usado uma vez. Confira também o Lixo Eletrônico.</p>
+      <label class="account-field" for="recovery-otp-email">E-mail da conta
+        <input id="recovery-otp-email" class="input" type="email" autocomplete="email" required>
+      </label>
+      <label class="account-field" for="recovery-otp-code">Código de recuperação
+        <input id="recovery-otp-code" class="input" type="text" inputmode="numeric" autocomplete="one-time-code" autocapitalize="off" spellcheck="false" maxlength="20" required aria-describedby="recovery-otp-help">
+      </label>
+      <small id="recovery-otp-help">Cole ou digite o código numérico do e-mail. Não compartilhe este código.</small>
+      <button class="account-button account-button-secondary" id="recovery-otp-submit" type="submit">Verificar código</button>
+      <button id="recovery-otp-resend" class="account-button account-button-secondary" type="button">Reenviar recuperação</button>
+      <p id="recovery-otp-cooldown" class="account-message" role="status" aria-live="polite" hidden></p>
+      <button id="recovery-otp-back" class="account-button account-button-secondary" type="button">Voltar</button>
+      <p id="recovery-otp-message" class="account-message" role="status" aria-live="polite" hidden></p>
+    </form>
+  </section>
+
+  <section id="account-recovery" class="account-recovery" hidden aria-labelledby="recovery-title">
+    <p class="account-eyebrow">Segurança da conta</p>
+    <h1 id="recovery-title">Defina uma nova senha.</h1>
+    <p>Sua recuperação foi validada. Escolha e confirme uma senha nova para continuar.</p>
+    <form id="recovery-form" class="account-form account-recovery-form">
+      <label class="account-field" for="recovery-password">Nova senha
+        <input id="recovery-password" type="password" autocomplete="new-password" minlength="6" required>
+      </label>
+      <label class="account-field" for="recovery-confirm">Repita a nova senha
+        <input id="recovery-confirm" type="password" autocomplete="new-password" minlength="6" required>
+      </label>
+      <button class="account-button account-button-primary" type="submit">Salvar nova senha</button>
+      <p id="recovery-message" class="account-message" role="status" aria-live="polite" hidden></p>
+    </form>
+  </section>
+
+  <div id="account-content" hidden>
+  <p><a class="account-button account-button-secondary" href="/apostuca?area=mine&amp;season=COPA_JUNGE_7">Minhas Apostucas · propostas e acordos</a></p>
+    <section class="account-heading" aria-labelledby="account-title">
+      <div>
+        <p class="account-eyebrow">Área do jogador</p>
+        <h1 id="account-title">Perfil da conta</h1>
+        <p>Seu nome no portal, sua foto e os dados de acesso em um só lugar.</p>
+      </div>
+      <span class="account-state"><span aria-hidden="true"></span> Conta conectada</span>
+    </section>
+
+    <section class="account-profile" aria-labelledby="profile-title">
+      <div class="account-profile-summary">
+        <div class="account-avatar-frame">
+          <img id="profile-avatar" src="" alt="" hidden>
+          <span id="profile-avatar-fallback" role="img" aria-label="Foto padrão do perfil">CJ</span>
+        </div>
+        <div class="account-identity">
+          <span class="account-kicker">Perfil Copa Junge</span>
+          <h2 id="profile-title">Seu nome no portal</h2>
+          <p id="profile-username-preview">Username ainda não definido</p>
+          <p id="profile-email" class="account-email"></p>
+        </div>
+        <a id="steam-profile-link" class="account-steam-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Ver perfil Steam</a>
+      </div>
+
+      <form id="profile-form" class="account-form">
+        <div class="account-profile-fields">
+          <label class="account-field" for="profile-username">Username Copa Junge
+            <input id="profile-username" name="username" type="text" autocomplete="nickname" minlength="2" maxlength="24" required aria-describedby="username-help">
+            <small id="username-help">De 2 a 24 caracteres. Use letras, números, ponto, traço ou sublinhado.</small>
+          </label>
+          <label class="account-field" for="steam-username">Nome público na Steam
+            <input id="steam-username" name="steam_username" type="text" autocomplete="nickname" maxlength="128" aria-describedby="steam-username-help">
+            <small id="steam-username-help">Campo autodeclarado; não altera seu username Copa Junge.</small>
+          </label>
+          <label class="account-field account-field-steam-url" for="steam-url">URL pública da Steam
+            <input id="steam-url" name="steam_url" type="text" inputmode="url" autocomplete="url" placeholder="https://steamcommunity.com/id/seu-perfil" aria-describedby="steam-help">
+            <small id="steam-help">Aceitamos links steamcommunity.com/id/… ou /profiles/…. O endereço não comprova controle da conta.</small>
+          </label>
+        </div>
+        <div class="account-form-actions">
+          <button class="account-button account-button-primary" type="submit">Salvar perfil</button>
+          <p id="profile-message" class="account-message" role="status" aria-live="polite" hidden></p>
+        </div>
+      </form>
+    </section>
+
+    <!-- CJ-007: Seção Oficial de Conta FACEIT -->
+    <section class="account-profile account-faceit-section" aria-labelledby="faceit-heading">
+      <div class="account-section-heading">
+        <div>
+          <p class="account-eyebrow">Identidade Competitiva</p>
+          <h2 id="faceit-heading">Conta FACEIT</h2>
+        </div>
+        <span id="faceit-status-badge" class="account-state" style="border-color: rgba(255,85,0,0.3); background: rgba(255,85,0,0.08); color: var(--color-faceit-orange);">
+          <span class="account-state-dot" aria-hidden="true" style="background: currentColor;"></span>
+          <span id="faceit-status-text" class="account-state-text">Não vinculado</span>
+        </span>
+      </div>
+
+      <!-- Estado: Não vinculado -->
+      <div id="faceit-unlinked-card" class="account-faceit-body" style="padding: 20px 24px 24px;">
+        <p class="account-faceit-desc">
+          Vincule sua conta oficial da FACEIT para validar sua titularidade, sincronizar histórico de partidas e participar de campeonatos oficiais da Copa Junge e CJ League.
+        </p>
+        <ul class="account-faceit-benefits">
+          <li>Participação confirmada em campeonatos e lobbies competitivos oficiais</li>
+          <li>Rosters automáticos sem necessidade de envio manual de prints de tela</li>
+          <li>Sincronização direta de pontuação no Fantasy Pastola e stats no portal</li>
+        </ul>
+        <div class="account-form-actions" style="margin-top: 18px;">
+          <button type="button" id="btn-link-faceit" class="account-button account-button-primary">
+            <span>Vincular Conta FACEIT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Estado: Vinculado -->
+      <div id="faceit-linked-card" class="account-faceit-body" style="padding: 20px 24px 24px;" hidden>
+        <div class="account-profile-summary" style="border: 1px solid var(--border-light); border-radius: 8px; margin-bottom: 18px;">
+          <div class="account-avatar-frame" style="width: 68px; height: 68px;">
+            <img id="faceit-avatar" src="" alt="Avatar FACEIT" hidden>
+            <span id="faceit-avatar-fallback" role="img" aria-label="Avatar FACEIT padrão">FC</span>
+          </div>
+          <div class="account-identity">
+            <span class="account-kicker">FACEIT Conectada</span>
+            <h3 id="faceit-nick-preview" style="margin: 0; font: 24px/1 var(--font-display); letter-spacing: .02em;">@nickname</h3>
+            <p id="faceit-linked-date" class="account-email" style="font-size: 11px; color: var(--text-secondary);"></p>
+          </div>
+          <a id="faceit-profile-link" class="account-steam-link" href="#" target="_blank" rel="noopener noreferrer">
+            Ver perfil na FACEIT ↗
+          </a>
+        </div>
+        <div class="account-form-actions">
+          <button type="button" id="btn-unlink-faceit" class="account-button account-button-secondary">
+            Desvincular Conta FACEIT
+          </button>
+        </div>
+      </div>
+
+      <p id="faceit-message" class="account-message" role="status" aria-live="polite" style="padding: 0 24px 20px; margin: 0;" hidden></p>
+    </section>
+
+    <!-- Dialog de confirmação para desvinculação -->
+    <dialog id="faceit-unlink-dialog" class="account-dialog">
+      <div class="account-dialog-card">
+        <span class="account-kicker">Desvinculação FACEIT</span>
+        <h2>Confirmar Desvinculação</h2>
+        <p>
+          Tem certeza que deseja desvincular sua conta FACEIT? Você precisará vinculá-la novamente para participar dos próximos campeonatos e lobbies oficiais.
+        </p>
+        <div class="account-dialog-actions">
+          <button type="button" id="btn-cancel-unlink" class="account-button account-button-secondary">Cancelar</button>
+          <button type="button" id="btn-confirm-unlink" class="account-button account-button-primary" style="background: var(--status-danger);">Confirmar desvinculação</button>
+        </div>
+      </div>
+    </dialog>
+
+    <section class="account-security" aria-labelledby="security-title">
+      <div class="account-section-heading">
+        <div>
+          <p class="account-eyebrow">Acesso</p>
+          <h2 id="security-title">Segurança da conta</h2>
+        </div>
+        <p>Alterações de acesso pedem sua senha atual.</p>
+      </div>
+      <button type="button" id="security-toggle" class="account-button account-button-secondary account-disclosure" aria-expanded="false" aria-controls="security-panel">
+        <span>Alterar e-mail ou senha</span><span class="account-disclosure-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div id="security-panel" class="account-security-grid" hidden>
+        <form id="email-form" class="account-form account-security-form">
+          <h3>Alterar e-mail</h3>
+          <label class="account-field" for="new-email">Novo e-mail
+            <input id="new-email" type="email" autocomplete="email" required>
+          </label>
+          <label class="account-field" for="email-current-password">Senha atual
+            <input id="email-current-password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="account-button account-button-secondary" type="submit">Enviar confirmação</button>
+          <p id="email-message" class="account-message" role="status" aria-live="polite" hidden></p>
+        </form>
+
+        <form id="password-form" class="account-form account-security-form">
+          <h3>Alterar senha</h3>
+          <label class="account-field" for="password-current">Senha atual
+            <input id="password-current" type="password" autocomplete="current-password" required>
+          </label>
+          <label class="account-field" for="password-new">Nova senha
+            <input id="password-new" type="password" autocomplete="new-password" minlength="6" required>
+          </label>
+          <label class="account-field" for="password-confirm">Repita a nova senha
+            <input id="password-confirm" type="password" autocomplete="new-password" minlength="6" required>
+          </label>
+          <button class="account-button account-button-secondary" type="submit">Atualizar senha</button>
+          <p id="password-message" class="account-message" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="marketing-email-preferences" class="account-security account-marketing-email" aria-labelledby="marketing-email-title">
+      <div class="account-section-heading"><div><p class="account-eyebrow">Preferências</p><h2 id="marketing-email-title">E-mails do Copa Junge</h2></div></div>
+      <div class="account-switch-row">
+        <label for="marketing-email-toggle" id="marketing-email-label">Receber e-mails do Copa Junge<small>Novidades e lembretes de rodada. Os e-mails de acesso (login e recuperação) continuam chegando.</small></label>
+        <button type="button" id="marketing-email-toggle" class="account-switch" role="switch" aria-checked="false" aria-labelledby="marketing-email-label" aria-describedby="marketing-email-status" disabled><span class="account-switch-thumb" aria-hidden="true"></span></button>
+      </div>
+      <p id="marketing-email-status" class="account-switch-status" role="status" aria-live="polite">Consultando preferência…</p>
+    </section>
+
+    <section id="apostuca-email-preferences" class="account-security account-email-notifications" aria-labelledby="apostuca-email-title">
+      <div class="account-section-heading"><div><p class="account-eyebrow">Preferências</p><h2 id="apostuca-email-title">Avisos do Apostuca</h2></div></div>
+      <p>Pastucas: sem valor monetário, prêmio ou obrigação real. Avisos opcionais, separados dos e-mails de acesso.</p>
+      <form class="account-form">
+        <label class="account-email-consent"><input name="apostuca_email" type="checkbox" disabled><span>Li a regra de Pastucas acima e quero receber convites exclusivos, ofertas, contrapropostas, aceites e cancelamentos novos por e-mail. Posso desativar a qualquer momento.</span></label>
+        <button class="account-button account-button-secondary" type="submit" disabled>Salvar preferência</button>
+        <p role="status" aria-live="polite">Consultando preferências…</p>
+      </form>
+    </section>
+
+    <footer class="account-footer">
+      <span>O e-mail da conta aparece apenas nesta área privada.</span>
+      <button id="account-signout" class="account-signout" type="button">Sair da conta</button>
+    </footer>
+  </div>
+</main>
+
+<script>
+  window.CJ7SupabaseConfig = {
+    url: 'https://ofutztjbepyurgcvhegn.supabase.co',
+    publishableKey: 'sb_publishable_9Lj6vURTBMn5pXt-nrfklg_BejlxwR0'
+  };
+</script>
+<script type="module" src="/modules/portal-header.js"></script>
+<script type="module" src="/modules/account.js"></script>
+<script type="module" src="/modules/apostuca-email-account.js"></script>
+<script type="module" src="/modules/account-email-optin.js"></script>
+</body>
+</html>

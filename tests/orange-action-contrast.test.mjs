@@ -1,0 +1,10 @@
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const css=readFileSync(new URL('../styles/design-system.css',import.meta.url),'utf8');
+const token=name=>css.match(new RegExp(`--${name}:\\s*(#[0-9A-Fa-f]{6})`))[1];
+const luminance=hex=>hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((sum,v,i)=>sum+v*[.2126,.7152,.0722][i],0);
+const contrast=(a,b)=>(Math.max(luminance(a),luminance(b))+.05)/(Math.min(luminance(a),luminance(b))+.05);
+for(const state of ['bg','hover','active','disabled'])test(`White text passes AA on orange ${state}`,()=>assert.ok(contrast(token('action-orange-text'),token(`action-orange-${state}`))>=4.5));
+test('Action palette leaves brand orange and cyan unchanged',()=>{assert.equal(token('color-faceit-orange'),'#FF5500');assert.equal(token('color-hud-cyan'),'#0EA5E9');assert.ok(contrast('#FFFFFF',token('color-faceit-orange'))<4.5);});
+test('Keyboard focus remains visible against dark canvas',()=>assert.ok(contrast(token('color-hud-cyan'),token('bg-canvas'))>=3));

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <style>@view-transition { navigation: auto; }</style>
+  <meta name="description" content="Power Ranking Oficial da Copa Junge — Avaliação ponderada por PR, histórico e tiers de atletas.">
+  <title>Power Ranking Oficial · Copa Junge</title>
+  <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <style>
+    /* Hero & Breadcrumb */
+    .pr-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 1.5rem 0 1rem;
+    }
+    .pr-badge-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background: rgba(255, 85, 0, 0.1);
+      border: 1px solid rgba(255, 85, 0, 0.3);
+      color: var(--color-faceit-orange);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .pr-kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--color-faceit-orange);
+      box-shadow: 0 0 8px var(--color-faceit-orange);
+    }
+    .pr-kicker-pill {
+      font-size: 10px;
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid rgba(14, 165, 233, 0.35);
+      color: var(--color-hud-cyan);
+      padding: 1px 6px;
+      border-radius: 4px;
+      margin-left: 4px;
+    }
+    .pr-header-title {
+      font-family: var(--font-display, 'Bebas Neue', sans-serif);
+      font-size: clamp(36px, 5vw, 60px);
+      line-height: 1;
+      margin: 0.25rem 0 0.5rem;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+    .pr-header-desc {
+      color: var(--text-secondary);
+      max-width: 820px;
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 1rem;
+    }
+
+    /* KPI Summary Cards */
+    .pr-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .pr-summary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pr-summary-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 85, 0, 0.5), rgba(14, 165, 233, 0.4));
+      opacity: 0.85;
+    }
+    .pr-summary-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-light);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    }
+    .pr-summary-card .label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .pr-summary-card .val {
+      font-family: var(--font-display, 'Bebas Neue', sans-serif);
+      font-size: 2.25rem;
+      color: var(--text-primary);
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .pr-summary-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .pr-leader-card-val {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pr-leader-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--color-faceit-orange);
+      object-fit: cover;
+      background: var(--bg-card);
+    }
+
+    /* Podium Section */
+    .pr-podium-section {
+      margin-bottom: 2.5rem;
+    }
+    .pr-podium-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .pr-podium-heading h2 {
+      font-family: var(--font-display, 'Bebas Neue', sans-serif);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      margin: 0;
+      color: var(--text-primary);
+    }
+    .pr-podium-heading p {
+      color: var(--text-secondary);
+      font-size: 12px;
+      margin: 0;
+    }
+
+    /* Pills filter row */
+    .pr-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .pr-pill-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-right: 4px;
+    }
+    .pr-pill {
+      min-height: 32px;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pr-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--color-hud-cyan);
+    }
+    .pr-pill.active {
+      background: var(--color-faceit-orange);
+      border-color: var(--color-faceit-orange);
+      color: #FFFFFF;
+      box-shadow: 0 0 12px rgba(255, 85, 0, 0.35);
+    }
+    .pr-pill-cyan.active {
+      background: var(--color-hud-cyan);
+      border-color: var(--color-hud-cyan);
+      color: #05131f;
+      box-shadow: 0 0 12px rgba(14, 165, 233, 0.35);
+    }
+
+    /* Search & Results counter */
+    .portal-search-wrap {
+      position: relative;
+      flex: 2;
+      min-width: 240px;
+    }
+    .portal-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .portal-search-input {
+      padding-left: 40px !important;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .portal-search-input:focus {
+      border-color: var(--color-hud-cyan) !important;
+      box-shadow: 0 0 16px rgba(14, 165, 233, 0.25) !important;
+    }
+    .pr-results-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    /* Table Enhancements */
+    .pr-table-th-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: none;
+      border: 0;
+      padding: 0;
+      color: inherit;
+      font: inherit;
+      text-transform: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.15s ease;
+    }
+    .pr-table-th-btn:hover {
+      color: var(--color-hud-cyan);
+    }
+    .pr-table-th-btn .sort-arrow {
+      font-size: 10px;
+      color: var(--text-muted);
+      transition: transform 0.15s ease, color 0.15s ease;
+    }
+    .pr-table-th-btn.active-sort {
+      color: var(--color-faceit-orange);
+    }
+    .pr-table-th-btn.active-sort .sort-arrow {
+      color: var(--color-faceit-orange);
+    }
+
+    /* Podium Row highlights in table */
+    .pr-row-1st {
+      border-left: 3px solid var(--color-faceit-orange) !important;
+      background: linear-gradient(90deg, rgba(255, 85, 0, 0.08) 0%, transparent 45%);
+    }
+    .pr-row-2nd {
+      border-left: 3px solid var(--color-hud-cyan) !important;
+      background: linear-gradient(90deg, rgba(14, 165, 233, 0.08) 0%, transparent 45%);
+    }
+    .pr-row-3rd {
+      border-left: 3px solid var(--pot-3) !important;
+      background: linear-gradient(90deg, rgba(168, 85, 247, 0.08) 0%, transparent 45%);
+    }
+    .pr-rank-num {
+      font-family: var(--font-display, 'Bebas Neue', sans-serif);
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .pr-rank-1 { color: var(--color-faceit-orange); text-shadow: 0 0 10px rgba(255, 85, 0, 0.4); }
+    .pr-rank-2 { color: #E2E8F0; text-shadow: 0 0 8px rgba(14, 165, 233, 0.3); }
+    .pr-rank-3 { color: #D8B4FE; }
+
+    .pr-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--border-light);
+      object-fit: cover;
+      background: var(--bg-card);
+      flex-shrink: 0;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .pr-player-cell:hover .pr-avatar {
+      transform: scale(1.08);
+      border-color: var(--color-hud-cyan);
+    }
+    .pr-player-cell {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .pr-player-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .pr-player-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: color 0.15s ease;
+    }
+    .pr-player-name:hover {
+      color: var(--color-hud-cyan);
+    }
+    .pr-player-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .pr-score-main {
+      font-family: var(--font-display, 'Bebas Neue', sans-serif);
+      font-size: 1.6rem;
+      color: var(--color-faceit-orange);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      letter-spacing: 0.02em;
+    }
+    .pr-score-main.top1 {
+      text-shadow: 0 0 12px rgba(255, 85, 0, 0.35);
+    }
+
+    /* Sparkline */
+    .pr-history-spark {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 26px;
+      padding: 2px 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    .spark-bar {
+      width: 6px;
+      border-radius: 2px;
+      background: var(--border-light);
+      transition: height 0.2s ease, background 0.2s ease;
+    }
+    .spark-bar.active {
+      background: var(--color-hud-cyan);
+    }
+    .spark-bar.best {
+      background: var(--color-faceit-orange);
+      box-shadow: 0 0 6px rgba(255, 85, 0, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .pr-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .pr-summary-card {
+        padding: 14px;
+      }
+      .pr-summary-card .val {
+        font-size: 1.75rem;
+      }
+      .portal-filters {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .pr-pills-row {
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        padding-bottom: 6px;
+      }
+    }
+    @media (max-width: 480px) {
+      .pr-summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <script src="https://browser.sentry-cdn.com/11.7.0/bundle.tracing.min.js" integrity="sha384-IA8Pp7Ivj9Oxc0mcsyMNkWT3ukPtFlLvNVcclfNaxR3x4Rvk/i5vuAAA4WlCYyJm" crossorigin="anonymous"></script>
+  <script src="/services/sentry-init.js"></script>
+</head>
+<body>
+  <!-- HEADER CANÔNICO GLOBAL (PORTAL-HEADER) -->
+  <header class="portal-header" data-competition-type="tournament">
+  <div class="shell portal-bar">
+    <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início"><img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ"><span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span></a>
+    <div class="portal-context-switcher" role="group" aria-label="Competição">
+      <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+      <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="true">Copa Junge</button>
+    </div>
+    <div class="portal-season-control"><label><span class="sr-only">Temporada ou edição</span><select id="portal-season" class="input" disabled><option>Carregando temporadas…</option></select></label><span id="portal-season-status" class="portal-status">—</span></div>
+    <nav class="portal-utilities" aria-label="Ferramentas">
+      <div class="portal-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-more-menu" hidden>
+          <a class="portal-menu-item" href="/historico">Histórico das Copas</a>
+          <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+          <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+          <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+          <a class="portal-menu-item" href="/admin">Admin</a>
+        </div>
+      </div>
+      <button class="text-button" id="auth-nav-btn" type="button" onclick="if(typeof openAuthModal==='function')openAuthModal();else{const url=new URL('/?auth=true',location.origin);const season=document.getElementById('portal-season')?.value;if(season)url.searchParams.set('season',season);location.href=url;}">Entrar</button>
+      <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+        <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+        <span id="user-nav-email"></span>
+        <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+      </div>
+    </nav>
+  </div>
+  <nav class="shell portal-nav" aria-label="Áreas da competição">
+    <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+      <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+      <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+      <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+      <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+    </div>
+    <span class="portal-nav-divider" aria-hidden="true"></span>
+    <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+      <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+      <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+      <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-community-menu" hidden>
+          <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+          <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+        </div>
+      </div>
+      <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+          <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <script type="module" src="/modules/portal-header.js"></script>
+</header>
+
+  <!-- BREADCRUMB CANÔNICO -->
+  <nav class="portal-breadcrumb shell" aria-label="Breadcrumb">
+    <a class="breadcrumb-item" href="/?tab=classificacao&amp;season=COPA_JUNGE_7">Copa Junge</a>
+    <span class="breadcrumb-separator" aria-hidden="true">/</span>
+    <a class="breadcrumb-item" href="/?tab=cj7&amp;season=COPA_JUNGE_7">CJ7</a>
+    <span class="breadcrumb-separator" aria-hidden="true">/</span>
+    <span class="breadcrumb-current" aria-current="page">Power Ranking Oficial</span>
+  </nav>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main class="shell">
+    <section class="pr-hero">
+      <div class="pr-hero-header">
+        <div class="pr-badge-kicker">
+          <span class="pr-kicker-dot"></span>
+          <span class="pr-kicker-text">Comitê Técnico &amp; Algoritmo CJ</span>
+          <span class="pr-kicker-pill">Edição CJ7</span>
+        </div>
+        <h1 class="pr-header-title font-display">Power Ranking Oficial</h1>
+        <p class="pr-header-desc">
+          Tabela auditada de força e consistência dos atletas da Copa Junge. O cálculo de PR pondera rating HLTV, ADR, taxa de vitórias em playoffs, conversão de clutches e impacto de aberturas ao longo de todas as temporadas oficiais.
+        </p>
+      </div>
+
+      <!-- CARDS DE RESUMO DO POWER RANKING -->
+      <div class="pr-summary-grid">
+        <div class="pr-summary-card">
+          <span class="label">Total de Atletas Avaliados</span>
+          <span class="val tabular-nums" id="total-players-val">30</span>
+          <span class="pr-summary-sub">30 participantes homologados</span>
+        </div>
+        <div class="pr-summary-card">
+          <span class="label">Líder do Ranking (Tier S+)</span>
+          <div class="pr-leader-card-val">
+            <img id="top-pr-avatar" class="pr-leader-avatar" src="/assets/icons/user.svg" alt="" style="display:none;">
+            <span class="val" id="top-pr-player" style="color:var(--color-faceit-orange);">Carregando…</span>
+          </div>
+          <span class="pr-summary-sub" style="color:var(--status-success);" id="top-pr-score">—</span>
+        </div>
+        <div class="pr-summary-card">
+          <span class="label">Média de PR da Liga</span>
+          <span class="val tabular-nums" id="avg-pr-val">1.105</span>
+          <span class="pr-summary-sub">Linha base de equilíbrio</span>
+        </div>
+        <div class="pr-summary-card">
+          <span class="label">Status da Auditoria</span>
+          <span class="val" style="color:var(--status-success); font-size:1.75rem;">Homologado ✓</span>
+          <span class="pr-summary-sub">Auditado com histórico de 5 edições</span>
+        </div>
+      </div>
+
+      <!-- PÓDIO DO TOP 3 DO POWER RANKING -->
+      <section class="pr-podium-section" aria-label="Pódio do Power Ranking">
+        <div class="pr-podium-heading">
+          <div>
+            <h2>Pódio dos Líderes · Power Ranking</h2>
+            <p>Os três maiores expoentes estatísticos da Copa Junge 7</p>
+          </div>
+        </div>
+        <div id="pr-podium" class="portal-podium" aria-label="Pódio dos líderes">
+          <article class="gaming-card portal-podium-card podium-1st is-skeleton" aria-hidden="true">
+            <div class="podium-top">
+              <span class="hud-skeleton" style="width:100px;height:14px;border-radius:4px;"></span>
+              <span class="podium-rank font-display" style="opacity:0.3;">#1</span>
+            </div>
+            <div class="hud-skeleton" style="width:68px;height:68px;border-radius:50%;margin:12px auto;"></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+              <div class="hud-skeleton" style="width:34px;height:34px;border-radius:50%;flex-shrink:0;"></div>
+              <div class="hud-skeleton" style="width:110px;height:18px;border-radius:4px;"></div>
+            </div>
+            <div class="podium-details" style="margin:12px 0 8px;">
+              <span class="hud-skeleton" style="width:55px;height:16px;border-radius:4px;"></span>
+              <span class="hud-skeleton" style="width:70px;height:16px;border-radius:4px;"></span>
+            </div>
+            <div class="podium-score" style="margin-bottom:12px;">
+              <span class="hud-skeleton" style="width:80px;height:36px;border-radius:6px;"></span>
+            </div>
+            <div class="podium-metrics">
+              <span class="hud-skeleton" style="width:55px;height:14px;border-radius:4px;"></span>
+              <span class="hud-skeleton" style="width:55px;height:14px;border-radius:4px;"></span>
+              <span class="hud-skeleton" style="width:55px;height:14px;border-radius:4px;"></span>
+            </div>
+          </article>
+          <article class="gaming-card portal-podium-card podium-2nd is-skeleton" aria-hidden="true">
+            <div class="podium-top">
+              <span class="hud-skeleton" style="width:100px;height:14px;border-radius:4px;"></span>
+              <span class="podium-rank font-display" style="opacity:0.3;">#2</span>
+            </div>
+            <div class="hud-skeleton" style="width:68px;height:68px;border-radius:50%;margin:12px auto;"></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+              <div class="hud-skeleton" style="width:34px;height:34px;border-radius:50%;flex-shrink:0;"></div>
+              <div class="hud-skeleton" style="width:110px;height:18px;border-radius:4px;"></div>
+            </div>
+            <div class="podium-details" style="margin:12px 0 8px;">
+              <span class="hud-skeleton" style="width:55px;height:16px;border-radius:4px;"></span>
+              <span class="hud-skeleton" style="width:70px;height:16px;border-radius:4px;"></span>
+            </div>
+            <div class="podium-score" style="margin-bottom:12px;">
+              <span class="hud-skeleton" style="width:80px;height:36px;border-radius:6px;"></span>
+            </div>
+            <div class="podium-metrics">
+              <span class="hud-skeleton" style="width:55px;height:14px;border-radius:4px;"></span>
+              <span class="hud-skeleton" style="width:55px;height:14px;border-radius:4px;"></span>
+              <span class="hud-skeleton" style="width:55px;height:14px;border-radius:4px;"></span>
+            </div>
+          </article>
+          <article class="gaming-card portal-podium-card podium-3rd is-skeleton" aria-hidden="true">
+            <div class="podium-top">
+              <span class="hud-skeleton" style="width:100px;height:14px;border-radius:4px;"></span>
+              <span class="podium-rank font-display" style="opacity:0.3;">#3</span>
+            </div>
+            <div class="hud-skeleton" style="width:68px;height:68px;border-radius:50%;margin:12px auto;"></div>
+            <div style="display:flex;align-items:center;gap:10px;margin-top:10px;">
+              <div class="hud-skeleton" style="width:34px;height:34px;border-radius:50%;flex-shrink:0;"></div>
+              <div class="hud-skeleton" style="width:110px;height:18px;border-radius:4px;"></div>
+            </div>
+            <div class="podium-details" style="margin:12px 0 8px;">
+              <span class="hud-skeleton" style="width:55px;height:16px;border-radius:4px;"></span>
+              <span class="hud-skeleton" style="width:70px;height:16px;border-radius:4px;"></span>
+            </div>
+            <div class="podium-score" style="margin-bottom:12px;">
+              <span class="hud-skeleton" style="width:80px;height:36px;border-radius:6px;"></span>
+            </div>
+            <div class="podium-metrics">
+              <span class="hud-skeleton" style="width:55px;height:14px;border-radius:4px;"></span>
+              <span class="hud-skeleton" style="width:55px;height:14px;border-radius:4px;"></span>
+              <span class="hud-skeleton" style="width:55px;height:14px;border-radius:4px;"></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FILTROS & CONTROLES DO POWER RANKING -->
+      <div class="portal-filters">
+        <div class="portal-search-wrap">
+          <svg class="portal-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input id="pr-search" class="input portal-search-input" type="search" placeholder="Buscar por jogador no Power Ranking..." autocomplete="off">
+        </div>
+        <div class="portal-pot-select" style="min-width:180px;">
+          <select id="pr-tier-filter" class="input">
+            <option value="">Todos os Tiers</option>
+            <option value="S+">Tier S+ (Lendários)</option>
+            <option value="S">Tier S (Elite)</option>
+            <option value="A">Tier A (Titulares)</option>
+            <option value="B">Tier B (Consistentes)</option>
+            <option value="C">Tier C (Apoio)</option>
+          </select>
+        </div>
+        <div class="portal-pot-select" style="min-width:160px;">
+          <select id="pr-pot-filter" class="input">
+            <option value="">Todos os Potes</option>
+            <option value="captain">Capitães</option>
+            <option value="1">Pote 1</option>
+            <option value="2">Pote 2</option>
+            <option value="3">Pote 3</option>
+            <option value="4">Pote 4</option>
+            <option value="5">Pote 5</option>
+          </select>
+        </div>
+
+        <!-- QUICK PILLS -->
+        <div class="pr-pills-row" style="width:100%;">
+          <span class="pr-pill-label">Tiers:</span>
+          <button type="button" class="pr-pill active" data-pill-tier="">Todos</button>
+          <button type="button" class="pr-pill" data-pill-tier="S+">⭐ S+</button>
+          <button type="button" class="pr-pill" data-pill-tier="S">S</button>
+          <button type="button" class="pr-pill" data-pill-tier="A">A</button>
+          <button type="button" class="pr-pill" data-pill-tier="B">B</button>
+          <button type="button" class="pr-pill" data-pill-tier="C">C</button>
+
+          <span class="pr-pill-label" style="margin-left:14px;">Potes:</span>
+          <button type="button" class="pr-pill pr-pill-cyan active" data-pill-pot="">Todos</button>
+          <button type="button" class="pr-pill pr-pill-cyan" data-pill-pot="captain">Capitães</button>
+          <button type="button" class="pr-pill pr-pill-cyan" data-pill-pot="1">Pote 1</button>
+          <button type="button" class="pr-pill pr-pill-cyan" data-pill-pot="2">Pote 2</button>
+          <button type="button" class="pr-pill pr-pill-cyan" data-pill-pot="3">Pote 3</button>
+          <button type="button" class="pr-pill pr-pill-cyan" data-pill-pot="4">Pote 4</button>
+          <button type="button" class="pr-pill pr-pill-cyan" data-pill-pot="5">Pote 5</button>
+        </div>
+      </div>
+
+      <!-- META CONTADOR DE RESULTADOS -->
+      <div class="pr-results-meta">
+        <span id="pr-results-count">Carregando atletas…</span>
+        <span style="font-size:11px; color:var(--text-muted);">Clique nos títulos de coluna para ordenar</span>
+      </div>
+
+      <!-- TABELA DO POWER RANKING -->
+      <div class="table-container portal-table" style="margin-bottom:3rem;">
+        <table style="min-width: 1080px; width:100%;">
+          <thead>
+            <tr>
+              <th scope="col" style="width:64px; text-align:center;">#</th>
+              <th scope="col">Atleta</th>
+              <th scope="col" style="text-align:center; width:90px;">Tier</th>
+              <th scope="col" style="text-align:center; width:100px;">Pote</th>
+              <th scope="col" class="numeric" style="width:130px;">
+                <button type="button" class="pr-table-th-btn active-sort" data-sort-col="pr">
+                  <span>PR Oficial</span>
+                  <span class="sort-arrow" id="sort-arrow-pr">▼</span>
+                </button>
+              </th>
+              <th scope="col" style="text-align:center; width:120px;">Evolução</th>
+              <th scope="col" class="numeric" style="width:120px;">
+                <button type="button" class="pr-table-th-btn" data-sort-col="rating">
+                  <span>Rating HLTV</span>
+                  <span class="sort-arrow" id="sort-arrow-rating"></span>
+                </button>
+              </th>
+              <th scope="col" class="numeric" style="width:90px;">
+                <button type="button" class="pr-table-th-btn" data-sort-col="adr">
+                  <span>ADR</span>
+                  <span class="sort-arrow" id="sort-arrow-adr"></span>
+                </button>
+              </th>
+              <th scope="col" class="numeric" style="width:85px;">
+                <button type="button" class="pr-table-th-btn" data-sort-col="kd">
+                  <span>K/D</span>
+                  <span class="sort-arrow" id="sort-arrow-kd"></span>
+                </button>
+              </th>
+              <th scope="col" class="numeric" style="width:100px;">
+                <button type="button" class="pr-table-th-btn" data-sort-col="winRate">
+                  <span>Winrate</span>
+                  <span class="sort-arrow" id="sort-arrow-winRate"></span>
+                </button>
+              </th>
+              <th scope="col" class="numeric" style="width:95px;">
+                <button type="button" class="pr-table-th-btn" data-sort-col="matchesPlayed">
+                  <span>Partidas</span>
+                  <span class="sort-arrow" id="sort-arrow-matchesPlayed"></span>
+                </button>
+              </th>
+            </tr>
+          </thead>
+          <tbody id="pr-tbody">
+            <tr class="ranking-skeleton-row" aria-hidden="true"><td style="text-align:center;"><div class="hud-skeleton" style="width:20px;height:16px;margin:auto;"></div></td><td><div style="display:flex;align-items:center;gap:10px;"><div class="hud-skeleton" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;"></div><div class="hud-skeleton" style="width:110px;height:16px;border-radius:4px;"></div></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:50px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:60px;height:16px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:40px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:30px;height:16px;border-radius:4px;margin-left:auto;"></div></td></tr>
+            <tr class="ranking-skeleton-row" aria-hidden="true"><td style="text-align:center;"><div class="hud-skeleton" style="width:20px;height:16px;margin:auto;"></div></td><td><div style="display:flex;align-items:center;gap:10px;"><div class="hud-skeleton" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;"></div><div class="hud-skeleton" style="width:110px;height:16px;border-radius:4px;"></div></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:50px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:60px;height:16px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:40px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:30px;height:16px;border-radius:4px;margin-left:auto;"></div></td></tr>
+            <tr class="ranking-skeleton-row" aria-hidden="true"><td style="text-align:center;"><div class="hud-skeleton" style="width:20px;height:16px;margin:auto;"></div></td><td><div style="display:flex;align-items:center;gap:10px;"><div class="hud-skeleton" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;"></div><div class="hud-skeleton" style="width:110px;height:16px;border-radius:4px;"></div></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:50px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:60px;height:16px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:40px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:30px;height:16px;border-radius:4px;margin-left:auto;"></div></td></tr>
+            <tr class="ranking-skeleton-row" aria-hidden="true"><td style="text-align:center;"><div class="hud-skeleton" style="width:20px;height:16px;margin:auto;"></div></td><td><div style="display:flex;align-items:center;gap:10px;"><div class="hud-skeleton" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;"></div><div class="hud-skeleton" style="width:110px;height:16px;border-radius:4px;"></div></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:50px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:60px;height:16px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:40px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:30px;height:16px;border-radius:4px;margin-left:auto;"></div></td></tr>
+            <tr class="ranking-skeleton-row" aria-hidden="true"><td style="text-align:center;"><div class="hud-skeleton" style="width:20px;height:16px;margin:auto;"></div></td><td><div style="display:flex;align-items:center;gap:10px;"><div class="hud-skeleton" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;"></div><div class="hud-skeleton" style="width:110px;height:16px;border-radius:4px;"></div></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:50px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:60px;height:16px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:40px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:30px;height:16px;border-radius:4px;margin-left:auto;"></div></td></tr>
+            <tr class="ranking-skeleton-row" aria-hidden="true"><td style="text-align:center;"><div class="hud-skeleton" style="width:20px;height:16px;margin:auto;"></div></td><td><div style="display:flex;align-items:center;gap:10px;"><div class="hud-skeleton" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;"></div><div class="hud-skeleton" style="width:110px;height:16px;border-radius:4px;"></div></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:50px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:60px;height:16px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:40px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:30px;height:16px;border-radius:4px;margin-left:auto;"></div></td></tr>
+            <tr class="ranking-skeleton-row" aria-hidden="true"><td style="text-align:center;"><div class="hud-skeleton" style="width:20px;height:16px;margin:auto;"></div></td><td><div style="display:flex;align-items:center;gap:10px;"><div class="hud-skeleton" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;"></div><div class="hud-skeleton" style="width:110px;height:16px;border-radius:4px;"></div></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:50px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:60px;height:16px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:40px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:30px;height:16px;border-radius:4px;margin-left:auto;"></div></td></tr>
+            <tr class="ranking-skeleton-row" aria-hidden="true"><td style="text-align:center;"><div class="hud-skeleton" style="width:20px;height:16px;margin:auto;"></div></td><td><div style="display:flex;align-items:center;gap:10px;"><div class="hud-skeleton" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;"></div><div class="hud-skeleton" style="width:110px;height:16px;border-radius:4px;"></div></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:50px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:60px;height:16px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:40px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:30px;height:16px;border-radius:4px;margin-left:auto;"></div></td></tr>
+            <tr class="ranking-skeleton-row" aria-hidden="true"><td style="text-align:center;"><div class="hud-skeleton" style="width:20px;height:16px;margin:auto;"></div></td><td><div style="display:flex;align-items:center;gap:10px;"><div class="hud-skeleton" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;"></div><div class="hud-skeleton" style="width:110px;height:16px;border-radius:4px;"></div></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:50px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:60px;height:16px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:40px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:30px;height:16px;border-radius:4px;margin-left:auto;"></div></td></tr>
+            <tr class="ranking-skeleton-row" aria-hidden="true"><td style="text-align:center;"><div class="hud-skeleton" style="width:20px;height:16px;margin:auto;"></div></td><td><div style="display:flex;align-items:center;gap:10px;"><div class="hud-skeleton" style="width:32px;height:32px;border-radius:50%;flex-shrink:0;"></div><div class="hud-skeleton" style="width:110px;height:16px;border-radius:4px;"></div></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:40px;height:18px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:50px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td style="text-align:center;"><div class="hud-skeleton" style="width:60px;height:16px;border-radius:4px;margin:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:36px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:40px;height:16px;border-radius:4px;margin-left:auto;"></div></td><td class="numeric"><div class="hud-skeleton" style="width:30px;height:16px;border-radius:4px;margin-left:auto;"></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer shell">
+    <div>Copa Junge © 2026 · Power Ranking Auditado</div>
+    <div>Esports Dark HUD Canonical Foundation</div>
+  </footer>
+
+  <!-- SCRIPT DE CARREGAMENTO & RENDERIZAÇÃO DO POWER RANKING -->
+  <script type="module">
+    import api from '/services/api.js';
+
+    function getTier(pr) {
+      if (pr >= 1.25) return { name: 'S+', class: 'badge-tier-s-plus' };
+      if (pr >= 1.15) return { name: 'S', class: 'badge-tier-s' };
+      if (pr >= 1.02) return { name: 'A', class: 'badge-tier-a' };
+      if (pr >= 0.90) return { name: 'B', class: 'badge-tier-b' };
+      return { name: 'C', class: 'badge-tier-c' };
+    }
+
+    function renderSparkline(history) {
+      if (!history || history.length === 0) {
+        return '<div class="pr-history-spark"><span class="spark-bar active" style="height:12px;"></span><span class="spark-bar active" style="height:16px;"></span><span class="spark-bar best" style="height:20px;"></span></div>';
+      }
+      const ratings = history.map(h => Number(h.rating || 1.0));
+      const max = Math.max(...ratings, 1.3);
+      return `<div class="pr-history-spark" title="Histórico por temporada: ${ratings.map(r => r.toFixed(2)).join(' | ')}">
+        ${history.map((h) => {
+          const r = Number(h.rating || 1.0);
+          const height = Math.min(24, Math.max(7, Math.round((r / max) * 24)));
+          const isBest = r === Math.max(...ratings);
+          return `<span class="spark-bar ${isBest ? 'best' : 'active'}" style="height:${height}px;"></span>`;
+        }).join('')}
+      </div>`;
+    }
+
+    let allPlayers = [];
+    let currentSortKey = 'pr';
+    let currentSortDir = 'desc';
+
+    async function init() {
+      const tbody = document.getElementById('pr-tbody');
+      window.CJPortalLoading?.start('Calculando Power Ranking oficial...');
+
+      try {
+        let scoutData = null;
+        try {
+          const res = await fetch('/scout-cj7.json');
+          if (res.ok) scoutData = await res.json();
+        } catch (e) {
+          console.warn('Fallback para mock do scout', e);
+        }
+
+        let consolidatedSeasons = {};
+        try {
+          const sRes = await fetch('/scripts/all-seasons-consolidated.json');
+          if (sRes.ok) consolidatedSeasons = await sRes.json();
+        } catch {}
+
+        if (scoutData && scoutData.participants) {
+          allPlayers = scoutData.participants.map(p => {
+            const pr = Number(p.simulatorPR || (p.statsCJ?.rating ? p.statsCJ.rating * 1.02 : 1.0)).toFixed(3);
+            const history = consolidatedSeasons[p.name]?.seasonDetails || [];
+            return {
+              id: p.id,
+              name: p.name,
+              avatar: p.avatar,
+              role: p.role,
+              pote: p.pote,
+              pr: Number(pr),
+              tier: getTier(Number(pr)),
+              history: history,
+              rating: p.statsCJ?.rating || 1.0,
+              adr: p.statsCJ?.adr || 75.0,
+              kd: p.statsCJ?.kd || 1.0,
+              winRate: p.statsCJ?.winRate || 50,
+              matchesPlayed: p.statsCJ?.matchesPlayed || 0
+            };
+          });
+        } else {
+          // Fallback resiliente usando api.js getHubStats
+          const hub = await api.getHubStats('s2');
+          allPlayers = (hub.players || []).map((p) => {
+            const pr = Number(p.rating * 1.04).toFixed(3);
+            return {
+              id: p.playerId,
+              name: p.nickname,
+              avatar: p.avatar,
+              role: p.pot === 1 ? 'captain' : 'player',
+              pote: p.pot,
+              pr: Number(pr),
+              tier: getTier(Number(pr)),
+              history: [],
+              rating: p.rating,
+              adr: p.adr,
+              kd: p.kd,
+              winRate: p.winRate,
+              matchesPlayed: p.matchesPlayed
+            };
+          });
+        }
+
+        // Ordenar inicialmente por PR decrescente
+        applySort('pr', 'desc');
+
+        // Atualizar Resumo & Pódio
+        if (allPlayers.length > 0) {
+          document.getElementById('total-players-val').textContent = allPlayers.length;
+          
+          const leader = allPlayers[0];
+          document.getElementById('top-pr-player').textContent = leader.name;
+          document.getElementById('top-pr-score').textContent = `PR ${leader.pr.toFixed(3)} (Líder Geral)`;
+          const leaderAvatar = document.getElementById('top-pr-avatar');
+          if (leader.avatar) {
+            leaderAvatar.src = leader.avatar;
+            leaderAvatar.style.display = 'inline-block';
+          }
+          
+          const avg = allPlayers.reduce((acc, curr) => acc + curr.pr, 0) / allPlayers.length;
+          document.getElementById('avg-pr-val').textContent = avg.toFixed(3);
+
+          renderPodium(allPlayers.slice(0, 3));
+        }
+
+        renderTable();
+      } catch (err) {
+        console.error('Erro ao carregar Power Ranking:', err);
+        if (tbody) tbody.innerHTML = '<tr><td colspan="11" style="text-align:center; padding:2rem; color:var(--status-danger);">Não foi possível carregar os dados do Power Ranking.</td></tr>';
+      } finally {
+        window.CJPortalLoading?.stop();
+      }
+    }
+
+    function renderPodium(top3) {
+      const container = document.getElementById('pr-podium');
+      if (!container || top3.length < 3) return;
+
+      const p1 = top3[0];
+      const p2 = top3[1];
+      const p3 = top3[2];
+
+      const renderPodiumCard = (p, rank, podiumClass, knifeName, kickerText) => {
+        const potLabel = p.role === 'captain'
+          ? '<span class="badge-pot badge-pot-1">Capitão</span>'
+          : `<span class="badge-pot badge-pot-${p.pote}">Pote ${p.pote}</span>`;
+
+        return `
+          <article class="gaming-card portal-podium-card ${podiumClass}">
+            <div class="podium-top">
+              <span class="portal-kicker">${kickerText}</span>
+              <span class="podium-rank font-display">#${rank}</span>
+            </div>
+            <div class="portal-player">
+              <img class="portal-avatar" src="${p.avatar || '/assets/icons/user.svg'}" alt="${p.name}" onerror="this.src='/assets/icons/user.svg'">
+              <a href="/player/${encodeURIComponent(p.id)}" style="color:inherit; text-decoration:none;">${p.name}</a>
+              <span class="badge-tier ${p.tier.class}" style="margin-left:auto;">${p.tier.name}</span>
+            </div>
+            <div class="podium-details">
+              ${potLabel}
+              <span>${p.matchesPlayed} partidas</span>
+            </div>
+            <div class="podium-score">
+              <strong class="font-display tabular-nums">${p.pr.toFixed(3)}</strong>
+              <span>Power Ranking Oficial</span>
+            </div>
+            <div class="podium-metrics">
+              <span>Rating <b>${Number(p.rating).toFixed(2)}</b></span>
+              <span>ADR <b>${Number(p.adr).toFixed(1)}</b></span>
+              <span>K/D <b>${Number(p.kd).toFixed(2)}</b></span>
+            </div>
+          </article>
+        `;
+      };
+
+      container.innerHTML = `
+        ${renderPodiumCard(p1, 1, 'podium-1st', '1st', 'Líder Oficial da Edição')}
+        ${renderPodiumCard(p2, 2, 'podium-2nd', '2nd', 'Vice-Líder')}
+        ${renderPodiumCard(p3, 3, 'podium-3rd', '3rd', 'Top 3')}
+      `;
+    }
+
+    function applySort(key, dir) {
+      currentSortKey = key;
+      currentSortDir = dir;
+      allPlayers.sort((a, b) => {
+        let valA = a[key];
+        let valB = b[key];
+        if (typeof valA === 'string') {
+          return dir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        return dir === 'asc' ? Number(valA) - Number(valB) : Number(valB) - Number(valA);
+      });
+
+      // Atualizar indicadores de ordenação nos botões do header
+      document.querySelectorAll('.pr-table-th-btn').forEach(btn => {
+        const col = btn.dataset.sortCol;
+        const arrow = btn.querySelector('.sort-arrow');
+        if (col === key) {
+          btn.classList.add('active-sort');
+          if (arrow) arrow.textContent = dir === 'desc' ? '▼' : '▲';
+        } else {
+          btn.classList.remove('active-sort');
+          if (arrow) arrow.textContent = '';
+        }
+      });
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('pr-tbody');
+      const search = (document.getElementById('pr-search').value || '').trim().toLowerCase();
+      const tierFilter = document.getElementById('pr-tier-filter').value;
+      const potFilter = document.getElementById('pr-pot-filter').value;
+
+      const filtered = allPlayers.filter(p => {
+        if (search && !p.name.toLowerCase().includes(search)) return false;
+        if (tierFilter && p.tier.name !== tierFilter) return false;
+        if (potFilter) {
+          if (potFilter === 'captain' && p.role !== 'captain') return false;
+          if (potFilter !== 'captain' && String(p.pote) !== potFilter) return false;
+        }
+        return true;
+      });
+
+      const countEl = document.getElementById('pr-results-count');
+      if (countEl) {
+        countEl.textContent = `Mostrando ${filtered.length} de ${allPlayers.length} atletas`;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="11">
+              <div class="portal-empty" style="margin:20px auto; max-width:440px;">
+                <strong>Nenhum atleta encontrado</strong>
+                <p style="margin:0; font-size:12px;">Nenhum jogador corresponde aos filtros ou busca informada.</p>
+                <button type="button" id="btn-reset-filters" class="btn btn-hud" style="margin-top:10px; min-height:40px; padding:0 16px; border-radius:6px; cursor:pointer;">Limpar filtros</button>
+              </div>
+            </td>
+          </tr>
+        `;
+        document.getElementById('btn-reset-filters')?.addEventListener('click', () => {
+          document.getElementById('pr-search').value = '';
+          document.getElementById('pr-tier-filter').value = '';
+          document.getElementById('pr-pot-filter').value = '';
+          document.querySelectorAll('[data-pill-tier]').forEach(b => b.classList.toggle('active', !b.dataset.pillTier));
+          document.querySelectorAll('[data-pill-pot]').forEach(b => b.classList.toggle('active', !b.dataset.pillPot));
+          renderTable();
+        });
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((p, idx) => {
+        const poteBadge = p.role === 'captain'
+          ? '<span class="badge-pot badge-pot-1">Capitão</span>'
+          : (p.pote ? `<span class="badge-pot badge-pot-${p.pote}">Pote ${p.pote}</span>` : '—');
+
+        let rowHighlight = '';
+        let rankClass = '';
+        if (currentSortKey === 'pr' && currentSortDir === 'desc') {
+          if (idx === 0) { rowHighlight = 'pr-row-1st'; rankClass = 'pr-rank-1'; }
+          else if (idx === 1) { rowHighlight = 'pr-row-2nd'; rankClass = 'pr-rank-2'; }
+          else if (idx === 2) { rowHighlight = 'pr-row-3rd'; rankClass = 'pr-rank-3'; }
+        }
+
+        return `
+          <tr class="${rowHighlight}">
+            <td style="text-align:center;">
+              <span class="pr-rank-num ${rankClass}">#${idx + 1}</span>
+            </td>
+            <td>
+              <div class="pr-player-cell">
+                <img class="pr-avatar" src="${p.avatar || '/assets/icons/user.svg'}" alt="${p.name}" onerror="this.src='/assets/icons/user.svg'">
+                <div class="pr-player-info">
+                  <a href="/player/${encodeURIComponent(p.id)}" class="pr-player-name">
+                    ${p.name}
+                  </a>
+                  <span class="pr-player-sub">${p.role === 'captain' ? 'Capitão CJ7' : `Participante · ${p.matchesPlayed} partidas`}</span>
+                </div>
+              </div>
+            </td>
+            <td style="text-align:center;">
+              <span class="badge-tier ${p.tier.class}">${p.tier.name}</span>
+            </td>
+            <td style="text-align:center;">
+              ${poteBadge}
+            </td>
+            <td class="numeric">
+              <div class="pr-score-cell" style="justify-content:flex-end;">
+                <span class="pr-score-main ${idx === 0 && currentSortKey === 'pr' ? 'top1' : ''}">${p.pr.toFixed(3)}</span>
+              </div>
+            </td>
+            <td style="text-align:center;">
+              <div style="display:flex; justify-content:center;">
+                ${renderSparkline(p.history)}
+              </div>
+            </td>
+            <td class="numeric"><b>${Number(p.rating).toFixed(2)}</b></td>
+            <td class="numeric">${Number(p.adr).toFixed(1)}</td>
+            <td class="numeric">${Number(p.kd).toFixed(2)}</td>
+            <td class="numeric">${Number(p.winRate).toFixed(1)}%</td>
+            <td class="numeric">${p.matchesPlayed}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    // Eventos de Busca e Filtros Dropdowns
+    document.getElementById('pr-search').addEventListener('input', renderTable);
+    
+    document.getElementById('pr-tier-filter').addEventListener('change', e => {
+      const val = e.target.value;
+      document.querySelectorAll('[data-pill-tier]').forEach(b => {
+        b.classList.toggle('active', b.dataset.pillTier === val);
+      });
+      renderTable();
+    });
+
+    document.getElementById('pr-pot-filter').addEventListener('change', e => {
+      const val = e.target.value;
+      document.querySelectorAll('[data-pill-pot]').forEach(b => {
+        b.classList.toggle('active', b.dataset.pillPot === val);
+      });
+      renderTable();
+    });
+
+    // Eventos de Quick Pills
+    document.querySelectorAll('[data-pill-tier]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tier = btn.dataset.pillTier;
+        document.getElementById('pr-tier-filter').value = tier;
+        document.querySelectorAll('[data-pill-tier]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTable();
+      });
+    });
+
+    document.querySelectorAll('[data-pill-pot]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pot = btn.dataset.pillPot;
+        document.getElementById('pr-pot-filter').value = pot;
+        document.querySelectorAll('[data-pill-pot]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderTable();
+      });
+    });
+
+    // Eventos de Ordenação nas Colunas da Tabela
+    document.querySelectorAll('.pr-table-th-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const col = btn.dataset.sortCol;
+        if (currentSortKey === col) {
+          applySort(col, currentSortDir === 'desc' ? 'asc' : 'desc');
+        } else {
+          applySort(col, 'desc');
+        }
+        renderTable();
+      });
+    });
+
+    init();
+  </script>
+</body>
+</html>

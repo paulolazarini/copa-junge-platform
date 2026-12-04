@@ -1,0 +1,44 @@
+[
+  {
+    "library_file_id": "libfile_d218ab24278481918001ba8a6d0f0c73",
+    "file_id": "file_00000000d068820d9a920e688c4ed6f8",
+    "file_name": "flabicar-verde.png",
+    "version": 0,
+    "size_bytes": 56230
+  },
+  {
+    "library_file_id": "libfile_749dc4d6f41c8191b6d62c6c6b706a34",
+    "file_id": "file_00000000f47882309e6c91dc0b0a9008",
+    "file_name": "clans-branco.png",
+    "version": 0,
+    "size_bytes": 38826
+  },
+  {
+    "library_file_id": "libfile_f04aa2d7f6b481919c24f7dacc617b2a",
+    "file_id": "file_000000003e9482309d2de270d96f319e",
+    "file_name": "clans-cor.png",
+    "version": 0,
+    "size_bytes": 40779
+  },
+  {
+    "library_file_id": "libfile_3cd28602a3c08191a400068049d7ba65",
+    "file_id": "file_00000000d83481f8a65665a0158c0098",
+    "file_name": "clans-preto.png",
+    "version": 0,
+    "size_bytes": 46458
+  },
+  {
+    "library_file_id": "libfile_d72c27e7ac248191a81fe7526ae6837e",
+    "file_id": "file_00000000204482069450ed2d47730d14",
+    "file_name": "flabicar-branco.png",
+    "version": 0,
+    "size_bytes": 47969
+  },
+  {
+    "library_file_id": "libfile_e26f10b39e5881918e5c1e874b371d97",
+    "file_id": "file_00000000e918820eb1f4c40b39045f28",
+    "file_name": "flabicar-preto.png",
+    "version": 0,
+    "size_bytes": 50018
+  }
+]

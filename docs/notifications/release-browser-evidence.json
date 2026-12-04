@@ -1,0 +1,121 @@
+{
+  "fixture": "actual integrated header on release worktree",
+  "withoutReload": true,
+  "actualPublicTransitions": true,
+  "readPersists": true,
+  "privateRecipientIsolation": true,
+  "mutuallyExclusivePopovers": true,
+  "keyboard": {
+    "tabFromBellToLink": true,
+    "escapeRestoresBell": true
+  },
+  "widths": [
+    {
+      "avatarAndBellDoNotOverlap": true,
+      "bellHeight": 44,
+      "bellWidth": 44,
+      "panelBottom": 662.5,
+      "panelLeft": 788,
+      "panelRight": 92,
+      "scrollWidth": 1280,
+      "smallTargets": 0,
+      "viewportHeight": 1000,
+      "width": 1280,
+      "a11y": {
+        "inapplicable": 67,
+        "incomplete": 0,
+        "passes": 21,
+        "violations": 0
+      }
+    },
+    {
+      "avatarAndBellDoNotOverlap": true,
+      "bellHeight": 44,
+      "bellWidth": 44,
+      "panelBottom": 778,
+      "panelLeft": 292,
+      "panelRight": 76,
+      "scrollWidth": 768,
+      "smallTargets": 0,
+      "viewportHeight": 1024,
+      "width": 768,
+      "a11y": {
+        "inapplicable": 67,
+        "incomplete": 1,
+        "passes": 21,
+        "violations": 0
+      }
+    },
+    {
+      "avatarAndBellDoNotOverlap": true,
+      "bellHeight": 44,
+      "bellWidth": 44,
+      "panelBottom": 817,
+      "panelLeft": 12,
+      "panelRight": 12,
+      "scrollWidth": 390,
+      "smallTargets": 0,
+      "viewportHeight": 844,
+      "width": 390,
+      "a11y": {
+        "inapplicable": 67,
+        "incomplete": 1,
+        "passes": 21,
+        "violations": 0
+      }
+    },
+    {
+      "avatarAndBellDoNotOverlap": true,
+      "bellHeight": 44,
+      "bellWidth": 44,
+      "panelBottom": 788,
+      "panelLeft": 12,
+      "panelRight": 12,
+      "scrollWidth": 320,
+      "smallTargets": 0,
+      "viewportHeight": 800,
+      "width": 320,
+      "a11y": {
+        "inapplicable": 66,
+        "incomplete": 0,
+        "passes": 22,
+        "violations": 0
+      }
+    }
+  ],
+  "routes": [
+    {
+      "route": "/player",
+      "bell": true,
+      "privateNotice": true
+    },
+    {
+      "route": "/scout",
+      "bell": true,
+      "privateNotice": true
+    },
+    {
+      "route": "/",
+      "bell": true,
+      "privateNotice": true
+    },
+    {
+      "route": "/fantasy",
+      "bell": true,
+      "privateNotice": true
+    },
+    {
+      "route": "/?tab=pickem&season=COPA_JUNGE_7",
+      "bell": true,
+      "privateNotice": true
+    },
+    {
+      "route": "/stats",
+      "bell": true,
+      "privateNotice": true
+    }
+  ],
+  "escapeClosesBellBeforeMobileNavigation": true,
+  "accountMenuLogoutExactlyOnce": true,
+  "logoutClearsImmediately": true
+}

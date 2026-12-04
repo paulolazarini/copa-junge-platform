@@ -1,0 +1,968 @@
+{
+  "meta": {
+    "generatedAt": "2026-10-14T20:29:10.705Z",
+    "generator": "scripts/diff-sanitization-report.json",
+    "scope": "CJ7 30 Athletes Comparative Diff Report",
+    "purgedSeason": "COPA_JUNGE_5 (corrupted/duplicated)",
+    "canonicalSeasons": [
+      "SEASON_1",
+      "SEASON_2",
+      "CJ5",
+      "COPA_JUNGE_6"
+    ]
+  },
+  "summary": {
+    "totalAthletes": 30,
+    "totalParticipationsBefore": 5191,
+    "totalParticipationsAfter": 5067,
+    "participationsPurged": 124,
+    "athletesAffectedCount": 21,
+    "athletesUnaffectedCount": 9,
+    "uniqueMatchesTotal": 728,
+    "outliersDetected": 0,
+    "maxRatingDrop": {
+      "player": "LEON1D4S",
+      "before": 1.46,
+      "after": 1.38,
+      "diff": -0.08
+    },
+    "maxAdrDrop": {
+      "player": "LEON1D4S",
+      "before": 97.7,
+      "after": 91.3,
+      "diff": -6.4
+    }
+  },
+  "comparativeTable": [
+    {
+      "index": 1,
+      "name": "umone1",
+      "role": "captain",
+      "pote": null,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 280,
+        "wins": 140,
+        "losses": 140,
+        "winRate": 50,
+        "rating": 1.04,
+        "adr": 78.4
+      },
+      "after": {
+        "matches": 274,
+        "wins": 135,
+        "losses": 139,
+        "winRate": 49.3,
+        "rating": 1.02,
+        "adr": 76.5
+      },
+      "diff": {
+        "matches": -6,
+        "wins": -5,
+        "losses": -1,
+        "winRate": -0.7,
+        "rating": -0.02,
+        "adr": -1.9
+      }
+    },
+    {
+      "index": 2,
+      "name": "iAgoLas",
+      "role": "captain",
+      "pote": null,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 245,
+        "wins": 126,
+        "losses": 119,
+        "winRate": 51.4,
+        "rating": 1.16,
+        "adr": 85.3
+      },
+      "after": {
+        "matches": 240,
+        "wins": 125,
+        "losses": 115,
+        "winRate": 52.1,
+        "rating": 1.15,
+        "adr": 83.7
+      },
+      "diff": {
+        "matches": -5,
+        "wins": -1,
+        "losses": -4,
+        "winRate": 0.7,
+        "rating": -0.01,
+        "adr": -1.6
+      }
+    },
+    {
+      "index": 3,
+      "name": "daftzera",
+      "role": "captain",
+      "pote": null,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 263,
+        "wins": 130,
+        "losses": 133,
+        "winRate": 49.4,
+        "rating": 1.09,
+        "adr": 74.6
+      },
+      "after": {
+        "matches": 258,
+        "wins": 128,
+        "losses": 130,
+        "winRate": 49.6,
+        "rating": 1.07,
+        "adr": 73
+      },
+      "diff": {
+        "matches": -5,
+        "wins": -2,
+        "losses": -3,
+        "winRate": 0.2,
+        "rating": -0.02,
+        "adr": -1.6
+      }
+    },
+    {
+      "index": 4,
+      "name": "LBasqueira",
+      "role": "captain",
+      "pote": null,
+      "status": "UNCHANGED_CANONICAL",
+      "before": {
+        "matches": 196,
+        "wins": 92,
+        "losses": 104,
+        "winRate": 46.9,
+        "rating": 1.14,
+        "adr": 79.2
+      },
+      "after": {
+        "matches": 196,
+        "wins": 92,
+        "losses": 104,
+        "winRate": 46.9,
+        "rating": 1.14,
+        "adr": 79.2
+      },
+      "diff": {
+        "matches": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "adr": 0
+      }
+    },
+    {
+      "index": 5,
+      "name": "JubalecsTTV",
+      "role": "captain",
+      "pote": null,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 192,
+        "wins": 99,
+        "losses": 93,
+        "winRate": 51.6,
+        "rating": 1.09,
+        "adr": 83.6
+      },
+      "after": {
+        "matches": 185,
+        "wins": 97,
+        "losses": 88,
+        "winRate": 52.4,
+        "rating": 1.08,
+        "adr": 81.8
+      },
+      "diff": {
+        "matches": -7,
+        "wins": -2,
+        "losses": -5,
+        "winRate": 0.8,
+        "rating": -0.01,
+        "adr": -1.8
+      }
+    },
+    {
+      "index": 6,
+      "name": "imb4",
+      "role": "captain",
+      "pote": null,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 181,
+        "wins": 83,
+        "losses": 98,
+        "winRate": 45.9,
+        "rating": 1.1,
+        "adr": 82
+      },
+      "after": {
+        "matches": 174,
+        "wins": 81,
+        "losses": 93,
+        "winRate": 46.6,
+        "rating": 1.08,
+        "adr": 79.7
+      },
+      "diff": {
+        "matches": -7,
+        "wins": -2,
+        "losses": -5,
+        "winRate": 0.7,
+        "rating": -0.02,
+        "adr": -2.3
+      }
+    },
+    {
+      "index": 7,
+      "name": "rhandreco",
+      "role": "player",
+      "pote": 1,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 148,
+        "wins": 85,
+        "losses": 63,
+        "winRate": 57.4,
+        "rating": 1.54,
+        "adr": 107.1
+      },
+      "after": {
+        "matches": 142,
+        "wins": 80,
+        "losses": 62,
+        "winRate": 56.3,
+        "rating": 1.48,
+        "adr": 101.8
+      },
+      "diff": {
+        "matches": -6,
+        "wins": -5,
+        "losses": -1,
+        "winRate": -1.1,
+        "rating": -0.06,
+        "adr": -5.3
+      }
+    },
+    {
+      "index": 8,
+      "name": "nollan9",
+      "role": "player",
+      "pote": 1,
+      "status": "UNCHANGED_CANONICAL",
+      "before": {
+        "matches": 134,
+        "wins": 66,
+        "losses": 68,
+        "winRate": 49.3,
+        "rating": 1.36,
+        "adr": 94.2
+      },
+      "after": {
+        "matches": 134,
+        "wins": 66,
+        "losses": 68,
+        "winRate": 49.3,
+        "rating": 1.36,
+        "adr": 94.2
+      },
+      "diff": {
+        "matches": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "adr": 0
+      }
+    },
+    {
+      "index": 9,
+      "name": "LEON1D4S",
+      "role": "player",
+      "pote": 1,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 102,
+        "wins": 50,
+        "losses": 52,
+        "winRate": 49,
+        "rating": 1.46,
+        "adr": 97.7
+      },
+      "after": {
+        "matches": 96,
+        "wins": 47,
+        "losses": 49,
+        "winRate": 49,
+        "rating": 1.38,
+        "adr": 91.3
+      },
+      "diff": {
+        "matches": -6,
+        "wins": -3,
+        "losses": -3,
+        "winRate": 0,
+        "rating": -0.08,
+        "adr": -6.4
+      }
+    },
+    {
+      "index": 10,
+      "name": "Pauletovski",
+      "role": "player",
+      "pote": 1,
+      "status": "UNCHANGED_CANONICAL",
+      "before": {
+        "matches": 109,
+        "wins": 51,
+        "losses": 58,
+        "winRate": 46.8,
+        "rating": 1.29,
+        "adr": 95.2
+      },
+      "after": {
+        "matches": 109,
+        "wins": 51,
+        "losses": 58,
+        "winRate": 46.8,
+        "rating": 1.29,
+        "adr": 95.2
+      },
+      "diff": {
+        "matches": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "adr": 0
+      }
+    },
+    {
+      "index": 11,
+      "name": "bobz1k4hs",
+      "role": "player",
+      "pote": 1,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 168,
+        "wins": 83,
+        "losses": 85,
+        "winRate": 49.4,
+        "rating": 1.35,
+        "adr": 95.5
+      },
+      "after": {
+        "matches": 163,
+        "wins": 81,
+        "losses": 82,
+        "winRate": 49.7,
+        "rating": 1.31,
+        "adr": 92.3
+      },
+      "diff": {
+        "matches": -5,
+        "wins": -2,
+        "losses": -3,
+        "winRate": 0.3,
+        "rating": -0.04,
+        "adr": -3.2
+      }
+    },
+    {
+      "index": 12,
+      "name": "Roxu__",
+      "role": "player",
+      "pote": 1,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 170,
+        "wins": 84,
+        "losses": 86,
+        "winRate": 49.4,
+        "rating": 1.26,
+        "adr": 90.6
+      },
+      "after": {
+        "matches": 165,
+        "wins": 83,
+        "losses": 82,
+        "winRate": 50.3,
+        "rating": 1.23,
+        "adr": 87.4
+      },
+      "diff": {
+        "matches": -5,
+        "wins": -1,
+        "losses": -4,
+        "winRate": 0.9,
+        "rating": -0.03,
+        "adr": -3.2
+      }
+    },
+    {
+      "index": 13,
+      "name": "Snoop-D0gg",
+      "role": "player",
+      "pote": 2,
+      "status": "UNCHANGED_CANONICAL",
+      "before": {
+        "matches": 313,
+        "wins": 165,
+        "losses": 148,
+        "winRate": 52.7,
+        "rating": 1.29,
+        "adr": 91.2
+      },
+      "after": {
+        "matches": 313,
+        "wins": 165,
+        "losses": 148,
+        "winRate": 52.7,
+        "rating": 1.29,
+        "adr": 91.2
+      },
+      "diff": {
+        "matches": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "adr": 0
+      }
+    },
+    {
+      "index": 14,
+      "name": "L1TTLE-xddd",
+      "role": "player",
+      "pote": 2,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 210,
+        "wins": 119,
+        "losses": 91,
+        "winRate": 56.7,
+        "rating": 1.07,
+        "adr": 80.4
+      },
+      "after": {
+        "matches": 204,
+        "wins": 114,
+        "losses": 90,
+        "winRate": 55.9,
+        "rating": 1.04,
+        "adr": 77.7
+      },
+      "diff": {
+        "matches": -6,
+        "wins": -5,
+        "losses": -1,
+        "winRate": -0.8,
+        "rating": -0.03,
+        "adr": -2.7
+      }
+    },
+    {
+      "index": 15,
+      "name": "polippera",
+      "role": "player",
+      "pote": 2,
+      "status": "UNCHANGED_CANONICAL",
+      "before": {
+        "matches": 255,
+        "wins": 127,
+        "losses": 128,
+        "winRate": 49.8,
+        "rating": 1.16,
+        "adr": 80.4
+      },
+      "after": {
+        "matches": 255,
+        "wins": 127,
+        "losses": 128,
+        "winRate": 49.8,
+        "rating": 1.16,
+        "adr": 80.4
+      },
+      "diff": {
+        "matches": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "adr": 0
+      }
+    },
+    {
+      "index": 16,
+      "name": "Mromanino",
+      "role": "player",
+      "pote": 3,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 334,
+        "wins": 166,
+        "losses": 168,
+        "winRate": 49.7,
+        "rating": 1.13,
+        "adr": 85.5
+      },
+      "after": {
+        "matches": 328,
+        "wins": 162,
+        "losses": 166,
+        "winRate": 49.4,
+        "rating": 1.12,
+        "adr": 84.4
+      },
+      "diff": {
+        "matches": -6,
+        "wins": -4,
+        "losses": -2,
+        "winRate": -0.3,
+        "rating": -0.01,
+        "adr": -1.1
+      }
+    },
+    {
+      "index": 17,
+      "name": "R1tzx",
+      "role": "player",
+      "pote": 3,
+      "status": "UNCHANGED_CANONICAL",
+      "before": {
+        "matches": 104,
+        "wins": 55,
+        "losses": 49,
+        "winRate": 52.9,
+        "rating": 1.08,
+        "adr": 82.5
+      },
+      "after": {
+        "matches": 104,
+        "wins": 55,
+        "losses": 49,
+        "winRate": 52.9,
+        "rating": 1.08,
+        "adr": 82.5
+      },
+      "diff": {
+        "matches": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "adr": 0
+      }
+    },
+    {
+      "index": 18,
+      "name": "tohru_sc",
+      "role": "player",
+      "pote": 3,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 101,
+        "wins": 55,
+        "losses": 46,
+        "winRate": 54.5,
+        "rating": 1.21,
+        "adr": 89.9
+      },
+      "after": {
+        "matches": 95,
+        "wins": 52,
+        "losses": 43,
+        "winRate": 54.7,
+        "rating": 1.16,
+        "adr": 84.6
+      },
+      "diff": {
+        "matches": -6,
+        "wins": -3,
+        "losses": -3,
+        "winRate": 0.2,
+        "rating": -0.05,
+        "adr": -5.3
+      }
+    },
+    {
+      "index": 19,
+      "name": "dhigo92",
+      "role": "player",
+      "pote": 4,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 193,
+        "wins": 113,
+        "losses": 80,
+        "winRate": 58.5,
+        "rating": 1.11,
+        "adr": 82
+      },
+      "after": {
+        "matches": 188,
+        "wins": 111,
+        "losses": 77,
+        "winRate": 59,
+        "rating": 1.08,
+        "adr": 79.9
+      },
+      "diff": {
+        "matches": -5,
+        "wins": -2,
+        "losses": -3,
+        "winRate": 0.5,
+        "rating": -0.03,
+        "adr": -2.1
+      }
+    },
+    {
+      "index": 20,
+      "name": "jungee-",
+      "role": "player",
+      "pote": 4,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 121,
+        "wins": 57,
+        "losses": 64,
+        "winRate": 47.1,
+        "rating": 0.93,
+        "adr": 72.1
+      },
+      "after": {
+        "matches": 114,
+        "wins": 53,
+        "losses": 61,
+        "winRate": 46.5,
+        "rating": 0.92,
+        "adr": 70
+      },
+      "diff": {
+        "matches": -7,
+        "wins": -4,
+        "losses": -3,
+        "winRate": -0.6,
+        "rating": -0.01,
+        "adr": -2.1
+      }
+    },
+    {
+      "index": 21,
+      "name": "Cissuu",
+      "role": "player",
+      "pote": 4,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 100,
+        "wins": 48,
+        "losses": 52,
+        "winRate": 48,
+        "rating": 1.04,
+        "adr": 78.7
+      },
+      "after": {
+        "matches": 95,
+        "wins": 47,
+        "losses": 48,
+        "winRate": 49.5,
+        "rating": 1.03,
+        "adr": 75.6
+      },
+      "diff": {
+        "matches": -5,
+        "wins": -1,
+        "losses": -4,
+        "winRate": 1.5,
+        "rating": -0.01,
+        "adr": -3.1
+      }
+    },
+    {
+      "index": 22,
+      "name": "caiosergioo",
+      "role": "player",
+      "pote": 4,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 247,
+        "wins": 113,
+        "losses": 134,
+        "winRate": 45.7,
+        "rating": 0.92,
+        "adr": 73.6
+      },
+      "after": {
+        "matches": 239,
+        "wins": 109,
+        "losses": 130,
+        "winRate": 45.6,
+        "rating": 0.9,
+        "adr": 71.4
+      },
+      "diff": {
+        "matches": -8,
+        "wins": -4,
+        "losses": -4,
+        "winRate": -0.1,
+        "rating": -0.02,
+        "adr": -2.2
+      }
+    },
+    {
+      "index": 23,
+      "name": "pedr0bear",
+      "role": "player",
+      "pote": 4,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 113,
+        "wins": 51,
+        "losses": 62,
+        "winRate": 45.1,
+        "rating": 0.9,
+        "adr": 70.1
+      },
+      "after": {
+        "matches": 106,
+        "wins": 49,
+        "losses": 57,
+        "winRate": 46.2,
+        "rating": 0.88,
+        "adr": 67.2
+      },
+      "diff": {
+        "matches": -7,
+        "wins": -2,
+        "losses": -5,
+        "winRate": 1.1,
+        "rating": -0.02,
+        "adr": -2.9
+      }
+    },
+    {
+      "index": 24,
+      "name": "_hoTz",
+      "role": "player",
+      "pote": 4,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 289,
+        "wins": 144,
+        "losses": 145,
+        "winRate": 49.8,
+        "rating": 0.86,
+        "adr": 63.3
+      },
+      "after": {
+        "matches": 284,
+        "wins": 142,
+        "losses": 142,
+        "winRate": 50,
+        "rating": 0.85,
+        "adr": 61.9
+      },
+      "diff": {
+        "matches": -5,
+        "wins": -2,
+        "losses": -3,
+        "winRate": 0.2,
+        "rating": -0.01,
+        "adr": -1.4
+      }
+    },
+    {
+      "index": 25,
+      "name": "zorKk",
+      "role": "player",
+      "pote": 5,
+      "status": "UNCHANGED_CANONICAL",
+      "before": {
+        "matches": 6,
+        "wins": 4,
+        "losses": 2,
+        "winRate": 66.7,
+        "rating": 0.91,
+        "adr": 75.2
+      },
+      "after": {
+        "matches": 6,
+        "wins": 4,
+        "losses": 2,
+        "winRate": 66.7,
+        "rating": 0.91,
+        "adr": 75.2
+      },
+      "diff": {
+        "matches": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "adr": 0
+      }
+    },
+    {
+      "index": 26,
+      "name": "KgAdOo",
+      "role": "player",
+      "pote": 5,
+      "status": "UNCHANGED_CANONICAL",
+      "before": {
+        "matches": 109,
+        "wins": 54,
+        "losses": 55,
+        "winRate": 49.5,
+        "rating": 0.91,
+        "adr": 68.3
+      },
+      "after": {
+        "matches": 109,
+        "wins": 54,
+        "losses": 55,
+        "winRate": 49.5,
+        "rating": 0.91,
+        "adr": 68.3
+      },
+      "diff": {
+        "matches": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "adr": 0
+      }
+    },
+    {
+      "index": 27,
+      "name": "mwtheus",
+      "role": "player",
+      "pote": 5,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 167,
+        "wins": 88,
+        "losses": 79,
+        "winRate": 52.7,
+        "rating": 0.93,
+        "adr": 71.4
+      },
+      "after": {
+        "matches": 162,
+        "wins": 84,
+        "losses": 78,
+        "winRate": 51.9,
+        "rating": 0.92,
+        "adr": 69.5
+      },
+      "diff": {
+        "matches": -5,
+        "wins": -4,
+        "losses": -1,
+        "winRate": -0.8,
+        "rating": -0.01,
+        "adr": -1.9
+      }
+    },
+    {
+      "index": 28,
+      "name": "MedzR",
+      "role": "player",
+      "pote": 5,
+      "status": "UNCHANGED_CANONICAL",
+      "before": {
+        "matches": 129,
+        "wins": 66,
+        "losses": 63,
+        "winRate": 51.2,
+        "rating": 0.9,
+        "adr": 67.9
+      },
+      "after": {
+        "matches": 129,
+        "wins": 66,
+        "losses": 63,
+        "winRate": 51.2,
+        "rating": 0.9,
+        "adr": 67.9
+      },
+      "diff": {
+        "matches": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "adr": 0
+      }
+    },
+    {
+      "index": 29,
+      "name": "Leo1800",
+      "role": "player",
+      "pote": 5,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 112,
+        "wins": 50,
+        "losses": 62,
+        "winRate": 44.6,
+        "rating": 0.88,
+        "adr": 72.8
+      },
+      "after": {
+        "matches": 106,
+        "wins": 46,
+        "losses": 60,
+        "winRate": 43.4,
+        "rating": 0.85,
+        "adr": 68.6
+      },
+      "diff": {
+        "matches": -6,
+        "wins": -4,
+        "losses": -2,
+        "winRate": -1.2,
+        "rating": -0.03,
+        "adr": -4.2
+      }
+    },
+    {
+      "index": 30,
+      "name": "SnalpinhA",
+      "role": "player",
+      "pote": 5,
+      "status": "SANITIZED_PURGED_CJ5",
+      "before": {
+        "matches": 100,
+        "wins": 50,
+        "losses": 50,
+        "winRate": 50,
+        "rating": 0.87,
+        "adr": 69.5
+      },
+      "after": {
+        "matches": 94,
+        "wins": 47,
+        "losses": 47,
+        "winRate": 50,
+        "rating": 0.86,
+        "adr": 66.3
+      },
+      "diff": {
+        "matches": -6,
+        "wins": -3,
+        "losses": -3,
+        "winRate": 0,
+        "rating": -0.01,
+        "adr": -3.2
+      }
+    }
+  ]
+}

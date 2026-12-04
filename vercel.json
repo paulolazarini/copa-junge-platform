@@ -1,0 +1,119 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".next",
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/api/polls/:path*",
+      "destination": "/api/polls?path=:path*"
+    },
+    {
+      "source": "/api/faceit/:path*",
+      "destination": "/api/faceit?path=:path*"
+    },
+    {
+      "source": "/api/faceit-webhook",
+      "destination": "/api/faceit?path=webhook"
+    },
+    {
+      "source": "/api/faceit-cron",
+      "destination": "/api/faceit?path=cron"
+    },
+    {
+      "source": "/api/rating-leo-cron",
+      "destination": "/api/rating-leo?action=sync"
+    },
+    {
+      "source": "/rifas/(.*)",
+      "destination": "/rifas"
+    },
+    {
+      "source": "/fantasy/(.*)",
+      "destination": "/fantasy"
+    },
+    {
+      "source": "/times/(.*)",
+      "destination": "/times"
+    },
+    {
+      "source": "/scout/(.*)",
+      "destination": "/scout"
+    },
+    {
+      "source": "/player/(.*)",
+      "destination": "/player"
+    },
+    {
+      "source": "/suporte/(.*)",
+      "destination": "/suporte"
+    },
+    {
+      "source": "/conta/(.*)",
+      "destination": "/conta"
+    },
+    {
+      "source": "/ranking-oficial/(.*)",
+      "destination": "/ranking-oficial"
+    },
+    {
+      "source": "/wrapped/(.*)",
+      "destination": "/wrapped"
+    },
+    {
+      "source": "/admin/(.*)",
+      "destination": "/admin"
+    },
+    {
+      "source": "/historico/(.*)",
+      "destination": "/historico"
+    },
+    {
+      "source": "/match/(.*)",
+      "destination": "/match"
+    },
+    {
+      "source": "/v/:pollId",
+      "destination": "/v"
+    },
+    {
+      "source": "/v/(.*)",
+      "destination": "/v"
+    },
+    {
+      "source": "/confronto",
+      "destination": "/times"
+    },
+    {
+      "source": "/confronto/(.*)",
+      "destination": "/times"
+    },
+    {
+      "source": "/enquete",
+      "destination": "/v"
+    },
+    {
+      "source": "/enquete/(.*)",
+      "destination": "/v"
+    },
+    {
+      "source": "/polls",
+      "destination": "/v"
+    },
+    {
+      "source": "/polls/(.*)",
+      "destination": "/v"
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/faceit/cron",
+      "schedule": "0 0 * * *"
+    },
+    {
+      "path": "/api/rating-leo?action=sync",
+      "schedule": "0 * * * *"
+    }
+  ]
+}

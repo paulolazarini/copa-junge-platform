@@ -1,0 +1,12 @@
+{
+  "source": "read-only aggregate admin queries; no emails or real usernames exported",
+  "base_remote": "a66e0b4bd0062a23ee283629b68b22d6a67ed92b",
+  "snapshot_generic_count": 6,
+  "generic_snapshots_with_current_valid_name": 6,
+  "distinct_accepted_actors_with_generic_snapshot": 2,
+  "accounts_with_valid_current_name": 18,
+  "accounts_with_no_valid_current_name": 20,
+  "case_insensitive_chosen_name_collision_groups": 0,
+  "profile_source": "auth.users.raw_user_meta_data.username; no canonical profiles table found",
+  "old_meter_function_md5": "cab0ce141ddeae462891501c2ab233cc"
+}

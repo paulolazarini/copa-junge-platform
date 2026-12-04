@@ -1,0 +1,21 @@
+{
+  "segment": [
+    "m",
+    "42467338",
+    "0x0cd5446c",
+    "--rw-------",
+    "paulolazarini",
+    "staff",
+    "paulolazarini",
+    "staff",
+    "0",
+    "56",
+    "42175",
+    "0",
+    "no-entry",
+    "no-entry",
+    "21:36:06"
+  ],
+  "source": "notifications initdb error shmget215303276 at21:36:06 during sandbox test",
+  "removed": true
+}

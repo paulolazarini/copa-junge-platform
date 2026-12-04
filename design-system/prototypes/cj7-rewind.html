@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CJ Rewind — Retrospectiva CJ7 (Protótipo UI/UX)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ========================================================================
+       COPA JUNGE 7 — DESIGN SYSTEM CANONICAL TOKENS
+       ======================================================================== */
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #0A0A0F;
+      --bg-surface: #13131A;
+      --bg-card: #1F1F2E;
+      --bg-card-hover: #262638;
+      --bg-elevated: #2D2D3D;
+
+      --border-default: #2D2D3D;
+      --border-light: #3D3D4D;
+
+      --color-faceit-orange: #FF5500;
+      --action-orange-bg: #D44400;
+      --action-orange-hover: #BF3F00;
+      --action-orange-text: #FFFFFF;
+      --color-hud-cyan: #0EA5E9;
+      --status-success: #10B981;
+      --status-danger: #EF4444;
+      --status-warning: #F59E0B;
+
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--color-hud-cyan);
+      outline-offset: 2px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ========================================================================
+       ICONS8 IOS7 CANONICAL MASK-IMAGE SYSTEM (ZERO EMOJIS)
+       ======================================================================== */
+    .cj-icon {
+      display: inline-block;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      background-color: currentColor;
+      -webkit-mask-image: var(--icon-url);
+      mask-image: var(--icon-url);
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: center;
+      mask-position: center;
+      -webkit-mask-size: contain;
+      mask-size: contain;
+    }
+    .cj-icon-sm { width: 16px; height: 16px; }
+    .cj-icon-lg { width: 22px; height: 22px; }
+
+    /* ========================================================================
+       CANONICAL .shell CONTAINER
+       ======================================================================== */
+    .shell {
+      width: min(1360px, calc(100% - 80px));
+      margin-inline: auto;
+    }
+    @media (max-width: 900px) { .shell { width: calc(100% - 48px); } }
+    @media (max-width: 680px) { .shell { width: calc(100% - 32px); } }
+    @media (max-width: 480px) { .shell { width: calc(100% - 24px); } }
+
+    /* ========================================================================
+       TOP HEADER BAR (GLASSMORPHISM)
+       ======================================================================== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(19, 19, 26, 0.84);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-default);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+      padding-block: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--color-faceit-orange), #9A2F00);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-size: 24px;
+      letter-spacing: 0.05em;
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .mode-switcher {
+      display: inline-flex;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-default);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+    }
+
+    .mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 180ms var(--ease-out), color 180ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    .mode-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.04); }
+    .mode-btn:active { transform: scale(0.98); }
+    .mode-btn.active {
+      background: var(--action-orange-bg);
+      color: var(--action-orange-text);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 10px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      border: 1px solid var(--border-default);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      transition: background 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+
+    .btn:hover { background: var(--bg-card-hover); border-color: var(--border-light); }
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--action-orange-bg);
+      border-color: transparent;
+      color: var(--action-orange-text);
+    }
+    .btn-primary:hover { background: var(--action-orange-hover); }
+
+    .btn-cyan {
+      background: rgba(14, 165, 233, 0.14);
+      border-color: rgba(14, 165, 233, 0.45);
+      color: #7DD3FC;
+    }
+    .btn-cyan:hover { background: rgba(14, 165, 233, 0.22); }
+
+    /* ========================================================================
+       PROTOTYPE BANNER (EXAMPLE DATA NOTICE)
+       ======================================================================== */
+    .proto-notice {
+      margin-top: 16px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(14, 165, 233, 0.08);
+      border: 1px solid rgba(14, 165, 233, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #BAE6FD;
+    }
+
+    .proto-notice-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .proto-toggle-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      border: 1px solid var(--border-default);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .chip-orange {
+      background: rgba(255, 85, 0, 0.16);
+      border-color: rgba(255, 85, 0, 0.45);
+      color: #FF8C52;
+    }
+
+    .chip-cyan {
+      background: rgba(14, 165, 233, 0.16);
+      border-color: rgba(14, 165, 233, 0.45);
+      color: #38BDF8;
+    }
+
+    .chip-green {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #34D399;
+    }
+
+    .chip-red {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #F87171;
+    }
+
+    .chip-amber {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FBBF24;
+    }
+
+    /* ========================================================================
+       MAIN STAGE LAYOUT (STORY VIEWER + SIDE INDEX)
+       ======================================================================== */
+    .stage-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 24px;
+      padding-block: 20px 48px;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .stage-layout {
+        grid-template-columns: 1fr;
+      }
+      .side-rail {
+        order: 2;
+      }
+    }
+
+    /* ========================================================================
+       STORY FRAME (THE WRAPPED CARD)
+       ======================================================================== */
+    .story-shell {
+      position: relative;
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-default);
+      background: var(--bg-surface);
+      overflow: hidden;
+      min-height: 620px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .story-shell[data-accent="orange"] {
+      background: radial-gradient(circle at top right, rgba(255, 85, 0, 0.18), transparent 56%), var(--bg-surface);
+    }
+    .story-shell[data-accent="cyan"] {
+      background: radial-gradient(circle at top right, rgba(14, 165, 233, 0.18), transparent 56%), var(--bg-surface);
+    }
+    .story-shell[data-accent="green"] {
+      background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.16), transparent 56%), var(--bg-surface);
+    }
+    .story-shell[data-accent="red"] {
+      background: radial-gradient(circle at top right, rgba(239, 68, 68, 0.18), transparent 56%), var(--bg-surface);
+    }
+    .story-shell[data-accent="amber"] {
+      background: radial-gradient(circle at top right, rgba(245, 158, 11, 0.16), transparent 56%), var(--bg-surface);
+    }
+
+    /* Progress Bars */
+    .progress-track {
+      display: grid;
+      gap: 6px;
+      padding: 18px 22px 12px;
+      z-index: 5;
+    }
+
+    .progress-seg {
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--color-faceit-orange);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 240ms var(--ease-out);
+    }
+
+    .progress-seg.done .progress-fill { transform: scaleX(1); }
+    .progress-seg.active .progress-fill { transform: scaleX(1); background: var(--color-hud-cyan); }
+
+    /* Story Header Meta */
+    .story-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 22px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .story-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .story-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .story-controls-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      border: 1px solid var(--border-default);
+      background: rgba(31, 31, 46, 0.8);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+    .icon-btn:hover { background: var(--bg-card-hover); border-color: var(--border-light); }
+    .icon-btn:active { transform: scale(0.96); }
+
+    /* Story Body */
+    .story-body {
+      flex: 1;
+      padding: 32px 32px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      position: relative;
+    }
+
+    @media (max-width: 600px) {
+      .story-body { padding: 20px 16px 18px; }
+    }
+
+    /* Entrance animation (composite-only) */
+    .slide-enter {
+      animation: slideIn 280ms var(--ease-out) both;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .stagger-1 { animation: slideIn 260ms var(--ease-out) 40ms both; }
+    .stagger-2 { animation: slideIn 260ms var(--ease-out) 90ms both; }
+    .stagger-3 { animation: slideIn 260ms var(--ease-out) 140ms both; }
+    .stagger-4 { animation: slideIn 260ms var(--ease-out) 190ms both; }
+
+    /* Typography inside slides */
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-hud-cyan);
+    }
+
+    .slide-title {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 5vw, 54px);
+      line-height: 1.06;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+    }
+
+    .slide-subtitle {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      max-width: 60ch;
+    }
+
+    /* Big Stat Hero */
+    .hero-metric-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .hero-metric-card { grid-template-columns: 1fr; }
+    }
+
+    .big-number {
+      font-family: var(--font-display);
+      font-size: clamp(56px, 8vw, 84px);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
+    }
+
+    .big-number.orange { color: var(--color-faceit-orange); }
+    .big-number.cyan { color: var(--color-hud-cyan); }
+    .big-number.green { color: var(--status-success); }
+    .big-number.red { color: var(--status-danger); }
+    .big-number.amber { color: var(--status-warning); }
+
+    .player-badge {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-light);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 24px;
+      color: var(--text-primary);
+      flex-shrink: 0;
+    }
+
+    .player-name {
+      font-family: var(--font-display);
+      font-size: 30px;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    .player-team {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    /* KPI Bento Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 680px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .kpi-box {
+      background: rgba(10, 10, 15, 0.55);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+    }
+
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 30px;
+      line-height: 1.05;
+      margin-top: 6px;
+      color: var(--text-primary);
+    }
+
+    /* Pot List (5 Pots) */
+    .pot-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .pot-row {
+      display: grid;
+      grid-template-columns: 78px minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      transition: border-color 160ms var(--ease-out), background 160ms var(--ease-out);
+    }
+    .pot-row:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-light);
+    }
+
+    .pot-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      text-align: center;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+    }
+
+    .pot-main-name {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-primary);
+    }
+
+    .pot-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .pot-score {
+      font-family: var(--font-display);
+      font-size: 32px;
+      line-height: 1;
+      text-align: right;
+    }
+
+    /* Dream Team 5-Card Grid */
+    .dream-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 780px) { .dream-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .dream-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .dream-card.featured {
+      border-color: rgba(255, 85, 0, 0.55);
+      background: linear-gradient(180deg, rgba(255, 85, 0, 0.12), var(--bg-card));
+    }
+
+    /* Split Comparison (2 columns) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 640px) { .split-grid { grid-template-columns: 1fr; } }
+
+    .compare-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Progress Bar Horizontal */
+    .bar-row {
+      display: grid;
+      gap: 6px;
+    }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--color-faceit-orange);
+      transform-origin: left;
+    }
+    .bar-fill.cyan { background: var(--color-hud-cyan); }
+    .bar-fill.green { background: var(--status-success); }
+    .bar-fill.amber { background: var(--status-warning); }
+
+    /* Story Footer Actions */
+    .story-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(10, 10, 15, 0.45);
+      flex-wrap: wrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* ========================================================================
+       SIDE RAIL (SLIDE INDEX)
+       ======================================================================== */
+    .side-rail {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-default);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rail-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rail-list {
+      display: grid;
+      gap: 6px;
+    }
+
+    .rail-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      text-align: left;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .rail-item:hover { background: var(--bg-card); color: var(--text-primary); }
+    .rail-item.active {
+      background: rgba(14, 165, 233, 0.12);
+      border-color: rgba(14, 165, 233, 0.4);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .rail-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      width: 22px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+    .rail-item.active .rail-num { color: var(--color-hud-cyan); }
+
+    /* ========================================================================
+       SHARE MODAL (FULL SCREEN CAPTURE PREVIEW)
+       ======================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 5, 10, 0.8);
+      backdrop-filter: blur(10px);
+      display: none;
+      place-items: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+
+    .modal-card {
+      width: min(760px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      animation: slideIn 220ms var(--ease-out) both;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .export-frame {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-default);
+      background: radial-gradient(circle at top right, rgba(255, 85, 0, 0.16), transparent 55%), var(--bg-canvas);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    #exportCloneBody {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .export-brand-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-default);
+      padding-bottom: 10px;
+    }
+
+    .export-footer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-default);
+      padding-top: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 120;
+      background: var(--bg-card);
+      border: 1px solid var(--status-success);
+      color: var(--text-primary);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Empty / Unlinked FACEIT State */
+    .unlinked-box {
+      background: var(--bg-card);
+      border: 1px dashed var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 36px 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">CJ7</div>
+        <div>
+          <div class="brand-title">CJ REWIND</div>
+          <div class="brand-sub">Retrospectiva Oficial • Fase de Grupos</div>
+        </div>
+      </div>
+
+      <nav class="mode-switcher" aria-label="Modo do CJ Rewind">
+        <button class="mode-btn active" id="btnModeGeral" type="button">
+          <span class="cj-icon cj-icon-sm" style="--icon-url:url('../../public/assets/icons8/trophy.png');" aria-hidden="true"></span>
+          CJ7 Geral (17 telas)
+        </button>
+        <button class="mode-btn" id="btnModePessoal" type="button">
+          <span class="cj-icon cj-icon-sm" style="--icon-url:url('../../public/assets/icons8/user-male-circle.png');" aria-hidden="true"></span>
+          Meu Rewind (FACEIT)
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-primary" id="btnShareTop" type="button">
+          <span class="cj-icon cj-icon-sm" style="--icon-url:url('https://img.icons8.com/ios/50/share.png');" aria-hidden="true"></span>
+          Compartilhar tela
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- PROTOTYPE DATA NOTICE -->
+    <div class="proto-notice">
+      <div class="proto-notice-left">
+        <span class="chip chip-cyan">Protótipo UI/UX</span>
+        <span>Valores exibidos são <strong>dados ilustrativos</strong> para aprovação visual. Na implementação, o CJ Bot conectará 100% aos dados reais da CJ7 e da conta FACEIT vinculada.</span>
+      </div>
+      <div class="proto-toggle-wrap" id="faceitSimWrap" style="display:none;">
+        <button class="btn" id="btnToggleFaceitState" type="button" style="min-height:36px;padding:0 12px;font-size:12px;">
+          Alternar estado: Conta FACEIT vinculada
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN STAGE -->
+    <section class="stage-layout">
+      <!-- STORY CARD -->
+      <div class="story-shell" id="storyShell" data-accent="orange">
+        <div class="progress-track" id="progressTrack"></div>
+
+        <div class="story-meta">
+          <div class="story-meta-left">
+            <span class="chip chip-orange" id="slideTag">FASE DE GRUPOS</span>
+            <span class="story-counter tabular" id="slideCounter">01 / 12</span>
+          </div>
+          <div class="story-controls-mini">
+            <button class="icon-btn" id="btnAutoplay" type="button" title="Alternar reprodução automática" aria-label="Alternar reprodução automática">
+              <span id="iconPlayPause" class="cj-icon" style="--icon-url:url('https://img.icons8.com/ios/50/play--v1.png');" aria-hidden="true"></span>
+            </button>
+            <button class="icon-btn" id="btnShareMini" type="button" title="Compartilhar esta tela na íntegra" aria-label="Compartilhar esta tela na íntegra">
+              <span class="cj-icon" style="--icon-url:url('https://img.icons8.com/ios/50/share.png');" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="story-body" id="storyBody"></div>
+
+        <div class="story-footer">
+          <div class="nav-group">
+            <button class="btn" id="btnPrev" type="button">
+              <span class="cj-icon cj-icon-sm" style="--icon-url:url('https://img.icons8.com/ios/50/back--v1.png');" aria-hidden="true"></span>
+              Anterior
+            </button>
+            <button class="btn btn-cyan" id="btnNext" type="button">
+              Próxima
+              <span class="cj-icon cj-icon-sm" style="--icon-url:url('https://img.icons8.com/ios/50/forward--v1.png');" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <button class="btn btn-primary" id="btnShareFooter" type="button">
+            <span class="cj-icon cj-icon-sm" style="--icon-url:url('https://img.icons8.com/ios/50/share.png');" aria-hidden="true"></span>
+            Compartilhar esta tela
+          </button>
+        </div>
+      </div>
+
+      <!-- SIDE INDEX -->
+      <aside class="side-rail">
+        <div class="rail-title">
+          <span id="railHeading">ROTEIRO CJ7</span>
+          <span class="chip" id="railCount">12 TELAS</span>
+        </div>
+        <div class="rail-list" id="railList"></div>
+      </aside>
+    </section>
+  </main>
+
+  <!-- SHARE MODAL -->
+  <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h2 id="shareModalTitle" style="font-family:var(--font-display);font-size:28px;letter-spacing:0.04em;">COMPARTILHAR TELA NA ÍNTEGRA</h2>
+          <p style="font-size:13px;color:var(--text-secondary);">Prévia pronta para envio no Discord, WhatsApp ou X com marca oficial da Copa Junge 7.</p>
+        </div>
+        <button class="icon-btn" id="btnCloseModal" type="button" aria-label="Fechar modal">
+          <span class="cj-icon" style="--icon-url:url('https://img.icons8.com/ios/50/delete-sign--v1.png');" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="export-frame" id="exportFrame">
+        <div class="export-brand-bar">
+          <strong style="color:var(--text-primary);letter-spacing:0.05em;">COPA JUNGE 7 • CJ REWIND</strong>
+          <span id="exportMetaLabel">FASE DE GRUPOS</span>
+        </div>
+        <div id="exportCloneBody"></div>
+        <div class="export-footer-bar">
+          <span>copajunge.games/rewind</span>
+          <span>Patrocínio oficial: <strong style="color:var(--text-secondary);">ClansBR</strong> &bull; <strong style="color:var(--text-secondary);">Flabicar Veículos</strong></span>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;">
+        <button class="btn" id="btnCopyLink" type="button">Copiar link da tela</button>
+        <button class="btn btn-cyan" id="btnCopyImage" type="button">Copiar imagem</button>
+        <button class="btn btn-primary" id="btnDownloadPng" type="button">Baixar PNG (1080×1350)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="cj-icon cj-icon-sm" style="--icon-url:url('../../public/assets/icons8/checkmark.png');color:#10B981;" aria-hidden="true"></span>
+    <span id="toastText">Ação concluída</span>
+  </div>
+
+  <script>
+    /* ========================================================================
+       SLIDES DATA (ILLUSTRATIVE DATA FOR UI/UX VALIDATION)
+       ======================================================================== */
+    const GERAL_SLIDES = [
+      {
+        id: 'capa',
+        nav: 'Abertura CJ7',
+        tag: 'RETROSPECTIVA OFICIAL',
+        accent: 'orange',
+        render: () => `
+          <div class="slide-kicker stagger-1">COPA JUNGE 7 • FASE DE GRUPOS</div>
+          <h1 class="slide-title stagger-1">CJ REWIND:<br/>OS NÚMEROS QUE MARCARAM OS GRUPOS</h1>
+          <p class="slide-subtitle stagger-2">Cinco rodadas, seis equipes e dezenas de mapas homologados. Reviva os picos de rating, os recordes de HS%, as maratonas de overtime e a seleção ideal de cada pote.</p>
+          <div class="kpi-grid stagger-3">
+            <div class="kpi-box"><div class="kpi-label">Mapas Jogados</div><div class="kpi-val tabular">30</div></div>
+            <div class="kpi-box"><div class="kpi-label">Rounds Totais</div><div class="kpi-val tabular">642</div></div>
+            <div class="kpi-box"><div class="kpi-label">Kills Totais</div><div class="kpi-val tabular">4.218</div></div>
+            <div class="kpi-box"><div class="kpi-label">Jogadores Ativos</div><div class="kpi-val tabular">30</div></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;" class="stagger-4">
+            <button class="btn btn-primary" onclick="nextSlide()">Começar retrospectiva</button>
+            <button class="btn btn-cyan" onclick="switchMode('pessoal')">Ver meu Rewind individual</button>
+          </div>
+        `
+      },
+      {
+        id: 'melhor-rating-geral',
+        nav: 'Melhor Rating Geral',
+        tag: 'MVP DOS GRUPOS',
+        accent: 'orange',
+        render: () => `
+          <div class="slide-kicker stagger-1">MELHOR RATING GERAL • FASE DE GRUPOS</div>
+          <h2 class="slide-title stagger-1">DOMÍNIO ABSOLUTO NO SERVIDOR</h2>
+          <div class="hero-metric-card stagger-2">
+            <div class="player-badge">
+              <div class="avatar-ring">KZ</div>
+              <div>
+                <div class="player-name">KAZE_BR</div>
+                <div class="player-team">Time Alpha &bull; Pote 1 &bull; 10 mapas</div>
+                <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+                  <span class="chip chip-orange">MVP Grupos</span>
+                  <span class="chip chip-cyan">100% Mapas &gt; 1.10</span>
+                </div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="kpi-label">Rating 2.0</div>
+              <div class="big-number orange tabular">1.42</div>
+            </div>
+          </div>
+          <div class="kpi-grid stagger-3">
+            <div class="kpi-box"><div class="kpi-label">K/D Ratio</div><div class="kpi-val tabular">1.58</div></div>
+            <div class="kpi-box"><div class="kpi-label">ADR</div><div class="kpi-val tabular">96.4</div></div>
+            <div class="kpi-box"><div class="kpi-label">KAST</div><div class="kpi-val tabular">78.2%</div></div>
+            <div class="kpi-box"><div class="kpi-label">Impact</div><div class="kpi-val tabular">1.51</div></div>
+          </div>
+        `
+      },
+      {
+        id: 'melhor-rating-mapa-pote',
+        nav: 'Melhor Rating 1 Mapa (Pote)',
+        tag: 'PICO POR POTE',
+        accent: 'green',
+        render: () => `
+          <div class="slide-kicker stagger-1">MELHOR RATING EM 1 MAPA • POR POTE</div>
+          <h2 class="slide-title stagger-1">ATUAÇÕES DE GALA EM MAPA ÚNICO</h2>
+          <div class="pot-list stagger-2">
+            ${[
+              ['POTE 1', 'KAZE_BR', 'Time Alpha vs Refluxo • Mirage (13–6) • 28/10', '2.14'],
+              ['POTE 2', 'VORTEX', 'Time Beta vs Luminoia • Ancient (13–7) • 26/11', '1.98'],
+              ['POTE 3', 'LUKINHAS', 'Time Gamma vs Delta • Inferno (13–8) • 25/12', '1.89'],
+              ['POTE 4', 'DRACO_CS', 'Time Delta vs Alpha • Anubis (13–9) • 24/11', '1.84'],
+              ['POTE 5', 'PASTEL', 'Time Beta vs Gamma • Nuke (13–5) • 22/9', '1.76']
+            ].map(([pot, name, meta, rtg]) => `
+              <div class="pot-row">
+                <span class="pot-tag">${pot}</span>
+                <div>
+                  <div class="pot-main-name">${name}</div>
+                  <div class="pot-sub">${meta}</div>
+                </div>
+                <div class="pot-score tabular" style="color:var(--status-success);">${rtg}</div>
+              </div>
+            `).join('')}
+          </div>
+        `
+      },
+      {
+        id: 'pior-rating-mapa-pote',
+        nav: 'Pior Rating 1 Mapa (Pote)',
+        tag: 'NOITE DIFÍCIL',
+        accent: 'red',
+        render: () => `
+          <div class="slide-kicker stagger-1" style="color:var(--status-danger);">PIOR RATING EM 1 MAPA • POR POTE</div>
+          <h2 class="slide-title stagger-1">UM MAPA PARA ESQUECER</h2>
+          <div class="pot-list stagger-2">
+            ${[
+              ['POTE 1', 'NEXUS', 'Luminoia vs Alpha • Nuke (3–13) • 4/15', '0.38'],
+              ['POTE 2', 'RAFA_X', 'Refluxo vs Beta • Mirage (4–13) • 5/16', '0.41'],
+              ['POTE 3', 'TIGER', 'Time Delta vs Gamma • Ancient (2–13) • 3/14', '0.34'],
+              ['POTE 4', 'BENTO', 'Luminoia vs Beta • Inferno (5–13) • 4/15', '0.39'],
+              ['POTE 5', 'ZECA', 'Refluxo vs Alpha • Anubis (2–13) • 2/15', '0.26']
+            ].map(([pot, name, meta, rtg]) => `
+              <div class="pot-row">
+                <span class="pot-tag">${pot}</span>
+                <div>
+                  <div class="pot-main-name">${name}</div>
+                  <div class="pot-sub">${meta}</div>
+                </div>
+                <div class="pot-score tabular" style="color:var(--status-danger);">${rtg}</div>
+              </div>
+            `).join('')}
+          </div>
+        `
+      },
+      {
+        id: 'melhor-de-cada-pote',
+        nav: 'Seleção dos Grupos (P1–P5)',
+        tag: 'DREAM TEAM CJ7',
+        accent: 'cyan',
+        render: () => `
+          <div class="slide-kicker stagger-1">MELHOR TIME HIPOTÉTICO • RATING FINAL DOS GRUPOS</div>
+          <h2 class="slide-title stagger-1">A SELEÇÃO IDEAL DE CADA POTE</h2>
+          <p class="slide-subtitle stagger-1">Formação composta pelo jogador de maior rating acumulado em cada pote (P1 a P5). Rating médio do quinteto: <strong class="tabular" style="color:var(--color-hud-cyan);">1.24</strong>.</p>
+          <div class="dream-grid stagger-2">
+            ${[
+              ['POTE 1', 'KAZE_BR', 'Time Alpha', '1.42', true],
+              ['POTE 2', 'VORTEX', 'Time Beta', '1.31', false],
+              ['POTE 3', 'LUKINHAS', 'Time Gamma', '1.22', false],
+              ['POTE 4', 'DRACO_CS', 'Time Delta', '1.15', false],
+              ['POTE 5', 'PASTEL', 'Time Beta', '1.09', false]
+            ].map(([pot, name, team, rtg, feat]) => `
+              <div class="dream-card ${feat ? 'featured' : ''}">
+                <span class="chip ${feat ? 'chip-orange' : 'chip-cyan'}">${pot}</span>
+                <div style="font-family:var(--font-display);font-size:24px;letter-spacing:0.03em;margin-top:4px;">${name}</div>
+                <div style="font-size:12px;color:var(--text-secondary);">${team}</div>
+                <div style="margin-top:auto;padding-top:10px;border-top:1px solid var(--border-default);">
+                  <div class="kpi-label">Rating</div>
+                  <div style="font-family:var(--font-display);font-size:32px;color:${feat ? 'var(--color-faceit-orange)' : 'var(--text-primary)'};" class="tabular">${rtg}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `
+      },
+      {
+        id: 'hs-percent',
+        nav: 'Precisão HS% (Kills/HS)',
+        tag: 'MIRA CIRÚRGICA',
+        accent: 'orange',
+        render: () => `
+          <div class="slide-kicker stagger-1">MAIOR HS% • PROPORÇÃO KILLS / HEADSHOTS</div>
+          <h2 class="slide-title stagger-1">SÓ NA CABEÇA</h2>
+          <div class="hero-metric-card stagger-2">
+            <div class="player-badge">
+              <div class="avatar-ring">VX</div>
+              <div>
+                <div class="player-name">VORTEX</div>
+                <div class="player-team">Time Beta &bull; 186 Kills &bull; 128 Headshots</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="kpi-label">HS% Total</div>
+              <div class="big-number orange tabular">68.8%</div>
+            </div>
+          </div>
+          <div style="display:grid;gap:12px;" class="stagger-3">
+            <div class="bar-row">
+              <div class="bar-meta"><span>1. VORTEX (128 HS / 186 Kills)</span><span class="tabular">68.8%</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:68.8%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>2. KAZE_BR (121 HS / 214 Kills)</span><span class="tabular">56.5%</span></div>
+              <div class="bar-track"><div class="bar-fill cyan" style="width:56.5%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>3. LUKINHAS (94 HS / 172 Kills)</span><span class="tabular">54.6%</span></div>
+              <div class="bar-track"><div class="bar-fill green" style="width:54.6%;"></div></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'mais-menos-kills',
+        nav: 'Mais vs Menos Kills',
+        tag: 'EXTREMOS DE ABATES',
+        accent: 'cyan',
+        render: () => `
+          <div class="slide-kicker stagger-1">VOLUME DE ABATES • FASE DE GRUPOS</div>
+          <h2 class="slide-title stagger-1">MÁQUINA DE KILLS VS. MODO FURTIVO</h2>
+          <div class="split-grid stagger-2">
+            <div class="compare-card" style="border-color:rgba(255,85,0,0.45);">
+              <span class="chip chip-orange" style="align-self:flex-start;">MAIS KILLS TOTAL</span>
+              <div class="big-number orange tabular">214</div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">KAZE_BR</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Time Alpha &bull; 21.4 kills/mapa em 10 mapas</div>
+              </div>
+            </div>
+            <div class="compare-card" style="border-color:rgba(14,165,233,0.4);">
+              <span class="chip chip-cyan" style="align-self:flex-start;">MENOS KILLS TOTAL</span>
+              <div class="big-number cyan tabular">74</div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">ZECA</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Refluxo &bull; 7.4 kills/mapa em 10 mapas</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'jogo-longo-curto',
+        nav: 'Jogo Mais Longo e Curto',
+        tag: 'MARATONA VS. BLITZ',
+        accent: 'amber',
+        render: () => `
+          <div class="slide-kicker stagger-1">EXTREMOS DE DURAÇÃO • PARTIDAS DOS GRUPOS</div>
+          <h2 class="slide-title stagger-1">DO OVERTIME INFINITO AO ATROPELO</h2>
+          <div class="split-grid stagger-2">
+            <div class="compare-card" style="border-color:rgba(245,158,11,0.45);">
+              <span class="chip chip-amber" style="align-self:flex-start;">JOGO MAIS LONGO</span>
+              <div class="big-number amber tabular">36 RDS</div>
+              <div style="font-family:var(--font-display);font-size:26px;">TIME ALPHA 19 × 17 TIME BETA</div>
+              <div style="font-size:13px;color:var(--text-secondary);">Inferno &bull; Rodada 3 &bull; Duplo Overtime &bull; 74 min</div>
+            </div>
+            <div class="compare-card" style="border-color:rgba(16,185,129,0.45);">
+              <span class="chip chip-green" style="align-self:flex-start;">JOGO MAIS CURTO</span>
+              <div class="big-number green tabular">15 RDS</div>
+              <div style="font-family:var(--font-display);font-size:26px;">TIME GAMMA 13 × 2 TIME DELTA</div>
+              <div style="font-size:13px;color:var(--text-secondary);">Ancient &bull; Rodada 2 &bull; 26 min</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'maior-ud',
+        nav: 'Maior UD (Jogos/UD)',
+        tag: 'UTILIDADE TÁTICA',
+        accent: 'green',
+        render: () => `
+          <div class="slide-kicker stagger-1">MAIOR UTILITY DAMAGE • JOGOS / UD TOTAL</div>
+          <h2 class="slide-title stagger-1">CHUVA DE HE E MOLOTOV</h2>
+          <div class="hero-metric-card stagger-2">
+            <div class="player-badge">
+              <div class="avatar-ring">LK</div>
+              <div>
+                <div class="player-name">LUKINHAS</div>
+                <div class="player-team">Time Gamma &bull; 10 jogos &bull; 148.2 UD/jogo</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="kpi-label">UD Total</div>
+              <div class="big-number green tabular">1.482</div>
+            </div>
+          </div>
+          <div style="display:grid;gap:12px;" class="stagger-3">
+            <div class="bar-row">
+              <div class="bar-meta"><span>1. LUKINHAS (10 jogos • 148.2/jogo)</span><span class="tabular">1.482 UD</span></div>
+              <div class="bar-track"><div class="bar-fill green" style="width:100%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>2. DRACO_CS (10 jogos • 129.4/jogo)</span><span class="tabular">1.294 UD</span></div>
+              <div class="bar-track"><div class="bar-fill cyan" style="width:87%;"></div></div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-meta"><span>3. PASTEL (10 jogos • 118.0/jogo)</span><span class="tabular">1.180 UD</span></div>
+              <div class="bar-track"><div class="bar-fill amber" style="width:79%;"></div></div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'extra-clutch',
+        nav: 'Sugestão: Clutch King',
+        tag: 'SUGESTÃO EXTRA 1',
+        accent: 'orange',
+        render: () => `
+          <div class="slide-kicker stagger-1">SUGESTÃO EXTRA • SANGUE FRIO EM 1vX</div>
+          <h2 class="slide-title stagger-1">CLUTCH KING DOS GRUPOS</h2>
+          <p class="slide-subtitle stagger-1">Destaque opcional usando dados de 1v1/1v2/1v3 já presentes nas demos da CJ7.</p>
+          <div class="hero-metric-card stagger-2">
+            <div class="player-badge">
+              <div class="avatar-ring">DR</div>
+              <div>
+                <div class="player-name">DRACO_CS</div>
+                <div class="player-team">Time Delta &bull; 5× 1v1 &bull; 3× 1v2 &bull; 1× 1v3</div>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <div class="kpi-label">Clutches Vencidos</div>
+              <div class="big-number orange tabular">9</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'extra-mapas',
+        nav: 'Sugestão: Mapas & Lados',
+        tag: 'SUGESTÃO EXTRA 2',
+        accent: 'cyan',
+        render: () => `
+          <div class="slide-kicker stagger-1">SUGESTÃO EXTRA • METAGAME DOS GRUPOS</div>
+          <h2 class="slide-title stagger-1">MAPA MAIS JOGADO &amp; LADO DOMINANTE</h2>
+          <div class="split-grid stagger-2">
+            <div class="compare-card">
+              <span class="chip chip-cyan" style="align-self:flex-start;">MAPA MAIS ESCOLHIDO</span>
+              <div class="big-number cyan">MIRAGE</div>
+              <div style="font-size:13px;color:var(--text-secondary);">9 aparições (30% de todos os mapas da Fase de Grupos)</div>
+            </div>
+            <div class="compare-card">
+              <span class="chip chip-orange" style="align-self:flex-start;">EQUILÍBRIO CT VS TR</span>
+              <div style="display:grid;gap:10px;margin-top:6px;">
+                <div class="bar-row">
+                  <div class="bar-meta"><span>Lado CT</span><span class="tabular">53.4%</span></div>
+                  <div class="bar-track"><div class="bar-fill cyan" style="width:53.4%;"></div></div>
+                </div>
+                <div class="bar-row">
+                  <div class="bar-meta"><span>Lado TR</span><span class="tabular">46.6%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:46.6%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'pickem-extremos',
+        nav: "Pick'em: Acertos vs. Erros",
+        tag: "PICK'EM CJ7",
+        accent: 'cyan',
+        render: () => `
+          <div class="slide-kicker stagger-1">PICK'EM • FASE DE GRUPOS</div>
+          <h2 class="slide-title stagger-1">ORÁCULO VS. ZIKA DO PICK'EM</h2>
+          <div class="split-grid stagger-2">
+            <div class="compare-card" style="border-color:rgba(16,185,129,0.45);">
+              <span class="chip chip-green" style="align-self:flex-start;">MAIORES ACERTOS</span>
+              <div class="big-number green tabular">86%</div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">@JUNGE_PRO</div>
+                <div style="font-size:13px;color:var(--text-secondary);">26 acertos em 30 confrontos &bull; 1º no Ranking</div>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);padding-top:8px;border-top:1px solid var(--border-default);">2º @VORTEX (24/30) &bull; 3º @LUKINHAS (23/30)</div>
+            </div>
+            <div class="compare-card" style="border-color:rgba(239,68,68,0.45);">
+              <span class="chip chip-red" style="align-self:flex-start;">MENORES ACERTOS (PERDEDORES)</span>
+              <div class="big-number red tabular">27%</div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">@ZECA_CS</div>
+                <div style="font-size:13px;color:var(--text-secondary);">8 acertos em 30 confrontos &bull; Lanterna</div>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);padding-top:8px;border-top:1px solid var(--border-default);">Penúltimo @BENTO (10/30) &bull; @TIGER (11/30)</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'pastola-pontuacao',
+        nav: 'Pastola: Maior vs. Menor',
+        tag: 'FANTASY PASTOLA',
+        accent: 'orange',
+        render: () => `
+          <div class="slide-kicker stagger-1">PASTOLA • PONTUAÇÃO ACUMULADA</div>
+          <h2 class="slide-title stagger-1">MITOS VS. ZERADOS DO PASTOLA</h2>
+          <div class="split-grid stagger-2">
+            <div class="compare-card" style="border-color:rgba(255,85,0,0.45);">
+              <span class="chip chip-orange" style="align-self:flex-start;">MAIORES PONTUADORES</span>
+              <div class="big-number orange tabular">642.8</div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">@KAZE_MANAGER</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Média de 128.5 pts/rodada &bull; Capitão 2.0x decisivo</div>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);padding-top:8px;border-top:1px solid var(--border-default);">2º @LUKINHAS (618.4) &bull; 3º @DRACO (597.2)</div>
+            </div>
+            <div class="compare-card" style="border-color:rgba(239,68,68,0.45);">
+              <span class="chip chip-red" style="align-self:flex-start;">MENORES PONTUADORES</span>
+              <div class="big-number red tabular">284.1</div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">@RAFA_X</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Média de 56.8 pts/rodada &bull; 2 rodadas sem escalar</div>
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);padding-top:8px;border-top:1px solid var(--border-default);">Penúltimo @NEXUS (312.5) &bull; @ZECA (338.0)</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'pastuca-geral',
+        nav: 'Pastuca Geral: Topo vs. Fundo',
+        tag: 'ECONOMIA PASTUCA',
+        accent: 'amber',
+        render: () => `
+          <div class="slide-kicker stagger-1">PASTUCA GERAL • SALDO ACUMULADO</div>
+          <h2 class="slide-title stagger-1">MAGNATAS VS. FALIDOS DA CJ7</h2>
+          <div class="split-grid stagger-2">
+            <div class="compare-card" style="border-color:rgba(245,158,11,0.45);">
+              <span class="chip chip-amber" style="align-self:flex-start;">MAIORES ACUMULADORES</span>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="../../public/assets/pastuca.png" alt="Pastuca" style="width:36px;height:36px;object-fit:contain;" />
+                <div class="big-number amber tabular">1.840</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">@PASTEL_RICH</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Saldo total combinado (Pastola + Apostola + Bônus)</div>
+              </div>
+            </div>
+            <div class="compare-card" style="border-color:rgba(239,68,68,0.45);">
+              <span class="chip chip-red" style="align-self:flex-start;">MAIORES PERDEDORES</span>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="../../public/assets/pastuca.png" alt="Pastuca" style="width:36px;height:36px;object-fit:contain;opacity:0.6;" />
+                <div class="big-number red tabular">-420</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">@ALL_IN_ZECA</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Maior saldo negativo acumulado na Fase de Grupos</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'pastuca-pastola',
+        nav: 'Pastuca no Pastola',
+        tag: 'VALORIZAÇÃO PASTOLA',
+        accent: 'green',
+        render: () => `
+          <div class="slide-kicker stagger-1">PASTUCA NO PASTOLA • VALORIZAÇÃO DE ELENCO</div>
+          <h2 class="slide-title stagger-1">TRADER DO MERCADO VS. MÃO DE ALFACE</h2>
+          <div class="split-grid stagger-2">
+            <div class="compare-card" style="border-color:rgba(16,185,129,0.45);">
+              <span class="chip chip-green" style="align-self:flex-start;">MAIOR ACÚMULO NO PASTOLA</span>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="../../public/assets/pastuca.png" alt="Pastuca" style="width:36px;height:36px;object-fit:contain;" />
+                <div class="big-number green tabular">+512</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">@VORTEX</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Patrimônio cresceu de 100 para 612 Pastucas</div>
+              </div>
+            </div>
+            <div class="compare-card" style="border-color:rgba(239,68,68,0.45);">
+              <span class="chip chip-red" style="align-self:flex-start;">MAIOR DESVALORIZAÇÃO</span>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="../../public/assets/pastuca.png" alt="Pastuca" style="width:36px;height:36px;object-fit:contain;opacity:0.6;" />
+                <div class="big-number red tabular">-68</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">@BENTO</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Maior queda de patrimônio no mercado do Pastola</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'apostola-extremos',
+        nav: 'Apostola: Ganhos vs. Perdas',
+        tag: 'APOSTOLA CJ7',
+        accent: 'orange',
+        render: () => `
+          <div class="slide-kicker stagger-1">APOSTOLA • PALPITES &amp; ODDS</div>
+          <h2 class="slide-title stagger-1">REI DAS ODDS VS. DOADOR DA BANCA</h2>
+          <div class="split-grid stagger-2">
+            <div class="compare-card" style="border-color:rgba(16,185,129,0.45);">
+              <span class="chip chip-green" style="align-self:flex-start;">MAIORES GANHADORES</span>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="../../public/assets/pastuca.png" alt="Pastuca" style="width:36px;height:36px;object-fit:contain;" />
+                <div class="big-number green tabular">+1.120</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">@DRACO_BET</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Lucro líquido no Apostola &bull; 74% de green</div>
+              </div>
+            </div>
+            <div class="compare-card" style="border-color:rgba(239,68,68,0.45);">
+              <span class="chip chip-red" style="align-self:flex-start;">MAIORES PERDEDORES</span>
+              <div style="display:flex;align-items:center;gap:12px;">
+                <img src="../../public/assets/pastuca.png" alt="Pastuca" style="width:36px;height:36px;object-fit:contain;opacity:0.6;" />
+                <div class="big-number red tabular">-790</div>
+              </div>
+              <div>
+                <div style="font-family:var(--font-display);font-size:28px;">@TIGER_ALLIN</div>
+                <div style="font-size:13px;color:var(--text-secondary);">Prejuízo líquido no Apostola &bull; 5 reds seguidos</div>
+              </div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'resumo-final',
+        nav: 'Poster Resumo CJ7',
+        tag: 'CARD COMPARTILHÁVEL',
+        accent: 'orange',
+        render: () => `
+          <div class="slide-kicker stagger-1">RESUMO OFICIAL • COPA JUNGE 7</div>
+          <h2 class="slide-title stagger-1">POSTER DA FASE DE GRUPOS</h2>
+          <div class="kpi-grid stagger-2">
+            <div class="kpi-box"><div class="kpi-label">MVP Geral</div><div class="kpi-val">KAZE_BR</div><div class="pot-sub tabular">1.42 Rating</div></div>
+            <div class="kpi-box"><div class="kpi-label">Maior HS%</div><div class="kpi-val">VORTEX</div><div class="pot-sub tabular">68.8% (128/186)</div></div>
+            <div class="kpi-box"><div class="kpi-label">Mais Kills</div><div class="kpi-val tabular">214</div><div class="pot-sub">KAZE_BR</div></div>
+            <div class="kpi-box"><div class="kpi-label">Maior UD</div><div class="kpi-val tabular">1.482</div><div class="pot-sub">LUKINHAS</div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-default);flex-wrap:wrap;gap:10px;" class="stagger-3">
+            <span style="font-size:13px;color:var(--text-secondary);">Pronto para enviar no grupo do Discord ou WhatsApp?</span>
+            <button class="btn btn-primary" onclick="openShareModal()">Compartilhar poster agora</button>
+          </div>
+        `
+      }
+    ];
+
+    const PESSOAL_SLIDES = [
+      {
+        id: 'p-capa',
+        nav: 'Seu Resumo FACEIT',
+        tag: 'MEU REWIND • FACEIT',
+        accent: 'cyan',
+        render: () => `
+          <div class="slide-kicker stagger-1">CONTA FACEIT VINCULADA • @LUKINHAS</div>
+          <h1 class="slide-title stagger-1">SUA JORNADA NA CJ7</h1>
+          <p class="slide-subtitle stagger-2">Seus números exclusivos na Fase de Grupos defendendo o <strong>Time Gamma</strong> (Pote 3).</p>
+          <div class="kpi-grid stagger-3">
+            <div class="kpi-box"><div class="kpi-label">Seu Rating</div><div class="kpi-val tabular" style="color:var(--color-hud-cyan);">1.22</div></div>
+            <div class="kpi-box"><div class="kpi-label">Mapas</div><div class="kpi-val tabular">10</div></div>
+            <div class="kpi-box"><div class="kpi-label">Kills Totais</div><div class="kpi-val tabular">172</div></div>
+            <div class="kpi-box"><div class="kpi-label">Ranking Pote 3</div><div class="kpi-val tabular" style="color:var(--status-success);">#1</div></div>
+          </div>
+        `
+      },
+      {
+        id: 'p-pico-piso',
+        nav: 'Seu Pico vs. Piso',
+        tag: 'ALTOS E BAIXOS',
+        accent: 'orange',
+        render: () => `
+          <div class="slide-kicker stagger-1">SEUS EXTREMOS EM 1 MAPA</div>
+          <h2 class="slide-title stagger-1">QUANDO VOCÊ CARREGOU VS. QUANDO SOFREU</h2>
+          <div class="split-grid stagger-2">
+            <div class="compare-card" style="border-color:rgba(16,185,129,0.45);">
+              <span class="chip chip-green" style="align-self:flex-start;">SEU MELHOR MAPA</span>
+              <div class="big-number green tabular">1.89</div>
+              <div style="font-weight:700;">Inferno vs Time Delta (13–8)</div>
+              <div style="font-size:13px;color:var(--text-secondary);">25 Kills / 12 Deaths &bull; 108.4 ADR</div>
+            </div>
+            <div class="compare-card" style="border-color:rgba(239,68,68,0.45);">
+              <span class="chip chip-red" style="align-self:flex-start;">SEU MAPA MAIS DIFÍCIL</span>
+              <div class="big-number red tabular">0.64</div>
+              <div style="font-weight:700;">Nuke vs Time Alpha (6–13)</div>
+              <div style="font-size:13px;color:var(--text-secondary);">8 Kills / 16 Deaths &bull; 54.1 ADR</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'p-dna',
+        nav: 'Seu DNA de Combate',
+        tag: 'TELEMETRIA PESSOAL',
+        accent: 'green',
+        render: () => `
+          <div class="slide-kicker stagger-1">SEU ESTILO DE JOGO NA CJ7</div>
+          <h2 class="slide-title stagger-1">ARQUÉTIPO: SUPORTE LETAL</h2>
+          <p class="slide-subtitle stagger-1">Você liderou o torneio em Utility Damage enquanto manteve 54.6% de HS%.</p>
+          <div class="kpi-grid stagger-2">
+            <div class="kpi-box"><div class="kpi-label">HS% (Kills/HS)</div><div class="kpi-val tabular">54.6%</div><div class="pot-sub tabular">94 / 172</div></div>
+            <div class="kpi-box"><div class="kpi-label">UD Total</div><div class="kpi-val tabular" style="color:var(--status-success);">1.482</div><div class="pot-sub tabular">148.2 / jogo</div></div>
+            <div class="kpi-box"><div class="kpi-label">ADR Médio</div><div class="kpi-val tabular">84.7</div></div>
+            <div class="kpi-box"><div class="kpi-label">K/D Ratio</div><div class="kpi-val tabular">1.24</div></div>
+          </div>
+        `
+      },
+      {
+        id: 'p-mapa',
+        nav: 'Seu Mapa Favorito',
+        tag: 'TERRITÓRIO',
+        accent: 'cyan',
+        render: () => `
+          <div class="slide-kicker stagger-1">ONDE VOCÊ MAIS BRILHOU</div>
+          <h2 class="slide-title stagger-1">DONO DA INFERNO</h2>
+          <div class="hero-metric-card stagger-2">
+            <div>
+              <div style="font-family:var(--font-display);font-size:38px;">INFERNO</div>
+              <div style="font-size:13px;color:var(--text-secondary);margin-top:4px;">3 vitórias em 3 jogos &bull; 1.46 Rating médio no mapa</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="kpi-label">Win Rate</div>
+              <div class="big-number cyan tabular">100%</div>
+            </div>
+          </div>
+        `
+      },
+      {
+        id: 'p-poster',
+        nav: 'Poster Pessoal',
+        tag: 'CARD INDIVIDUAL',
+        accent: 'orange',
+        render: () => `
+          <div class="slide-kicker stagger-1">SEU CARD OFICIAL • @LUKINHAS</div>
+          <h2 class="slide-title stagger-1">COMPARTILHE SEU CJ REWIND</h2>
+          <div class="kpi-grid stagger-2">
+            <div class="kpi-box"><div class="kpi-label">Rating Geral</div><div class="kpi-val tabular" style="color:var(--color-faceit-orange);">1.22</div></div>
+            <div class="kpi-box"><div class="kpi-label">Melhor Mapa</div><div class="kpi-val tabular">1.89</div><div class="pot-sub">Inferno</div></div>
+            <div class="kpi-box"><div class="kpi-label">HS%</div><div class="kpi-val tabular">54.6%</div></div>
+            <div class="kpi-box"><div class="kpi-label">UD Total</div><div class="kpi-val tabular">1.482</div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:12px;background:var(--bg-card);border:1px solid var(--border-default);flex-wrap:wrap;gap:10px;" class="stagger-3">
+            <span style="font-size:13px;color:var(--text-secondary);">Exporte este card com seu @handle e estatísticas oficiais.</span>
+            <button class="btn btn-primary" onclick="openShareModal()">Exportar meu Rewind</button>
+          </div>
+        `
+      }
+    ];
+
+    /* ========================================================================
+       STATE & RENDER ENGINE
+       ======================================================================== */
+    let currentMode = 'geral';
+    let currentIndex = 0;
+    let faceitLinked = true;
+    let autoplayTimer = null;
+
+    const storyShell = document.getElementById('storyShell');
+    const storyBody = document.getElementById('storyBody');
+    const progressTrack = document.getElementById('progressTrack');
+    const slideTag = document.getElementById('slideTag');
+    const slideCounter = document.getElementById('slideCounter');
+    const railList = document.getElementById('railList');
+    const railHeading = document.getElementById('railHeading');
+    const railCount = document.getElementById('railCount');
+    const faceitSimWrap = document.getElementById('faceitSimWrap');
+    const btnToggleFaceitState = document.getElementById('btnToggleFaceitState');
+
+    function getSlides() {
+      return currentMode === 'geral' ? GERAL_SLIDES : PESSOAL_SLIDES;
+    }
+
+    function render() {
+      const slides = getSlides();
+      if (currentIndex >= slides.length) currentIndex = 0;
+      if (currentIndex < 0) currentIndex = slides.length - 1;
+
+      // Mode buttons
+      document.getElementById('btnModeGeral').classList.toggle('active', currentMode === 'geral');
+      document.getElementById('btnModePessoal').classList.toggle('active', currentMode === 'pessoal');
+      faceitSimWrap.style.display = currentMode === 'pessoal' ? 'flex' : 'none';
+
+      // Unlinked FACEIT state preview
+      if (currentMode === 'pessoal' && !faceitLinked) {
+        storyShell.dataset.accent = 'cyan';
+        progressTrack.style.gridTemplateColumns = '1fr';
+        progressTrack.innerHTML = `<div class="progress-seg active"><div class="progress-fill"></div></div>`;
+        slideTag.textContent = 'CONTA NÃO VINCULADA';
+        slideCounter.textContent = '—';
+        storyBody.innerHTML = `
+          <div class="unlinked-box slide-enter">
+            <span class="chip chip-cyan">FACEIT NECESSÁRIA</span>
+            <h2 class="slide-title" style="font-size:38px;">DESBLOQUEIE SEU CJ REWIND INDIVIDUAL</h2>
+            <p class="slide-subtitle">Vincule sua conta FACEIT no perfil para gerar sua retrospectiva personalizada com rating, melhor mapa, HS% e Utility Damage na CJ7.</p>
+            <button class="btn btn-primary" type="button" onclick="toggleFaceitLinked()">Vincular conta FACEIT</button>
+          </div>
+        `;
+        railHeading.textContent = 'MEU REWIND';
+        railCount.textContent = 'BLOQUEADO';
+        railList.innerHTML = `<div style="font-size:13px;color:var(--text-secondary);padding:8px;">Vincule a conta FACEIT para liberar as 5 telas individuais.</div>`;
+        return;
+      }
+
+      const slide = slides[currentIndex];
+      storyShell.dataset.accent = slide.accent || 'orange';
+      slideTag.textContent = slide.tag;
+      slideCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+
+      // Progress segments
+      progressTrack.style.gridTemplateColumns = `repeat(${slides.length}, minmax(0, 1fr))`;
+      progressTrack.innerHTML = slides.map((_, idx) => {
+        const cls = idx < currentIndex ? 'done' : (idx === currentIndex ? 'active' : '');
+        return `<div class="progress-seg ${cls}" onclick="goToSlide(${idx})" title="Ir para tela ${idx + 1}"><div class="progress-fill"></div></div>`;
+      }).join('');
+
+      // Slide content
+      storyBody.innerHTML = slide.render();
+
+      // Side rail
+      railHeading.textContent = currentMode === 'geral' ? 'ROTEIRO CJ7' : 'MEU REWIND';
+      railCount.textContent = `${slides.length} TELAS`;
+      railList.innerHTML = slides.map((s, idx) => `
+        <button class="rail-item ${idx === currentIndex ? 'active' : ''}" type="button" onclick="goToSlide(${idx})">
+          <span class="rail-num tabular">${String(idx + 1).padStart(2, '0')}</span>
+          <span>${s.nav}</span>
+        </button>
+      `).join('');
+    }
+
+    function goToSlide(idx) {
+      currentIndex = idx;
+      render();
+    }
+
+    function nextSlide() {
+      const slides = getSlides();
+      currentIndex = (currentIndex + 1) % slides.length;
+      render();
+    }
+
+    function prevSlide() {
+      const slides = getSlides();
+      currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+      render();
+    }
+
+    function switchMode(mode) {
+      currentMode = mode;
+      currentIndex = 0;
+      stopAutoplay();
+      render();
+    }
+
+    function toggleFaceitLinked() {
+      faceitLinked = !faceitLinked;
+      btnToggleFaceitState.textContent = faceitLinked
+        ? 'Alternar estado: Conta FACEIT vinculada'
+        : 'Alternar estado: Conta FACEIT não vinculada';
+      render();
+    }
+
+    function stopAutoplay() {
+      if (autoplayTimer) {
+        clearInterval(autoplayTimer);
+        autoplayTimer = null;
+        document.getElementById('iconPlayPause').style.setProperty('--icon-url', "url('https://img.icons8.com/ios/50/play--v1.png')");
+      }
+    }
+
+    function toggleAutoplay() {
+      if (autoplayTimer) {
+        stopAutoplay();
+        showToast('Reprodução automática pausada');
+      } else {
+        autoplayTimer = setInterval(nextSlide, 5000);
+        document.getElementById('iconPlayPause').style.setProperty('--icon-url', "url('https://img.icons8.com/ios/50/pause--v1.png')");
+        showToast('Reprodução automática ativada (5s por tela)');
+      }
+    }
+
+    /* ========================================================================
+       SHARE MODAL (FULL SCREEN SHARE)
+       ======================================================================== */
+    const shareModal = document.getElementById('shareModal');
+    const exportCloneBody = document.getElementById('exportCloneBody');
+    const exportMetaLabel = document.getElementById('exportMetaLabel');
+
+    function openShareModal() {
+      const slides = getSlides();
+      const slide = slides[currentIndex];
+      exportMetaLabel.textContent = currentMode === 'geral'
+        ? `FASE DE GRUPOS • ${slide.tag}`
+        : `MEU REWIND (@LUKINHAS) • ${slide.tag}`;
+      exportCloneBody.innerHTML = slide.render();
+      shareModal.classList.add('open');
+    }
+
+    function closeShareModal() {
+      shareModal.classList.remove('open');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    // Bindings
+    document.getElementById('btnModeGeral').addEventListener('click', () => switchMode('geral'));
+    document.getElementById('btnModePessoal').addEventListener('click', () => switchMode('pessoal'));
+    document.getElementById('btnPrev').addEventListener('click', prevSlide);
+    document.getElementById('btnNext').addEventListener('click', nextSlide);
+    document.getElementById('btnAutoplay').addEventListener('click', toggleAutoplay);
+    document.getElementById('btnShareTop').addEventListener('click', openShareModal);
+    document.getElementById('btnShareMini').addEventListener('click', openShareModal);
+    document.getElementById('btnShareFooter').addEventListener('click', openShareModal);
+    document.getElementById('btnCloseModal').addEventListener('click', closeShareModal);
+    btnToggleFaceitState.addEventListener('click', toggleFaceitLinked);
+
+    shareModal.addEventListener('click', (e) => {
+      if (e.target === shareModal) closeShareModal();
+    });
+
+    document.getElementById('btnCopyLink').addEventListener('click', () => {
+      showToast('Link direto da tela copiado (protótipo)');
+    });
+    document.getElementById('btnCopyImage').addEventListener('click', () => {
+      showToast('Imagem da tela copiada para a área de transferência (protótipo)');
+    });
+    document.getElementById('btnDownloadPng').addEventListener('click', () => {
+      showToast('Download PNG 1080×1350 pronto para implementação real');
+    });
+
+    // Keyboard navigation
+    window.addEventListener('keydown', (e) => {
+      if (shareModal.classList.contains('open')) {
+        if (e.key === 'Escape') closeShareModal();
+        return;
+      }
+      if (e.key === 'ArrowRight') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+      if (e.key === ' ') { e.preventDefault(); toggleAutoplay(); }
+    });
+
+    // Initial render (with optional URL params for direct slide links)
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'pessoal') currentMode = 'pessoal';
+    if (params.get('unlinked') === '1') faceitLinked = false;
+    const slideParam = parseInt(params.get('slide'), 10);
+    if (!Number.isNaN(slideParam) && slideParam >= 0) currentIndex = slideParam;
+    render();
+    if (params.get('share') === '1') openShareModal();
+  </script>
+</body>
+</html>

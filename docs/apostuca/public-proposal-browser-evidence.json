@@ -1,0 +1,52 @@
+{
+  "environment": "synthetic static loopback; no database or WhatsApp opened",
+  "checks": [
+    "Visitor resolves within-window displaced exclusive proposal absent from feed, including uppercase ID; expired actions absent, public share retains restriction",
+    "Authenticated third party sees displaced public record; invalid/inexistent/outside-window IDs show identical unavailable state",
+    "Participant retains authorized old history from existing state without public lookup"
+  ],
+  "layouts": [
+    {
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 76,
+        "incomplete": 0,
+        "passes": 12,
+        "violations": 0
+      }
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 76,
+        "incomplete": 0,
+        "passes": 12,
+        "violations": 0
+      }
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 76,
+        "incomplete": 0,
+        "passes": 12,
+        "violations": 0
+      }
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 76,
+        "incomplete": 0,
+        "passes": 12,
+        "violations": 0
+      }
+    }
+  ],
+  "commands": 0,
+  "errors": []
+}

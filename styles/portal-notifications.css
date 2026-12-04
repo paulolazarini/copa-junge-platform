@@ -1,0 +1,43 @@
+/* Shared header slot stays beside the account menu. */
+.portal-notifications-slot { display:inline-flex; align-items:center; flex:0 0 auto; }
+.portal-notifications-slot[hidden],.portal-notifications[hidden],.portal-notifications [hidden] { display:none; }
+.portal-notifications-toggle { position:relative; display:inline-flex; align-items:center; justify-content:center; width:44px; min-height:44px; border:1px solid var(--border-default); border-radius:var(--radius-md); background:var(--bg-surface); color:var(--text-primary); cursor:pointer; }
+.portal-notifications-toggle:hover,.portal-notifications-toggle[aria-expanded=true] { background:var(--bg-elevated); }
+.portal-notifications :is(button,a):focus-visible { outline:2px solid var(--color-hud-cyan); outline-offset:2px; }
+.portal-notifications-icon { width:20px; height:20px; }
+.portal-notifications-count { position:absolute; top:-4px; right:-4px; min-width:20px; border-radius:var(--radius-full); padding-inline:4px; color:var(--action-orange-text); background:var(--action-orange-bg); font:700 11px/20px var(--font-sans); font-variant-numeric:tabular-nums; box-shadow:0 0 0 2px var(--bg-surface); }
+.portal-notification-panel { position:fixed; left:var(--notice-left,12px); top:var(--notice-top,72px); width:var(--notice-width,calc(100vw - 24px)); max-height:calc(100dvh - var(--notice-top,72px) - 12px); display:flex; flex-direction:column; overflow:hidden; z-index:1100; box-sizing:border-box; padding:var(--space-4); border:1px solid var(--border-default); border-radius:var(--radius-lg); background:var(--bg-surface); color:var(--text-primary); box-shadow:var(--shadow-lg,0 12px 32px rgb(0 0 0 / .4)); font-family:var(--font-sans); }
+.portal-notification-heading { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3); flex:none; padding-bottom:var(--space-4); }
+.portal-notification-panel h2 { margin:0; font-family:var(--font-sans); font-size:var(--text-lg,1.125rem); font-weight:700; line-height:1.5; letter-spacing:normal; }
+.portal-notification-summary { flex:none; border-radius:var(--radius-full); padding:var(--space-1) var(--space-2); background:var(--bg-elevated); color:var(--text-primary); font-size:var(--text-xs,.75rem); font-weight:600; font-variant-numeric:tabular-nums; }
+.portal-notification-panel [role=status] { flex:none; margin:0 0 var(--space-3); padding:var(--space-3); border-radius:var(--radius-md); background:var(--bg-card); color:var(--text-secondary); font-size:var(--text-sm,.875rem); line-height:1.5; }
+.portal-notification-panel [role=status]:empty { display:none; }
+.portal-notification-panel ol { min-height:0; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scroll-padding:var(--space-2); list-style:none; padding:var(--space-1); margin:0 calc(-1 * var(--space-1)); }
+.portal-notification-panel li { padding:var(--space-4) var(--space-2); }
+.portal-notification-panel .portal-notification-item { display:grid; grid-template-columns:32px minmax(0,1fr); column-gap:var(--space-3); border-radius:var(--radius-md); }
+.portal-notification-item + .portal-notification-item { margin-top:var(--space-2); }
+.portal-notification-item[data-read=false] { background:var(--bg-card); }
+.portal-notification-event-icon { width:20px; height:20px; box-sizing:content-box; padding:var(--space-2) var(--space-1); color:var(--text-secondary); }
+.portal-notification-item[data-read=false] .portal-notification-event-icon { color:var(--text-primary); }
+.portal-notification-body { min-width:0; }
+.portal-notification-context { display:block; color:var(--text-secondary); font-size:var(--text-xs,.75rem); line-height:1.5; font-weight:600; }
+.portal-notification-panel .portal-notification-message { display:flex; align-items:center; min-height:44px; padding-block:var(--space-1); color:var(--text-primary); font-size:var(--text-sm,.875rem); font-weight:500; line-height:1.5; text-decoration:none; overflow-wrap:anywhere; }
+.portal-notification-item[data-read=false] .portal-notification-message { font-weight:650; }
+.portal-notification-message:hover { text-decoration:underline; text-underline-offset:3px; }
+.portal-notification-meta { display:flex; flex-wrap:wrap; align-items:center; column-gap:var(--space-3); row-gap:var(--space-1); color:var(--text-secondary); font-size:var(--text-xs,.75rem); line-height:1.5; }
+.portal-notification-meta time { font-variant-numeric:tabular-nums; }
+.portal-notification-state { display:inline-flex; align-items:center; gap:var(--space-1); }
+.portal-notification-item[data-read=false] .portal-notification-state { color:var(--text-primary); font-weight:600; }
+.portal-notification-item[data-read=false] .portal-notification-state::before { content:''; width:6px; height:6px; border-radius:var(--radius-full); background:currentColor; }
+.portal-notification-read { display:inline-flex; align-items:center; min-height:44px; margin-top:var(--space-1); padding:0 var(--space-2); margin-left:calc(-1 * var(--space-2)); border:0; border-radius:var(--radius-sm); background:transparent; color:var(--text-secondary); font:500 var(--text-xs,.75rem)/1.5 var(--font-sans); cursor:pointer; }
+.portal-notification-read:hover { background:var(--bg-elevated); color:var(--text-primary); }
+.portal-notification-read[aria-disabled=true] { cursor:progress; }
+.portal-notification-panel [data-notices-more] { flex:none; margin-top:var(--space-3); min-height:44px; }
+.portal-notification-panel .portal-notification-footer { flex:none; margin:var(--space-4) 0 0; padding-top:var(--space-3); border-top:1px solid var(--border-default); color:var(--text-secondary); font-size:var(--text-xs,.75rem); line-height:1.5; }
+@media (max-width:360px) { .portal-notification-panel { padding:var(--space-3); } .portal-notification-panel .portal-notification-item { grid-template-columns:24px minmax(0,1fr); column-gap:var(--space-2); } .portal-notification-event-icon { padding-inline:0; } }
+/* In short landscape/zoomed viewports, keep every row reachable even when
+   the heading, pagination and footer exceed the panel's available height. */
+@media (max-height:480px) {
+ .portal-notification-panel { overflow-y:auto; }
+ .portal-notification-panel ol { flex:none; overflow-y:visible; }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Suporte — Copa Junge</title>
+  <meta name="description" content="Conte o que aconteceu no portal da Copa Junge e envie evidências para ajudar a investigar.">
+  <link rel="canonical" href="https://www.copajunge.games/suporte">
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <link rel="stylesheet" href="/styles/support.css">
+</head>
+<body class="support-page">
+  <header class="portal-header">
+    <div class="shell portal-bar">
+      <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início"><img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ"><span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span></a>
+      <div class="portal-context-switcher" role="group" aria-label="Competição"><button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button><button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="false">Copa Junge</button></div>
+      <div class="portal-season-control"><label><span class="sr-only">Temporada ou edição</span><select id="portal-season" class="input" disabled><option>Carregando temporadas…</option></select></label><span id="portal-season-status" class="portal-status">—</span></div>
+      <nav class="portal-utilities" aria-label="Ferramentas">
+        <div class="portal-menu"><button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button><div class="portal-menu-panel" id="portal-more-menu" hidden><a class="portal-menu-item" href="/historico">Histórico das Copas</a><a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a><a class="portal-menu-item" href="/player">Perfil de Jogador</a><a class="portal-menu-item" href="/wrapped">Wrapped</a><a class="portal-menu-item" href="/admin">Admin</a></div></div>
+        <button class="text-button" id="auth-nav-btn" type="button">Entrar</button>
+        <div class="portal-user-chip" id="user-nav-chip" style="display:none"><span id="user-nav-email"></span></div>
+      </nav>
+    </div>
+    <nav class="shell portal-nav" aria-label="Áreas da competição">
+      <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League"><span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span><a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a><a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a><a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a></div>
+      <span class="portal-nav-divider" aria-hidden="true"></span>
+      <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+        <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span><a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a><a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+        <div class="portal-menu portal-nav-menu"><button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button><div class="portal-menu-panel" id="portal-community-menu" hidden><a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a><a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a></div></div>
+        <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+        <div class="portal-menu portal-nav-menu"><button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button><div class="portal-menu-panel" id="portal-cj7-menu" hidden><a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a><a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a><a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a></div></div>
+      </div>
+    </nav>
+    <script type="module" src="/modules/portal-header.js"></script>
+  </header>
+
+  <main class="shell support-shell">
+    <div class="support-heading"><div><p class="support-kicker">Ajuda da comunidade</p><h1>Suporte</h1><p class="support-intro">Conte o que aconteceu no portal. Uma captura de tela ou gravação curta ajuda a gente a investigar.</p></div></div>
+    <form id="support-form" class="support-form" novalidate>
+      <div id="support-error" class="support-error" role="alert" tabindex="-1" hidden></div>
+      <div class="support-field"><label for="support-description">O que aconteceu?</label><textarea id="support-description" name="description" rows="7" maxlength="10000" required aria-describedby="support-description-help support-description-count"></textarea><div class="support-field-meta"><small id="support-description-help">Inclua os passos para reproduzir e o que você esperava ver. De 10 a 5.000 caracteres.</small><small id="support-description-count" aria-live="polite">0 / 5.000</small></div></div>
+      <div class="support-field"><label for="support-email">E-mail para contato <span>(opcional)</span></label><input id="support-email" name="contact_email" type="email" maxlength="254" autocomplete="email" aria-describedby="support-email-help"><small id="support-email-help">Usaremos este endereço apenas para responder sobre o relato.</small></div>
+      <section class="support-evidence" aria-labelledby="support-evidence-title"><div class="support-evidence-heading"><div><h2 id="support-evidence-title">Evidências</h2><p id="support-file-help">Até 5 arquivos, com no máximo 10 MB cada. Imagens, MP4, WebM, QuickTime, PDF ou texto.</p></div><span id="support-file-count" class="support-file-count">0 de 5</span></div><input id="support-files" class="support-file-input" type="file" multiple accept="image/*,video/mp4,video/webm,video/quicktime,application/pdf,text/plain" aria-describedby="support-file-help"><label class="support-file-picker" for="support-files">Adicionar arquivos</label><ul id="support-file-list" class="support-file-list" aria-label="Arquivos selecionados"></ul></section>
+      <div class="support-actions"><button id="support-submit" class="btn-primary" type="submit">Enviar relato</button><p id="support-status" role="status" aria-live="polite"></p></div>
+      <p class="support-privacy">A página e o navegador são anexados automaticamente para dar contexto. Não inclua senhas ou códigos de acesso.</p>
+    </form>
+    <section id="support-success" class="support-success" tabindex="-1" aria-labelledby="support-success-title" hidden><p class="support-kicker">Relato recebido</p><h2 id="support-success-title">Obrigado por avisar</h2><p>Seu relato foi salvo. Guarde esta referência para falar com a equipe:</p><strong id="support-reference" class="support-reference"></strong><button id="support-another" class="btn-secondary" type="button">Enviar outro relato</button></section>
+  </main>
+  <script type="module" src="/modules/player-auth.js"></script>
+  <script type="module" src="/modules/support.js"></script>
+</body>
+</html>

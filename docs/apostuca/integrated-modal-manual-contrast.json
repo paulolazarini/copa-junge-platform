@@ -1,0 +1,82 @@
+{
+  "method": "Computed sRGB foreground on opaque dialog/input background; WCAG relative luminance. SVG chevron occupies right padding and is outside text. Screenshot visual checks described in release doc. Automated incomplete preserved.",
+  "checks": [
+    {
+      "kind": "share",
+      "width": 320,
+      "target": "#apostuca-share-title",
+      "reason": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "foreground": "rgb(255, 255, 255)",
+      "effective_background": "rgb(19, 19, 26)",
+      "contrast": 18.49,
+      "in_viewport": true,
+      "AA_normal_text": true
+    },
+    {
+      "kind": "share",
+      "width": 320,
+      "target": "#apostuca-share-dialog > p:nth-child(2)",
+      "reason": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "foreground": "rgb(156, 163, 175)",
+      "effective_background": "rgb(19, 19, 26)",
+      "contrast": 7.28,
+      "in_viewport": true,
+      "AA_normal_text": true
+    },
+    {
+      "kind": "share",
+      "width": 320,
+      "target": "#apostuca-share-dialog > p:nth-child(3)",
+      "reason": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "foreground": "rgb(156, 163, 175)",
+      "effective_background": "rgb(19, 19, 26)",
+      "contrast": 7.28,
+      "in_viewport": true,
+      "AA_normal_text": true
+    },
+    {
+      "kind": "share",
+      "width": 1280,
+      "target": "#apostuca-share-dialog > p:nth-child(3)",
+      "reason": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "foreground": "rgb(156, 163, 175)",
+      "effective_background": "rgb(19, 19, 26)",
+      "contrast": 7.28,
+      "in_viewport": true,
+      "AA_normal_text": true
+    },
+    {
+      "kind": "result",
+      "width": 320,
+      "target": "select[name=\"outcome\"]",
+      "reason": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+      "foreground": "rgb(255, 255, 255)",
+      "effective_background": "rgb(19, 19, 26)",
+      "contrast": 18.49,
+      "in_viewport": true,
+      "AA_normal_text": true
+    },
+    {
+      "kind": "result",
+      "width": 1280,
+      "target": "#apostuca-result-dialog > p:nth-child(6)",
+      "reason": "Fix any of the following:\n  Element's background color could not be determined because it partially overlaps other elements",
+      "foreground": "rgb(156, 163, 175)",
+      "effective_background": "rgb(19, 19, 26)",
+      "contrast": 7.28,
+      "in_viewport": true,
+      "AA_normal_text": true
+    },
+    {
+      "kind": "result",
+      "width": 1280,
+      "target": "select[name=\"outcome\"]",
+      "reason": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+      "foreground": "rgb(255, 255, 255)",
+      "effective_background": "rgb(19, 19, 26)",
+      "contrast": 18.49,
+      "in_viewport": true,
+      "AA_normal_text": true
+    }
+  ]
+}

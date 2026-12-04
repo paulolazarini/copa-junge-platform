@@ -1,0 +1,2564 @@
+[
+  {
+    "name": "umone1",
+    "faceitId": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+    "guidValid": true,
+    "currentJson": {
+      "id": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+      "faceitElo": 1405,
+      "faceitLevel": 7,
+      "avatar": "https://distribution.faceit-cdn.net/images/95c89501-2379-4425-b5e4-684b536df851.jpg",
+      "steam64": "76561198055609459",
+      "matchesPlayed": 280,
+      "rating": 1.04,
+      "adr": 78.4,
+      "winRate": 50
+    },
+    "liveFaceit": {
+      "id": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+      "nickname": "umone1",
+      "elo": 1406,
+      "level": 7,
+      "avatar": "https://distribution.faceit-cdn.net/images/95c89501-2379-4425-b5e4-684b536df851.jpg",
+      "steam64": "76561198055609459"
+    },
+    "eloDivergence": {
+      "cachedElo": 1405,
+      "liveElo": 1406,
+      "diff": 1,
+      "isDivergent": true,
+      "cachedLevel": 7,
+      "liveLevel": 7,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "umone1",
+        "playerId": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+        "matchesPlayed": 142,
+        "wins": 66,
+        "losses": 76,
+        "winRate": 46.5,
+        "rating": 1,
+        "kd": 0.91,
+        "adr": 75.3,
+        "firstKills": 352,
+        "clutchWins": 36
+      },
+      "SEASON_2": {
+        "nickname": "umone1",
+        "playerId": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+        "matchesPlayed": 119,
+        "wins": 61,
+        "losses": 58,
+        "winRate": 51.3,
+        "rating": 1.02,
+        "kd": 0.93,
+        "adr": 76.5,
+        "firstKills": 300,
+        "clutchWins": 26
+      },
+      "CJ5": {
+        "nickname": "umone1",
+        "playerId": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+        "matchesPlayed": 8,
+        "wins": 7,
+        "losses": 1,
+        "winRate": 87.5,
+        "rating": 1.18,
+        "kd": 1.13,
+        "adr": 87.3,
+        "firstKills": 30,
+        "clutchWins": 5
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "umone1",
+        "playerId": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 1.31,
+        "kd": 1.18,
+        "adr": 95.9,
+        "firstKills": 38,
+        "clutchWins": 2
+      }
+    }
+  },
+  {
+    "name": "iAgoLas",
+    "faceitId": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+    "guidValid": true,
+    "currentJson": {
+      "id": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+      "faceitElo": 1818,
+      "faceitLevel": 9,
+      "avatar": "https://distribution.faceit-cdn.net/images/cc71dea4-8feb-4529-a10f-5016aa4843ef.jpg",
+      "steam64": "76561197975307019",
+      "matchesPlayed": 245,
+      "rating": 1.16,
+      "adr": 85.3,
+      "winRate": 51.4
+    },
+    "liveFaceit": {
+      "id": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+      "nickname": "iAgoLas",
+      "elo": 1794,
+      "level": 9,
+      "avatar": "https://distribution.faceit-cdn.net/images/cc71dea4-8feb-4529-a10f-5016aa4843ef.jpg",
+      "steam64": "76561197975307019"
+    },
+    "eloDivergence": {
+      "cachedElo": 1818,
+      "liveElo": 1794,
+      "diff": -24,
+      "isDivergent": true,
+      "cachedLevel": 9,
+      "liveLevel": 9,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "iAgoLas",
+        "playerId": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+        "matchesPlayed": 143,
+        "wins": 70,
+        "losses": 73,
+        "winRate": 49,
+        "rating": 1.15,
+        "kd": 1.11,
+        "adr": 83.2,
+        "firstKills": 307,
+        "clutchWins": 64
+      },
+      "SEASON_2": {
+        "nickname": "iAgoLas",
+        "playerId": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+        "matchesPlayed": 86,
+        "wins": 50,
+        "losses": 36,
+        "winRate": 58.1,
+        "rating": 1.18,
+        "kd": 1.14,
+        "adr": 85.3,
+        "firstKills": 188,
+        "clutchWins": 42
+      },
+      "CJ5": {
+        "nickname": "iAgoLas",
+        "playerId": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 0.94,
+        "kd": 0.83,
+        "adr": 80.7,
+        "firstKills": 19,
+        "clutchWins": 3
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "iAgoLas",
+        "playerId": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+        "matchesPlayed": 6,
+        "wins": 4,
+        "losses": 2,
+        "winRate": 66.7,
+        "rating": 1.02,
+        "kd": 0.99,
+        "adr": 74.9,
+        "firstKills": 31,
+        "clutchWins": 8
+      }
+    }
+  },
+  {
+    "name": "daftzera",
+    "faceitId": "227222a3-8112-4135-89aa-68b2173728a6",
+    "guidValid": true,
+    "currentJson": {
+      "id": "227222a3-8112-4135-89aa-68b2173728a6",
+      "faceitElo": 1443,
+      "faceitLevel": 7,
+      "avatar": "https://distribution.faceit-cdn.net/images/b968b48d-035c-4bbc-b590-7b059ea79462.jpg",
+      "steam64": "76561197986709534",
+      "matchesPlayed": 263,
+      "rating": 1.09,
+      "adr": 74.6,
+      "winRate": 49.4
+    },
+    "liveFaceit": {
+      "id": "227222a3-8112-4135-89aa-68b2173728a6",
+      "nickname": "daftzera",
+      "elo": 1508,
+      "level": 7,
+      "avatar": "https://distribution.faceit-cdn.net/images/b968b48d-035c-4bbc-b590-7b059ea79462.jpg",
+      "steam64": "76561197986709534"
+    },
+    "eloDivergence": {
+      "cachedElo": 1443,
+      "liveElo": 1508,
+      "diff": 65,
+      "isDivergent": true,
+      "cachedLevel": 7,
+      "liveLevel": 7,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "daftzera",
+        "playerId": "227222a3-8112-4135-89aa-68b2173728a6",
+        "matchesPlayed": 162,
+        "wins": 67,
+        "losses": 95,
+        "winRate": 41.4,
+        "rating": 1.02,
+        "kd": 0.99,
+        "adr": 71.4,
+        "firstKills": 395,
+        "clutchWins": 67
+      },
+      "SEASON_2": {
+        "nickname": "daftzera",
+        "playerId": "227222a3-8112-4135-89aa-68b2173728a6",
+        "matchesPlayed": 83,
+        "wins": 53,
+        "losses": 30,
+        "winRate": 63.9,
+        "rating": 1.17,
+        "kd": 1.19,
+        "adr": 75.9,
+        "firstKills": 237,
+        "clutchWins": 37
+      },
+      "CJ5": {
+        "nickname": "daftzera",
+        "playerId": "227222a3-8112-4135-89aa-68b2173728a6",
+        "matchesPlayed": 7,
+        "wins": 4,
+        "losses": 3,
+        "winRate": 57.1,
+        "rating": 1.17,
+        "kd": 1.17,
+        "adr": 79.3,
+        "firstKills": 56,
+        "clutchWins": 7
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "daftzera",
+        "playerId": "227222a3-8112-4135-89aa-68b2173728a6",
+        "matchesPlayed": 6,
+        "wins": 4,
+        "losses": 2,
+        "winRate": 66.7,
+        "rating": 1.1,
+        "kd": 1.15,
+        "adr": 70.7,
+        "firstKills": 30,
+        "clutchWins": 5
+      }
+    }
+  },
+  {
+    "name": "LBasqueira",
+    "faceitId": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+    "guidValid": true,
+    "currentJson": {
+      "id": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+      "faceitElo": 1832,
+      "faceitLevel": 9,
+      "avatar": "https://distribution.faceit-cdn.net/images/119400af-9a86-4666-b874-dc54d1344734.jpg",
+      "steam64": "76561198803363468",
+      "matchesPlayed": 196,
+      "rating": 1.14,
+      "adr": 79.2,
+      "winRate": 46.9
+    },
+    "liveFaceit": {
+      "id": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+      "nickname": "LBasqueira",
+      "elo": 1850,
+      "level": 9,
+      "avatar": "https://distribution.faceit-cdn.net/images/119400af-9a86-4666-b874-dc54d1344734.jpg",
+      "steam64": "76561198803363468"
+    },
+    "eloDivergence": {
+      "cachedElo": 1832,
+      "liveElo": 1850,
+      "diff": 18,
+      "isDivergent": true,
+      "cachedLevel": 9,
+      "liveLevel": 9,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "LBasqueira",
+        "playerId": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+        "matchesPlayed": 108,
+        "wins": 50,
+        "losses": 58,
+        "winRate": 46.3,
+        "rating": 1.13,
+        "kd": 1.09,
+        "adr": 78.4,
+        "firstKills": 225,
+        "clutchWins": 56
+      },
+      "SEASON_2": {
+        "nickname": "LBasqueira",
+        "playerId": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+        "matchesPlayed": 83,
+        "wins": 41,
+        "losses": 42,
+        "winRate": 49.4,
+        "rating": 1.17,
+        "kd": 1.13,
+        "adr": 81.1,
+        "firstKills": 145,
+        "clutchWins": 59
+      },
+      "CJ5": {
+        "nickname": "LBasqueira",
+        "playerId": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "LBasqueira",
+        "playerId": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 0.88,
+        "kd": 0.84,
+        "adr": 64,
+        "firstKills": 10,
+        "clutchWins": 2
+      }
+    }
+  },
+  {
+    "name": "JubalecsTTV",
+    "faceitId": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+    "guidValid": true,
+    "currentJson": {
+      "id": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+      "faceitElo": 1790,
+      "faceitLevel": 9,
+      "avatar": "https://distribution.faceit-cdn.net/images/d1ccedbc-f502-4212-bb23-b4c351f9d24b.jpg",
+      "steam64": "76561198067013481",
+      "matchesPlayed": 192,
+      "rating": 1.09,
+      "adr": 83.6,
+      "winRate": 51.6
+    },
+    "liveFaceit": {
+      "id": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+      "nickname": "JubalecsTTV",
+      "elo": 1837,
+      "level": 9,
+      "avatar": "https://distribution.faceit-cdn.net/images/d1ccedbc-f502-4212-bb23-b4c351f9d24b.jpg",
+      "steam64": "76561198067013481"
+    },
+    "eloDivergence": {
+      "cachedElo": 1790,
+      "liveElo": 1837,
+      "diff": 47,
+      "isDivergent": true,
+      "cachedLevel": 9,
+      "liveLevel": 9,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "Jubale",
+        "playerId": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+        "matchesPlayed": 169,
+        "wins": 90,
+        "losses": 79,
+        "winRate": 53.3,
+        "rating": 1.08,
+        "kd": 0.99,
+        "adr": 81.6,
+        "firstKills": 377,
+        "clutchWins": 55
+      },
+      "CJ5": {
+        "nickname": "Jubale",
+        "playerId": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+        "matchesPlayed": 9,
+        "wins": 2,
+        "losses": 7,
+        "winRate": 22.2,
+        "rating": 1.02,
+        "kd": 0.92,
+        "adr": 80,
+        "firstKills": 42,
+        "clutchWins": 5
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "Jubale",
+        "playerId": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+        "matchesPlayed": 7,
+        "wins": 5,
+        "losses": 2,
+        "winRate": 71.4,
+        "rating": 1.21,
+        "kd": 1.13,
+        "adr": 88.8,
+        "firstKills": 50,
+        "clutchWins": 9
+      }
+    }
+  },
+  {
+    "name": "imb4",
+    "faceitId": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+    "guidValid": true,
+    "currentJson": {
+      "id": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+      "faceitElo": 1452,
+      "faceitLevel": 7,
+      "avatar": "https://distribution.faceit-cdn.net/images/8878107c-913d-4ac3-b8de-39db359f39a7.jpg",
+      "steam64": "76561198006845233",
+      "matchesPlayed": 181,
+      "rating": 1.1,
+      "adr": 82,
+      "winRate": 45.9
+    },
+    "liveFaceit": {
+      "id": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+      "nickname": "imb4",
+      "elo": 1457,
+      "level": 7,
+      "avatar": "https://distribution.faceit-cdn.net/images/8878107c-913d-4ac3-b8de-39db359f39a7.jpg",
+      "steam64": "76561198006845233"
+    },
+    "eloDivergence": {
+      "cachedElo": 1452,
+      "liveElo": 1457,
+      "diff": 5,
+      "isDivergent": true,
+      "cachedLevel": 7,
+      "liveLevel": 7,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "imb4",
+        "playerId": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+        "matchesPlayed": 78,
+        "wins": 34,
+        "losses": 44,
+        "winRate": 43.6,
+        "rating": 1.05,
+        "kd": 0.96,
+        "adr": 78.3,
+        "firstKills": 226,
+        "clutchWins": 33
+      },
+      "SEASON_2": {
+        "nickname": "imb4",
+        "playerId": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+        "matchesPlayed": 87,
+        "wins": 45,
+        "losses": 42,
+        "winRate": 51.7,
+        "rating": 1.1,
+        "kd": 1.01,
+        "adr": 81,
+        "firstKills": 257,
+        "clutchWins": 21
+      },
+      "CJ5": {
+        "nickname": "imb4",
+        "playerId": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+        "matchesPlayed": 9,
+        "wins": 2,
+        "losses": 7,
+        "winRate": 22.2,
+        "rating": 1.16,
+        "kd": 1.09,
+        "adr": 79.3,
+        "firstKills": 40,
+        "clutchWins": 4
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "imb4",
+        "playerId": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      }
+    }
+  },
+  {
+    "name": "rhandreco",
+    "faceitId": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+    "guidValid": true,
+    "currentJson": {
+      "id": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+      "faceitElo": 2270,
+      "faceitLevel": 10,
+      "avatar": "https://distribution.faceit-cdn.net/images/272fda2e-029d-4853-90a8-542f92160010.jpg",
+      "steam64": "76561198992351468",
+      "matchesPlayed": 148,
+      "rating": 1.54,
+      "adr": 107.1,
+      "winRate": 57.4
+    },
+    "liveFaceit": {
+      "id": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+      "nickname": "rhandreco",
+      "elo": 2261,
+      "level": 10,
+      "avatar": "https://distribution.faceit-cdn.net/images/272fda2e-029d-4853-90a8-542f92160010.jpg",
+      "steam64": "76561198992351468"
+    },
+    "eloDivergence": {
+      "cachedElo": 2270,
+      "liveElo": 2261,
+      "diff": -9,
+      "isDivergent": true,
+      "cachedLevel": 10,
+      "liveLevel": 10,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "rhandreco",
+        "playerId": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+        "matchesPlayed": 83,
+        "wins": 43,
+        "losses": 40,
+        "winRate": 51.8,
+        "rating": 1.46,
+        "kd": 1.4,
+        "adr": 100.6,
+        "firstKills": 190,
+        "clutchWins": 42
+      },
+      "SEASON_2": {
+        "nickname": "rhandreco",
+        "playerId": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+        "matchesPlayed": 45,
+        "wins": 24,
+        "losses": 21,
+        "winRate": 53.3,
+        "rating": 1.47,
+        "kd": 1.4,
+        "adr": 102.2,
+        "firstKills": 124,
+        "clutchWins": 14
+      },
+      "CJ5": {
+        "nickname": "rhandreco",
+        "playerId": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+        "matchesPlayed": 8,
+        "wins": 7,
+        "losses": 1,
+        "winRate": 87.5,
+        "rating": 1.79,
+        "kd": 1.87,
+        "adr": 114.3,
+        "firstKills": 57,
+        "clutchWins": 13
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "rhandreco",
+        "playerId": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+        "matchesPlayed": 6,
+        "wins": 6,
+        "losses": 0,
+        "winRate": 100,
+        "rating": 1.47,
+        "kd": 1.47,
+        "adr": 97.6,
+        "firstKills": 38,
+        "clutchWins": 5
+      }
+    }
+  },
+  {
+    "name": "nollan9",
+    "faceitId": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+    "guidValid": true,
+    "currentJson": {
+      "id": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+      "faceitElo": 2127,
+      "faceitLevel": 10,
+      "avatar": "https://distribution.faceit-cdn.net/images/e3c96b86-3cca-43ff-b5fd-c3c4bac9da19.jpg",
+      "steam64": "76561197988174997",
+      "matchesPlayed": 134,
+      "rating": 1.36,
+      "adr": 94.2,
+      "winRate": 49.3
+    },
+    "liveFaceit": {
+      "id": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+      "nickname": "nollan9",
+      "elo": 2108,
+      "level": 10,
+      "avatar": "https://distribution.faceit-cdn.net/images/934859e8-eb2c-4258-8c66-7f1f6e05325c.jpg",
+      "steam64": "76561197988174997"
+    },
+    "eloDivergence": {
+      "cachedElo": 2127,
+      "liveElo": 2108,
+      "diff": -19,
+      "isDivergent": true,
+      "cachedLevel": 10,
+      "liveLevel": 10,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "nollan9",
+        "playerId": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+        "matchesPlayed": 105,
+        "wins": 49,
+        "losses": 56,
+        "winRate": 46.7,
+        "rating": 1.37,
+        "kd": 1.32,
+        "adr": 94.9,
+        "firstKills": 277,
+        "clutchWins": 48
+      },
+      "SEASON_2": {
+        "nickname": "nollan9",
+        "playerId": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+        "matchesPlayed": 25,
+        "wins": 15,
+        "losses": 10,
+        "winRate": 60,
+        "rating": 1.27,
+        "kd": 1.2,
+        "adr": 89,
+        "firstKills": 69,
+        "clutchWins": 15
+      },
+      "CJ5": {
+        "nickname": "nollan9",
+        "playerId": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "nollan9",
+        "playerId": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+        "matchesPlayed": 4,
+        "wins": 2,
+        "losses": 2,
+        "winRate": 50,
+        "rating": 1.54,
+        "kd": 1.52,
+        "adr": 109.3,
+        "firstKills": 27,
+        "clutchWins": 6
+      }
+    }
+  },
+  {
+    "name": "LEON1D4S",
+    "faceitId": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+    "guidValid": true,
+    "currentJson": {
+      "id": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+      "faceitElo": 2020,
+      "faceitLevel": 10,
+      "avatar": "https://distribution.faceit-cdn.net/images/6ea375dc-1e62-4cb0-8943-7ffd7cf95571.jpg",
+      "steam64": "76561197986221353",
+      "matchesPlayed": 102,
+      "rating": 1.46,
+      "adr": 97.7,
+      "winRate": 49
+    },
+    "liveFaceit": {
+      "id": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+      "nickname": "LEON1D4S",
+      "elo": 2023,
+      "level": 10,
+      "avatar": "https://distribution.faceit-cdn.net/images/6ea375dc-1e62-4cb0-8943-7ffd7cf95571.jpg",
+      "steam64": "76561197986221353"
+    },
+    "eloDivergence": {
+      "cachedElo": 2020,
+      "liveElo": 2023,
+      "diff": 3,
+      "isDivergent": true,
+      "cachedLevel": 10,
+      "liveLevel": 10,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "LEON1D4S",
+        "playerId": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+        "matchesPlayed": 66,
+        "wins": 32,
+        "losses": 34,
+        "winRate": 48.5,
+        "rating": 1.37,
+        "kd": 1.35,
+        "adr": 91,
+        "firstKills": 170,
+        "clutchWins": 32
+      },
+      "SEASON_2": {
+        "nickname": "LEON1D4S",
+        "playerId": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+        "matchesPlayed": 23,
+        "wins": 11,
+        "losses": 12,
+        "winRate": 47.8,
+        "rating": 1.33,
+        "kd": 1.28,
+        "adr": 89.5,
+        "firstKills": 60,
+        "clutchWins": 7
+      },
+      "CJ5": {
+        "nickname": "LEON1D4S",
+        "playerId": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+        "matchesPlayed": 7,
+        "wins": 4,
+        "losses": 3,
+        "winRate": 57.1,
+        "rating": 1.62,
+        "kd": 1.8,
+        "adr": 100,
+        "firstKills": 34,
+        "clutchWins": 14
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "LEON1D4S",
+        "playerId": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      }
+    }
+  },
+  {
+    "name": "Pauletovski",
+    "faceitId": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+    "guidValid": true,
+    "currentJson": {
+      "id": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+      "faceitElo": 1866,
+      "faceitLevel": 9,
+      "avatar": "https://distribution.faceit-cdn.net/images/e18c5198-40d9-4c0f-b97e-14403fc371a7.jpg",
+      "steam64": "76561198097906583",
+      "matchesPlayed": 109,
+      "rating": 1.29,
+      "adr": 95.2,
+      "winRate": 46.8
+    },
+    "liveFaceit": {
+      "id": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+      "nickname": "Pauletovski",
+      "elo": 1889,
+      "level": 9,
+      "avatar": "https://distribution.faceit-cdn.net/images/e18c5198-40d9-4c0f-b97e-14403fc371a7.jpg",
+      "steam64": "76561198097906583"
+    },
+    "eloDivergence": {
+      "cachedElo": 1866,
+      "liveElo": 1889,
+      "diff": 23,
+      "isDivergent": true,
+      "cachedLevel": 9,
+      "liveLevel": 9,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "Pauletovski",
+        "playerId": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+        "matchesPlayed": 58,
+        "wins": 26,
+        "losses": 32,
+        "winRate": 44.8,
+        "rating": 1.22,
+        "kd": 1.1,
+        "adr": 91.5,
+        "firstKills": 152,
+        "clutchWins": 12
+      },
+      "SEASON_2": {
+        "nickname": "Pauletovski",
+        "playerId": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+        "matchesPlayed": 45,
+        "wins": 21,
+        "losses": 24,
+        "winRate": 46.7,
+        "rating": 1.35,
+        "kd": 1.25,
+        "adr": 99.6,
+        "firstKills": 142,
+        "clutchWins": 13
+      },
+      "CJ5": {
+        "nickname": "Pauletovski",
+        "playerId": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "Pauletovski",
+        "playerId": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+        "matchesPlayed": 6,
+        "wins": 4,
+        "losses": 2,
+        "winRate": 66.7,
+        "rating": 1.45,
+        "kd": 1.44,
+        "adr": 97.5,
+        "firstKills": 41,
+        "clutchWins": 6
+      }
+    }
+  },
+  {
+    "name": "bobz1k4hs",
+    "faceitId": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+    "guidValid": true,
+    "currentJson": {
+      "id": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+      "faceitElo": 2215,
+      "faceitLevel": 10,
+      "avatar": "https://distribution.faceit-cdn.net/images/d8f73628-afa1-4057-8c96-5063be775388.jpg",
+      "steam64": "76561198368617314",
+      "matchesPlayed": 168,
+      "rating": 1.35,
+      "adr": 95.5,
+      "winRate": 49.4
+    },
+    "liveFaceit": {
+      "id": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+      "nickname": "bobz1k4hs",
+      "elo": 2222,
+      "level": 10,
+      "avatar": "https://distribution.faceit-cdn.net/images/d8f73628-afa1-4057-8c96-5063be775388.jpg",
+      "steam64": "76561198368617314"
+    },
+    "eloDivergence": {
+      "cachedElo": 2215,
+      "liveElo": 2222,
+      "diff": 7,
+      "isDivergent": true,
+      "cachedLevel": 10,
+      "liveLevel": 10,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "bobz1k4hs",
+        "playerId": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+        "matchesPlayed": 111,
+        "wins": 54,
+        "losses": 57,
+        "winRate": 48.6,
+        "rating": 1.31,
+        "kd": 1.24,
+        "adr": 92,
+        "firstKills": 354,
+        "clutchWins": 55
+      },
+      "SEASON_2": {
+        "nickname": "bobz1k4hs",
+        "playerId": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+        "matchesPlayed": 39,
+        "wins": 19,
+        "losses": 20,
+        "winRate": 48.7,
+        "rating": 1.3,
+        "kd": 1.25,
+        "adr": 92.7,
+        "firstKills": 109,
+        "clutchWins": 13
+      },
+      "CJ5": {
+        "nickname": "bobz1k4hs",
+        "playerId": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+        "matchesPlayed": 7,
+        "wins": 4,
+        "losses": 3,
+        "winRate": 57.1,
+        "rating": 1.43,
+        "kd": 1.43,
+        "adr": 97.7,
+        "firstKills": 48,
+        "clutchWins": 8
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "bobz1k4hs",
+        "playerId": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+        "matchesPlayed": 6,
+        "wins": 4,
+        "losses": 2,
+        "winRate": 66.7,
+        "rating": 1.35,
+        "kd": 1.34,
+        "adr": 89,
+        "firstKills": 26,
+        "clutchWins": 3
+      }
+    }
+  },
+  {
+    "name": "Roxu__",
+    "faceitId": "5412ce50-08e8-476a-ac22-89ac98d90550",
+    "guidValid": true,
+    "currentJson": {
+      "id": "5412ce50-08e8-476a-ac22-89ac98d90550",
+      "faceitElo": 1607,
+      "faceitLevel": 8,
+      "avatar": "https://distribution.faceit-cdn.net/images/2a65ce4e-43df-44f9-be2b-e569bf5acfc0.jpg",
+      "steam64": "76561198342489386",
+      "matchesPlayed": 170,
+      "rating": 1.26,
+      "adr": 90.6,
+      "winRate": 49.4
+    },
+    "liveFaceit": {
+      "id": "5412ce50-08e8-476a-ac22-89ac98d90550",
+      "nickname": "Roxu__",
+      "elo": 1610,
+      "level": 8,
+      "avatar": "https://distribution.faceit-cdn.net/images/2a65ce4e-43df-44f9-be2b-e569bf5acfc0.jpg",
+      "steam64": "76561198342489386"
+    },
+    "eloDivergence": {
+      "cachedElo": 1607,
+      "liveElo": 1610,
+      "diff": 3,
+      "isDivergent": true,
+      "cachedLevel": 8,
+      "liveLevel": 8,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "Roxu__",
+        "playerId": "5412ce50-08e8-476a-ac22-89ac98d90550",
+        "matchesPlayed": 79,
+        "wins": 39,
+        "losses": 40,
+        "winRate": 49.4,
+        "rating": 1.23,
+        "kd": 1.17,
+        "adr": 86.3,
+        "firstKills": 226,
+        "clutchWins": 47
+      },
+      "SEASON_2": {
+        "nickname": "Roxu__",
+        "playerId": "5412ce50-08e8-476a-ac22-89ac98d90550",
+        "matchesPlayed": 76,
+        "wins": 42,
+        "losses": 34,
+        "winRate": 55.3,
+        "rating": 1.23,
+        "kd": 1.15,
+        "adr": 88.1,
+        "firstKills": 189,
+        "clutchWins": 44
+      },
+      "CJ5": {
+        "nickname": "Roxu__",
+        "playerId": "5412ce50-08e8-476a-ac22-89ac98d90550",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 1.4,
+        "kd": 1.31,
+        "adr": 98,
+        "firstKills": 21,
+        "clutchWins": 6
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "Roxu__",
+        "playerId": "5412ce50-08e8-476a-ac22-89ac98d90550",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 1.04,
+        "kd": 0.94,
+        "adr": 82.8,
+        "firstKills": 33,
+        "clutchWins": 4
+      }
+    }
+  },
+  {
+    "name": "Snoop-D0gg",
+    "faceitId": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+    "guidValid": true,
+    "currentJson": {
+      "id": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+      "faceitElo": 1703,
+      "faceitLevel": 8,
+      "avatar": "https://distribution.faceit-cdn.net/images/3554b558-b74b-4d2c-9551-dc78cc312991.jpg",
+      "steam64": "76561198749214505",
+      "matchesPlayed": 313,
+      "rating": 1.29,
+      "adr": 91.2,
+      "winRate": 52.7
+    },
+    "liveFaceit": {
+      "id": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+      "nickname": "Snoop-D0gg",
+      "elo": 1745,
+      "level": 8,
+      "avatar": "https://distribution.faceit-cdn.net/images/3554b558-b74b-4d2c-9551-dc78cc312991.jpg",
+      "steam64": "76561198749214505"
+    },
+    "eloDivergence": {
+      "cachedElo": 1703,
+      "liveElo": 1745,
+      "diff": 42,
+      "isDivergent": true,
+      "cachedLevel": 8,
+      "liveLevel": 8,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "Snoop-D0gg",
+        "playerId": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+        "matchesPlayed": 221,
+        "wins": 123,
+        "losses": 98,
+        "winRate": 55.7,
+        "rating": 1.28,
+        "kd": 1.2,
+        "adr": 90.8,
+        "firstKills": 716,
+        "clutchWins": 74
+      },
+      "SEASON_2": {
+        "nickname": "Snoop-D0gg",
+        "playerId": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+        "matchesPlayed": 88,
+        "wins": 42,
+        "losses": 46,
+        "winRate": 47.7,
+        "rating": 1.32,
+        "kd": 1.21,
+        "adr": 92.8,
+        "firstKills": 292,
+        "clutchWins": 26
+      },
+      "CJ5": {
+        "nickname": "Snoop-D0gg",
+        "playerId": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "Snoop-D0gg",
+        "playerId": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+        "matchesPlayed": 4,
+        "wins": 0,
+        "losses": 4,
+        "winRate": 0,
+        "rating": 1.17,
+        "kd": 1.08,
+        "adr": 78.5,
+        "firstKills": 11,
+        "clutchWins": 5
+      }
+    }
+  },
+  {
+    "name": "L1TTLE-xddd",
+    "faceitId": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+    "guidValid": true,
+    "currentJson": {
+      "id": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+      "faceitElo": 1113,
+      "faceitLevel": 5,
+      "avatar": "https://distribution.faceit-cdn.net/images/cda84fa4-980c-43b3-8059-c4c5b1ee6aa8.jpg",
+      "steam64": "76561198119199965",
+      "matchesPlayed": 210,
+      "rating": 1.07,
+      "adr": 80.4,
+      "winRate": 56.7
+    },
+    "liveFaceit": {
+      "id": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+      "nickname": "rogeriN-xddd",
+      "elo": 1113,
+      "level": 5,
+      "avatar": "https://distribution.faceit-cdn.net/images/cda84fa4-980c-43b3-8059-c4c5b1ee6aa8.jpg",
+      "steam64": "76561198119199965"
+    },
+    "eloDivergence": {
+      "cachedElo": 1113,
+      "liveElo": 1113,
+      "diff": 0,
+      "isDivergent": false,
+      "cachedLevel": 5,
+      "liveLevel": 5,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "L1TTLE-xddd",
+        "playerId": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+        "matchesPlayed": 193,
+        "wins": 106,
+        "losses": 87,
+        "winRate": 54.9,
+        "rating": 1.04,
+        "kd": 0.97,
+        "adr": 77.4,
+        "firstKills": 540,
+        "clutchWins": 51
+      },
+      "SEASON_2": {
+        "nickname": "L1TTLE-xddd",
+        "playerId": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+        "matchesPlayed": 3,
+        "wins": 1,
+        "losses": 2,
+        "winRate": 33.3,
+        "rating": 0.89,
+        "kd": 0.78,
+        "adr": 77.9,
+        "firstKills": 10,
+        "clutchWins": 2
+      },
+      "CJ5": {
+        "nickname": "rogeriN-xddd",
+        "playerId": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+        "matchesPlayed": 8,
+        "wins": 7,
+        "losses": 1,
+        "winRate": 87.5,
+        "rating": 1.17,
+        "kd": 1.1,
+        "adr": 84.6,
+        "firstKills": 62,
+        "clutchWins": 2
+      }
+    }
+  },
+  {
+    "name": "polippera",
+    "faceitId": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+    "guidValid": true,
+    "currentJson": {
+      "id": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+      "faceitElo": 1742,
+      "faceitLevel": 8,
+      "avatar": "https://distribution.faceit-cdn.net/images/9c106404-81a6-495f-91a3-5490b50b43bb.jpg",
+      "steam64": "76561198341745819",
+      "matchesPlayed": 255,
+      "rating": 1.16,
+      "adr": 80.4,
+      "winRate": 49.8
+    },
+    "liveFaceit": {
+      "id": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+      "nickname": "polippera",
+      "elo": 1716,
+      "level": 8,
+      "avatar": "https://distribution.faceit-cdn.net/images/9c106404-81a6-495f-91a3-5490b50b43bb.jpg",
+      "steam64": "76561198341745819"
+    },
+    "eloDivergence": {
+      "cachedElo": 1742,
+      "liveElo": 1716,
+      "diff": -26,
+      "isDivergent": true,
+      "cachedLevel": 8,
+      "liveLevel": 8,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "polippera",
+        "playerId": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+        "matchesPlayed": 187,
+        "wins": 90,
+        "losses": 97,
+        "winRate": 48.1,
+        "rating": 1.13,
+        "kd": 1.1,
+        "adr": 78.4,
+        "firstKills": 308,
+        "clutchWins": 81
+      },
+      "SEASON_2": {
+        "nickname": "polippera",
+        "playerId": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+        "matchesPlayed": 62,
+        "wins": 34,
+        "losses": 28,
+        "winRate": 54.8,
+        "rating": 1.26,
+        "kd": 1.22,
+        "adr": 86.3,
+        "firstKills": 123,
+        "clutchWins": 39
+      },
+      "CJ5": {
+        "nickname": "polippera",
+        "playerId": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "polippera",
+        "playerId": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+        "matchesPlayed": 6,
+        "wins": 3,
+        "losses": 3,
+        "winRate": 50,
+        "rating": 1.15,
+        "kd": 1.1,
+        "adr": 81.3,
+        "firstKills": 26,
+        "clutchWins": 7
+      }
+    }
+  },
+  {
+    "name": "Mromanino",
+    "faceitId": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+    "guidValid": true,
+    "currentJson": {
+      "id": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+      "faceitElo": 1731,
+      "faceitLevel": 8,
+      "avatar": "https://distribution.faceit-cdn.net/images/de614e8f-f74d-4015-81cb-118c1da215ba.jpg",
+      "steam64": "76561198386874942",
+      "matchesPlayed": 334,
+      "rating": 1.13,
+      "adr": 85.5,
+      "winRate": 49.7
+    },
+    "liveFaceit": {
+      "id": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+      "nickname": "Mromanino",
+      "elo": 1731,
+      "level": 8,
+      "avatar": "https://distribution.faceit-cdn.net/images/de614e8f-f74d-4015-81cb-118c1da215ba.jpg",
+      "steam64": "76561198386874942"
+    },
+    "eloDivergence": {
+      "cachedElo": 1731,
+      "liveElo": 1731,
+      "diff": 0,
+      "isDivergent": false,
+      "cachedLevel": 8,
+      "liveLevel": 8,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "Mromanino",
+        "playerId": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+        "matchesPlayed": 172,
+        "wins": 87,
+        "losses": 85,
+        "winRate": 50.6,
+        "rating": 1.09,
+        "kd": 1,
+        "adr": 82.8,
+        "firstKills": 419,
+        "clutchWins": 61
+      },
+      "SEASON_2": {
+        "nickname": "Mromanino",
+        "playerId": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+        "matchesPlayed": 143,
+        "wins": 68,
+        "losses": 75,
+        "winRate": 47.6,
+        "rating": 1.16,
+        "kd": 1.07,
+        "adr": 86.9,
+        "firstKills": 411,
+        "clutchWins": 49
+      },
+      "CJ5": {
+        "nickname": "Mromanino",
+        "playerId": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+        "matchesPlayed": 8,
+        "wins": 4,
+        "losses": 4,
+        "winRate": 50,
+        "rating": 1.07,
+        "kd": 1.08,
+        "adr": 71,
+        "firstKills": 25,
+        "clutchWins": 4
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "Mromanino",
+        "playerId": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+        "matchesPlayed": 5,
+        "wins": 3,
+        "losses": 2,
+        "winRate": 60,
+        "rating": 1.21,
+        "kd": 1.16,
+        "adr": 88.2,
+        "firstKills": 25,
+        "clutchWins": 3
+      }
+    }
+  },
+  {
+    "name": "R1tzx",
+    "faceitId": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+    "guidValid": true,
+    "currentJson": {
+      "id": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+      "faceitElo": 1327,
+      "faceitLevel": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/e0c75283-f757-46fd-8592-f3115e33a234.jpg",
+      "steam64": "76561199029694858",
+      "matchesPlayed": 104,
+      "rating": 1.08,
+      "adr": 82.5,
+      "winRate": 52.9
+    },
+    "liveFaceit": {
+      "id": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+      "nickname": "R1tzx",
+      "elo": 1333,
+      "level": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/e0c75283-f757-46fd-8592-f3115e33a234.jpg",
+      "steam64": "76561199029694858"
+    },
+    "eloDivergence": {
+      "cachedElo": 1327,
+      "liveElo": 1333,
+      "diff": 6,
+      "isDivergent": true,
+      "cachedLevel": 6,
+      "liveLevel": 6,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "R1tzx",
+        "playerId": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+        "matchesPlayed": 65,
+        "wins": 35,
+        "losses": 30,
+        "winRate": 53.8,
+        "rating": 1.09,
+        "kd": 1,
+        "adr": 82.6,
+        "firstKills": 148,
+        "clutchWins": 25
+      },
+      "SEASON_2": {
+        "nickname": "R1tzx",
+        "playerId": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+        "matchesPlayed": 33,
+        "wins": 16,
+        "losses": 17,
+        "winRate": 48.5,
+        "rating": 1.05,
+        "kd": 0.95,
+        "adr": 82.5,
+        "firstKills": 77,
+        "clutchWins": 8
+      },
+      "CJ5": {
+        "nickname": "R1tzx",
+        "playerId": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "R1tzx",
+        "playerId": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+        "matchesPlayed": 6,
+        "wins": 4,
+        "losses": 2,
+        "winRate": 66.7,
+        "rating": 1.16,
+        "kd": 1.11,
+        "adr": 81.7,
+        "firstKills": 39,
+        "clutchWins": 3
+      }
+    }
+  },
+  {
+    "name": "tohru_sc",
+    "faceitId": "01a68b16-a24d-4513-971f-9134cd620cad",
+    "guidValid": true,
+    "currentJson": {
+      "id": "01a68b16-a24d-4513-971f-9134cd620cad",
+      "faceitElo": 1537,
+      "faceitLevel": 8,
+      "avatar": "https://distribution.faceit-cdn.net/images/34d36ba0-f4e9-4fd1-a930-5bbe6fe5e3ae.jpg",
+      "steam64": "76561197986712351",
+      "matchesPlayed": 101,
+      "rating": 1.21,
+      "adr": 89.9,
+      "winRate": 54.5
+    },
+    "liveFaceit": {
+      "id": "01a68b16-a24d-4513-971f-9134cd620cad",
+      "nickname": "tohru_sc",
+      "elo": 1545,
+      "level": 8,
+      "avatar": "https://distribution.faceit-cdn.net/images/34d36ba0-f4e9-4fd1-a930-5bbe6fe5e3ae.jpg",
+      "steam64": "76561197986712351"
+    },
+    "eloDivergence": {
+      "cachedElo": 1537,
+      "liveElo": 1545,
+      "diff": 8,
+      "isDivergent": true,
+      "cachedLevel": 8,
+      "liveLevel": 8,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "tohru_sc",
+        "playerId": "01a68b16-a24d-4513-971f-9134cd620cad",
+        "matchesPlayed": 54,
+        "wins": 31,
+        "losses": 23,
+        "winRate": 57.4,
+        "rating": 1.19,
+        "kd": 1.11,
+        "adr": 84.9,
+        "firstKills": 152,
+        "clutchWins": 19
+      },
+      "SEASON_2": {
+        "nickname": "tohru_sc",
+        "playerId": "01a68b16-a24d-4513-971f-9134cd620cad",
+        "matchesPlayed": 30,
+        "wins": 15,
+        "losses": 15,
+        "winRate": 50,
+        "rating": 1.11,
+        "kd": 1.01,
+        "adr": 84.8,
+        "firstKills": 72,
+        "clutchWins": 7
+      },
+      "CJ5": {
+        "nickname": "tohru_sc",
+        "playerId": "01a68b16-a24d-4513-971f-9134cd620cad",
+        "matchesPlayed": 7,
+        "wins": 4,
+        "losses": 3,
+        "winRate": 57.1,
+        "rating": 1.26,
+        "kd": 1.19,
+        "adr": 87.6,
+        "firstKills": 42,
+        "clutchWins": 2
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "tohru_sc",
+        "playerId": "01a68b16-a24d-4513-971f-9134cd620cad",
+        "matchesPlayed": 4,
+        "wins": 2,
+        "losses": 2,
+        "winRate": 50,
+        "rating": 0.98,
+        "kd": 0.9,
+        "adr": 73.5,
+        "firstKills": 18,
+        "clutchWins": 1
+      }
+    }
+  },
+  {
+    "name": "dhigo92",
+    "faceitId": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+    "guidValid": true,
+    "currentJson": {
+      "id": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+      "faceitElo": 1340,
+      "faceitLevel": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/c555ab7c-d357-4f09-836b-e0aa194a485a.jpg",
+      "steam64": "76561198287108482",
+      "matchesPlayed": 193,
+      "rating": 1.11,
+      "adr": 82,
+      "winRate": 58.5
+    },
+    "liveFaceit": {
+      "id": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+      "nickname": "dhigo92",
+      "elo": 1350,
+      "level": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/c555ab7c-d357-4f09-836b-e0aa194a485a.jpg",
+      "steam64": "76561198287108482"
+    },
+    "eloDivergence": {
+      "cachedElo": 1340,
+      "liveElo": 1350,
+      "diff": 10,
+      "isDivergent": true,
+      "cachedLevel": 6,
+      "liveLevel": 6,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "dhigo92",
+        "playerId": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+        "matchesPlayed": 116,
+        "wins": 63,
+        "losses": 53,
+        "winRate": 54.3,
+        "rating": 1.08,
+        "kd": 1.01,
+        "adr": 80.3,
+        "firstKills": 205,
+        "clutchWins": 39
+      },
+      "SEASON_2": {
+        "nickname": "dhigo92",
+        "playerId": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+        "matchesPlayed": 59,
+        "wins": 38,
+        "losses": 21,
+        "winRate": 64.4,
+        "rating": 1.09,
+        "kd": 1.02,
+        "adr": 79.8,
+        "firstKills": 109,
+        "clutchWins": 24
+      },
+      "CJ5": {
+        "nickname": "dhigo92",
+        "playerId": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+        "matchesPlayed": 7,
+        "wins": 4,
+        "losses": 3,
+        "winRate": 57.1,
+        "rating": 1.11,
+        "kd": 1.07,
+        "adr": 78.1,
+        "firstKills": 38,
+        "clutchWins": 4
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "dhigo92",
+        "playerId": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+        "matchesPlayed": 6,
+        "wins": 6,
+        "losses": 0,
+        "winRate": 100,
+        "rating": 1.09,
+        "kd": 1.05,
+        "adr": 75.1,
+        "firstKills": 32,
+        "clutchWins": 4
+      }
+    }
+  },
+  {
+    "name": "jungee-",
+    "faceitId": "cafe1285-addc-4833-b0aa-d5a93bb9d8ce",
+    "guidValid": true,
+    "currentJson": {
+      "id": "cafe1285-addc-4833-b0aa-d5a93bb9d8ce",
+      "faceitElo": 919,
+      "faceitLevel": 4,
+      "avatar": "https://distribution.faceit-cdn.net/images/7d1960e2-6d71-4d48-9b16-4cc401beafe2.jpg",
+      "steam64": "76561198002148532",
+      "matchesPlayed": 121,
+      "rating": 0.93,
+      "adr": 72.1,
+      "winRate": 47.1
+    },
+    "liveFaceit": {
+      "id": "cafe1285-addc-4833-b0aa-d5a93bb9d8ce",
+      "nickname": "jungee-",
+      "elo": 919,
+      "level": 4,
+      "avatar": "https://distribution.faceit-cdn.net/images/7d1960e2-6d71-4d48-9b16-4cc401beafe2.jpg",
+      "steam64": "76561198002148532"
+    },
+    "eloDivergence": {
+      "cachedElo": 919,
+      "liveElo": 919,
+      "diff": 0,
+      "isDivergent": false,
+      "cachedLevel": 4,
+      "liveLevel": 4,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "jungee-",
+        "playerId": "cafe1285-addc-4833-b0aa-d5a93bb9d8ce",
+        "matchesPlayed": 66,
+        "wins": 28,
+        "losses": 38,
+        "winRate": 42.4,
+        "rating": 0.93,
+        "kd": 0.88,
+        "adr": 70.3,
+        "firstKills": 95,
+        "clutchWins": 21
+      },
+      "SEASON_2": {
+        "nickname": "jungee-",
+        "playerId": "cafe1285-addc-4833-b0aa-d5a93bb9d8ce",
+        "matchesPlayed": 34,
+        "wins": 15,
+        "losses": 19,
+        "winRate": 44.1,
+        "rating": 0.92,
+        "kd": 0.86,
+        "adr": 71,
+        "firstKills": 59,
+        "clutchWins": 11
+      },
+      "CJ5": {
+        "nickname": "jungee-",
+        "playerId": "cafe1285-addc-4833-b0aa-d5a93bb9d8ce",
+        "matchesPlayed": 8,
+        "wins": 4,
+        "losses": 4,
+        "winRate": 50,
+        "rating": 0.85,
+        "kd": 0.81,
+        "adr": 61.8,
+        "firstKills": 19,
+        "clutchWins": 8
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "jungee-",
+        "playerId": "cafe1285-addc-4833-b0aa-d5a93bb9d8ce",
+        "matchesPlayed": 6,
+        "wins": 6,
+        "losses": 0,
+        "winRate": 100,
+        "rating": 0.97,
+        "kd": 0.96,
+        "adr": 71.1,
+        "firstKills": 23,
+        "clutchWins": 6
+      }
+    }
+  },
+  {
+    "name": "Cissuu",
+    "faceitId": "90c3c139-93e8-45ad-a883-f84a163229ec",
+    "guidValid": true,
+    "currentJson": {
+      "id": "90c3c139-93e8-45ad-a883-f84a163229ec",
+      "faceitElo": 1406,
+      "faceitLevel": 7,
+      "avatar": "https://distribution.faceit-cdn.net/images/a918dedd-9a74-4e35-aee6-ccc586691c8b.jpg",
+      "steam64": "76561198201659327",
+      "matchesPlayed": 100,
+      "rating": 1.04,
+      "adr": 78.7,
+      "winRate": 48
+    },
+    "liveFaceit": {
+      "id": "90c3c139-93e8-45ad-a883-f84a163229ec",
+      "nickname": "Cissuu",
+      "elo": 1367,
+      "level": 7,
+      "avatar": "https://distribution.faceit-cdn.net/images/a918dedd-9a74-4e35-aee6-ccc586691c8b.jpg",
+      "steam64": "76561198201659327"
+    },
+    "eloDivergence": {
+      "cachedElo": 1406,
+      "liveElo": 1367,
+      "diff": -39,
+      "isDivergent": true,
+      "cachedLevel": 7,
+      "liveLevel": 7,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "Cissuu",
+        "playerId": "90c3c139-93e8-45ad-a883-f84a163229ec",
+        "matchesPlayed": 37,
+        "wins": 23,
+        "losses": 14,
+        "winRate": 62.2,
+        "rating": 1.03,
+        "kd": 0.96,
+        "adr": 76.6,
+        "firstKills": 75,
+        "clutchWins": 10
+      },
+      "SEASON_2": {
+        "nickname": "Cissuu",
+        "playerId": "90c3c139-93e8-45ad-a883-f84a163229ec",
+        "matchesPlayed": 47,
+        "wins": 20,
+        "losses": 27,
+        "winRate": 42.6,
+        "rating": 1.05,
+        "kd": 0.99,
+        "adr": 76.3,
+        "firstKills": 90,
+        "clutchWins": 11
+      },
+      "CJ5": {
+        "nickname": "Cissuu",
+        "playerId": "90c3c139-93e8-45ad-a883-f84a163229ec",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 0.86,
+        "kd": 0.78,
+        "adr": 68.2,
+        "firstKills": 15,
+        "clutchWins": 2
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "Cissuu",
+        "playerId": "90c3c139-93e8-45ad-a883-f84a163229ec",
+        "matchesPlayed": 6,
+        "wins": 3,
+        "losses": 3,
+        "winRate": 50,
+        "rating": 0.98,
+        "kd": 0.94,
+        "adr": 70.6,
+        "firstKills": 30,
+        "clutchWins": 4
+      }
+    }
+  },
+  {
+    "name": "caiosergioo",
+    "faceitId": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+    "guidValid": true,
+    "currentJson": {
+      "id": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+      "faceitElo": 1211,
+      "faceitLevel": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/bcb90ace-808f-4cfc-8168-bfba78ed93f1.jpg",
+      "steam64": "76561197995960688",
+      "matchesPlayed": 247,
+      "rating": 0.92,
+      "adr": 73.6,
+      "winRate": 45.7
+    },
+    "liveFaceit": {
+      "id": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+      "nickname": "caiosergioo",
+      "elo": 1268,
+      "level": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/bcb90ace-808f-4cfc-8168-bfba78ed93f1.jpg",
+      "steam64": "76561197995960688"
+    },
+    "eloDivergence": {
+      "cachedElo": 1211,
+      "liveElo": 1268,
+      "diff": 57,
+      "isDivergent": true,
+      "cachedLevel": 6,
+      "liveLevel": 6,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "caiosergioo",
+        "playerId": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+        "matchesPlayed": 180,
+        "wins": 87,
+        "losses": 93,
+        "winRate": 48.3,
+        "rating": 0.89,
+        "kd": 0.82,
+        "adr": 70.6,
+        "firstKills": 385,
+        "clutchWins": 57
+      },
+      "SEASON_2": {
+        "nickname": "caiosergioo",
+        "playerId": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+        "matchesPlayed": 45,
+        "wins": 17,
+        "losses": 28,
+        "winRate": 37.8,
+        "rating": 0.88,
+        "kd": 0.8,
+        "adr": 71.6,
+        "firstKills": 138,
+        "clutchWins": 4
+      },
+      "CJ5": {
+        "nickname": "caiosergioo",
+        "playerId": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+        "matchesPlayed": 9,
+        "wins": 4,
+        "losses": 5,
+        "winRate": 44.4,
+        "rating": 1.07,
+        "kd": 0.99,
+        "adr": 83.1,
+        "firstKills": 56,
+        "clutchWins": 2
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "caiosergioo",
+        "playerId": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 0.9,
+        "kd": 0.8,
+        "adr": 76.1,
+        "firstKills": 29,
+        "clutchWins": 1
+      }
+    }
+  },
+  {
+    "name": "pedr0bear",
+    "faceitId": "72e8945a-7488-4544-91e0-85286f29b25c",
+    "guidValid": true,
+    "currentJson": {
+      "id": "72e8945a-7488-4544-91e0-85286f29b25c",
+      "faceitElo": 1246,
+      "faceitLevel": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/148fc95f-ce5e-4522-b4ec-379799e54c1a.jpg",
+      "steam64": "76561197986378536",
+      "matchesPlayed": 113,
+      "rating": 0.9,
+      "adr": 70.1,
+      "winRate": 45.1
+    },
+    "liveFaceit": {
+      "id": "72e8945a-7488-4544-91e0-85286f29b25c",
+      "nickname": "pedr0bear",
+      "elo": 1273,
+      "level": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/148fc95f-ce5e-4522-b4ec-379799e54c1a.jpg",
+      "steam64": "76561197986378536"
+    },
+    "eloDivergence": {
+      "cachedElo": 1246,
+      "liveElo": 1273,
+      "diff": 27,
+      "isDivergent": true,
+      "cachedLevel": 6,
+      "liveLevel": 6,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "pedr0bear",
+        "playerId": "72e8945a-7488-4544-91e0-85286f29b25c",
+        "matchesPlayed": 56,
+        "wins": 28,
+        "losses": 28,
+        "winRate": 50,
+        "rating": 0.88,
+        "kd": 0.82,
+        "adr": 67.8,
+        "firstKills": 107,
+        "clutchWins": 13
+      },
+      "SEASON_2": {
+        "nickname": "pedr0bear",
+        "playerId": "72e8945a-7488-4544-91e0-85286f29b25c",
+        "matchesPlayed": 37,
+        "wins": 17,
+        "losses": 20,
+        "winRate": 45.9,
+        "rating": 0.88,
+        "kd": 0.84,
+        "adr": 65.9,
+        "firstKills": 65,
+        "clutchWins": 16
+      },
+      "CJ5": {
+        "nickname": "pedr0bear",
+        "playerId": "72e8945a-7488-4544-91e0-85286f29b25c",
+        "matchesPlayed": 9,
+        "wins": 2,
+        "losses": 7,
+        "winRate": 22.2,
+        "rating": 0.87,
+        "kd": 0.8,
+        "adr": 67.3,
+        "firstKills": 24,
+        "clutchWins": 4
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "pedr0bear",
+        "playerId": "72e8945a-7488-4544-91e0-85286f29b25c",
+        "matchesPlayed": 4,
+        "wins": 2,
+        "losses": 2,
+        "winRate": 50,
+        "rating": 1.02,
+        "kd": 1,
+        "adr": 69.9,
+        "firstKills": 10,
+        "clutchWins": 2
+      }
+    }
+  },
+  {
+    "name": "_hoTz",
+    "faceitId": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+    "guidValid": true,
+    "currentJson": {
+      "id": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+      "faceitElo": 1286,
+      "faceitLevel": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/f99f8df7-8994-4a16-9c09-7fd06595f76a.jpg",
+      "steam64": "76561198050938067",
+      "matchesPlayed": 289,
+      "rating": 0.86,
+      "adr": 63.3,
+      "winRate": 49.8
+    },
+    "liveFaceit": {
+      "id": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+      "nickname": "_hoTz",
+      "elo": 1301,
+      "level": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/f99f8df7-8994-4a16-9c09-7fd06595f76a.jpg",
+      "steam64": "76561198050938067"
+    },
+    "eloDivergence": {
+      "cachedElo": 1286,
+      "liveElo": 1301,
+      "diff": 15,
+      "isDivergent": true,
+      "cachedLevel": 6,
+      "liveLevel": 6,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "_hoTz",
+        "playerId": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+        "matchesPlayed": 159,
+        "wins": 77,
+        "losses": 82,
+        "winRate": 48.4,
+        "rating": 0.81,
+        "kd": 0.76,
+        "adr": 60.6,
+        "firstKills": 288,
+        "clutchWins": 36
+      },
+      "SEASON_2": {
+        "nickname": "_hoTz",
+        "playerId": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+        "matchesPlayed": 113,
+        "wins": 60,
+        "losses": 53,
+        "winRate": 53.1,
+        "rating": 0.91,
+        "kd": 0.87,
+        "adr": 63.4,
+        "firstKills": 245,
+        "clutchWins": 28
+      },
+      "CJ5": {
+        "nickname": "_hoTz",
+        "playerId": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+        "matchesPlayed": 7,
+        "wins": 4,
+        "losses": 3,
+        "winRate": 57.1,
+        "rating": 0.92,
+        "kd": 0.88,
+        "adr": 69,
+        "firstKills": 28,
+        "clutchWins": 7
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "_hoTz",
+        "playerId": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 0.79,
+        "kd": 0.73,
+        "adr": 62.2,
+        "firstKills": 22,
+        "clutchWins": 3
+      }
+    }
+  },
+  {
+    "name": "zorKk",
+    "faceitId": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+    "guidValid": true,
+    "currentJson": {
+      "id": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+      "faceitElo": 1090,
+      "faceitLevel": 5,
+      "avatar": "https://distribution.faceit-cdn.net/images/5a04d500-be5f-4cc1-aca0-595df8328601.jpg",
+      "steam64": "76561198268005846",
+      "matchesPlayed": 6,
+      "rating": 0.91,
+      "adr": 75.2,
+      "winRate": 66.7
+    },
+    "liveFaceit": {
+      "id": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+      "nickname": "zorKk",
+      "elo": 1195,
+      "level": 5,
+      "avatar": "https://distribution.faceit-cdn.net/images/5a04d500-be5f-4cc1-aca0-595df8328601.jpg",
+      "steam64": "76561198268005846"
+    },
+    "eloDivergence": {
+      "cachedElo": 1090,
+      "liveElo": 1195,
+      "diff": 105,
+      "isDivergent": true,
+      "cachedLevel": 5,
+      "liveLevel": 5,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "CJ5": {
+        "nickname": "zzorkkk",
+        "playerId": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "zzorkkk",
+        "playerId": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+        "matchesPlayed": 6,
+        "wins": 4,
+        "losses": 2,
+        "winRate": 66.7,
+        "rating": 0.91,
+        "kd": 0.82,
+        "adr": 75.2,
+        "firstKills": 26,
+        "clutchWins": 0
+      }
+    }
+  },
+  {
+    "name": "KgAdOo",
+    "faceitId": "d20ade98-dc32-4522-8494-6fb18c9b683f",
+    "guidValid": true,
+    "currentJson": {
+      "id": "d20ade98-dc32-4522-8494-6fb18c9b683f",
+      "faceitElo": 1295,
+      "faceitLevel": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/291e62d0-a9dd-4b2c-b345-35caa8488fea.jpg",
+      "steam64": "76561199549115679",
+      "matchesPlayed": 109,
+      "rating": 0.91,
+      "adr": 68.3,
+      "winRate": 49.5
+    },
+    "liveFaceit": {
+      "id": "d20ade98-dc32-4522-8494-6fb18c9b683f",
+      "nickname": "KgAdOo",
+      "elo": 1244,
+      "level": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/291e62d0-a9dd-4b2c-b345-35caa8488fea.jpg",
+      "steam64": "76561199549115679"
+    },
+    "eloDivergence": {
+      "cachedElo": 1295,
+      "liveElo": 1244,
+      "diff": -51,
+      "isDivergent": true,
+      "cachedLevel": 6,
+      "liveLevel": 6,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "KgAdOo",
+        "playerId": "d20ade98-dc32-4522-8494-6fb18c9b683f",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      },
+      "SEASON_2": {
+        "nickname": "KgAdOo",
+        "playerId": "d20ade98-dc32-4522-8494-6fb18c9b683f",
+        "matchesPlayed": 109,
+        "wins": 54,
+        "losses": 55,
+        "winRate": 49.5,
+        "rating": 0.91,
+        "kd": 0.85,
+        "adr": 68.3,
+        "firstKills": 154,
+        "clutchWins": 46
+      }
+    }
+  },
+  {
+    "name": "mwtheus",
+    "faceitId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+    "guidValid": true,
+    "currentJson": {
+      "id": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+      "faceitElo": 1056,
+      "faceitLevel": 5,
+      "avatar": "https://distribution.faceit-cdn.net/images/575fac2d-7e97-4b59-a1cd-5acaf57581cb.jpg",
+      "steam64": "76561198100749499",
+      "matchesPlayed": 167,
+      "rating": 0.93,
+      "adr": 71.4,
+      "winRate": 52.7
+    },
+    "liveFaceit": {
+      "id": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+      "nickname": "mwtheus",
+      "elo": 1097,
+      "level": 5,
+      "avatar": "https://distribution.faceit-cdn.net/images/575fac2d-7e97-4b59-a1cd-5acaf57581cb.jpg",
+      "steam64": "76561198100749499"
+    },
+    "eloDivergence": {
+      "cachedElo": 1056,
+      "liveElo": 1097,
+      "diff": 41,
+      "isDivergent": true,
+      "cachedLevel": 5,
+      "liveLevel": 5,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "mwtheus",
+        "playerId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+        "matchesPlayed": 91,
+        "wins": 42,
+        "losses": 49,
+        "winRate": 46.2,
+        "rating": 0.9,
+        "kd": 0.83,
+        "adr": 69.1,
+        "firstKills": 157,
+        "clutchWins": 21
+      },
+      "SEASON_2": {
+        "nickname": "mwtheus",
+        "playerId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+        "matchesPlayed": 60,
+        "wins": 36,
+        "losses": 24,
+        "winRate": 60,
+        "rating": 0.96,
+        "kd": 0.9,
+        "adr": 71.1,
+        "firstKills": 102,
+        "clutchWins": 24
+      },
+      "CJ5": {
+        "nickname": "Matheusgsr1",
+        "playerId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+        "matchesPlayed": 7,
+        "wins": 4,
+        "losses": 3,
+        "winRate": 57.1,
+        "rating": 0.83,
+        "kd": 0.79,
+        "adr": 63.5,
+        "firstKills": 23,
+        "clutchWins": 3
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "Matheusgsr1",
+        "playerId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+        "matchesPlayed": 4,
+        "wins": 2,
+        "losses": 2,
+        "winRate": 50,
+        "rating": 0.81,
+        "kd": 0.74,
+        "adr": 63.9,
+        "firstKills": 15,
+        "clutchWins": 1
+      }
+    }
+  },
+  {
+    "name": "MedzR",
+    "faceitId": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+    "guidValid": true,
+    "currentJson": {
+      "id": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+      "faceitElo": 1250,
+      "faceitLevel": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/4e0240bd-f96d-4042-803c-4c5f1a79b26d.jpg",
+      "steam64": "76561198020134748",
+      "matchesPlayed": 129,
+      "rating": 0.9,
+      "adr": 67.9,
+      "winRate": 51.2
+    },
+    "liveFaceit": {
+      "id": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+      "nickname": "MedzR",
+      "elo": 1258,
+      "level": 6,
+      "avatar": null,
+      "steam64": "76561198020134748"
+    },
+    "eloDivergence": {
+      "cachedElo": 1250,
+      "liveElo": 1258,
+      "diff": 8,
+      "isDivergent": true,
+      "cachedLevel": 6,
+      "liveLevel": 6,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "MedzR",
+        "playerId": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+        "matchesPlayed": 73,
+        "wins": 34,
+        "losses": 39,
+        "winRate": 46.6,
+        "rating": 0.91,
+        "kd": 0.85,
+        "adr": 67.4,
+        "firstKills": 134,
+        "clutchWins": 18
+      },
+      "SEASON_2": {
+        "nickname": "MedzR",
+        "playerId": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+        "matchesPlayed": 51,
+        "wins": 31,
+        "losses": 20,
+        "winRate": 60.8,
+        "rating": 0.9,
+        "kd": 0.85,
+        "adr": 69,
+        "firstKills": 89,
+        "clutchWins": 17
+      },
+      "CJ5": {
+        "nickname": "MedzR",
+        "playerId": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+        "matchesPlayed": 0,
+        "wins": 0,
+        "losses": 0,
+        "winRate": 0,
+        "rating": 0,
+        "kd": 0,
+        "adr": 0,
+        "firstKills": 0,
+        "clutchWins": 0
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "MedzR",
+        "playerId": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 0.83,
+        "kd": 0.78,
+        "adr": 64.1,
+        "firstKills": 18,
+        "clutchWins": 1
+      }
+    }
+  },
+  {
+    "name": "Leo1800",
+    "faceitId": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+    "guidValid": true,
+    "currentJson": {
+      "id": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+      "faceitElo": 1256,
+      "faceitLevel": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/d52dbd99-7e71-4407-9d94-806edb1fd612.jpg",
+      "steam64": "76561198049443654",
+      "matchesPlayed": 112,
+      "rating": 0.88,
+      "adr": 72.8,
+      "winRate": 44.6
+    },
+    "liveFaceit": {
+      "id": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+      "nickname": "Leo1800",
+      "elo": 1256,
+      "level": 6,
+      "avatar": "https://distribution.faceit-cdn.net/images/d52dbd99-7e71-4407-9d94-806edb1fd612.jpg",
+      "steam64": "76561198049443654"
+    },
+    "eloDivergence": {
+      "cachedElo": 1256,
+      "liveElo": 1256,
+      "diff": 0,
+      "isDivergent": false,
+      "cachedLevel": 6,
+      "liveLevel": 6,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "Leo1800",
+        "playerId": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+        "matchesPlayed": 87,
+        "wins": 40,
+        "losses": 47,
+        "winRate": 46,
+        "rating": 0.84,
+        "kd": 0.77,
+        "adr": 68.4,
+        "firstKills": 155,
+        "clutchWins": 17
+      },
+      "SEASON_2": {
+        "nickname": "Leo1800",
+        "playerId": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+        "matchesPlayed": 6,
+        "wins": 1,
+        "losses": 5,
+        "winRate": 16.7,
+        "rating": 0.74,
+        "kd": 0.65,
+        "adr": 66.1,
+        "firstKills": 11,
+        "clutchWins": 1
+      },
+      "CJ5": {
+        "nickname": "Leo1800",
+        "playerId": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+        "matchesPlayed": 8,
+        "wins": 4,
+        "losses": 4,
+        "winRate": 50,
+        "rating": 0.97,
+        "kd": 0.9,
+        "adr": 74,
+        "firstKills": 39,
+        "clutchWins": 2
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "Leo1800",
+        "playerId": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 0.94,
+        "kd": 0.88,
+        "adr": 66.7,
+        "firstKills": 17,
+        "clutchWins": 1
+      }
+    }
+  },
+  {
+    "name": "SnalpinhA",
+    "faceitId": "c4ece52b-9f2f-4160-9022-db76b0025896",
+    "guidValid": true,
+    "currentJson": {
+      "id": "c4ece52b-9f2f-4160-9022-db76b0025896",
+      "faceitElo": 1157,
+      "faceitLevel": 5,
+      "avatar": "https://distribution.faceit-cdn.net/images/5db650fe-aadc-4e68-918f-55c8be57fb63.jpg",
+      "steam64": "76561198097597208",
+      "matchesPlayed": 100,
+      "rating": 0.87,
+      "adr": 69.5,
+      "winRate": 50
+    },
+    "liveFaceit": {
+      "id": "c4ece52b-9f2f-4160-9022-db76b0025896",
+      "nickname": "SnalpinhA",
+      "elo": 1134,
+      "level": 5,
+      "avatar": "https://distribution.faceit-cdn.net/images/5db650fe-aadc-4e68-918f-55c8be57fb63.jpg",
+      "steam64": "76561198097597208"
+    },
+    "eloDivergence": {
+      "cachedElo": 1157,
+      "liveElo": 1134,
+      "diff": -23,
+      "isDivergent": true,
+      "cachedLevel": 5,
+      "liveLevel": 5,
+      "levelDiff": 0,
+      "isLevelDivergent": false
+    },
+    "hubMatches": {
+      "SEASON_1": {
+        "nickname": "SnalpinhA",
+        "playerId": "c4ece52b-9f2f-4160-9022-db76b0025896",
+        "matchesPlayed": 22,
+        "wins": 14,
+        "losses": 8,
+        "winRate": 63.6,
+        "rating": 0.81,
+        "kd": 0.77,
+        "adr": 59.6,
+        "firstKills": 27,
+        "clutchWins": 7
+      },
+      "SEASON_2": {
+        "nickname": "SnalpinhA",
+        "playerId": "c4ece52b-9f2f-4160-9022-db76b0025896",
+        "matchesPlayed": 60,
+        "wins": 28,
+        "losses": 32,
+        "winRate": 46.7,
+        "rating": 0.89,
+        "kd": 0.82,
+        "adr": 70,
+        "firstKills": 106,
+        "clutchWins": 18
+      },
+      "CJ5": {
+        "nickname": "SnalpinhA",
+        "playerId": "c4ece52b-9f2f-4160-9022-db76b0025896",
+        "matchesPlayed": 7,
+        "wins": 4,
+        "losses": 3,
+        "winRate": 57.1,
+        "rating": 0.81,
+        "kd": 0.78,
+        "adr": 60.6,
+        "firstKills": 32,
+        "clutchWins": 2
+      },
+      "COPA_JUNGE_6": {
+        "nickname": "SnalpinhA",
+        "playerId": "c4ece52b-9f2f-4160-9022-db76b0025896",
+        "matchesPlayed": 5,
+        "wins": 1,
+        "losses": 4,
+        "winRate": 20,
+        "rating": 0.72,
+        "kd": 0.67,
+        "adr": 60,
+        "firstKills": 19,
+        "clutchWins": 2
+      }
+    }
+  }
+]

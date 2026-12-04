@@ -1,0 +1,57 @@
+{
+  "mode": "production public guest, read-only; no mutation or real finalization",
+  "layouts": [
+    {
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 63,
+        "incomplete": 0,
+        "passes": 25,
+        "violations": 0
+      }
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 63,
+        "incomplete": 0,
+        "passes": 25,
+        "violations": 0
+      }
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 63,
+        "incomplete": 0,
+        "passes": 25,
+        "violations": 0
+      }
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 63,
+        "incomplete": 0,
+        "passes": 25,
+        "violations": 0
+      }
+    }
+  ],
+  "checks": [
+    "Completed deep link/empty state without fabricated winner",
+    "Keyboard navigation and back/forward with CJ7 preserved",
+    "Ongoing and cancellation lists do not invent winners",
+    "Pastuca brand asset preserved"
+  ],
+  "ongoingCount": 5,
+  "limitations": [
+    "No public homologated outcomes existed; actual winner/draw/void visuals verified in synthetic fixtures only",
+    "No valid authenticated real-user session used; no private view or actions opened",
+    "Axe scoped to main content; not a screen-reader certification"
+  ]
+}

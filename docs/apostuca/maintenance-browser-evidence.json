@@ -1,0 +1,23 @@
+{
+  "environment": "Isolated browser, synthetic loopback RPC only",
+  "checks": [
+    {
+      "mode": "maintenance",
+      "create_disabled": true,
+      "false_empty_state": false,
+      "horizontal_overflow": false
+    },
+    {
+      "mode": "failed",
+      "create_disabled": true,
+      "false_empty_state": false,
+      "horizontal_overflow": false
+    },
+    {
+      "mode": "empty",
+      "create_disabled": false,
+      "false_empty_state": false,
+      "horizontal_overflow": false
+    }
+  ]
+}

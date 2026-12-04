@@ -1,0 +1,12 @@
+{
+  "environment": "local synthetic fixture; isolated visible Chrome; free proposal rendered",
+  "cls": 0.00315939049285506,
+  "lcpMs": 268,
+  "fcpMs": 268,
+  "documentVisibility": "visible",
+  "earlierVisibleSample": {
+    "lcpMs": 1084,
+    "cls": 0
+  },
+  "limitation": "Local measurements only; no production/gateway validation."
+}

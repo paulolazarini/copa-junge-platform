@@ -1,0 +1,54 @@
+▶ exclusive invitations: public card, private negotiation, authenticated eligibility and atomic notices
+  ✔ lookup returns only unique public username/avatar/reference; guests, self and ambiguous identities rejected (285.449542ms)
+  ✔ fixed invitation is public with invitee snapshot; only that account can accept/counter, no automatic agreement (1312.44025ms)
+  ✔ open odds still need quantity offer and explicit owner acceptance; third-party private terms stay absent (1216.872834ms)
+  ✔ fixed and odds counterversions stay directed to creator/invitee and original remains immutable (2360.575375ms)
+  ✔ decline records a distinct event without cancelling/removing history, allows ignore and closes all participation (1266.125417ms)
+  ✔ immutable target and RLS/grants prevent API bypass; deadline rejects invitation response after lock (1259.836709ms)
+  ✔ transactional invitation failure rolls back creation/terms/events/requests; replay never sends twice (1200.284959ms)
+  ✔ atomic quotas cover different request keys; invitation decline/accept race has one consistent outcome (2251.2755ms)
+  ✔ pair quota and cooldown are enforced independently without resending an existing invitation (1199.171209ms)
+  ✔ no invite retains open participation and legacy snapshots; migration cannot be reapplied (77.89975ms)
+✔ exclusive invitations: public card, private negotiation, authenticated eligibility and atomic notices (13403.088959ms)
+▶ instalação conjunta: public30d, resultados, ledgerCJ7, convites e emailOFF
+  ✔ falha no fim do terceiro componente reverte todoDDL/grants sem tocar acordos (119.1675ms)
+  ✔ projeção pública mínima não herda contrapartes privadas ou autorização de resultado (61.114625ms)
+  ✔ confirmação bilateral e replay contabilizam uma vez sem mudar permalink/agreed terms (85.640542ms)
+  ✔ histórico antigo permanece próprio; agregado edição não amplia o permalink30d (91.023375ms)
+  ✔ convite exclusivo e Admin não ganham permissões pelo compartilhamento (155.480375ms)
+✔ instalação conjunta: public30d, resultados, ledgerCJ7, convites e emailOFF (1466.33475ms)
+▶ Pastucômetro current labels by UUID preserve snapshots, authorizations and all accounting
+  ✔ full-definition preflight refuses unrelated business-rule changes without overwriting them (58.770167ms)
+  ✔ generic historical labels use chosen current names; UUID keys, quantities and avatars unchanged (206.61525ms)
+  ✔ guest and authenticated projection identical, no email, metadata or Auth IDs (67.622333ms)
+  ✔ renaming needs no new agreement; duplicate labels never combine distinct account identities (291.604875ms)
+  ✔ same canonical2–24 NFC validation as account; no truncation of invalid values or email fallback (425.787333ms)
+  ✔ valid historical choice survives missing/invalid current metadata and deleted account; no forged avatar (94.156ms)
+  ✔ final realized quantities survive a later display rename without changing proof or ledger (335.843167ms)
+  ✔ invitation autosuggest and avatar policy unchanged; no new execute/table grants (70.46125ms)
+✔ Pastucômetro current labels by UUID preserve snapshots, authorizations and all accounting (2626.047584ms)
+▶ Pastucômetro CJ7: edição, identidade, risco próprio e saldo homologado sem dupla contagem
+  ✔ v3/v4/v5 preservam valores assimétricos e nenhuma proposta aberta conta (137.238375ms)
+  ✔ saldo apenas bilateral/Admin, risco próprio e contagem por identidade estável (176.71225ms)
+  ✔ cancelados excluídos, inconclusivo zero, contestação permanece sem saldo até Admin (316.038667ms)
+  ✔ agregados usam toda edição sem janela30dias/LIMIT200 e não expõem versões privadas (128.807792ms)
+  ✔ falha de lançamento reverte homologação, request, evento e notificação (117.871541ms)
+  ✔ ledger etermos imutáveis, permissões, corridas e replay não duplicam saldo (177.816666ms)
+✔ Pastucômetro CJ7: edição, identidade, risco próprio e saldo homologado sem dupla contagem (1896.401ms)
+▶ public proposal lookup: bounded read,30-day public window and no private data or write bypass
+  ✔ displaced within-window record resolves; expired public window stays hidden for everyone (132.102541ms)
+  ✔ public window uses proposal closing time, preserves recent expiry, and excludes past30days (105.032125ms)
+  ✔ visitor and authenticated get same public projection, with person fields allowlisted (45.312667ms)
+  ✔ unaccepted private offers never leak, including when caller is their author or recipient (66.802958ms)
+  ✔ agreement exposes only original/agreed versions and public cancellation remains accessible (49.394542ms)
+  ✔ exclusive invite snapshot stays public, never grants participation to another account (48.748333ms)
+  ✔ invalid, missing and maintenance return null; grants/RLS and replay guards remain strict (137.73325ms)
+✔ public proposal lookup: bounded read,30-day public window and no private data or write bypass (1723.575333ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21442.58775

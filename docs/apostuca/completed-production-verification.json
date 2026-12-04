@@ -1,0 +1,71 @@
+{
+  "at": "2026-10-20T14:40:21.448Z",
+  "status": "applied_verified_frontend_ready",
+  "postgresql": "17.11",
+  "migration": {
+    "version": "20261020143817",
+    "name": "apostuca_completed_read",
+    "sha256": "783419eb847585f5899f514d4056a6d8dd9461a19787b6937ad5b7518e598551"
+  },
+  "scopeChecks": {
+    "dataUnchanged": true,
+    "rlsAclUnchanged": true,
+    "policiesUnchanged": true,
+    "countsUnchanged": true,
+    "readFunctionAclOwnerUnchanged": true,
+    "publicWrappersUnchanged": true
+  },
+  "backup": {
+    "storedOutsideGit": true,
+    "definitionsAndSecurity": true,
+    "mode": "0600"
+  },
+  "rollback": {
+    "isolatedWasmTestPassed": true,
+    "productionRollbackExecuted": false
+  },
+  "contracts": {
+    "anonymousSqlRole": true,
+    "authenticatedSqlRoleWithoutUserSession": true,
+    "publicRest": true,
+    "invalidTokenRejected": true,
+    "privateHelperNotPublic": true
+  },
+  "limitations": [
+    "No valid authenticated user session used over REST; authenticated database role and RPC privilege contracts checked directly.",
+    "No homologated public results existed; winner/draw/void scenarios verified with synthetic fixtures only.",
+    "Native local PostgreSQL blocked by macOS IPC quota; PostgreSQL17.11 compatibility checked with read-only EXPLAIN and live post-application contracts."
+  ],
+  "productionDryRun": {
+    "denied": true,
+    "executed": false,
+    "reason": "Auto-review rejected temporary production DDL/locks for QA; replaced with read-only contracts. Authorized persistent read migration was applied separately."
+  },
+  "deployment": {
+    "id": "dpl_4PBiUkef4sAPTGEGqrrWNFciDRLm",
+    "commit": "118996d24670679270c942ed493fdfe7a961e545",
+    "state": "READY",
+    "target": "production",
+    "url": "https://www.copajunge.games/apostuca?season=COPA_JUNGE_7&area=completed",
+    "githubVercelStatus": "success"
+  },
+  "securityAdvisors": {
+    "checked": true,
+    "completedHelperMentioned": false
+  },
+  "postDeploy": {
+    "publicBrowserPassed": true,
+    "widths": [
+      320,
+      390,
+      768,
+      1280
+    ],
+    "axeMainViolations": 0,
+    "overflow": false,
+    "publishedAssetsMatch": 7,
+    "statsPastolaHttpStatus": 200,
+    "realBetMutations": 0,
+    "extraNotificationsOrEmails": 0
+  }
+}

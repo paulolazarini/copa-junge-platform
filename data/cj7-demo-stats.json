@@ -1,0 +1,4000 @@
+{
+  "schemaVersion": 1,
+  "edition": "COPA_JUNGE_7",
+  "source": "demo",
+  "updatedAt": "2026-10-26T02:59:41.683720+00:00",
+  "maps": [
+    {
+      "matchId": "1-53532e21-cdad-42ab-9d65-acabe3c08549",
+      "mapIndex": 1,
+      "map": "de_anubis",
+      "round": 1,
+      "validation": "validated",
+      "definitions": {
+        "enemiesFlashed": "enemy-flash-victim-events",
+        "utilityDamage": "enemy-health-damage-he-molotov-incendiary",
+        "headToHead": "enemy-kills-no-teamkills-no-suicides",
+        "blindThresholdSeconds": 0
+      },
+      "provenance": {
+        "demoSha256": "cc270e8b554b9869893511b9d508634aec8b0be04e25d6063a298b5f3125f0a4",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T06:07:56.578739+00:00",
+        "validatedAt": "2026-10-20T06:08:39.902752+00:00"
+      },
+      "excludedPlayers": 1,
+      "players": [
+        {
+          "steamId64": "76561197975307019",
+          "enemiesFlashed": null,
+          "utilityDamage": 299,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986221353",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198006845233",
+              "kills": 6,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198020134748",
+              "kills": 6,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198341745819",
+              "kills": 3,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 18,
+            "deaths": 12,
+            "assists": 10
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986221353",
+          "enemiesFlashed": null,
+          "utilityDamage": 84,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 6,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 5,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 2,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 22,
+            "deaths": 12,
+            "assists": 3
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197988174997",
+          "enemiesFlashed": null,
+          "utilityDamage": 118,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986221353",
+              "kills": 2,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198006845233",
+              "kills": 0,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198020134748",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198341745819",
+              "kills": 3,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 11,
+            "deaths": 15,
+            "assists": 8
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198006845233",
+          "enemiesFlashed": null,
+          "utilityDamage": 60,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 2,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 3,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 0,
+              "deaths": 7
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 5,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 12,
+            "deaths": 17,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198020134748",
+          "enemiesFlashed": null,
+          "utilityDamage": 57,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 2,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 5,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 3,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 5,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 17,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198201659327",
+          "enemiesFlashed": null,
+          "utilityDamage": 124,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986221353",
+              "kills": 1,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198006845233",
+              "kills": 7,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198020134748",
+              "kills": 3,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198341745819",
+              "kills": 4,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 19,
+            "deaths": 15,
+            "assists": 2
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198341745819",
+          "enemiesFlashed": null,
+          "utilityDamage": 40,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 3,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 2,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 11,
+            "deaths": 18,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561199029694858",
+          "enemiesFlashed": null,
+          "utilityDamage": 138,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986221353",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198006845233",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198020134748",
+              "kills": 5,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198341745819",
+              "kills": 5,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 21,
+            "deaths": 14,
+            "assists": 9
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561199549115679",
+          "enemiesFlashed": null,
+          "utilityDamage": 33,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986221353",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198006845233",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198020134748",
+              "kills": 1,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198341745819",
+              "kills": 3,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 12,
+            "deaths": 14,
+            "assists": 6
+          },
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "matchId": "1-53532e21-cdad-42ab-9d65-acabe3c08549",
+      "mapIndex": 2,
+      "map": "de_nuke",
+      "round": 1,
+      "validation": "validated",
+      "definitions": {
+        "enemiesFlashed": "enemy-flash-victim-events",
+        "utilityDamage": "enemy-health-damage-he-molotov-incendiary",
+        "headToHead": "enemy-kills-no-teamkills-no-suicides",
+        "blindThresholdSeconds": 0
+      },
+      "provenance": {
+        "demoSha256": "c985b931666b34d11d410bca3ee137997aa266f279b0cf8262c1a3b75e41f595",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T06:07:58.028358+00:00",
+        "validatedAt": "2026-10-20T06:08:39.920504+00:00"
+      },
+      "excludedPlayers": 1,
+      "players": [
+        {
+          "steamId64": "76561197975307019",
+          "enemiesFlashed": null,
+          "utilityDamage": 287,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986221353",
+              "kills": 1,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198006845233",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198020134748",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198341745819",
+              "kills": 7,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 15,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986221353",
+          "enemiesFlashed": null,
+          "utilityDamage": 125,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 9,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 4,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 23,
+            "deaths": 10,
+            "assists": 3
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197988174997",
+          "enemiesFlashed": null,
+          "utilityDamage": 39,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986221353",
+              "kills": 4,
+              "deaths": 9
+            },
+            {
+              "opponentSteamId64": "76561198006845233",
+              "kills": 6,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198020134748",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198341745819",
+              "kills": 2,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 16,
+            "deaths": 17,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198006845233",
+          "enemiesFlashed": null,
+          "utilityDamage": 90,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 2,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 4,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 7,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 5,
+              "deaths": 0
+            }
+          ],
+          "reference": {
+            "kills": 21,
+            "deaths": 13,
+            "assists": 8
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198020134748",
+          "enemiesFlashed": null,
+          "utilityDamage": 28,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 2,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 1,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 4,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 15,
+            "deaths": 13,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198201659327",
+          "enemiesFlashed": null,
+          "utilityDamage": 18,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986221353",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198006845233",
+              "kills": 1,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198020134748",
+              "kills": 1,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198341745819",
+              "kills": 2,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 7,
+            "deaths": 17,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198341745819",
+          "enemiesFlashed": null,
+          "utilityDamage": 26,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 1,
+              "deaths": 7
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 3,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 4,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 14,
+            "deaths": 15,
+            "assists": 8
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561199029694858",
+          "enemiesFlashed": null,
+          "utilityDamage": 1,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986221353",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198006845233",
+              "kills": 3,
+              "deaths": 7
+            },
+            {
+              "opponentSteamId64": "76561198020134748",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198341745819",
+              "kills": 0,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 12,
+            "deaths": 16,
+            "assists": 2
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561199549115679",
+          "enemiesFlashed": null,
+          "utilityDamage": 118,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986221353",
+              "kills": 1,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198006845233",
+              "kills": 0,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198020134748",
+              "kills": 3,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198341745819",
+              "kills": 4,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 12,
+            "deaths": 18,
+            "assists": 6
+          },
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "matchId": "1-60e17d36-0e3a-40d2-af02-0cfee29302d5",
+      "mapIndex": 1,
+      "map": "de_ancient",
+      "round": 1,
+      "validation": "validated",
+      "definitions": {
+        "enemiesFlashed": "enemy-flash-victim-events",
+        "utilityDamage": "enemy-health-damage-he-molotov-incendiary",
+        "headToHead": "enemy-kills-no-teamkills-no-suicides",
+        "blindThresholdSeconds": 0
+      },
+      "provenance": {
+        "demoSha256": "2b072664c8b5dcf182609014b0affc5ec4cb75325d29cb7db338ad2cace69be6",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T05:48:42.619317+00:00",
+        "validatedAt": "2026-10-20T06:08:39.863875+00:00"
+      },
+      "excludedPlayers": 0,
+      "players": [
+        {
+          "steamId64": "76561197995960688",
+          "enemiesFlashed": null,
+          "utilityDamage": 231,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561198050938067",
+              "kills": 7,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198097597208",
+              "kills": 1,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198368617314",
+              "kills": 4,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198749214505",
+              "kills": 5,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198803363468",
+              "kills": 5,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 22,
+            "deaths": 17,
+            "assists": 8
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198050938067",
+          "enemiesFlashed": null,
+          "utilityDamage": 132,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 3,
+              "deaths": 7
+            },
+            {
+              "opponentSteamId64": "76561198067013481",
+              "kills": 3,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 4,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 1,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 14,
+            "deaths": 19,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198067013481",
+          "enemiesFlashed": null,
+          "utilityDamage": 171,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561198050938067",
+              "kills": 4,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198097597208",
+              "kills": 5,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198368617314",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198749214505",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198803363468",
+              "kills": 3,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 16,
+            "deaths": 14,
+            "assists": 10
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198097597208",
+          "enemiesFlashed": null,
+          "utilityDamage": 56,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 4,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198067013481",
+              "kills": 1,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 7,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 5,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 22,
+            "deaths": 15,
+            "assists": 3
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198119199965",
+          "enemiesFlashed": null,
+          "utilityDamage": 104,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561198050938067",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198097597208",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198368617314",
+              "kills": 3,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198749214505",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198803363468",
+              "kills": 4,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 14,
+            "deaths": 16,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198268005846",
+          "enemiesFlashed": null,
+          "utilityDamage": 96,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561198050938067",
+              "kills": 3,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198097597208",
+              "kills": 5,
+              "deaths": 7
+            },
+            {
+              "opponentSteamId64": "76561198368617314",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198749214505",
+              "kills": 6,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198803363468",
+              "kills": 1,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 19,
+            "assists": 10
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198368617314",
+          "enemiesFlashed": null,
+          "utilityDamage": 146,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 4,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198067013481",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 5,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 2,
+              "deaths": 7
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 19,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198749214505",
+          "enemiesFlashed": null,
+          "utilityDamage": 100,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 3,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198067013481",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 1,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 2,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 3,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 14,
+            "deaths": 21,
+            "assists": 8
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198803363468",
+          "enemiesFlashed": null,
+          "utilityDamage": 111,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 3,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198067013481",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 2,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 1,
+              "deaths": 7
+            }
+          ],
+          "reference": {
+            "kills": 11,
+            "deaths": 20,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198992351468",
+          "enemiesFlashed": null,
+          "utilityDamage": 165,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561198050938067",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198097597208",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198368617314",
+              "kills": 7,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198749214505",
+              "kills": 4,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198803363468",
+              "kills": 7,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 23,
+            "deaths": 12,
+            "assists": 1
+          },
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "matchId": "1-60e17d36-0e3a-40d2-af02-0cfee29302d5",
+      "mapIndex": 2,
+      "map": "de_anubis",
+      "round": 1,
+      "validation": "validated",
+      "definitions": {
+        "enemiesFlashed": "enemy-flash-victim-events",
+        "utilityDamage": "enemy-health-damage-he-molotov-incendiary",
+        "headToHead": "enemy-kills-no-teamkills-no-suicides",
+        "blindThresholdSeconds": 0
+      },
+      "provenance": {
+        "demoSha256": "cc1dbb34693116ac378c22c03e3ffe0829c9dc6d3050629cbe49d305a456d3b7",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T05:48:44.244707+00:00",
+        "validatedAt": "2026-10-20T06:08:39.884486+00:00"
+      },
+      "excludedPlayers": 0,
+      "players": [
+        {
+          "steamId64": "76561197995960688",
+          "enemiesFlashed": null,
+          "utilityDamage": 232,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561198050938067",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198097597208",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198368617314",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198749214505",
+              "kills": 6,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198803363468",
+              "kills": 2,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 18,
+            "deaths": 14,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198050938067",
+          "enemiesFlashed": null,
+          "utilityDamage": 120,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198067013481",
+              "kills": 1,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 1,
+              "deaths": 5
+            }
+          ],
+          "reference": {
+            "kills": 9,
+            "deaths": 17,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198067013481",
+          "enemiesFlashed": null,
+          "utilityDamage": 407,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561198050938067",
+              "kills": 2,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198097597208",
+              "kills": 6,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198368617314",
+              "kills": 1,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198749214505",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198803363468",
+              "kills": 5,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 16,
+            "deaths": 14,
+            "assists": 11
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198097597208",
+          "enemiesFlashed": null,
+          "utilityDamage": 103,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198067013481",
+              "kills": 3,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 0,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 10,
+            "deaths": 17,
+            "assists": 3
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198119199965",
+          "enemiesFlashed": null,
+          "utilityDamage": 111,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561198050938067",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198097597208",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198368617314",
+              "kills": 4,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198749214505",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198803363468",
+              "kills": 3,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 14,
+            "deaths": 14,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198268005846",
+          "enemiesFlashed": null,
+          "utilityDamage": 31,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561198050938067",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198097597208",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198368617314",
+              "kills": 4,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198749214505",
+              "kills": 3,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198803363468",
+              "kills": 3,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 15,
+            "assists": 2
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198368617314",
+          "enemiesFlashed": null,
+          "utilityDamage": 171,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198067013481",
+              "kills": 4,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 4,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 4,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 6,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 21,
+            "deaths": 15,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198749214505",
+          "enemiesFlashed": null,
+          "utilityDamage": 107,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 4,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198067013481",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 4,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 3,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 18,
+            "deaths": 17,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198803363468",
+          "enemiesFlashed": null,
+          "utilityDamage": 115,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198067013481",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 1,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 4,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 12,
+            "deaths": 17,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198992351468",
+          "enemiesFlashed": null,
+          "utilityDamage": 206,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561198050938067",
+              "kills": 5,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198097597208",
+              "kills": 1,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198368617314",
+              "kills": 4,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198749214505",
+              "kills": 4,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198803363468",
+              "kills": 4,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 18,
+            "deaths": 14,
+            "assists": 7
+          },
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "matchId": "1-63325c77-038d-4523-9bed-fa8913b6ba0a",
+      "mapIndex": 1,
+      "map": "de_anubis",
+      "round": 2,
+      "validation": "validated",
+      "definitions": {
+        "enemiesFlashed": "enemy-flash-victim-events",
+        "utilityDamage": "enemy-health-damage-he-molotov-incendiary",
+        "headToHead": "enemy-kills-no-teamkills-no-suicides",
+        "blindThresholdSeconds": 0
+      },
+      "provenance": {
+        "demoSha256": "23a515742380e03eb8640b99f2e06c7875d9c7e911356e6c5340325d75b684b3",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-26T02:59:33.033588+00:00",
+        "validatedAt": "2026-10-26T02:59:41.623003+00:00"
+      },
+      "excludedPlayers": 0,
+      "matchTeams": [
+        {
+          "team": "GNUS GLADIATORS",
+          "playerIds": [
+            "76561197975307019",
+            "76561197988174997",
+            "76561198201659327",
+            "76561199029694858",
+            "76561199549115679"
+          ]
+        },
+        {
+          "team": "LUMINOIA",
+          "playerIds": [
+            "76561197986712351",
+            "76561198049443654",
+            "76561198055609459",
+            "76561198287108482",
+            "76561198342489386"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "steamId64": "76561197975307019",
+          "enemiesFlashed": null,
+          "utilityDamage": 87,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 2,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 1,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 0,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 4,
+              "deaths": 5
+            }
+          ],
+          "reference": {
+            "kills": 9,
+            "deaths": 16,
+            "assists": 8
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986712351",
+          "enemiesFlashed": null,
+          "utilityDamage": 70,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 1,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 2,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 5,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 1,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 3,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 12,
+            "deaths": 15,
+            "assists": 8
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197988174997",
+          "enemiesFlashed": null,
+          "utilityDamage": 310,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 6,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 3,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 2,
+              "deaths": 5
+            }
+          ],
+          "reference": {
+            "kills": 19,
+            "deaths": 12,
+            "assists": 3
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198049443654",
+          "enemiesFlashed": null,
+          "utilityDamage": 0,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 1,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 0,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 1,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 5,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 12,
+            "deaths": 16,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198055609459",
+          "enemiesFlashed": null,
+          "utilityDamage": 19,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 4,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 0,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 4,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 2,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 13,
+            "deaths": 14,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198201659327",
+          "enemiesFlashed": null,
+          "utilityDamage": 274,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 3,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 6,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 3,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 1,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 15,
+            "deaths": 17,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198287108482",
+          "enemiesFlashed": null,
+          "utilityDamage": 179,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 1,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 4,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 2,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 13,
+            "deaths": 12,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198342489386",
+          "enemiesFlashed": null,
+          "utilityDamage": 553,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 4,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 9,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 4,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 27,
+            "deaths": 11,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561199029694858",
+          "enemiesFlashed": null,
+          "utilityDamage": 91,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 2,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 4,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 3,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 2,
+              "deaths": 9
+            }
+          ],
+          "reference": {
+            "kills": 14,
+            "deaths": 18,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561199549115679",
+          "enemiesFlashed": null,
+          "utilityDamage": 13,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 1,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 2,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 11,
+            "deaths": 16,
+            "assists": 3
+          },
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "matchId": "1-63325c77-038d-4523-9bed-fa8913b6ba0a",
+      "mapIndex": 2,
+      "map": "de_ancient",
+      "round": 2,
+      "validation": "validated",
+      "definitions": {
+        "enemiesFlashed": "enemy-flash-victim-events",
+        "utilityDamage": "enemy-health-damage-he-molotov-incendiary",
+        "headToHead": "enemy-kills-no-teamkills-no-suicides",
+        "blindThresholdSeconds": 0
+      },
+      "provenance": {
+        "demoSha256": "2d8226a280a74bcd8a98523fe47686737646c862f7b6937fc241e23edce451f7",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-26T02:59:36.353036+00:00",
+        "validatedAt": "2026-10-26T02:59:41.663661+00:00"
+      },
+      "excludedPlayers": 0,
+      "matchTeams": [
+        {
+          "team": "GNUS GLADIATORS",
+          "playerIds": [
+            "76561197975307019",
+            "76561197988174997",
+            "76561198201659327",
+            "76561199029694858",
+            "76561199549115679"
+          ]
+        },
+        {
+          "team": "LUMINOIA",
+          "playerIds": [
+            "76561197986712351",
+            "76561198049443654",
+            "76561198055609459",
+            "76561198287108482",
+            "76561198342489386"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "steamId64": "76561197975307019",
+          "enemiesFlashed": null,
+          "utilityDamage": 203,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 1,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 4,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 2,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 14,
+            "deaths": 15,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986712351",
+          "enemiesFlashed": null,
+          "utilityDamage": 0,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 2,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 5,
+              "deaths": 7
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 4,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 4,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 18,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197988174997",
+          "enemiesFlashed": null,
+          "utilityDamage": 245,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 7,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 2,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 6,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 2,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 2,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 19,
+            "deaths": 10,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198049443654",
+          "enemiesFlashed": null,
+          "utilityDamage": 41,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 0,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 1,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 9,
+            "deaths": 17,
+            "assists": 2
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198055609459",
+          "enemiesFlashed": null,
+          "utilityDamage": 114,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 3,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 2,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 4,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 5,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 3,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 15,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198201659327",
+          "enemiesFlashed": null,
+          "utilityDamage": 36,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 6,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 1,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 6,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 3,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 21,
+            "deaths": 14,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198287108482",
+          "enemiesFlashed": null,
+          "utilityDamage": 46,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 1,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 1,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 4,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 13,
+            "deaths": 15,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198342489386",
+          "enemiesFlashed": null,
+          "utilityDamage": 138,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197988174997",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198201659327",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561199029694858",
+              "kills": 1,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561199549115679",
+              "kills": 1,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 10,
+            "deaths": 14,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561199029694858",
+          "enemiesFlashed": null,
+          "utilityDamage": 177,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 1,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 5,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 14,
+            "deaths": 15,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561199549115679",
+          "enemiesFlashed": null,
+          "utilityDamage": 95,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 1,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 2,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 11,
+            "deaths": 15,
+            "assists": 3
+          },
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "matchId": "1-7629a8de-427a-45fa-a883-d12cfcd9fd65",
+      "mapIndex": 1,
+      "map": "de_cache",
+      "round": 1,
+      "validation": "validated",
+      "definitions": {
+        "enemiesFlashed": "enemy-flash-victim-events",
+        "utilityDamage": "enemy-health-damage-he-molotov-incendiary",
+        "headToHead": "enemy-kills-no-teamkills-no-suicides",
+        "blindThresholdSeconds": 0
+      },
+      "provenance": {
+        "demoSha256": "de550c57b4e3341e7d6aa16a1a1606229b199cec8fb87e3c8c88c7c91c3a2c23",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T05:48:38.293655+00:00",
+        "validatedAt": "2026-10-20T06:08:39.814494+00:00"
+      },
+      "excludedPlayers": 0,
+      "players": [
+        {
+          "steamId64": "76561197986378536",
+          "enemiesFlashed": null,
+          "utilityDamage": 136,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 7,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 2,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 1,
+              "deaths": 6
+            }
+          ],
+          "reference": {
+            "kills": 18,
+            "deaths": 12,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986709534",
+          "enemiesFlashed": null,
+          "utilityDamage": 42,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 2,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 1,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 5,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 13,
+            "deaths": 14,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986712351",
+          "enemiesFlashed": null,
+          "utilityDamage": 7,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 6,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 3,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 12,
+            "assists": 8
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198049443654",
+          "enemiesFlashed": null,
+          "utilityDamage": 26,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 1,
+              "deaths": 7
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 1,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 1,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 8,
+            "deaths": 16,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198055609459",
+          "enemiesFlashed": null,
+          "utilityDamage": 89,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 6,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 17,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198097906583",
+          "enemiesFlashed": null,
+          "utilityDamage": 174,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 1,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 5,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 18,
+            "deaths": 12,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198100749499",
+          "enemiesFlashed": null,
+          "utilityDamage": 11,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 3,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 2,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 12,
+            "deaths": 16,
+            "assists": 3
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198287108482",
+          "enemiesFlashed": null,
+          "utilityDamage": 129,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 0,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 4,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 3,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 12,
+            "deaths": 14,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198342489386",
+          "enemiesFlashed": null,
+          "utilityDamage": 0,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 6,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 3,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 3,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 16,
+            "deaths": 14,
+            "assists": 2
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198386874942",
+          "enemiesFlashed": null,
+          "utilityDamage": 188,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 3,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 1,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 12,
+            "deaths": 16,
+            "assists": 11
+          },
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "matchId": "1-7629a8de-427a-45fa-a883-d12cfcd9fd65",
+      "mapIndex": 2,
+      "map": "de_anubis",
+      "round": 1,
+      "validation": "validated",
+      "definitions": {
+        "enemiesFlashed": "enemy-flash-victim-events",
+        "utilityDamage": "enemy-health-damage-he-molotov-incendiary",
+        "headToHead": "enemy-kills-no-teamkills-no-suicides",
+        "blindThresholdSeconds": 0
+      },
+      "provenance": {
+        "demoSha256": "229ab96c4a12815b2f85b72a2b9f7d309fb339dd07782906c1c93ce1c719193b",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T05:48:40.803225+00:00",
+        "validatedAt": "2026-10-20T06:08:39.838299+00:00"
+      },
+      "excludedPlayers": 0,
+      "players": [
+        {
+          "steamId64": "76561197986378536",
+          "enemiesFlashed": null,
+          "utilityDamage": 239,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 4,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 1,
+              "deaths": 5
+            }
+          ],
+          "reference": {
+            "kills": 13,
+            "deaths": 23,
+            "assists": 10
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986709534",
+          "enemiesFlashed": null,
+          "utilityDamage": 119,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 6,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 6,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 6,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 25,
+            "deaths": 16,
+            "assists": 1
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986712351",
+          "enemiesFlashed": null,
+          "utilityDamage": 168,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 3,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 3,
+              "deaths": 7
+            }
+          ],
+          "reference": {
+            "kills": 20,
+            "deaths": 18,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198049443654",
+          "enemiesFlashed": null,
+          "utilityDamage": 33,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 4,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 6,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 6,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 3,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 24,
+            "deaths": 22,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198055609459",
+          "enemiesFlashed": null,
+          "utilityDamage": 87,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 1,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 3,
+              "deaths": 5
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 22,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198097906583",
+          "enemiesFlashed": null,
+          "utilityDamage": 107,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 5,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 7,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 5,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 26,
+            "deaths": 21,
+            "assists": 10
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198100749499",
+          "enemiesFlashed": null,
+          "utilityDamage": 103,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 0,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 5,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 3,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 2,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 14,
+            "deaths": 24,
+            "assists": 9
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198287108482",
+          "enemiesFlashed": null,
+          "utilityDamage": 75,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 4,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 2,
+              "deaths": 7
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 6,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 8,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 22,
+            "deaths": 20,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198342489386",
+          "enemiesFlashed": null,
+          "utilityDamage": 132,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 5,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 4,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 6,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 22,
+            "deaths": 16,
+            "assists": 11
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198386874942",
+          "enemiesFlashed": null,
+          "utilityDamage": 156,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986712351",
+              "kills": 7,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198049443654",
+              "kills": 1,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198055609459",
+              "kills": 5,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198287108482",
+              "kills": 4,
+              "deaths": 8
+            },
+            {
+              "opponentSteamId64": "76561198342489386",
+              "kills": 2,
+              "deaths": 6
+            }
+          ],
+          "reference": {
+            "kills": 19,
+            "deaths": 24,
+            "assists": 7
+          },
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "matchId": "1-8f78f554-9ccb-4355-8047-de13dfea8364",
+      "mapIndex": 1,
+      "map": "de_cache",
+      "round": 2,
+      "validation": "validated",
+      "definitions": {
+        "enemiesFlashed": "enemy-flash-victim-events",
+        "utilityDamage": "enemy-health-damage-he-molotov-incendiary",
+        "headToHead": "enemy-kills-no-teamkills-no-suicides",
+        "blindThresholdSeconds": 0
+      },
+      "provenance": {
+        "demoSha256": "868faedc6578270a0c70ea4f561b639b81ae275876f83e23eb11e5ce28730364",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-26T02:14:53.823568+00:00",
+        "validatedAt": "2026-10-26T02:28:43.368172+00:00"
+      },
+      "excludedPlayers": 0,
+      "matchTeams": [
+        {
+          "team": "NATUS VINTCHERE",
+          "playerIds": [
+            "76561197975307019",
+            "76561197995960688",
+            "76561198119199965",
+            "76561198268005846",
+            "76561198992351468"
+          ]
+        },
+        {
+          "team": "REFLUXO",
+          "playerIds": [
+            "76561197986378536",
+            "76561197986709534",
+            "76561198097906583",
+            "76561198100749499",
+            "76561198386874942"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "steamId64": "76561197975307019",
+          "enemiesFlashed": null,
+          "utilityDamage": 105,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 4,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 0,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 2,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 1,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 3,
+              "deaths": 6
+            }
+          ],
+          "reference": {
+            "kills": 10,
+            "deaths": 19,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986378536",
+          "enemiesFlashed": null,
+          "utilityDamage": 92,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 6,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 0,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 5,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 2,
+              "deaths": 6
+            }
+          ],
+          "reference": {
+            "kills": 18,
+            "deaths": 16,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986709534",
+          "enemiesFlashed": null,
+          "utilityDamage": 115,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 4,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 7,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 6,
+              "deaths": 1
+            }
+          ],
+          "reference": {
+            "kills": 26,
+            "deaths": 13,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197995960688",
+          "enemiesFlashed": null,
+          "utilityDamage": 3,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 1,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 3,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 2,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 13,
+            "deaths": 17,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198097906583",
+          "enemiesFlashed": null,
+          "utilityDamage": 120,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 1,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 6,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 4,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 3,
+              "deaths": 5
+            }
+          ],
+          "reference": {
+            "kills": 17,
+            "deaths": 14,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198100749499",
+          "enemiesFlashed": null,
+          "utilityDamage": 35,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 2,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 1,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 2,
+              "deaths": 5
+            }
+          ],
+          "reference": {
+            "kills": 10,
+            "deaths": 16,
+            "assists": 4
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198119199965",
+          "enemiesFlashed": null,
+          "utilityDamage": 48,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 1,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 2,
+              "deaths": 7
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 3,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 5,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 15,
+            "deaths": 20,
+            "assists": 3
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198268005846",
+          "enemiesFlashed": null,
+          "utilityDamage": 66,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 4,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 1,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 4,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 3,
+              "deaths": 5
+            }
+          ],
+          "reference": {
+            "kills": 16,
+            "deaths": 19,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198386874942",
+          "enemiesFlashed": null,
+          "utilityDamage": 23,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 6,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 5,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 4,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 19,
+            "deaths": 17,
+            "assists": 8
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198992351468",
+          "enemiesFlashed": null,
+          "utilityDamage": 51,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 6,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 1,
+              "deaths": 6
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 5,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 4,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 21,
+            "deaths": 18,
+            "assists": 1
+          },
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "matchId": "1-8f78f554-9ccb-4355-8047-de13dfea8364",
+      "mapIndex": 2,
+      "map": "de_anubis",
+      "round": 2,
+      "validation": "validated",
+      "definitions": {
+        "enemiesFlashed": "enemy-flash-victim-events",
+        "utilityDamage": "enemy-health-damage-he-molotov-incendiary",
+        "headToHead": "enemy-kills-no-teamkills-no-suicides",
+        "blindThresholdSeconds": 0
+      },
+      "provenance": {
+        "demoSha256": "7f19ddffe23a788f8cdd143b7cb0faf3b0c390104be8d93ad5f9d56cca29a650",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-26T02:14:56.491983+00:00",
+        "validatedAt": "2026-10-26T02:28:43.405798+00:00"
+      },
+      "excludedPlayers": 0,
+      "matchTeams": [
+        {
+          "team": "NATUS VINTCHERE",
+          "playerIds": [
+            "76561197975307019",
+            "76561197995960688",
+            "76561198119199965",
+            "76561198268005846",
+            "76561198992351468"
+          ]
+        },
+        {
+          "team": "REFLUXO",
+          "playerIds": [
+            "76561197986378536",
+            "76561197986709534",
+            "76561198097906583",
+            "76561198100749499",
+            "76561198386874942"
+          ]
+        }
+      ],
+      "players": [
+        {
+          "steamId64": "76561197975307019",
+          "enemiesFlashed": null,
+          "utilityDamage": 41,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 1,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 1,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 10,
+            "deaths": 16,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986378536",
+          "enemiesFlashed": null,
+          "utilityDamage": 48,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 4,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 3,
+              "deaths": 5
+            }
+          ],
+          "reference": {
+            "kills": 16,
+            "deaths": 12,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197986709534",
+          "enemiesFlashed": null,
+          "utilityDamage": 196,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 1,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 5,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 5,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 5,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 2,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 18,
+            "deaths": 11,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561197995960688",
+          "enemiesFlashed": null,
+          "utilityDamage": 2,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 2,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 0,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 1,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 0,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 3,
+              "deaths": 3
+            }
+          ],
+          "reference": {
+            "kills": 6,
+            "deaths": 18,
+            "assists": 5
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198097906583",
+          "enemiesFlashed": null,
+          "utilityDamage": 98,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 4,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 7,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 4,
+              "deaths": 5
+            }
+          ],
+          "reference": {
+            "kills": 20,
+            "deaths": 12,
+            "assists": 7
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198100749499",
+          "enemiesFlashed": null,
+          "utilityDamage": 33,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 5,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 2,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 2,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 0,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 11,
+            "deaths": 12,
+            "assists": 2
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198119199965",
+          "enemiesFlashed": null,
+          "utilityDamage": 28,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 0,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 2,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 4,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 0,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 8,
+            "deaths": 15,
+            "assists": 0
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198268005846",
+          "enemiesFlashed": null,
+          "utilityDamage": 0,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 3,
+              "deaths": 5
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 1,
+              "deaths": 7
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 2,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 1,
+              "deaths": 2
+            }
+          ],
+          "reference": {
+            "kills": 9,
+            "deaths": 18,
+            "assists": 2
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198386874942",
+          "enemiesFlashed": null,
+          "utilityDamage": 70,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197975307019",
+              "kills": 3,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561197995960688",
+              "kills": 3,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561198119199965",
+              "kills": 2,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198268005846",
+              "kills": 2,
+              "deaths": 1
+            },
+            {
+              "opponentSteamId64": "76561198992351468",
+              "kills": 4,
+              "deaths": 6
+            }
+          ],
+          "reference": {
+            "kills": 14,
+            "deaths": 11,
+            "assists": 6
+          },
+          "conflicts": []
+        },
+        {
+          "steamId64": "76561198992351468",
+          "enemiesFlashed": null,
+          "utilityDamage": 12,
+          "headToHead": [
+            {
+              "opponentSteamId64": "76561197986378536",
+              "kills": 5,
+              "deaths": 3
+            },
+            {
+              "opponentSteamId64": "76561197986709534",
+              "kills": 3,
+              "deaths": 2
+            },
+            {
+              "opponentSteamId64": "76561198097906583",
+              "kills": 5,
+              "deaths": 4
+            },
+            {
+              "opponentSteamId64": "76561198100749499",
+              "kills": 4,
+              "deaths": 0
+            },
+            {
+              "opponentSteamId64": "76561198386874942",
+              "kills": 6,
+              "deaths": 4
+            }
+          ],
+          "reference": {
+            "kills": 23,
+            "deaths": 13,
+            "assists": 0
+          },
+          "conflicts": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+/* Tela do time: o card do jogador usa a cor oficial já definida em cj7-team-theme.css. */
+@import "../../styles/cj7-team-theme.css";
+
+#cj7-team-page .cj7-dossier-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid var(--cj7-team-color, var(--border-light));
+  background: #13131A;
+}
+#cj7-team-page .cj7-dossier-card > :not(.cj7-dossier-watermark) {
+  position: relative;
+  z-index: 1;
+}
+#cj7-team-page .cj7-dossier-watermark {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+  user-select: none;
+  right: var(--space-4);
+  top: var(--space-16);
+  width: 80%;
+  height: 220px;
+  object-fit: contain;
+  opacity: 0.12;
+}
+#cj7-team-page .cj7-dossier-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+#cj7-team-page .cj7-dossier-badge {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 1px solid var(--cj7-team-color, var(--border-light));
+  border-radius: var(--radius-full);
+  background: var(--bg-canvas);
+}
+#cj7-team-page .cj7-dossier-badge img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+#cj7-team-page .cj7-team-portrait > img {
+  object-fit: cover;
+}

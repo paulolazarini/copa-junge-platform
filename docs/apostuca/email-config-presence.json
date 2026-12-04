@@ -1,0 +1,12 @@
+{
+  "scope": "Only current shell and repository env filenames/variable names; no remote config queried",
+  "shell_presence": {
+    "RESEND_API_KEY": false,
+    "RESEND_WEBHOOK_SECRET": false,
+    "APOSTUCA_EMAIL_FROM": false,
+    "SUPABASE_URL": false,
+    "SUPABASE_SERVICE_ROLE_KEY": false,
+    "DATABASE_URL": false
+  },
+  "files": []
+}

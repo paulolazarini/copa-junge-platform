@@ -1,0 +1,42 @@
+/* Redesign Conta (copajunge-design-parte2 §5). Lógica: modules/account.js (Supabase + /api/faceit/*). FACEIT só como vínculo. */
+.account-shell { max-width: 1280px; margin-inline: auto; display: flex; flex-direction: column; gap: 24px; }
+.account-shell h1 { font-family: var(--font-display, "Bebas Neue"), Impact, sans-serif; font-size: 40px; line-height: 44px; letter-spacing: .5px; text-transform: uppercase; }
+@media (max-width: 679px) { .account-shell h1 { font-size: 32px; line-height: 36px; } }
+.account-shell h2 { font-family: var(--font-display, "Bebas Neue"), Impact, sans-serif; font-size: 28px; line-height: 32px; letter-spacing: .5px; font-weight: 400; }
+.account-shell .account-gate, .account-shell .account-recovery, .account-shell #account-content > section { background: #13131A; border: 1px solid #2D2D3D; border-radius: 16px; padding: 24px; }
+@media (max-width: 679px) { .account-shell .account-gate, .account-shell .account-recovery, .account-shell #account-content > section { padding: 16px; } }
+.account-shell #account-content { display: flex; flex-direction: column; gap: 24px; }
+.account-shell #account-content[hidden] { display: none; }
+.account-shell input:not([type="checkbox"]):not([type="radio"]), .account-shell select { min-height: 48px; background: var(--bg-input, #13131A); border: 1px solid #3D3D4D; border-radius: 10px; color: #fff; font-size: 16px; }
+.account-shell input:focus-visible, .account-shell select:focus-visible { outline: 2px solid #FF5500; outline-offset: 1px; border-color: #FF5500; }
+.account-shell .account-email { color: #9CA3AF; }
+.account-shell .account-email::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; background: currentColor; -webkit-mask: url(/assets/icons8/lock.png) center/contain no-repeat; mask: url(/assets/icons8/lock.png) center/contain no-repeat; }
+.account-shell .account-button { min-height: 48px; border-radius: 10px; }
+.account-shell .account-button-primary, .account-shell #btn-link-faceit { background: var(--action-orange-bg, #D44400) !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
+.account-shell .account-button-primary:hover, .account-shell #btn-link-faceit:hover { background: var(--action-orange-hover, #BF3F00) !important; }
+.account-shell .account-button-primary:disabled { background: var(--action-orange-disabled, #71341C) !important; }
+/* Sair / Desvincular: vermelho só no texto (4.91:1), nunca fundo com texto branco pequeno */
+.account-shell #account-signout, .account-shell .account-signout, .account-shell #btn-unlink-faceit, .account-shell #btn-confirm-unlink { background: transparent !important; color: #EF4444 !important; border: 1px solid rgba(239,68,68,.5) !important; min-height: 48px; }
+.account-shell .account-section-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+/* Disclosure "Alterar e-mail ou senha" (recolhido por padrão) */
+.account-shell .account-disclosure { display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 420px; margin-top: 16px; }
+.account-shell .account-disclosure:focus-visible, .account-shell .account-switch:focus-visible { outline: 2px solid #FF5500; outline-offset: 2px; }
+.account-shell .account-disclosure-chevron { transition: transform .18s ease; }
+.account-shell .account-disclosure[aria-expanded="true"] .account-disclosure-chevron { transform: rotate(180deg); }
+.account-shell #security-panel { margin-top: 16px; }
+.account-shell #security-panel[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { .account-shell .account-disclosure-chevron { transition: none; } }
+
+/* Toggle "Receber e-mails do Copa Junge" */
+.account-shell .account-switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; margin-top: 12px; }
+.account-shell .account-switch-row label { font-size: 15px; font-weight: 600; color: #fff; cursor: pointer; }
+.account-shell .account-switch-row label small { display: block; margin-top: 2px; font-size: 13px; font-weight: 400; color: #9CA3AF; }
+.account-shell .account-switch { position: relative; flex: none; width: 52px; height: 32px; padding: 0; border-radius: 999px; border: 1px solid #3D3D4D; background: #2D2D3D; cursor: pointer; transition: background-color .15s ease; }
+.account-shell .account-switch::before { content: ""; position: absolute; inset: -6px; } /* área de toque ≥44px */
+.account-shell .account-switch-thumb { position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: #9CA3AF; transition: transform .18s cubic-bezier(.34,1.56,.64,1), background-color .15s ease; }
+.account-shell .account-switch[aria-checked="true"] { background: var(--action-orange-bg, #D44400); border-color: var(--action-orange-bg, #D44400); }
+.account-shell .account-switch[aria-checked="true"] .account-switch-thumb { transform: translateX(20px); background: #fff; }
+.account-shell .account-switch:disabled { opacity: .55; cursor: not-allowed; }
+.account-shell .account-switch-status { margin-top: 8px; font-size: 13px; color: #9CA3AF; }
+@media (prefers-reduced-motion: reduce) { .account-shell .account-switch-thumb { transition: none; } }

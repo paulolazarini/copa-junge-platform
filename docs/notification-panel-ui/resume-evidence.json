@@ -1,0 +1,29 @@
+{
+  "runnerExecution": "one corrected execution authorized and performed",
+  "outcome": "technical assertion timeout; access was permitted",
+  "syntheticOnly": true,
+  "completedBeforeTimeout": [
+    "320/390/768/1280 viewport assertions: no document overflow, panel margins >=12px, bottom within viewport, avatar and bell separate, visible controls >=44x44",
+    "axe scoped checks: zero violations at each viewport; incomplete checks still require manual review",
+    "Tab from bell to first notification link",
+    "Escape closes notification panel and restores bell focus",
+    "Enter reopens notification panel",
+    "Opening account menu closes notifications, and opening notifications closes account menu",
+    "Synthetic mark read then unread; two intercepted writes"
+  ],
+  "readonlyDiagnosis": {
+    "origin": "http://127.0.0.1:4537",
+    "fixtureItemCount": 30,
+    "renderedItemCount": 31,
+    "retainedApostuca": true,
+    "syntheticReadCalls": 2,
+    "listHeight": 494,
+    "listScrollHeight": 5394,
+    "panelHidden": false
+  },
+  "diagnosis": "Runner expected exactly 30 items, but the unchanged merge contract retains the previous Apostuca item when the incoming page overlaps the existing portal item. 30 portal + 1 retained Apostuca = 31.",
+  "runnerFix": "Expected count adjusted to 31, preserving product merge behavior. Not executed again.",
+  "pending": ["scroll position mutation assertion", "stable polling DOM assertion", "empty/loading/error captures and recovery", "independent review"],
+  "screenshotsInspectedAndAccepted": ["screenshots/after-320.png", "screenshots/after-390.png", "screenshots/after-768.png", "screenshots/after-1280.png"],
+  "newDenial": false
+}

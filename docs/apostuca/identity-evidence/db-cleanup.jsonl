@@ -1,0 +1,10 @@
+{"event":"start","at":"2026-10-20T03:39:43.711Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-dDQJ2F","pid":74308,"segments":[{"id":"50724874","key":"0x0cd8df06","attachments":6}]}
+{"event":"stop","at":"2026-10-20T03:39:56.512Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-dDQJ2F","pid":74308,"segments":[]}
+{"event":"start","at":"2026-10-20T03:39:57.132Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-j6NwdQ","pid":74736,"segments":[{"id":"51052554","key":"0x0cd8e3dd","attachments":6}]}
+{"event":"stop","at":"2026-10-20T03:39:58.044Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-j6NwdQ","pid":74736,"segments":[]}
+{"event":"start","at":"2026-10-20T03:39:58.645Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-todQ3K","pid":74903,"segments":[{"id":"51380234","key":"0x0cd8e841","attachments":6}]}
+{"event":"stop","at":"2026-10-20T03:40:00.733Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-todQ3K","pid":74903,"segments":[]}
+{"event":"start","at":"2026-10-20T03:40:01.352Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-UR6XpI","pid":75308,"segments":[{"id":"51707914","key":"0x0cd8ece3","attachments":6}]}
+{"event":"stop","at":"2026-10-20T03:40:02.696Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-UR6XpI","pid":75308,"segments":[]}
+{"event":"start","at":"2026-10-20T03:40:03.348Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-XiKTBf","pid":75553,"segments":[{"id":"52035594","key":"0x0cd8f19e","attachments":6}]}
+{"event":"stop","at":"2026-10-20T03:40:04.480Z","dir":"/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-XiKTBf","pid":75553,"segments":[]}

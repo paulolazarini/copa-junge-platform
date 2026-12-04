@@ -1,0 +1,613 @@
+{
+  "schemaVersion": 1,
+  "edition": "COPA_JUNGE_7",
+  "round": 1,
+  "collectedAt": "2026-10-20T13:32:00Z",
+  "mode": "manual-reviewed",
+  "matches": [
+    {
+      "matchKey": "R1-1",
+      "matchId": "1-53532e21-cdad-42ab-9d65-acabe3c08549",
+      "source": "https://www.faceit.com/pt/cs2/room/1-53532e21-cdad-42ab-9d65-acabe3c08549/scoreboard",
+      "finished": true,
+      "series": [
+        {
+          "playerKey": "leon1d4s",
+          "playerId": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+          "rating": 1.49
+        },
+        {
+          "playerKey": "imb4",
+          "playerId": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+          "rating": 1.15
+        },
+        {
+          "playerKey": "medzr",
+          "playerId": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+          "rating": 1.04
+        },
+        {
+          "playerKey": "polippera",
+          "playerId": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+          "rating": 1.02
+        },
+        {
+          "playerKey": "iagolas",
+          "playerId": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+          "rating": 1.4
+        },
+        {
+          "playerKey": "kgadoo",
+          "playerId": "d20ade98-dc32-4522-8494-6fb18c9b683f",
+          "rating": 1.09
+        },
+        {
+          "playerKey": "r1tzx",
+          "playerId": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+          "rating": 1.08
+        },
+        {
+          "playerKey": "nollan9",
+          "playerId": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+          "rating": 1.04
+        },
+        {
+          "playerKey": "cissuu",
+          "playerId": "90c3c139-93e8-45ad-a883-f84a163229ec",
+          "rating": 0.94
+        }
+      ],
+      "maps": [
+        {
+          "index": 1,
+          "map": "de_anubis",
+          "score": [
+            8,
+            13
+          ],
+          "players": [
+            {
+              "playerKey": "leon1d4s",
+              "playerId": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+              "nickname": "LEON1D4S",
+              "rating": 1.41
+            },
+            {
+              "playerKey": "imb4",
+              "playerId": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+              "nickname": "imb4",
+              "rating": 0.93
+            },
+            {
+              "playerKey": "medzr",
+              "playerId": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+              "nickname": "MedzR",
+              "rating": 0.98
+            },
+            {
+              "playerKey": "polippera",
+              "playerId": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+              "nickname": "polippera",
+              "rating": 0.75
+            },
+            {
+              "playerKey": "iagolas",
+              "playerId": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+              "nickname": "iAgoLas",
+              "rating": 1.63
+            },
+            {
+              "playerKey": "kgadoo",
+              "playerId": "d20ade98-dc32-4522-8494-6fb18c9b683f",
+              "nickname": "KgAdOo",
+              "rating": 1.18
+            },
+            {
+              "playerKey": "r1tzx",
+              "playerId": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+              "nickname": "R1tzx",
+              "rating": 1.17
+            },
+            {
+              "playerKey": "nollan9",
+              "playerId": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+              "nickname": "nollan9",
+              "rating": 1.12
+            },
+            {
+              "playerKey": "cissuu",
+              "playerId": "90c3c139-93e8-45ad-a883-f84a163229ec",
+              "nickname": "Cissuu",
+              "rating": 1.19
+            }
+          ],
+          "excludedPlayerIds": [
+            "eb5bf629-d7f0-44ff-8570-5b9d3fea3f53"
+          ]
+        },
+        {
+          "index": 2,
+          "map": "de_nuke",
+          "score": [
+            13,
+            7
+          ],
+          "players": [
+            {
+              "playerKey": "leon1d4s",
+              "playerId": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+              "nickname": "LEON1D4S",
+              "rating": 1.58
+            },
+            {
+              "playerKey": "imb4",
+              "playerId": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+              "nickname": "imb4",
+              "rating": 1.37
+            },
+            {
+              "playerKey": "medzr",
+              "playerId": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+              "nickname": "MedzR",
+              "rating": 1.09
+            },
+            {
+              "playerKey": "polippera",
+              "playerId": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+              "nickname": "polippera",
+              "rating": 1.3
+            },
+            {
+              "playerKey": "iagolas",
+              "playerId": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+              "nickname": "iAgoLas",
+              "rating": 1.15
+            },
+            {
+              "playerKey": "kgadoo",
+              "playerId": "d20ade98-dc32-4522-8494-6fb18c9b683f",
+              "nickname": "KgAdOo",
+              "rating": 0.99
+            },
+            {
+              "playerKey": "r1tzx",
+              "playerId": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+              "nickname": "R1tzx",
+              "rating": 0.99
+            },
+            {
+              "playerKey": "nollan9",
+              "playerId": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+              "nickname": "nollan9",
+              "rating": 0.96
+            },
+            {
+              "playerKey": "cissuu",
+              "playerId": "90c3c139-93e8-45ad-a883-f84a163229ec",
+              "nickname": "Cissuu",
+              "rating": 0.67
+            }
+          ],
+          "excludedPlayerIds": [
+            "eb5bf629-d7f0-44ff-8570-5b9d3fea3f53"
+          ]
+        }
+      ]
+    },
+    {
+      "matchKey": "R1-2",
+      "matchId": "1-60e17d36-0e3a-40d2-af02-0cfee29302d5",
+      "source": "https://www.faceit.com/pt/cs2/room/1-60e17d36-0e3a-40d2-af02-0cfee29302d5/scoreboard",
+      "finished": true,
+      "series": [
+        {
+          "playerKey": "rhandreco",
+          "playerId": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+          "rating": 1.36
+        },
+        {
+          "playerKey": "caiosergioo",
+          "playerId": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+          "rating": 1.31
+        },
+        {
+          "playerKey": "jubalecsttv",
+          "playerId": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+          "rating": 1.14
+        },
+        {
+          "playerKey": "zorkk",
+          "playerId": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+          "rating": 1.06
+        },
+        {
+          "playerKey": "l1ttle-xddd",
+          "playerId": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+          "rating": 0.98
+        },
+        {
+          "playerKey": "bobz1k4hs",
+          "playerId": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+          "rating": 1.28
+        },
+        {
+          "playerKey": "snalpinha",
+          "playerId": "c4ece52b-9f2f-4160-9022-db76b0025896",
+          "rating": 1.19
+        },
+        {
+          "playerKey": "_hotz",
+          "playerId": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+          "rating": 0.92
+        },
+        {
+          "playerKey": "snoop-d0gg",
+          "playerId": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+          "rating": 0.88
+        },
+        {
+          "playerKey": "lbasqueira",
+          "playerId": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+          "rating": 0.83
+        }
+      ],
+      "maps": [
+        {
+          "index": 1,
+          "map": "de_ancient",
+          "score": [
+            13,
+            10
+          ],
+          "players": [
+            {
+              "playerKey": "rhandreco",
+              "playerId": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+              "nickname": "rhandreco",
+              "rating": 1.37
+            },
+            {
+              "playerKey": "caiosergioo",
+              "playerId": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+              "nickname": "caiosergioo",
+              "rating": 1.29
+            },
+            {
+              "playerKey": "jubalecsttv",
+              "playerId": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+              "nickname": "JubalecsTTV",
+              "rating": 1.25
+            },
+            {
+              "playerKey": "zorkk",
+              "playerId": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+              "nickname": "zorKk",
+              "rating": 0.93
+            },
+            {
+              "playerKey": "l1ttle-xddd",
+              "playerId": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+              "nickname": "rogeriN-xddd",
+              "rating": 0.95
+            },
+            {
+              "playerKey": "bobz1k4hs",
+              "playerId": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+              "nickname": "bobz1k4hs",
+              "rating": 1.12
+            },
+            {
+              "playerKey": "snalpinha",
+              "playerId": "c4ece52b-9f2f-4160-9022-db76b0025896",
+              "nickname": "SnalpinhA",
+              "rating": 1.57
+            },
+            {
+              "playerKey": "_hotz",
+              "playerId": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+              "nickname": "_hoTz",
+              "rating": 1.01
+            },
+            {
+              "playerKey": "snoop-d0gg",
+              "playerId": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+              "nickname": "Snoop-D0gg",
+              "rating": 0.76
+            },
+            {
+              "playerKey": "lbasqueira",
+              "playerId": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+              "nickname": "LBasqueira",
+              "rating": 0.74
+            }
+          ],
+          "excludedPlayerIds": []
+        },
+        {
+          "index": 2,
+          "map": "de_anubis",
+          "score": [
+            13,
+            10
+          ],
+          "players": [
+            {
+              "playerKey": "rhandreco",
+              "playerId": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+              "nickname": "rhandreco",
+              "rating": 1.35
+            },
+            {
+              "playerKey": "caiosergioo",
+              "playerId": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+              "nickname": "caiosergioo",
+              "rating": 1.33
+            },
+            {
+              "playerKey": "jubalecsttv",
+              "playerId": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+              "nickname": "JubalecsTTV",
+              "rating": 1.04
+            },
+            {
+              "playerKey": "zorkk",
+              "playerId": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+              "nickname": "zorKk",
+              "rating": 1.18
+            },
+            {
+              "playerKey": "l1ttle-xddd",
+              "playerId": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+              "nickname": "rogeriN-xddd",
+              "rating": 1.02
+            },
+            {
+              "playerKey": "bobz1k4hs",
+              "playerId": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+              "nickname": "bobz1k4hs",
+              "rating": 1.43
+            },
+            {
+              "playerKey": "snalpinha",
+              "playerId": "c4ece52b-9f2f-4160-9022-db76b0025896",
+              "nickname": "SnalpinhA",
+              "rating": 0.82
+            },
+            {
+              "playerKey": "_hotz",
+              "playerId": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+              "nickname": "_hoTz",
+              "rating": 0.82
+            },
+            {
+              "playerKey": "snoop-d0gg",
+              "playerId": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+              "nickname": "Snoop-D0gg",
+              "rating": 0.99
+            },
+            {
+              "playerKey": "lbasqueira",
+              "playerId": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+              "nickname": "LBasqueira",
+              "rating": 0.92
+            }
+          ],
+          "excludedPlayerIds": []
+        }
+      ]
+    },
+    {
+      "matchKey": "R1-3",
+      "matchId": "1-7629a8de-427a-45fa-a883-d12cfcd9fd65",
+      "source": "https://www.faceit.com/pt/cs2/room/1-7629a8de-427a-45fa-a883-d12cfcd9fd65/scoreboard",
+      "finished": true,
+      "series": [
+        {
+          "playerKey": "roxu__",
+          "playerId": "5412ce50-08e8-476a-ac22-89ac98d90550",
+          "rating": 1.29
+        },
+        {
+          "playerKey": "tohru_sc",
+          "playerId": "01a68b16-a24d-4513-971f-9134cd620cad",
+          "rating": 1.14
+        },
+        {
+          "playerKey": "dhigo92",
+          "playerId": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+          "rating": 1.12
+        },
+        {
+          "playerKey": "leo1800",
+          "playerId": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+          "rating": 1.07
+        },
+        {
+          "playerKey": "umone1",
+          "playerId": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+          "rating": 0.88
+        },
+        {
+          "playerKey": "daftzera",
+          "playerId": "227222a3-8112-4135-89aa-68b2173728a6",
+          "rating": 1.31
+        },
+        {
+          "playerKey": "pauletovski",
+          "playerId": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+          "rating": 1.21
+        },
+        {
+          "playerKey": "pedr0bear",
+          "playerId": "72e8945a-7488-4544-91e0-85286f29b25c",
+          "rating": 1.09
+        },
+        {
+          "playerKey": "mwtheus",
+          "playerId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+          "rating": 0.99
+        },
+        {
+          "playerKey": "mromanino",
+          "playerId": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+          "rating": 0.89
+        }
+      ],
+      "maps": [
+        {
+          "index": 1,
+          "map": "de_cache",
+          "score": [
+            7,
+            13
+          ],
+          "players": [
+            {
+              "playerKey": "roxu__",
+              "playerId": "5412ce50-08e8-476a-ac22-89ac98d90550",
+              "nickname": "Roxu__",
+              "rating": 1.04
+            },
+            {
+              "playerKey": "tohru_sc",
+              "playerId": "01a68b16-a24d-4513-971f-9134cd620cad",
+              "nickname": "tohru_sc",
+              "rating": 1.08
+            },
+            {
+              "playerKey": "dhigo92",
+              "playerId": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+              "nickname": "dhigo92",
+              "rating": 0.91
+            },
+            {
+              "playerKey": "leo1800",
+              "playerId": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+              "nickname": "Leo1800",
+              "rating": 0.72
+            },
+            {
+              "playerKey": "umone1",
+              "playerId": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+              "nickname": "umone1",
+              "rating": 1.04
+            },
+            {
+              "playerKey": "daftzera",
+              "playerId": "227222a3-8112-4135-89aa-68b2173728a6",
+              "nickname": "daftzera",
+              "rating": 1.17
+            },
+            {
+              "playerKey": "pauletovski",
+              "playerId": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+              "nickname": "Pauletovski",
+              "rating": 1.44
+            },
+            {
+              "playerKey": "pedr0bear",
+              "playerId": "72e8945a-7488-4544-91e0-85286f29b25c",
+              "nickname": "pedr0bear",
+              "rating": 1.43
+            },
+            {
+              "playerKey": "mwtheus",
+              "playerId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+              "nickname": "mwtheus",
+              "rating": 1.18
+            },
+            {
+              "playerKey": "mromanino",
+              "playerId": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+              "nickname": "Mromanino",
+              "rating": 0.93
+            }
+          ],
+          "excludedPlayerIds": []
+        },
+        {
+          "index": 2,
+          "map": "de_anubis",
+          "score": [
+            16,
+            13
+          ],
+          "players": [
+            {
+              "playerKey": "roxu__",
+              "playerId": "5412ce50-08e8-476a-ac22-89ac98d90550",
+              "nickname": "Roxu__",
+              "rating": 1.47
+            },
+            {
+              "playerKey": "tohru_sc",
+              "playerId": "01a68b16-a24d-4513-971f-9134cd620cad",
+              "nickname": "tohru_sc",
+              "rating": 1.18
+            },
+            {
+              "playerKey": "dhigo92",
+              "playerId": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+              "nickname": "dhigo92",
+              "rating": 1.27
+            },
+            {
+              "playerKey": "leo1800",
+              "playerId": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+              "nickname": "Leo1800",
+              "rating": 1.32
+            },
+            {
+              "playerKey": "umone1",
+              "playerId": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+              "nickname": "umone1",
+              "rating": 0.76
+            },
+            {
+              "playerKey": "daftzera",
+              "playerId": "227222a3-8112-4135-89aa-68b2173728a6",
+              "nickname": "daftzera",
+              "rating": 1.41
+            },
+            {
+              "playerKey": "pauletovski",
+              "playerId": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+              "nickname": "Pauletovski",
+              "rating": 1.05
+            },
+            {
+              "playerKey": "pedr0bear",
+              "playerId": "72e8945a-7488-4544-91e0-85286f29b25c",
+              "nickname": "pedr0bear",
+              "rating": 0.86
+            },
+            {
+              "playerKey": "mwtheus",
+              "playerId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+              "nickname": "mwtheus",
+              "rating": 0.86
+            },
+            {
+              "playerKey": "mromanino",
+              "playerId": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+              "nickname": "Mromanino",
+              "rating": 0.86
+            }
+          ],
+          "excludedPlayerIds": []
+        }
+      ]
+    }
+  ],
+  "exceptions": [
+    {
+      "playerKey": "jungee-",
+      "playerId": "cafe1285-addc-4833-b0aa-d5a93bb9d8ce",
+      "status": "confirmed-absent",
+      "reason": "Ausência confirmada nesta rodada. O complete QGZERA não pontua no Pastola.",
+      "scope": "COPA_JUNGE_7:R1"
+    }
+  ],
+  "updatedAt": "2026-10-20T13:32:00Z",
+  "ratingRule": "faceit-series-v1"
+}

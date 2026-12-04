@@ -1,0 +1,30 @@
+(node:66818) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authenticated client forwards only terms and stable idempotency key, no actor ID (25.309ms)
+✔ logged-out mutation is rejected before network; public listing uses public key (0.490166ms)
+✔ local clients reject remote/privileged config and network errors retain uncertainty (0.216417ms)
+✔ expiring session refreshes against the configured local gateway before protected RPC (0.714666ms)
+✔ 401 renewal retries the same RPC and idempotency key once on the configured gateway (0.657167ms)
+✔ revoked refresh rejects a protected RPC and clears only the expired synthetic session (0.366917ms)
+✔ single flight, capped backoff, recovery and explicit reconnect (0.799959ms)
+✔ hidden page pauses; visibility resumes; logout and account change discard late data/errors (0.770833ms)
+✔ identity changing without auth event and teardown cannot deliver stale results (0.231625ms)
+✔ quantity-only proposal preserves the original odd and direction, ignoring injected overrides (2.163708ms)
+✔ counterproposal edits exact terms independently without changing the original (0.254333ms)
+✔ creator receives base on victory; delivers base × odds on defeat, without deposit (1.253125ms)
+✔ no rounding, fractional final amounts and unbounded/invalid input rejected (0.147292ms)
+✔ public identity rendering escapes HTML and rejects executable/non Steam avatar URLs (0.129584ms)
+✔ open odds have no initial quantity and both multiplier directions show exact obligations (0.524708ms)
+(node:66822) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ notification links use trusted routes and source-specific keys, never arbitrary payload links (1.315083ms)
+✔ global client reads only notification RPCs; guests and remote local-QA requests fail closed (24.824625ms)
+✔ 401 refresh after account replacement cannot retry a read mutation with the new account (1.068917ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 121.363083

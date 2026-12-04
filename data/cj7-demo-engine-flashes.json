@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "edition": "COPA_JUNGE_7",
+  "source": "demo",
+  "definitionId": "cs2-engine-m_iEnemiesFlashed",
+  "property": "m_iEnemiesFlashed",
+  "parserField": "enemies_flashed_total",
+  "durationThresholdSeconds": null,
+  "maps": [
+    {
+      "matchId": "1-53532e21-cdad-42ab-9d65-acabe3c08549",
+      "mapIndex": 1,
+      "map": "de_anubis",
+      "round": 1,
+      "provenance": {
+        "demoSha256": "cc270e8b554b9869893511b9d508634aec8b0be04e25d6063a298b5f3125f0a4",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T06:07:56.578739+00:00",
+        "validatedAt": "2026-10-20T06:08:39.902752+00:00"
+      },
+      "excludedPlayers": 1,
+      "players": [
+        {
+          "steamId64": "76561197975307019",
+          "engineEnemiesFlashed": 5
+        },
+        {
+          "steamId64": "76561197986221353",
+          "engineEnemiesFlashed": 6
+        },
+        {
+          "steamId64": "76561197988174997",
+          "engineEnemiesFlashed": 32
+        },
+        {
+          "steamId64": "76561198006845233",
+          "engineEnemiesFlashed": 5
+        },
+        {
+          "steamId64": "76561198020134748",
+          "engineEnemiesFlashed": 10
+        },
+        {
+          "steamId64": "76561198201659327",
+          "engineEnemiesFlashed": 2
+        },
+        {
+          "steamId64": "76561198341745819",
+          "engineEnemiesFlashed": 1
+        },
+        {
+          "steamId64": "76561199029694858",
+          "engineEnemiesFlashed": 3
+        },
+        {
+          "steamId64": "76561199549115679",
+          "engineEnemiesFlashed": 7
+        }
+      ]
+    },
+    {
+      "matchId": "1-53532e21-cdad-42ab-9d65-acabe3c08549",
+      "mapIndex": 2,
+      "map": "de_nuke",
+      "round": 1,
+      "provenance": {
+        "demoSha256": "c985b931666b34d11d410bca3ee137997aa266f279b0cf8262c1a3b75e41f595",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T06:07:58.028358+00:00",
+        "validatedAt": "2026-10-20T06:08:39.920504+00:00"
+      },
+      "excludedPlayers": 1,
+      "players": [
+        {
+          "steamId64": "76561197975307019",
+          "engineEnemiesFlashed": 5
+        },
+        {
+          "steamId64": "76561197986221353",
+          "engineEnemiesFlashed": 8
+        },
+        {
+          "steamId64": "76561197988174997",
+          "engineEnemiesFlashed": 12
+        },
+        {
+          "steamId64": "76561198006845233",
+          "engineEnemiesFlashed": 5
+        },
+        {
+          "steamId64": "76561198020134748",
+          "engineEnemiesFlashed": 0
+        },
+        {
+          "steamId64": "76561198201659327",
+          "engineEnemiesFlashed": 7
+        },
+        {
+          "steamId64": "76561198341745819",
+          "engineEnemiesFlashed": 0
+        },
+        {
+          "steamId64": "76561199029694858",
+          "engineEnemiesFlashed": 0
+        },
+        {
+          "steamId64": "76561199549115679",
+          "engineEnemiesFlashed": 1
+        }
+      ]
+    },
+    {
+      "matchId": "1-60e17d36-0e3a-40d2-af02-0cfee29302d5",
+      "mapIndex": 1,
+      "map": "de_ancient",
+      "round": 1,
+      "provenance": {
+        "demoSha256": "2b072664c8b5dcf182609014b0affc5ec4cb75325d29cb7db338ad2cace69be6",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T05:48:42.619317+00:00",
+        "validatedAt": "2026-10-20T06:08:39.863875+00:00"
+      },
+      "excludedPlayers": 0,
+      "players": [
+        {
+          "steamId64": "76561197995960688",
+          "engineEnemiesFlashed": 7
+        },
+        {
+          "steamId64": "76561198050938067",
+          "engineEnemiesFlashed": 6
+        },
+        {
+          "steamId64": "76561198067013481",
+          "engineEnemiesFlashed": 14
+        },
+        {
+          "steamId64": "76561198097597208",
+          "engineEnemiesFlashed": 8
+        },
+        {
+          "steamId64": "76561198119199965",
+          "engineEnemiesFlashed": 2
+        },
+        {
+          "steamId64": "76561198268005846",
+          "engineEnemiesFlashed": 3
+        },
+        {
+          "steamId64": "76561198368617314",
+          "engineEnemiesFlashed": 1
+        },
+        {
+          "steamId64": "76561198749214505",
+          "engineEnemiesFlashed": 3
+        },
+        {
+          "steamId64": "76561198803363468",
+          "engineEnemiesFlashed": 3
+        },
+        {
+          "steamId64": "76561198992351468",
+          "engineEnemiesFlashed": 10
+        }
+      ]
+    },
+    {
+      "matchId": "1-60e17d36-0e3a-40d2-af02-0cfee29302d5",
+      "mapIndex": 2,
+      "map": "de_anubis",
+      "round": 1,
+      "provenance": {
+        "demoSha256": "cc1dbb34693116ac378c22c03e3ffe0829c9dc6d3050629cbe49d305a456d3b7",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T05:48:44.244707+00:00",
+        "validatedAt": "2026-10-20T06:08:39.884486+00:00"
+      },
+      "excludedPlayers": 0,
+      "players": [
+        {
+          "steamId64": "76561197995960688",
+          "engineEnemiesFlashed": 8
+        },
+        {
+          "steamId64": "76561198050938067",
+          "engineEnemiesFlashed": 4
+        },
+        {
+          "steamId64": "76561198067013481",
+          "engineEnemiesFlashed": 16
+        },
+        {
+          "steamId64": "76561198097597208",
+          "engineEnemiesFlashed": 3
+        },
+        {
+          "steamId64": "76561198119199965",
+          "engineEnemiesFlashed": 0
+        },
+        {
+          "steamId64": "76561198268005846",
+          "engineEnemiesFlashed": 8
+        },
+        {
+          "steamId64": "76561198368617314",
+          "engineEnemiesFlashed": 3
+        },
+        {
+          "steamId64": "76561198749214505",
+          "engineEnemiesFlashed": 0
+        },
+        {
+          "steamId64": "76561198803363468",
+          "engineEnemiesFlashed": 13
+        },
+        {
+          "steamId64": "76561198992351468",
+          "engineEnemiesFlashed": 12
+        }
+      ]
+    },
+    {
+      "matchId": "1-7629a8de-427a-45fa-a883-d12cfcd9fd65",
+      "mapIndex": 1,
+      "map": "de_cache",
+      "round": 1,
+      "provenance": {
+        "demoSha256": "de550c57b4e3341e7d6aa16a1a1606229b199cec8fb87e3c8c88c7c91c3a2c23",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T05:48:38.293655+00:00",
+        "validatedAt": "2026-10-20T06:08:39.814494+00:00"
+      },
+      "excludedPlayers": 0,
+      "players": [
+        {
+          "steamId64": "76561197986378536",
+          "engineEnemiesFlashed": 11
+        },
+        {
+          "steamId64": "76561197986709534",
+          "engineEnemiesFlashed": 0
+        },
+        {
+          "steamId64": "76561197986712351",
+          "engineEnemiesFlashed": 7
+        },
+        {
+          "steamId64": "76561198049443654",
+          "engineEnemiesFlashed": 3
+        },
+        {
+          "steamId64": "76561198055609459",
+          "engineEnemiesFlashed": 2
+        },
+        {
+          "steamId64": "76561198097906583",
+          "engineEnemiesFlashed": 15
+        },
+        {
+          "steamId64": "76561198100749499",
+          "engineEnemiesFlashed": 3
+        },
+        {
+          "steamId64": "76561198287108482",
+          "engineEnemiesFlashed": 5
+        },
+        {
+          "steamId64": "76561198342489386",
+          "engineEnemiesFlashed": 4
+        },
+        {
+          "steamId64": "76561198386874942",
+          "engineEnemiesFlashed": 2
+        }
+      ]
+    },
+    {
+      "matchId": "1-7629a8de-427a-45fa-a883-d12cfcd9fd65",
+      "mapIndex": 2,
+      "map": "de_anubis",
+      "round": 1,
+      "provenance": {
+        "demoSha256": "229ab96c4a12815b2f85b72a2b9f7d309fb339dd07782906c1c93ce1c719193b",
+        "parser": "demoparser2",
+        "parserVersion": "0.42.0",
+        "extractedAt": "2026-10-20T05:48:40.803225+00:00",
+        "validatedAt": "2026-10-20T06:08:39.838299+00:00"
+      },
+      "excludedPlayers": 0,
+      "players": [
+        {
+          "steamId64": "76561197986378536",
+          "engineEnemiesFlashed": 13
+        },
+        {
+          "steamId64": "76561197986709534",
+          "engineEnemiesFlashed": 6
+        },
+        {
+          "steamId64": "76561197986712351",
+          "engineEnemiesFlashed": 8
+        },
+        {
+          "steamId64": "76561198049443654",
+          "engineEnemiesFlashed": 7
+        },
+        {
+          "steamId64": "76561198055609459",
+          "engineEnemiesFlashed": 16
+        },
+        {
+          "steamId64": "76561198097906583",
+          "engineEnemiesFlashed": 2
+        },
+        {
+          "steamId64": "76561198100749499",
+          "engineEnemiesFlashed": 4
+        },
+        {
+          "steamId64": "76561198287108482",
+          "engineEnemiesFlashed": 10
+        },
+        {
+          "steamId64": "76561198342489386",
+          "engineEnemiesFlashed": 5
+        },
+        {
+          "steamId64": "76561198386874942",
+          "engineEnemiesFlashed": 11
+        }
+      ]
+    }
+  ]
+}

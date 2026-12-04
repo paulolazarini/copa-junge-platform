@@ -1,0 +1,395 @@
+{
+  "environment": "UI-only synthetic loopback fixture; HTTPS blocked; no production or database access",
+  "layouts": [
+    {
+      "name": "completed",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 60,
+        "incomplete": 0,
+        "passes": 28,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 29,
+          "avatarRight": 65,
+          "label": "Criador",
+          "textLeft": 73,
+          "textRight": 144.1875
+        },
+        {
+          "avatarLeft": 255,
+          "avatarRight": 291,
+          "label": "Quem aceitou",
+          "textLeft": 175.8125,
+          "textRight": 247
+        }
+      ],
+      "badge": {
+        "client": 65,
+        "scroll": 65,
+        "text": "Vencedor",
+        "whiteSpace": "nowrap"
+      }
+    },
+    {
+      "name": "completed",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 60,
+        "incomplete": 0,
+        "passes": 28,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 29,
+          "avatarRight": 65,
+          "label": "Criador",
+          "textLeft": 73,
+          "textRight": 179.1875
+        },
+        {
+          "avatarLeft": 325,
+          "avatarRight": 361,
+          "label": "Quem aceitou",
+          "textLeft": 210.8125,
+          "textRight": 317
+        }
+      ],
+      "badge": {
+        "client": 83,
+        "scroll": 83,
+        "text": "Vencedor",
+        "whiteSpace": "nowrap"
+      }
+    },
+    {
+      "name": "completed",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 60,
+        "incomplete": 0,
+        "passes": 28,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 49,
+          "avatarRight": 85,
+          "label": "Criador",
+          "textLeft": 93,
+          "textRight": 279.4375
+        },
+        {
+          "avatarLeft": 683,
+          "avatarRight": 719,
+          "label": "Quem aceitou",
+          "textLeft": 504.046875,
+          "textRight": 675
+        }
+      ],
+      "badge": {
+        "client": 83,
+        "scroll": 83,
+        "text": "Vencedor",
+        "whiteSpace": "nowrap"
+      }
+    },
+    {
+      "name": "completed",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 60,
+        "incomplete": 0,
+        "passes": 28,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 65,
+          "avatarRight": 101,
+          "label": "Criador",
+          "textLeft": 109,
+          "textRight": 295.4375
+        },
+        {
+          "avatarLeft": 847,
+          "avatarRight": 883,
+          "label": "Quem aceitou",
+          "textLeft": 668.046875,
+          "textRight": 839
+        }
+      ],
+      "badge": {
+        "client": 83,
+        "scroll": 83,
+        "text": "Vencedor",
+        "whiteSpace": "nowrap"
+      }
+    },
+    {
+      "name": "winner-taker",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 60,
+        "incomplete": 0,
+        "passes": 28,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 29,
+          "avatarRight": 65,
+          "label": "Criador",
+          "textLeft": 73,
+          "textRight": 144.1875
+        },
+        {
+          "avatarLeft": 255,
+          "avatarRight": 291,
+          "label": "Quem aceitou",
+          "textLeft": 175.8125,
+          "textRight": 247
+        }
+      ],
+      "badge": {
+        "client": 65,
+        "scroll": 65,
+        "text": "Vencedor",
+        "whiteSpace": "nowrap"
+      }
+    },
+    {
+      "name": "winner-taker",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 60,
+        "incomplete": 0,
+        "passes": 28,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 29,
+          "avatarRight": 65,
+          "label": "Criador",
+          "textLeft": 73,
+          "textRight": 179.1875
+        },
+        {
+          "avatarLeft": 325,
+          "avatarRight": 361,
+          "label": "Quem aceitou",
+          "textLeft": 210.8125,
+          "textRight": 317
+        }
+      ],
+      "badge": {
+        "client": 83,
+        "scroll": 83,
+        "text": "Vencedor",
+        "whiteSpace": "nowrap"
+      }
+    },
+    {
+      "name": "winner-taker",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 60,
+        "incomplete": 0,
+        "passes": 28,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 49,
+          "avatarRight": 85,
+          "label": "Criador",
+          "textLeft": 93,
+          "textRight": 279.4375
+        },
+        {
+          "avatarLeft": 683,
+          "avatarRight": 719,
+          "label": "Quem aceitou",
+          "textLeft": 504.046875,
+          "textRight": 675
+        }
+      ],
+      "badge": {
+        "client": 83,
+        "scroll": 83,
+        "text": "Vencedor",
+        "whiteSpace": "nowrap"
+      }
+    },
+    {
+      "name": "winner-taker",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 60,
+        "incomplete": 0,
+        "passes": 28,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 65,
+          "avatarRight": 101,
+          "label": "Criador",
+          "textLeft": 109,
+          "textRight": 295.4375
+        },
+        {
+          "avatarLeft": 847,
+          "avatarRight": 883,
+          "label": "Quem aceitou",
+          "textLeft": 668.046875,
+          "textRight": 839
+        }
+      ],
+      "badge": {
+        "client": 83,
+        "scroll": 83,
+        "text": "Vencedor",
+        "whiteSpace": "nowrap"
+      }
+    },
+    {
+      "name": "ongoing",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 29,
+          "avatarRight": 65,
+          "label": "Criador",
+          "textLeft": 73,
+          "textRight": 144.1875
+        },
+        {
+          "avatarLeft": 255,
+          "avatarRight": 291,
+          "label": "Quem aceitou",
+          "textLeft": 175.8125,
+          "textRight": 247
+        }
+      ],
+      "badge": null
+    },
+    {
+      "name": "ongoing",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 29,
+          "avatarRight": 65,
+          "label": "Criador",
+          "textLeft": 73,
+          "textRight": 179.1875
+        },
+        {
+          "avatarLeft": 325,
+          "avatarRight": 361,
+          "label": "Quem aceitou",
+          "textLeft": 210.8125,
+          "textRight": 317
+        }
+      ],
+      "badge": null
+    },
+    {
+      "name": "ongoing",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 49,
+          "avatarRight": 85,
+          "label": "Criador",
+          "textLeft": 93,
+          "textRight": 279.4375
+        },
+        {
+          "avatarLeft": 683,
+          "avatarRight": 719,
+          "label": "Quem aceitou",
+          "textLeft": 504.046875,
+          "textRight": 675
+        }
+      ],
+      "badge": null
+    },
+    {
+      "name": "ongoing",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 59,
+        "incomplete": 0,
+        "passes": 29,
+        "violations": 0
+      },
+      "geometry": [
+        {
+          "avatarLeft": 65,
+          "avatarRight": 101,
+          "label": "Criador",
+          "textLeft": 109,
+          "textRight": 295.4375
+        },
+        {
+          "avatarLeft": 847,
+          "avatarRight": 883,
+          "label": "Quem aceitou",
+          "textLeft": 668.046875,
+          "textRight": 839
+        }
+      ],
+      "badge": null
+    }
+  ],
+  "checks": [
+    "Guest deep link: creator/taker final winners, draw and inconclusive; fixed participant sides, long names, unavailable avatar fallback",
+    "Keyboard Enter activation/focus, back/forward, season preserved, cancelled and homologated cancellation isolated",
+    "Participant pending/disputed stay ongoing; no winner or cancellation action",
+    "Own history shares final presentation; identical usernames retain creator/taker winner sides",
+    "Permalink, tab exit and back restore proposal priority",
+    "Empty state explains homologation without fabricating results",
+    "Initial loading state and recovery",
+    "Read error clears stale list and preserves contextual retry",
+    "Absent server projection is explicit unavailability, never a false empty or invented completion",
+    "Maintenance hides listing",
+    "Old-season deep link cannot present CJ7 results as an older edition; existing header normalizes to CJ7 when applicable",
+    "Zero proposal/result mutations"
+  ]
+}

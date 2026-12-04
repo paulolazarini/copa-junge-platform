@@ -1,0 +1,16 @@
+{"event": "start", "at": "2026-10-20T00:01:20.024Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-RwamkO", "pid": 31548, "segments": [{"id": "35913738", "key": "0x0cd4b9b4", "attachments": 6}]}
+{"event": "stop", "at": "2026-10-20T00:01:21.184Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-RwamkO", "pid": 31548, "segments": []}
+{"event": "start", "at": "2026-10-20T00:01:48.409Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-9YIyOG", "pid": 31789, "segments": [{"id": "36241418", "key": "0x0cd4c7d1", "attachments": 6}]}
+{"event": "stop", "at": "2026-10-20T00:01:49.713Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-9YIyOG", "pid": 31789, "segments": []}
+{"event": "start", "at": "2026-10-20T00:03:33.132Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-mC9MEv", "pid": 32108, "segments": [{"id": "36569098", "key": "0x0cd4cd83", "attachments": 6}]}
+{"event": "stop", "at": "2026-10-20T00:03:34.487Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-mC9MEv", "pid": 32108, "segments": []}
+{"event": "start", "at": "2026-10-20T00:04:26.589Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-9Olj59", "pid": 32381, "segments": [{"id": "36896778", "key": "0x0cd4d2ba", "attachments": 6}]}
+{"event": "stop", "at": "2026-10-20T00:04:27.973Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-9Olj59", "pid": 32381, "segments": []}
+{"event": "start", "at": "2026-10-20T00:14:45.867Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-8X1WyO", "pid": 36020, "segments": [{"id": "38207498", "key": "0x0cd4f2d4", "attachments": 6}]}
+{"event": "stop", "at": "2026-10-20T00:14:46.313Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-8X1WyO", "pid": 36020, "segments": []}
+{"event": "start", "at": "2026-10-20T00:04:28.737Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-ueUHc0", "pid": 32604, "segments": [{"id": "37224458", "key": "0x0cd4d722", "attachments": 6}]}
+{"event": "stop", "at": "2026-10-20T00:04:30.770Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-ueUHc0", "pid": 32604, "segments": []}
+{"event": "start", "at": "2026-10-20T00:05:20.067Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-NxqMYW", "pid": 33049, "segments": [{"id": "37552138", "key": "0x0cd4dc28", "attachments": 6}]}
+{"event": "stop", "at": "2026-10-20T00:08:45.246Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-NxqMYW", "pid": 33049, "segments": []}
+{"event": "start", "at": "2026-10-20T00:09:53.094Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-5QGEkI", "pid": 34574, "segments": [{"id": "37879818", "key": "0x0cd4e70a", "attachments": 6}]}
+{"event": "stop", "at": "2026-10-20T00:14:41.979Z", "dir": "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-5QGEkI", "pid": 34574, "segments": []}

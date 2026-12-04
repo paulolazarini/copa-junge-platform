@@ -1,0 +1,36 @@
+(node:32246) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authenticated client forwards only terms and stable idempotency key, no actor ID (23.669ms)
+✔ logged-out mutation is rejected before network; public listing uses public key (0.4655ms)
+✔ local clients reject remote/privileged config and network errors retain uncertainty (0.222584ms)
+✔ expiring session refreshes against the configured local gateway before protected RPC (0.67225ms)
+✔ 401 renewal retries the same RPC and idempotency key once on the configured gateway (0.63325ms)
+✔ revoked refresh rejects a protected RPC and clears only the expired synthetic session (0.366667ms)
+✔ meter is public CJ7; results require auth and never submit an actor ID (0.352542ms)
+✔ final status is required; accepted, pending and disputed stay ongoing (0.610875ms)
+✔ homologated outcomes select stable participant sides even with equal names (0.304875ms)
+✔ cancellation stays separate and expiration never implies finalization (0.098791ms)
+✔ deep links validate area without discarding season or proposal context (0.437958ms)
+✔ single flight, capped backoff, recovery and explicit reconnect (0.857208ms)
+✔ hidden page pauses; visibility resumes; logout and account change discard late data/errors (0.650542ms)
+✔ identity changing without auth event and teardown cannot deliver stale results (0.095333ms)
+(node:32249) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ guest can request only public single-proposal RPC without actor ID or privileged credentials (25.846042ms)
+✔ release SQL is exactly the reviewed components in one outer transaction (2.348083ms)
+✔ share selects only original or agreed public terms, never private latest version (0.920958ms)
+✔ both odds orientations preserve quantity-open semantics and exclusive status (0.148375ms)
+✔ canonical link has no private tab/session fields and WhatsApp has only encoded user-chosen text (0.916334ms)
+✔ legacy and accepted odds share exact integers with retained numeric scale (0.108459ms)
+✔ creator receives base on victory; delivers base × odds on defeat, without deposit (1.976084ms)
+✔ no rounding, fractional final amounts and unbounded/invalid input rejected (0.170083ms)
+✔ public identity rendering escapes HTML and rejects executable/non Steam avatar URLs (0.147334ms)
+✔ open odds have no initial quantity and both multiplier directions show exact obligations (0.248458ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 118.545875

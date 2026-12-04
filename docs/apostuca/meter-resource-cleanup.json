@@ -1,0 +1,19 @@
+{
+  "audited_clusters": 8,
+  "starts": 8,
+  "stops": 8,
+  "owned_segments_at_stop": [],
+  "owned_pids_absent": true,
+  "http_sessions_closed": [
+    44158,
+    67915,
+    66253,
+    83008
+  ],
+  "browser_sessions_closed": [
+    "apostuca-meter",
+    "apostuca-meter-focus"
+  ],
+  "local_config_removed": true,
+  "production_calls": 0
+}

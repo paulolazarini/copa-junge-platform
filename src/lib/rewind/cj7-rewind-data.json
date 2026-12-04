@@ -1,0 +1,3934 @@
+{
+  "schemaVersion": "1.0",
+  "edition": "CJ7",
+  "fase": "FASE DE GRUPOS",
+  "generatedAt": "2026-11-25T01:47:29.980Z",
+  "general": {
+    "slide1": {
+      "totalMaps": 30,
+      "totalRounds": 676,
+      "totalKills": 4748,
+      "activeAthletes": 32
+    },
+    "slide2": {
+      "name": "rhandreco",
+      "team": "Natus Vintchere",
+      "rating": 1.46,
+      "kd": 1.54,
+      "adr": 99.9,
+      "kast": 74.9,
+      "maps": 10,
+      "kills": 213,
+      "deaths": 138,
+      "impact": 1.48,
+      "avatar": "/assets/players/rhandreco.jpg"
+    },
+    "slide3_best": [
+      {
+        "pot": "POTE 1",
+        "potNumber": 1,
+        "player": "rhandreco",
+        "team": "Natus Vintchere",
+        "opp": "Luminoia Gaming",
+        "map": "ancient",
+        "score": "13–8",
+        "killsDeaths": "27/10",
+        "rating": 2,
+        "adr": 134.1
+      },
+      {
+        "pot": "POTE 2",
+        "potNumber": 2,
+        "player": "iAgoLas",
+        "team": "Gnus Gladiators",
+        "opp": "REFX",
+        "map": "ancient",
+        "score": "13–7",
+        "killsDeaths": "30/13",
+        "rating": 2.14,
+        "adr": 117.2
+      },
+      {
+        "pot": "POTE 3",
+        "potNumber": 3,
+        "player": "dhigo92",
+        "team": "Luminoia Gaming",
+        "opp": "Sem Xocah",
+        "map": "anubis",
+        "score": "13–5",
+        "killsDeaths": "20/10",
+        "rating": 1.84,
+        "adr": 117.9
+      },
+      {
+        "pot": "POTE 4",
+        "potNumber": 4,
+        "player": "_hoTz",
+        "team": "PINA GAMING",
+        "opp": "Sem Xocah",
+        "map": "nuke",
+        "score": "13–0",
+        "killsDeaths": "18/4",
+        "rating": 2.12,
+        "adr": 109.3
+      },
+      {
+        "pot": "POTE 5",
+        "potNumber": 5,
+        "player": "SnalpinhA",
+        "team": "PINA GAMING",
+        "opp": "Sem Xocah",
+        "map": "nuke",
+        "score": "13–0",
+        "killsDeaths": "11/6",
+        "rating": 1.59,
+        "adr": 101.8
+      }
+    ],
+    "slide4_worst": [
+      {
+        "pot": "POTE 1",
+        "potNumber": 1,
+        "player": "LEON1D4S",
+        "team": "Sem Xocah",
+        "opp": "Luminoia Gaming",
+        "map": "anubis",
+        "score": "5–13",
+        "killsDeaths": "7/16",
+        "rating": 0.5,
+        "adr": 61.6
+      },
+      {
+        "pot": "POTE 2",
+        "potNumber": 2,
+        "player": "polippera",
+        "team": "Sem Xocah",
+        "opp": "PINA GAMING",
+        "map": "nuke",
+        "score": "0–13",
+        "killsDeaths": "1/13",
+        "rating": 0,
+        "adr": 34.5
+      },
+      {
+        "pot": "POTE 3",
+        "potNumber": 3,
+        "player": "imb4",
+        "team": "Sem Xocah",
+        "opp": "PINA GAMING",
+        "map": "nuke",
+        "score": "0–13",
+        "killsDeaths": "4/13",
+        "rating": 0.34,
+        "adr": 54.4
+      },
+      {
+        "pot": "POTE 4",
+        "potNumber": 4,
+        "player": "_hoTz",
+        "team": "PINA GAMING",
+        "opp": "Luminoia Gaming",
+        "map": "ancient",
+        "score": "6–13",
+        "killsDeaths": "4/13",
+        "rating": 0.38,
+        "adr": 21.7
+      },
+      {
+        "pot": "POTE 5",
+        "potNumber": 5,
+        "player": "mwtheus",
+        "team": "REFX",
+        "opp": "PINA GAMING",
+        "map": "anubis",
+        "score": "7–13",
+        "killsDeaths": "5/18",
+        "rating": 0.37,
+        "adr": 54.6
+      }
+    ],
+    "slide5_selection": [
+      {
+        "pot": "POTE 1",
+        "potNumber": 1,
+        "player": "rhandreco",
+        "team": "Natus Vintchere",
+        "rating": 1.46,
+        "featured": true
+      },
+      {
+        "pot": "POTE 2",
+        "potNumber": 2,
+        "player": "Snoop-D0gg",
+        "team": "PINA GAMING",
+        "rating": 1.39,
+        "featured": false
+      },
+      {
+        "pot": "POTE 3",
+        "potNumber": 3,
+        "player": "daftzera",
+        "team": "REFX",
+        "rating": 1.21,
+        "featured": false
+      },
+      {
+        "pot": "POTE 4",
+        "potNumber": 4,
+        "player": "Cissuu",
+        "team": "Gnus Gladiators",
+        "rating": 1.14,
+        "featured": false
+      },
+      {
+        "pot": "POTE 5",
+        "potNumber": 5,
+        "player": "SnalpinhA",
+        "team": "PINA GAMING",
+        "rating": 1.01,
+        "featured": false
+      }
+    ],
+    "dreamAvg": 1.24,
+    "slide6_hs": {
+      "leader": {
+        "name": "rhandreco",
+        "team": "Natus Vintchere",
+        "pct": 60.1,
+        "hs": 128,
+        "kills": 213
+      },
+      "top3": [
+        {
+          "name": "rhandreco",
+          "team": "Natus Vintchere",
+          "pct": 60.1,
+          "hs": 128,
+          "kills": 213
+        },
+        {
+          "name": "umone1",
+          "team": "Luminoia Gaming",
+          "pct": 59.6,
+          "hs": 87,
+          "kills": 146
+        },
+        {
+          "name": "caiosergioo",
+          "team": "Natus Vintchere",
+          "pct": 55.6,
+          "hs": 89,
+          "kills": 160
+        }
+      ]
+    },
+    "slide7_kills": {
+      "most": {
+        "name": "bobz1k4hs",
+        "team": "PINA GAMING",
+        "kills": 217,
+        "maps": 10,
+        "avgPerMap": 21.7,
+        "rating": 1.32
+      },
+      "least": {
+        "name": "jungee-",
+        "team": "Sem Xocah",
+        "kills": 84,
+        "maps": 8,
+        "avgPerMap": 10.5,
+        "rating": 0.86
+      }
+    },
+    "slide8_matches": {
+      "longest": {
+        "map": "inferno",
+        "teamA": "Gnus Gladiators",
+        "scoreA": 26,
+        "teamB": "PINA GAMING",
+        "scoreB": 28,
+        "rounds": 54,
+        "subtitle": "7 Prorrogações (OT) • Duelo histórico"
+      },
+      "shortest": {
+        "map": "nuke",
+        "teamA": "PINA GAMING",
+        "scoreA": 13,
+        "teamB": "Sem Xocah",
+        "scoreB": 0,
+        "rounds": 13,
+        "subtitle": "13 a 0 sem resposta • Atropelo relâmpago"
+      }
+    },
+    "slide9_ud": {
+      "leader": {
+        "name": "nollan9",
+        "team": "Gnus Gladiators",
+        "totalUd": 2331,
+        "avgUd": 233.1,
+        "maps": 10
+      },
+      "top3": [
+        {
+          "name": "nollan9",
+          "team": "Gnus Gladiators",
+          "totalUd": 2331,
+          "avgUd": 233.1,
+          "maps": 10
+        },
+        {
+          "name": "iAgoLas",
+          "team": "Gnus Gladiators",
+          "totalUd": 2193,
+          "avgUd": 219.3,
+          "maps": 10
+        },
+        {
+          "name": "bobz1k4hs",
+          "team": "PINA GAMING",
+          "totalUd": 1796,
+          "avgUd": 179.6,
+          "maps": 10
+        }
+      ]
+    },
+    "slide10_clutch": {
+      "coLeaders": [
+        {
+          "name": "rhandreco",
+          "team": "Natus Vintchere",
+          "clutches": 9,
+          "maps": 10
+        },
+        {
+          "name": "Pauletovski",
+          "team": "REFX",
+          "clutches": 9,
+          "maps": 10
+        }
+      ],
+      "top3": [
+        {
+          "name": "rhandreco",
+          "team": "Natus Vintchere",
+          "clutches": 9,
+          "maps": 10
+        },
+        {
+          "name": "Pauletovski",
+          "team": "REFX",
+          "clutches": 9,
+          "maps": 10
+        },
+        {
+          "name": "iAgoLas",
+          "team": "Gnus Gladiators",
+          "clutches": 7,
+          "maps": 10
+        }
+      ]
+    },
+    "slide11_maps": {
+      "mostPlayedMap": "de_anubis",
+      "pickCount": 12,
+      "totalMaps": 30,
+      "pickPct": 40,
+      "anubisCtPct": 47.3,
+      "anubisTrPct": 52.7,
+      "anubisCtRounds": 125,
+      "anubisTrRounds": 139,
+      "overallCtPct": 53.3,
+      "overallTrPct": 46.7
+    },
+    "slide12_pickem": {
+      "leader": {
+        "handle": "@gustavoquandt",
+        "hits": 9,
+        "total": 15,
+        "pct": 60,
+        "subtitle": "1º Lugar Geral • Oráculo da Fase de Grupos"
+      },
+      "top3": [
+        {
+          "handle": "@gustavoquandt",
+          "hits": 9,
+          "total": 15,
+          "pct": 60
+        },
+        {
+          "handle": "@ciceromuller",
+          "hits": 9,
+          "total": 15,
+          "pct": 60
+        },
+        {
+          "handle": "@leonardorochaa",
+          "hits": 8,
+          "total": 15,
+          "pct": 53.3
+        }
+      ],
+      "worst": {
+        "handle": "@rhandres1234",
+        "hits": 2,
+        "total": 15,
+        "pct": 13.3,
+        "subtitle": "Lanterna do Torneio • Zika Oficial do Pick’em"
+      },
+      "bottom3": [
+        {
+          "handle": "@rhandres1234",
+          "hits": 2,
+          "total": 15,
+          "pct": 13.3
+        },
+        {
+          "handle": "@MESS1ASF",
+          "hits": 3,
+          "total": 15,
+          "pct": 20
+        },
+        {
+          "handle": "@imb4",
+          "hits": 3,
+          "total": 15,
+          "pct": 20
+        }
+      ]
+    },
+    "slide13_pastola": {
+      "leader": {
+        "handle": "@gabriel.restle",
+        "teamName": "medz",
+        "points": 35.65,
+        "subtitle": "Líder Geral do Fantasy Pastola na Fase de Grupos"
+      },
+      "top3": [
+        {
+          "handle": "@gabriel.restle",
+          "teamName": "medz",
+          "points": 35.65
+        },
+        {
+          "handle": "@digomachado",
+          "teamName": "dhigobala",
+          "points": 35.44
+        },
+        {
+          "handle": "@pedr0bear",
+          "teamName": "pedr0bear",
+          "points": 34.79
+        }
+      ],
+      "worst": {
+        "handle": "@Cãopiroto",
+        "teamName": "Caopiroto",
+        "points": 5.88,
+        "subtitle": "Menor pontuação registrada nos grupos"
+      },
+      "bottom3": [
+        {
+          "handle": "@Cãopiroto",
+          "teamName": "Caopiroto",
+          "points": 5.88
+        },
+        {
+          "handle": "@imb4",
+          "teamName": "Imbosa",
+          "points": 6.18
+        },
+        {
+          "handle": "@romanino4",
+          "teamName": "Roma",
+          "points": 6.94
+        }
+      ]
+    },
+    "slide14_pastuca": {
+      "leader": {
+        "handle": "@rogeriN-xddd",
+        "balance": 103,
+        "variation": "+3.0",
+        "subtitle": "Saldo total positivo unindo Pastola e Apostola"
+      },
+      "worst": {
+        "handle": "@helton.bc",
+        "balance": 85.3,
+        "variation": "-14.7",
+        "subtitle": "Maior recuo de saldo patrimonial na Fase de Grupos"
+      }
+    },
+    "slide15_valuation": {
+      "leader": {
+        "handle": "@digomachado",
+        "patrimony": 96.2,
+        "variation": "-3.8",
+        "subtitle": "Maior patrimônio de elenco protegido no Pastola"
+      },
+      "worst": {
+        "handle": "@helton.bc",
+        "patrimony": 85.3,
+        "variation": "-14.7",
+        "subtitle": "Maior desvalorização de elenco no mercado"
+      }
+    },
+    "slide16_apostola": {
+      "leader": {
+        "handle": "@rogeriN-xddd",
+        "profit": "+7",
+        "volume": 4,
+        "subtitle": "100% de aproveitamento em apostas bilaterais"
+      },
+      "worst": {
+        "handle": "@Jubalecs",
+        "loss": "-5",
+        "volume": 5,
+        "subtitle": "Maior déficit registrado na banca de apostas"
+      }
+    },
+    "slide17_poster": {
+      "mvp": {
+        "name": "rhandreco",
+        "rating": 1.46
+      },
+      "dreamTeamAvg": 1.24,
+      "clutchKing": {
+        "name": "rhandreco & Pauletovski",
+        "count": 9
+      },
+      "mostPlayedMap": {
+        "name": "de_anubis",
+        "count": 12
+      },
+      "sponsors": [
+        "ClansBR",
+        "Flabicar Veículos"
+      ],
+      "url": "copajunge.games/rewind"
+    }
+  },
+  "players": {
+    "rhandreco": {
+      "name": "rhandreco",
+      "teamName": "Natus Vintchere",
+      "pot": 1,
+      "potRank": "#1",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 213,
+      "deaths": 138,
+      "assists": 42,
+      "avgRating": 1.46,
+      "kd": 1.54,
+      "adr": 99.9,
+      "hsPct": 60.1,
+      "headshots": 128,
+      "totalUd": 1145,
+      "avgUd": 114.5,
+      "clutches": 9,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.40439955,
+          "cumulativeRating": 1.40439955,
+          "roundKd": 1.5769230769230769,
+          "cumulativeKd": 1.5769230769230769,
+          "roundAdr": 94.065215,
+          "cumulativeAdr": 94.065215,
+          "kills": 41,
+          "deaths": 26
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.4530424499999999,
+          "cumulativeRating": 1.428721,
+          "roundKd": 1.4193548387096775,
+          "cumulativeKd": 1.4912280701754386,
+          "roundAdr": 103.57143190476191,
+          "cumulativeAdr": 98.60227306818182,
+          "kills": 44,
+          "deaths": 31
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.1121107000000001,
+          "cumulativeRating": 1.3231842333333332,
+          "roundKd": 1.09375,
+          "cumulativeKd": 1.348314606741573,
+          "roundAdr": 82.4090909090909,
+          "cumulativeAdr": 93.20454568181817,
+          "kills": 35,
+          "deaths": 32
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.4575088,
+          "cumulativeRating": 1.356765375,
+          "roundKd": 1.6538461538461537,
+          "cumulativeKd": 1.4173913043478261,
+          "roundAdr": 89.17777653333334,
+          "cumulativeAdr": 92.18079081355931,
+          "kills": 43,
+          "deaths": 26
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.891171,
+          "cumulativeRating": 1.4636464999999999,
+          "roundKd": 2.1739130434782608,
+          "cumulativeKd": 1.5434782608695652,
+          "roundAdr": 132.309525,
+          "cumulativeAdr": 99.87671243835617,
+          "kills": 50,
+          "deaths": 23
+        }
+      ],
+      "bestMap": {
+        "map": "ancient",
+        "rating": 2,
+        "opp": "Luminoia Gaming",
+        "score": "13–8",
+        "killsDeaths": "27/10",
+        "adr": 134.1
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 1.06,
+        "opp": "Sem Xocah",
+        "score": "11–13",
+        "killsDeaths": "15/17",
+        "adr": 74.3
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.77,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "MIRA LASER",
+      "archeDesc": "Precisão cirúrgica de 60.1% de headshots em 213 abates registrados."
+    },
+    "snoop-d0gg": {
+      "name": "Snoop-D0gg",
+      "teamName": "PINA GAMING",
+      "pot": 2,
+      "potRank": "#1",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 206,
+      "deaths": 171,
+      "assists": 68,
+      "avgRating": 1.39,
+      "kd": 1.2,
+      "adr": 95,
+      "hsPct": 47.1,
+      "headshots": 97,
+      "totalUd": 1368,
+      "avgUd": 136.8,
+      "clutches": 5,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.0064058999999999,
+          "cumulativeRating": 1.0064058999999999,
+          "roundKd": 0.8421052631578947,
+          "cumulativeKd": 0.8421052631578947,
+          "roundAdr": 82.43478,
+          "cumulativeAdr": 82.43478,
+          "kills": 32,
+          "deaths": 38
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.7523431500000002,
+          "cumulativeRating": 1.379374525,
+          "roundKd": 1.8181818181818181,
+          "cumulativeKd": 1.2,
+          "roundAdr": 107.32432243243242,
+          "cumulativeAdr": 93.53011819277108,
+          "kills": 40,
+          "deaths": 22
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.52750165,
+          "cumulativeRating": 1.4287502333333333,
+          "roundKd": 1.3448275862068966,
+          "cumulativeKd": 1.247191011235955,
+          "roundAdr": 125.43589897435898,
+          "cumulativeAdr": 103.72950713114754,
+          "kills": 39,
+          "deaths": 29
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.3621272,
+          "cumulativeRating": 1.412094475,
+          "roundKd": 1.1515151515151516,
+          "cumulativeKd": 1.221311475409836,
+          "roundAdr": 88.72727418181817,
+          "cumulativeAdr": 99.7530116506024,
+          "kills": 38,
+          "deaths": 33
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.3025428,
+          "cumulativeRating": 1.39018414,
+          "roundKd": 1.163265306122449,
+          "cumulativeKd": 1.2046783625730995,
+          "roundAdr": 84.671055,
+          "cumulativeAdr": 95.01652939669421,
+          "kills": 57,
+          "deaths": 49
+        }
+      ],
+      "bestMap": {
+        "map": "nuke",
+        "rating": 2.12,
+        "opp": "Sem Xocah",
+        "score": "13–0",
+        "killsDeaths": "16/3",
+        "adr": 123.4
+      },
+      "worstMap": {
+        "map": "ancient",
+        "rating": 0.99,
+        "opp": "Natus Vintchere",
+        "score": "10–13",
+        "killsDeaths": "14/21",
+        "adr": 87.3
+      },
+      "favoriteMap": {
+        "map": "inferno",
+        "avgRating": 1.11,
+        "winRate": 100,
+        "wins": 1,
+        "total": 1
+      },
+      "archetype": "CLUTCH MASTER",
+      "archeDesc": "Frieza absoluta vencendo 5 situações de 1vX sob pressão máxima."
+    },
+    "leon1d4s": {
+      "name": "LEON1D4S",
+      "teamName": "Sem Xocah",
+      "pot": 1,
+      "potRank": "#2",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 198,
+      "deaths": 138,
+      "assists": 44,
+      "avgRating": 1.35,
+      "kd": 1.43,
+      "adr": 93.9,
+      "hsPct": 29.3,
+      "headshots": 58,
+      "totalUd": 1092,
+      "avgUd": 109.2,
+      "clutches": 5,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.6485781,
+          "cumulativeRating": 1.6485781,
+          "roundKd": 2.0454545454545454,
+          "cumulativeKd": 2.0454545454545454,
+          "roundAdr": 100.17073073170732,
+          "cumulativeAdr": 100.17073073170732,
+          "kills": 45,
+          "deaths": 22
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.9552762000000001,
+          "cumulativeRating": 1.30192715,
+          "roundKd": 0.9354838709677419,
+          "cumulativeKd": 1.3962264150943395,
+          "roundAdr": 86.48648824324323,
+          "cumulativeAdr": 93.6794875,
+          "kills": 29,
+          "deaths": 31
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.54600255,
+          "cumulativeRating": 1.3832856166666667,
+          "roundKd": 1.68,
+          "cumulativeKd": 1.4871794871794872,
+          "roundAdr": 95.795456,
+          "cumulativeAdr": 94.44262368032786,
+          "kills": 42,
+          "deaths": 25
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.247520135,
+          "cumulativeRating": 1.34934424625,
+          "roundKd": 1.3214285714285714,
+          "cumulativeKd": 1.4433962264150944,
+          "roundAdr": 96.78048726829267,
+          "cumulativeAdr": 95.0306752576687,
+          "kills": 37,
+          "deaths": 28
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.37506765,
+          "cumulativeRating": 1.354488927,
+          "roundKd": 1.40625,
+          "cumulativeKd": 1.434782608695652,
+          "roundAdr": 89.93616987234043,
+          "cumulativeAdr": 93.89047643333333,
+          "kills": 45,
+          "deaths": 32
+        }
+      ],
+      "bestMap": {
+        "map": "mirage",
+        "rating": 1.99,
+        "opp": "Luminoia Gaming",
+        "score": "13–10",
+        "killsDeaths": "30/12",
+        "adr": 124.3
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.5,
+        "opp": "Luminoia Gaming",
+        "score": "5–13",
+        "killsDeaths": "7/16",
+        "adr": 61.6
+      },
+      "favoriteMap": {
+        "map": "mirage",
+        "avgRating": 1.81,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "FRAGGER IMPLACÁVEL",
+      "archeDesc": "K/D de 1.43 com média de 19.8 abates por confronto."
+    },
+    "bobz1k4hs": {
+      "name": "bobz1k4hs",
+      "teamName": "PINA GAMING",
+      "pot": 1,
+      "potRank": "#3",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 217,
+      "deaths": 167,
+      "assists": 66,
+      "avgRating": 1.32,
+      "kd": 1.3,
+      "adr": 94.1,
+      "hsPct": 52.5,
+      "headshots": 114,
+      "totalUd": 1796,
+      "avgUd": 179.6,
+      "clutches": 6,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.2590243,
+          "cumulativeRating": 1.2590243,
+          "roundKd": 1.1176470588235294,
+          "cumulativeKd": 1.1176470588235294,
+          "roundAdr": 91.152176,
+          "cumulativeAdr": 91.152176,
+          "kills": 38,
+          "deaths": 34
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.42920225,
+          "cumulativeRating": 1.344113275,
+          "roundKd": 1.32,
+          "cumulativeKd": 1.2033898305084745,
+          "roundAdr": 93.10810783783784,
+          "cumulativeAdr": 92.02409742168675,
+          "kills": 33,
+          "deaths": 25
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.93874435,
+          "cumulativeRating": 1.2089903,
+          "roundKd": 0.8518518518518519,
+          "cumulativeKd": 1.0930232558139534,
+          "roundAdr": 66.97435948717948,
+          "cumulativeAdr": 84.01639431147541,
+          "kills": 23,
+          "deaths": 27
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.54117075,
+          "cumulativeRating": 1.2920354125,
+          "roundKd": 1.4838709677419355,
+          "cumulativeKd": 1.1965811965811965,
+          "roundAdr": 107.59091054545455,
+          "cumulativeAdr": 90.26506126506024,
+          "kills": 46,
+          "deaths": 31
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.4204606499999999,
+          "cumulativeRating": 1.3177204599999999,
+          "roundKd": 1.54,
+          "cumulativeKd": 1.2994011976047903,
+          "roundAdr": 102.4605280263158,
+          "cumulativeAdr": 94.09504256198348,
+          "kills": 77,
+          "deaths": 50
+        }
+      ],
+      "bestMap": {
+        "map": "inferno",
+        "rating": 1.73,
+        "opp": "Gnus Gladiators",
+        "score": "28–26",
+        "killsDeaths": "62/35",
+        "adr": 117.2
+      },
+      "worstMap": {
+        "map": "ancient",
+        "rating": 0.9,
+        "opp": "Luminoia Gaming",
+        "score": "6–13",
+        "killsDeaths": "13/16",
+        "adr": 77.6
+      },
+      "favoriteMap": {
+        "map": "inferno",
+        "avgRating": 1.73,
+        "winRate": 100,
+        "wins": 1,
+        "total": 1
+      },
+      "archetype": "SUPORTE LETAL",
+      "archeDesc": "Você causou 1796 de dano com utilitários (179.6/mapa) enquanto sustentava o time."
+    },
+    "pauletovski": {
+      "name": "Pauletovski",
+      "teamName": "REFX",
+      "pot": 1,
+      "potRank": "#4",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 185,
+      "deaths": 147,
+      "assists": 66,
+      "avgRating": 1.31,
+      "kd": 1.26,
+      "adr": 92.9,
+      "hsPct": 34.6,
+      "headshots": 64,
+      "totalUd": 1467,
+      "avgUd": 146.7,
+      "clutches": 9,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.4024323,
+          "cumulativeRating": 1.4024323,
+          "roundKd": 1.3333333333333333,
+          "cumulativeKd": 1.3333333333333333,
+          "roundAdr": 96.83673448979593,
+          "cumulativeAdr": 96.83673448979593,
+          "kills": 44,
+          "deaths": 33
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.3458033999999999,
+          "cumulativeRating": 1.37411785,
+          "roundKd": 1.4230769230769231,
+          "cumulativeKd": 1.3728813559322033,
+          "roundAdr": 91.85714599999999,
+          "cumulativeAdr": 94.53846287912087,
+          "kills": 37,
+          "deaths": 26
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.0443033000000002,
+          "cumulativeRating": 1.2641796666666667,
+          "roundKd": 0.9666666666666667,
+          "cumulativeKd": 1.2359550561797752,
+          "roundAdr": 85.075,
+          "cumulativeAdr": 91.64885589312976,
+          "kills": 29,
+          "deaths": 30
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.3680383,
+          "cumulativeRating": 1.290144325,
+          "roundKd": 1.1515151515151516,
+          "cumulativeKd": 1.2131147540983607,
+          "roundAdr": 96.99999854545455,
+          "cumulativeAdr": 92.99428604571429,
+          "kills": 38,
+          "deaths": 33
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.3694579500000001,
+          "cumulativeRating": 1.30600705,
+          "roundKd": 1.48,
+          "cumulativeKd": 1.2585034013605443,
+          "roundAdr": 92.42553514893616,
+          "cumulativeAdr": 92.87387481981982,
+          "kills": 37,
+          "deaths": 25
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.65,
+        "opp": "Natus Vintchere",
+        "score": "13–6",
+        "killsDeaths": "20/12",
+        "adr": 112.9
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.9,
+        "opp": "Gnus Gladiators",
+        "score": "7–13",
+        "killsDeaths": "13/15",
+        "adr": 78
+      },
+      "favoriteMap": {
+        "map": "cache",
+        "avgRating": 1.24,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "FRAGGER IMPLACÁVEL",
+      "archeDesc": "K/D de 1.26 com média de 18.5 abates por confronto."
+    },
+    "nollan9": {
+      "name": "nollan9",
+      "teamName": "Gnus Gladiators",
+      "pot": 1,
+      "potRank": "#5",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 190,
+      "deaths": 166,
+      "assists": 75,
+      "avgRating": 1.28,
+      "kd": 1.14,
+      "adr": 88.7,
+      "hsPct": 47.9,
+      "headshots": 91,
+      "totalUd": 2331,
+      "avgUd": 233.1,
+      "clutches": 5,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.0402339999999999,
+          "cumulativeRating": 1.0402339999999999,
+          "roundKd": 0.84375,
+          "cumulativeKd": 0.84375,
+          "roundAdr": 75.1219512195122,
+          "cumulativeAdr": 75.1219512195122,
+          "kills": 27,
+          "deaths": 32
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.4728023000000001,
+          "cumulativeRating": 1.25651815,
+          "roundKd": 1.7272727272727273,
+          "cumulativeKd": 1.2037037037037037,
+          "roundAdr": 97.16279237209302,
+          "cumulativeAdr": 86.40476276190476,
+          "kills": 38,
+          "deaths": 22
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.33207715,
+          "cumulativeRating": 1.2817044833333333,
+          "roundKd": 1.1428571428571428,
+          "cumulativeKd": 1.1829268292682926,
+          "roundAdr": 96.125,
+          "cumulativeAdr": 89.54032316129032,
+          "kills": 32,
+          "deaths": 28
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.2387717999999999,
+          "cumulativeRating": 1.2709713125,
+          "roundKd": 1.09375,
+          "cumulativeKd": 1.1578947368421053,
+          "roundAdr": 89.333332,
+          "cumulativeAdr": 89.48520717159762,
+          "kills": 35,
+          "deaths": 32
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.3356757,
+          "cumulativeRating": 1.28391219,
+          "roundKd": 1.1153846153846154,
+          "cumulativeKd": 1.144578313253012,
+          "roundAdr": 86.92105447368421,
+          "cumulativeAdr": 88.68979653877551,
+          "kills": 58,
+          "deaths": 52
+        }
+      ],
+      "bestMap": {
+        "map": "ancient",
+        "rating": 1.6,
+        "opp": "Luminoia Gaming",
+        "score": "13–7",
+        "killsDeaths": "19/10",
+        "adr": 114
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.88,
+        "opp": "Sem Xocah",
+        "score": "13–8",
+        "killsDeaths": "11/15",
+        "adr": 68
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.48,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "SUPORTE LETAL",
+      "archeDesc": "Você causou 2331 de dano com utilitários (233.1/mapa) enquanto sustentava o time."
+    },
+    "roxu__": {
+      "name": "Roxu__",
+      "teamName": "Luminoia Gaming",
+      "pot": 1,
+      "potRank": "#6",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 175,
+      "deaths": 130,
+      "assists": 58,
+      "avgRating": 1.28,
+      "kd": 1.35,
+      "adr": 90.9,
+      "hsPct": 41.7,
+      "headshots": 73,
+      "totalUd": 1703,
+      "avgUd": 170.3,
+      "clutches": 6,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.22419755,
+          "cumulativeRating": 1.22419755,
+          "roundKd": 1.2666666666666666,
+          "cumulativeKd": 1.2666666666666666,
+          "roundAdr": 93.44898285714285,
+          "cumulativeAdr": 93.44898285714285,
+          "kills": 38,
+          "deaths": 30
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.333323815,
+          "cumulativeRating": 1.2787606825,
+          "roundKd": 1.48,
+          "cumulativeKd": 1.3636363636363635,
+          "roundAdr": 93.62790679069768,
+          "cumulativeAdr": 93.5326103478261,
+          "kills": 37,
+          "deaths": 25
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.15963365,
+          "cumulativeRating": 1.2390516716666666,
+          "roundKd": 1.2272727272727273,
+          "cumulativeKd": 1.3246753246753247,
+          "roundAdr": 84.23077025641025,
+          "cumulativeAdr": 90.7633602442748,
+          "kills": 27,
+          "deaths": 22
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.3558847,
+          "cumulativeRating": 1.26825992875,
+          "roundKd": 1.619047619047619,
+          "cumulativeKd": 1.3877551020408163,
+          "roundAdr": 87.3902456097561,
+          "cumulativeAdr": 89.95930384883721,
+          "kills": 34,
+          "deaths": 21
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.33910805,
+          "cumulativeRating": 1.282429553,
+          "roundKd": 1.21875,
+          "cumulativeKd": 1.3461538461538463,
+          "roundAdr": 94.85714500000002,
+          "cumulativeAdr": 90.92056239252337,
+          "kills": 39,
+          "deaths": 32
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.87,
+        "opp": "Gnus Gladiators",
+        "score": "13–10",
+        "killsDeaths": "27/11",
+        "adr": 119.4
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.63,
+        "opp": "PINA GAMING",
+        "score": "7–13",
+        "killsDeaths": "8/13",
+        "adr": 48.1
+      },
+      "favoriteMap": {
+        "map": "anubis",
+        "avgRating": 1.31,
+        "winRate": 75,
+        "wins": 3,
+        "total": 4
+      },
+      "archetype": "SUPORTE LETAL",
+      "archeDesc": "Você causou 1703 de dano com utilitários (170.3/mapa) enquanto sustentava o time."
+    },
+    "iagolas": {
+      "name": "iAgoLas",
+      "teamName": "Gnus Gladiators",
+      "pot": 2,
+      "potRank": "#2",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 170,
+      "deaths": 171,
+      "assists": 69,
+      "avgRating": 1.22,
+      "kd": 0.99,
+      "adr": 73.2,
+      "hsPct": 49.4,
+      "headshots": 84,
+      "totalUd": 2193,
+      "avgUd": 219.3,
+      "clutches": 7,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.3426083,
+          "cumulativeRating": 1.3426083,
+          "roundKd": 1.2962962962962963,
+          "cumulativeKd": 1.2962962962962963,
+          "roundAdr": 85.75609707317074,
+          "cumulativeAdr": 85.75609707317074,
+          "kills": 35,
+          "deaths": 27
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.9553103650000001,
+          "cumulativeRating": 1.1489593325,
+          "roundKd": 0.7419354838709677,
+          "cumulativeKd": 1,
+          "roundAdr": 65.67441776744187,
+          "cumulativeAdr": 75.47618980952382,
+          "kills": 23,
+          "deaths": 31
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.9360455499999998,
+          "cumulativeRating": 1.411321405,
+          "roundKd": 2.217391304347826,
+          "cumulativeKd": 1.345679012345679,
+          "roundAdr": 106.2,
+          "cumulativeAdr": 85.38709632258063,
+          "kills": 51,
+          "deaths": 23
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.988570875,
+          "cumulativeRating": 1.3056337725,
+          "roundKd": 0.7941176470588235,
+          "cumulativeKd": 1.182608695652174,
+          "roundAdr": 75.066664,
+          "cumulativeAdr": 82.63905221301775,
+          "kills": 27,
+          "deaths": 34
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.8816751199999999,
+          "cumulativeRating": 1.220842042,
+          "roundKd": 0.6071428571428571,
+          "cumulativeKd": 0.9941520467836257,
+          "roundAdr": 52.10526273684211,
+          "cumulativeAdr": 73.16734608979591,
+          "kills": 34,
+          "deaths": 56
+        }
+      ],
+      "bestMap": {
+        "map": "ancient",
+        "rating": 2.14,
+        "opp": "REFX",
+        "score": "13–7",
+        "killsDeaths": "30/13",
+        "adr": 117.2
+      },
+      "worstMap": {
+        "map": "inferno",
+        "rating": 0.58,
+        "opp": "PINA GAMING",
+        "score": "26–28",
+        "killsDeaths": "19/44",
+        "adr": 49.2
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.64,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "SUPORTE LETAL",
+      "archeDesc": "Você causou 2193 de dano com utilitários (219.3/mapa) enquanto sustentava o time."
+    },
+    "daftzera": {
+      "name": "daftzera",
+      "teamName": "REFX",
+      "pot": 3,
+      "potRank": "#1",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 186,
+      "deaths": 148,
+      "assists": 36,
+      "avgRating": 1.21,
+      "kd": 1.26,
+      "adr": 77.8,
+      "hsPct": 20.4,
+      "headshots": 38,
+      "totalUd": 1037,
+      "avgUd": 103.7,
+      "clutches": 7,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.0523382,
+          "cumulativeRating": 1.0523382,
+          "roundKd": 1.2666666666666666,
+          "cumulativeKd": 1.2666666666666666,
+          "roundAdr": 70.44897959183673,
+          "cumulativeAdr": 70.44897959183673,
+          "kills": 38,
+          "deaths": 30
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.5559549000000001,
+          "cumulativeRating": 1.30414655,
+          "roundKd": 1.8333333333333333,
+          "cumulativeKd": 1.5185185185185186,
+          "roundAdr": 104.52380676190475,
+          "cumulativeAdr": 86.1758229010989,
+          "kills": 44,
+          "deaths": 24
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.99916095,
+          "cumulativeRating": 1.2024846833333334,
+          "roundKd": 1,
+          "cumulativeKd": 1.3373493975903614,
+          "roundAdr": 61.625,
+          "cumulativeAdr": 78.67938842748092,
+          "kills": 29,
+          "deaths": 29
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.156856885,
+          "cumulativeRating": 1.19107773375,
+          "roundKd": 1.0909090909090908,
+          "cumulativeKd": 1.2672413793103448,
+          "roundAdr": 77.88636509090908,
+          "cumulativeAdr": 78.47999970285714,
+          "kills": 36,
+          "deaths": 33
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.29549505,
+          "cumulativeRating": 1.2119611970000002,
+          "roundKd": 1.21875,
+          "cumulativeKd": 1.2567567567567568,
+          "roundAdr": 75.08510331914893,
+          "cumulativeAdr": 77.76126037837838,
+          "kills": 39,
+          "deaths": 32
+        }
+      ],
+      "bestMap": {
+        "map": "cache",
+        "rating": 1.59,
+        "opp": "Natus Vintchere",
+        "score": "13–10",
+        "killsDeaths": "26/13",
+        "adr": 103.1
+      },
+      "worstMap": {
+        "map": "cache",
+        "rating": 0.86,
+        "opp": "Luminoia Gaming",
+        "score": "13–7",
+        "killsDeaths": "13/14",
+        "adr": 69.7
+      },
+      "favoriteMap": {
+        "map": "cache",
+        "avgRating": 1.23,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "FRAGGER IMPLACÁVEL",
+      "archeDesc": "K/D de 1.26 com média de 18.6 abates por confronto."
+    },
+    "tohru_sc": {
+      "name": "tohru_sc",
+      "teamName": "Luminoia Gaming",
+      "pot": 3,
+      "potRank": "#2",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 164,
+      "deaths": 154,
+      "assists": 54,
+      "avgRating": 1.19,
+      "kd": 1.06,
+      "adr": 77.8,
+      "hsPct": 47,
+      "headshots": 77,
+      "totalUd": 612,
+      "avgUd": 61.2,
+      "clutches": 3,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.2906562,
+          "cumulativeRating": 1.2906562,
+          "roundKd": 1.2333333333333334,
+          "cumulativeKd": 1.2333333333333334,
+          "roundAdr": 79.36734653061224,
+          "cumulativeAdr": 79.36734653061224,
+          "kills": 37,
+          "deaths": 30
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.06748915,
+          "cumulativeRating": 1.179072675,
+          "roundKd": 0.8787878787878788,
+          "cumulativeKd": 1.0476190476190477,
+          "roundAdr": 73.11627860465116,
+          "cumulativeAdr": 76.44565173913043,
+          "kills": 29,
+          "deaths": 33
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.315796,
+          "cumulativeRating": 1.2246471166666666,
+          "roundKd": 1.3076923076923077,
+          "cumulativeKd": 1.1235955056179776,
+          "roundAdr": 89.94872051282051,
+          "cumulativeAdr": 80.46564931297709,
+          "kills": 34,
+          "deaths": 26
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.0227376750000001,
+          "cumulativeRating": 1.17416975625,
+          "roundKd": 0.9,
+          "cumulativeKd": 1.0672268907563025,
+          "roundAdr": 63.195123219512205,
+          "cumulativeAdr": 76.34883786046511,
+          "kills": 27,
+          "deaths": 30
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.22851475,
+          "cumulativeRating": 1.185038755,
+          "roundKd": 1.0571428571428572,
+          "cumulativeKd": 1.0649350649350648,
+          "roundAdr": 83.57143,
+          "cumulativeAdr": 77.76635594392523,
+          "kills": 37,
+          "deaths": 35
+        }
+      ],
+      "bestMap": {
+        "map": "ancient",
+        "rating": 1.51,
+        "opp": "PINA GAMING",
+        "score": "13–6",
+        "killsDeaths": "18/9",
+        "adr": 82.2
+      },
+      "worstMap": {
+        "map": "mirage",
+        "rating": 0.81,
+        "opp": "Sem Xocah",
+        "score": "10–13",
+        "killsDeaths": "14/19",
+        "adr": 54.9
+      },
+      "favoriteMap": {
+        "map": "anubis",
+        "avgRating": 1.11,
+        "winRate": 75,
+        "wins": 3,
+        "total": 4
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "jubalecsttv": {
+      "name": "JubalecsTTV",
+      "teamName": "Natus Vintchere",
+      "pot": 2,
+      "potRank": "#3",
+      "potTotal": 6,
+      "totalMaps": 8,
+      "kills": 123,
+      "deaths": 118,
+      "assists": 62,
+      "avgRating": 1.18,
+      "kd": 1.04,
+      "adr": 83.5,
+      "hsPct": 46.3,
+      "headshots": 57,
+      "totalUd": 1187,
+      "avgUd": 148.4,
+      "clutches": 1,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.31191895,
+          "cumulativeRating": 1.31191895,
+          "roundKd": 1.1428571428571428,
+          "cumulativeKd": 1.1428571428571428,
+          "roundAdr": 81.73912700000001,
+          "cumulativeAdr": 81.73912700000001,
+          "kills": 32,
+          "deaths": 28
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.84933865,
+          "cumulativeRating": 1.0806288,
+          "roundKd": 0.6470588235294118,
+          "cumulativeKd": 0.8709677419354839,
+          "roundAdr": 71.22727418181817,
+          "cumulativeAdr": 76.59999895555555,
+          "kills": 22,
+          "deaths": 34
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.2165349,
+          "cumulativeRating": 1.1259308333333333,
+          "roundKd": 1.1666666666666667,
+          "cumulativeKd": 0.967391304347826,
+          "roundAdr": 84.20000253333333,
+          "cumulativeAdr": 79.13333348148147,
+          "kills": 35,
+          "deaths": 30
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.35286685,
+          "cumulativeRating": 1.1826648375,
+          "roundKd": 1.3076923076923077,
+          "cumulativeKd": 1.0423728813559323,
+          "roundAdr": 97.64286,
+          "cumulativeAdr": 83.525424519774,
+          "kills": 34,
+          "deaths": 26
+        }
+      ],
+      "bestMap": {
+        "map": "mirage",
+        "rating": 1.61,
+        "opp": "Luminoia Gaming",
+        "score": "13–8",
+        "killsDeaths": "22/12",
+        "adr": 113.1
+      },
+      "worstMap": {
+        "map": "mirage",
+        "rating": 0.8,
+        "opp": "Sem Xocah",
+        "score": "7–13",
+        "killsDeaths": "10/17",
+        "adr": 79.2
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.24,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "cissuu": {
+      "name": "Cissuu",
+      "teamName": "Gnus Gladiators",
+      "pot": 4,
+      "potRank": "#1",
+      "potTotal": 5,
+      "totalMaps": 10,
+      "kills": 191,
+      "deaths": 173,
+      "assists": 53,
+      "avgRating": 1.14,
+      "kd": 1.1,
+      "adr": 82.5,
+      "hsPct": 38.2,
+      "headshots": 73,
+      "totalUd": 1158,
+      "avgUd": 115.8,
+      "clutches": 7,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 0.96380595,
+          "cumulativeRating": 0.96380595,
+          "roundKd": 0.8125,
+          "cumulativeKd": 0.8125,
+          "roundAdr": 69.3414619512195,
+          "cumulativeAdr": 69.3414619512195,
+          "kills": 26,
+          "deaths": 32
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.2090185500000001,
+          "cumulativeRating": 1.08641225,
+          "roundKd": 1.1612903225806452,
+          "cumulativeKd": 0.9841269841269841,
+          "roundAdr": 85.20930488372093,
+          "cumulativeAdr": 77.4642863095238,
+          "kills": 36,
+          "deaths": 31
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.00810857,
+          "cumulativeRating": 1.0603110233333333,
+          "roundKd": 0.8571428571428571,
+          "cumulativeKd": 0.945054945054945,
+          "roundAdr": 73.275,
+          "cumulativeAdr": 76.11290362903225,
+          "kills": 24,
+          "deaths": 28
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.2727639499999999,
+          "cumulativeRating": 1.113424255,
+          "roundKd": 1.2758620689655173,
+          "cumulativeKd": 1.025,
+          "roundAdr": 85.82222,
+          "cumulativeAdr": 78.698224556213,
+          "kills": 37,
+          "deaths": 29
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.2269909,
+          "cumulativeRating": 1.136137584,
+          "roundKd": 1.2830188679245282,
+          "cumulativeKd": 1.1040462427745665,
+          "roundAdr": 90.96052857894738,
+          "cumulativeAdr": 82.5020413142857,
+          "kills": 68,
+          "deaths": 53
+        }
+      ],
+      "bestMap": {
+        "map": "nuke",
+        "rating": 1.51,
+        "opp": "Natus Vintchere",
+        "score": "13–11",
+        "killsDeaths": "23/14",
+        "adr": 95.5
+      },
+      "worstMap": {
+        "map": "ancient",
+        "rating": 0.59,
+        "opp": "REFX",
+        "score": "13–7",
+        "killsDeaths": "6/15",
+        "adr": 49.4
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.04,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "CLUTCH MASTER",
+      "archeDesc": "Frieza absoluta vencendo 7 situações de 1vX sob pressão máxima."
+    },
+    "r1tzx": {
+      "name": "R1tzx",
+      "teamName": "Gnus Gladiators",
+      "pot": 3,
+      "potRank": "#3",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 173,
+      "deaths": 180,
+      "assists": 74,
+      "avgRating": 1.13,
+      "kd": 0.96,
+      "adr": 82.2,
+      "hsPct": 43.4,
+      "headshots": 75,
+      "totalUd": 1427,
+      "avgUd": 142.7,
+      "clutches": 4,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.22933745,
+          "cumulativeRating": 1.22933745,
+          "roundKd": 1.1,
+          "cumulativeKd": 1.1,
+          "roundAdr": 80.19512058536586,
+          "cumulativeAdr": 80.19512058536586,
+          "kills": 33,
+          "deaths": 30
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.013899865,
+          "cumulativeRating": 1.1216186575,
+          "roundKd": 0.8484848484848485,
+          "cumulativeKd": 0.9682539682539683,
+          "roundAdr": 78.11627795348838,
+          "cumulativeAdr": 79.13095114285714,
+          "kills": 28,
+          "deaths": 33
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.2552159999999999,
+          "cumulativeRating": 1.166151105,
+          "roundKd": 1.1851851851851851,
+          "cumulativeKd": 1.0333333333333334,
+          "roundAdr": 95.425,
+          "cumulativeAdr": 84.38709593548388,
+          "kills": 32,
+          "deaths": 27
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.14593065,
+          "cumulativeRating": 1.1610959912499998,
+          "roundKd": 1.032258064516129,
+          "cumulativeKd": 1.0330578512396693,
+          "roundAdr": 79.17777733333334,
+          "cumulativeAdr": 82.9999992662722,
+          "kills": 32,
+          "deaths": 31
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.99773395,
+          "cumulativeRating": 1.1284235829999998,
+          "roundKd": 0.8135593220338984,
+          "cumulativeKd": 0.9611111111111111,
+          "roundAdr": 80.34210489473683,
+          "cumulativeAdr": 82.17550958367347,
+          "kills": 48,
+          "deaths": 59
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.59,
+        "opp": "Sem Xocah",
+        "score": "13–8",
+        "killsDeaths": "21/14",
+        "adr": 98.7
+      },
+      "worstMap": {
+        "map": "nuke",
+        "rating": 0.86,
+        "opp": "PINA GAMING",
+        "score": "13–9",
+        "killsDeaths": "14/18",
+        "adr": 61.9
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.19,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "mromanino": {
+      "name": "Mromanino",
+      "teamName": "REFX",
+      "pot": 2,
+      "potRank": "#4",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 157,
+      "deaths": 173,
+      "assists": 71,
+      "avgRating": 1.13,
+      "kd": 0.91,
+      "adr": 84.6,
+      "hsPct": 37.6,
+      "headshots": 59,
+      "totalUd": 795,
+      "avgUd": 79.5,
+      "clutches": 2,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.02308457,
+          "cumulativeRating": 1.02308457,
+          "roundKd": 0.775,
+          "cumulativeKd": 0.775,
+          "roundAdr": 79.22448828571429,
+          "cumulativeAdr": 79.22448828571429,
+          "kills": 31,
+          "deaths": 40
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.3491007000000002,
+          "cumulativeRating": 1.186092635,
+          "roundKd": 1.1785714285714286,
+          "cumulativeKd": 0.9411764705882353,
+          "roundAdr": 97.11905042857143,
+          "cumulativeAdr": 87.48351696703297,
+          "kills": 33,
+          "deaths": 28
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.0160771499999999,
+          "cumulativeRating": 1.1294208066666667,
+          "roundKd": 0.8181818181818182,
+          "cumulativeKd": 0.900990099009901,
+          "roundAdr": 87.475,
+          "cumulativeAdr": 87.48091636641222,
+          "kills": 27,
+          "deaths": 33
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.9993816849999999,
+          "cumulativeRating": 1.09691102625,
+          "roundKd": 0.8529411764705882,
+          "cumulativeKd": 0.8888888888888888,
+          "roundAdr": 70.24999854545455,
+          "cumulativeAdr": 83.14857131428572,
+          "kills": 29,
+          "deaths": 34
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.2375909,
+          "cumulativeRating": 1.125047001,
+          "roundKd": 0.9736842105263158,
+          "cumulativeKd": 0.9075144508670521,
+          "roundAdr": 89.89361514893618,
+          "cumulativeAdr": 84.57657609009009,
+          "kills": 37,
+          "deaths": 38
+        }
+      ],
+      "bestMap": {
+        "map": "ancient",
+        "rating": 1.47,
+        "opp": "Sem Xocah",
+        "score": "11–13",
+        "killsDeaths": "23/18",
+        "adr": 103.9
+      },
+      "worstMap": {
+        "map": "dust2",
+        "rating": 0.87,
+        "opp": "PINA GAMING",
+        "score": "11–13",
+        "killsDeaths": "13/19",
+        "adr": 67.2
+      },
+      "favoriteMap": {
+        "map": "cache",
+        "avgRating": 1.24,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "imb4": {
+      "name": "imb4",
+      "teamName": "Sem Xocah",
+      "pot": 3,
+      "potRank": "#4",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 155,
+      "deaths": 158,
+      "assists": 55,
+      "avgRating": 1.1,
+      "kd": 0.98,
+      "adr": 85.6,
+      "hsPct": 55.5,
+      "headshots": 86,
+      "totalUd": 1141,
+      "avgUd": 114.1,
+      "clutches": 1,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.29303552,
+          "cumulativeRating": 1.29303552,
+          "roundKd": 1.1,
+          "cumulativeKd": 1.1,
+          "roundAdr": 87.17072926829267,
+          "cumulativeAdr": 87.17072926829267,
+          "kills": 33,
+          "deaths": 30
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.62559337,
+          "cumulativeRating": 0.9593144450000001,
+          "roundKd": 0.6774193548387096,
+          "cumulativeKd": 0.8852459016393442,
+          "roundAdr": 71.70270500000001,
+          "cumulativeAdr": 79.83333314102565,
+          "kills": 21,
+          "deaths": 31
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.6168055,
+          "cumulativeRating": 1.17847813,
+          "roundKd": 1.4666666666666666,
+          "cumulativeKd": 1.0769230769230769,
+          "roundAdr": 111.90909236363636,
+          "cumulativeAdr": 91.40163974590165,
+          "kills": 44,
+          "deaths": 30
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.832145515,
+          "cumulativeRating": 1.0918949762499999,
+          "roundKd": 0.6774193548387096,
+          "cumulativeKd": 0.9754098360655737,
+          "roundAdr": 67.73170985365853,
+          "cumulativeAdr": 85.44785369938651,
+          "kills": 21,
+          "deaths": 31
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.1501618,
+          "cumulativeRating": 1.103548341,
+          "roundKd": 1,
+          "cumulativeKd": 0.9810126582278481,
+          "roundAdr": 86.31914659574468,
+          "cumulativeAdr": 85.64285734761904,
+          "kills": 36,
+          "deaths": 36
+        }
+      ],
+      "bestMap": {
+        "map": "nuke",
+        "rating": 1.7,
+        "opp": "Gnus Gladiators",
+        "score": "13–7",
+        "killsDeaths": "21/13",
+        "adr": 107.5
+      },
+      "worstMap": {
+        "map": "nuke",
+        "rating": 0.34,
+        "opp": "PINA GAMING",
+        "score": "0–13",
+        "killsDeaths": "4/13",
+        "adr": 54.4
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.24,
+        "winRate": 100,
+        "wins": 1,
+        "total": 1
+      },
+      "archetype": "MIRA LASER",
+      "archeDesc": "Precisão cirúrgica de 55.5% de headshots em 155 abates registrados."
+    },
+    "caiosergioo": {
+      "name": "caiosergioo",
+      "teamName": "Natus Vintchere",
+      "pot": 4,
+      "potRank": "#2",
+      "potTotal": 5,
+      "totalMaps": 10,
+      "kills": 160,
+      "deaths": 167,
+      "assists": 66,
+      "avgRating": 1.08,
+      "kd": 0.96,
+      "adr": 81.4,
+      "hsPct": 55.6,
+      "headshots": 89,
+      "totalUd": 1015,
+      "avgUd": 101.5,
+      "clutches": 2,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.3022719999999999,
+          "cumulativeRating": 1.3022719999999999,
+          "roundKd": 1.2903225806451613,
+          "cumulativeKd": 1.2903225806451613,
+          "roundAdr": 91.304348,
+          "cumulativeAdr": 91.304348,
+          "kills": 40,
+          "deaths": 31
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.559056215,
+          "cumulativeRating": 0.9306641075,
+          "roundKd": 0.5428571428571428,
+          "cumulativeKd": 0.8939393939393939,
+          "roundAdr": 60.6904760952381,
+          "cumulativeAdr": 76.69318186363635,
+          "kills": 19,
+          "deaths": 35
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.1222495000000001,
+          "cumulativeRating": 0.994525905,
+          "roundKd": 0.8888888888888888,
+          "cumulativeKd": 0.8921568627450981,
+          "roundAdr": 85.29545309090909,
+          "cumulativeAdr": 79.5606056060606,
+          "kills": 32,
+          "deaths": 36
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.2873933499999999,
+          "cumulativeRating": 1.0677427662499999,
+          "roundKd": 1.2121212121212122,
+          "cumulativeKd": 0.9703703703703703,
+          "roundAdr": 91.48889253333333,
+          "cumulativeAdr": 82.59322092655367,
+          "kills": 40,
+          "deaths": 33
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.1330528,
+          "cumulativeRating": 1.0808047729999999,
+          "roundKd": 0.90625,
+          "cumulativeKd": 0.9580838323353293,
+          "roundAdr": 76.5,
+          "cumulativeAdr": 81.42465800913241,
+          "kills": 29,
+          "deaths": 32
+        }
+      ],
+      "bestMap": {
+        "map": "ancient",
+        "rating": 1.4,
+        "opp": "PINA GAMING",
+        "score": "13–10",
+        "killsDeaths": "22/17",
+        "adr": 103.7
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.38,
+        "opp": "REFX",
+        "score": "6–13",
+        "killsDeaths": "6/18",
+        "adr": 55.2
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.35,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "MIRA LASER",
+      "archeDesc": "Precisão cirúrgica de 55.6% de headshots em 160 abates registrados."
+    },
+    "dhigo92": {
+      "name": "dhigo92",
+      "teamName": "Luminoia Gaming",
+      "pot": 3,
+      "potRank": "#5",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 145,
+      "deaths": 150,
+      "assists": 56,
+      "avgRating": 1.08,
+      "kd": 0.97,
+      "adr": 79.6,
+      "hsPct": 40.7,
+      "headshots": 59,
+      "totalUd": 1081,
+      "avgUd": 108.1,
+      "clutches": 4,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.042519675,
+          "cumulativeRating": 1.042519675,
+          "roundKd": 1,
+          "cumulativeKd": 1,
+          "roundAdr": 75.20407795918368,
+          "cumulativeAdr": 75.20407795918368,
+          "kills": 34,
+          "deaths": 34
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.029754,
+          "cumulativeRating": 1.0361368375,
+          "roundKd": 0.9629629629629629,
+          "cumulativeKd": 0.9836065573770492,
+          "roundAdr": 77.60464953488372,
+          "cumulativeAdr": 76.32608423913044,
+          "kills": 26,
+          "deaths": 27
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.84583549,
+          "cumulativeRating": 0.9727030549999999,
+          "roundKd": 0.7241379310344828,
+          "cumulativeKd": 0.9,
+          "roundAdr": 62.743591410256414,
+          "cumulativeAdr": 72.28244133587786,
+          "kills": 21,
+          "deaths": 29
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.49581875,
+          "cumulativeRating": 1.1034819787499999,
+          "roundKd": 1.3703703703703705,
+          "cumulativeKd": 1.0085470085470085,
+          "roundAdr": 104.63414365853659,
+          "cumulativeAdr": 79.99418433139535,
+          "kills": 37,
+          "deaths": 27
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.985241165,
+          "cumulativeRating": 1.0798338159999998,
+          "roundKd": 0.8181818181818182,
+          "cumulativeKd": 0.9666666666666667,
+          "roundAdr": 78,
+          "cumulativeAdr": 79.60280235981308,
+          "kills": 27,
+          "deaths": 33
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.84,
+        "opp": "Sem Xocah",
+        "score": "13–5",
+        "killsDeaths": "20/10",
+        "adr": 117.9
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.46,
+        "opp": "PINA GAMING",
+        "score": "7–13",
+        "killsDeaths": "8/19",
+        "adr": 44.4
+      },
+      "favoriteMap": {
+        "map": "anubis",
+        "avgRating": 1.13,
+        "winRate": 75,
+        "wins": 3,
+        "total": 4
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "lbasqueira": {
+      "name": "LBasqueira",
+      "teamName": "PINA GAMING",
+      "pot": 3,
+      "potRank": "#6",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 156,
+      "deaths": 169,
+      "assists": 69,
+      "avgRating": 1.07,
+      "kd": 0.92,
+      "adr": 71.3,
+      "hsPct": 44.9,
+      "headshots": 70,
+      "totalUd": 1347,
+      "avgUd": 134.7,
+      "clutches": 2,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 0.79107233,
+          "cumulativeRating": 0.79107233,
+          "roundKd": 0.6216216216216216,
+          "cumulativeKd": 0.6216216216216216,
+          "roundAdr": 60.086957999999996,
+          "cumulativeAdr": 60.086957999999996,
+          "kills": 23,
+          "deaths": 37
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.1256300000000001,
+          "cumulativeRating": 0.9583511650000001,
+          "roundKd": 1.0909090909090908,
+          "cumulativeKd": 0.7966101694915254,
+          "roundAdr": 66.08107932432432,
+          "cumulativeAdr": 62.75903618072288,
+          "kills": 24,
+          "deaths": 22
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.21211425,
+          "cumulativeRating": 1.04293886,
+          "roundKd": 1.125,
+          "cumulativeKd": 0.891566265060241,
+          "roundAdr": 70.48717964102565,
+          "cumulativeAdr": 65.22950827049179,
+          "kills": 27,
+          "deaths": 24
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.1361433,
+          "cumulativeRating": 1.06623997,
+          "roundKd": 0.9333333333333333,
+          "cumulativeKd": 0.9026548672566371,
+          "roundAdr": 73.27272872727272,
+          "cumulativeAdr": 67.36144622289156,
+          "kills": 28,
+          "deaths": 30
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.07494297,
+          "cumulativeRating": 1.06798057,
+          "roundKd": 0.9642857142857143,
+          "cumulativeKd": 0.9230769230769231,
+          "roundAdr": 79.90789115789474,
+          "cumulativeAdr": 71.30165207024793,
+          "kills": 54,
+          "deaths": 56
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.4,
+        "opp": "Luminoia Gaming",
+        "score": "13–7",
+        "killsDeaths": "17/12",
+        "adr": 84.5
+      },
+      "worstMap": {
+        "map": "ancient",
+        "rating": 0.72,
+        "opp": "Natus Vintchere",
+        "score": "10–13",
+        "killsDeaths": "11/20",
+        "adr": 54.7
+      },
+      "favoriteMap": {
+        "map": "inferno",
+        "avgRating": 1.27,
+        "winRate": 100,
+        "wins": 1,
+        "total": 1
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "umone1": {
+      "name": "umone1",
+      "teamName": "Luminoia Gaming",
+      "pot": 2,
+      "potRank": "#5",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 146,
+      "deaths": 156,
+      "assists": 50,
+      "avgRating": 1.05,
+      "kd": 0.94,
+      "adr": 72.6,
+      "hsPct": 59.6,
+      "headshots": 87,
+      "totalUd": 681,
+      "avgUd": 68.1,
+      "clutches": 2,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.0080070349999999,
+          "cumulativeRating": 1.0080070349999999,
+          "roundKd": 0.8717948717948718,
+          "cumulativeKd": 0.8717948717948718,
+          "roundAdr": 73.48979685714286,
+          "cumulativeAdr": 73.48979685714286,
+          "kills": 34,
+          "deaths": 39
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.088474385,
+          "cumulativeRating": 1.04824071,
+          "roundKd": 1.0344827586206897,
+          "cumulativeKd": 0.9411764705882353,
+          "roundAdr": 75.7209294883721,
+          "cumulativeAdr": 74.53260884782608,
+          "kills": 30,
+          "deaths": 29
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.99374993,
+          "cumulativeRating": 1.0300771166666667,
+          "roundKd": 0.9285714285714286,
+          "cumulativeKd": 0.9375,
+          "roundAdr": 68.33333384615385,
+          "cumulativeAdr": 72.68702316030534,
+          "kills": 26,
+          "deaths": 28
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.2647604499999998,
+          "cumulativeRating": 1.08874795,
+          "roundKd": 1.0714285714285714,
+          "cumulativeKd": 0.967741935483871,
+          "roundAdr": 79.36584902439024,
+          "cumulativeAdr": 74.27906886046513,
+          "kills": 30,
+          "deaths": 28
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.90687973,
+          "cumulativeRating": 1.052374306,
+          "roundKd": 0.8125,
+          "cumulativeKd": 0.9358974358974359,
+          "roundAdr": 65.85714250000001,
+          "cumulativeAdr": 72.62616742523366,
+          "kills": 26,
+          "deaths": 32
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.33,
+        "opp": "Sem Xocah",
+        "score": "13–5",
+        "killsDeaths": "14/11",
+        "adr": 80.9
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.82,
+        "opp": "REFX",
+        "score": "16–13",
+        "killsDeaths": "17/22",
+        "adr": 64.7
+      },
+      "favoriteMap": {
+        "map": "anubis",
+        "avgRating": 1.06,
+        "winRate": 75,
+        "wins": 3,
+        "total": 4
+      },
+      "archetype": "MIRA LASER",
+      "archeDesc": "Precisão cirúrgica de 59.6% de headshots em 146 abates registrados."
+    },
+    "_hotz": {
+      "name": "_hoTz",
+      "teamName": "PINA GAMING",
+      "pot": 4,
+      "potRank": "#3",
+      "potTotal": 5,
+      "totalMaps": 10,
+      "kills": 149,
+      "deaths": 164,
+      "assists": 33,
+      "avgRating": 1.03,
+      "kd": 0.91,
+      "adr": 62.7,
+      "hsPct": 34.2,
+      "headshots": 51,
+      "totalUd": 1070,
+      "avgUd": 107,
+      "clutches": 6,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 0.8451788499999999,
+          "cumulativeRating": 0.8451788499999999,
+          "roundKd": 0.6388888888888888,
+          "cumulativeKd": 0.6388888888888888,
+          "roundAdr": 63.45652,
+          "cumulativeAdr": 63.45652,
+          "kills": 23,
+          "deaths": 36
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.4224140699999999,
+          "cumulativeRating": 1.13379646,
+          "roundKd": 1.35,
+          "cumulativeKd": 0.8928571428571429,
+          "roundAdr": 70.59459378378378,
+          "cumulativeAdr": 66.63855289156625,
+          "kills": 27,
+          "deaths": 20
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.770022435,
+          "cumulativeRating": 1.0125384516666667,
+          "roundKd": 0.7692307692307693,
+          "cumulativeKd": 0.8536585365853658,
+          "roundAdr": 48.461537923076925,
+          "cumulativeAdr": 60.82786777868852,
+          "kills": 20,
+          "deaths": 26
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.14146845,
+          "cumulativeRating": 1.0447709512499999,
+          "roundKd": 1.1379310344827587,
+          "cumulativeKd": 0.9279279279279279,
+          "roundAdr": 70.86363490909092,
+          "cumulativeAdr": 63.487950632530115,
+          "kills": 33,
+          "deaths": 29
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.9551859650000001,
+          "cumulativeRating": 1.026853954,
+          "roundKd": 0.8679245283018868,
+          "cumulativeKd": 0.9085365853658537,
+          "roundAdr": 60.9078942631579,
+          "cumulativeAdr": 62.67768499586777,
+          "kills": 46,
+          "deaths": 53
+        }
+      ],
+      "bestMap": {
+        "map": "nuke",
+        "rating": 2.12,
+        "opp": "Sem Xocah",
+        "score": "13–0",
+        "killsDeaths": "18/4",
+        "adr": 109.3
+      },
+      "worstMap": {
+        "map": "ancient",
+        "rating": 0.38,
+        "opp": "Luminoia Gaming",
+        "score": "6–13",
+        "killsDeaths": "4/13",
+        "adr": 21.7
+      },
+      "favoriteMap": {
+        "map": "dust2",
+        "avgRating": 1.17,
+        "winRate": 100,
+        "wins": 1,
+        "total": 1
+      },
+      "archetype": "CLUTCH MASTER",
+      "archeDesc": "Frieza absoluta vencendo 6 situações de 1vX sob pressão máxima."
+    },
+    "polippera": {
+      "name": "polippera",
+      "teamName": "Sem Xocah",
+      "pot": 2,
+      "potRank": "#6",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 150,
+      "deaths": 158,
+      "assists": 44,
+      "avgRating": 1.03,
+      "kd": 0.95,
+      "adr": 80.3,
+      "hsPct": 50.7,
+      "headshots": 76,
+      "totalUd": 675,
+      "avgUd": 67.5,
+      "clutches": 6,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.0057104,
+          "cumulativeRating": 1.0057104,
+          "roundKd": 0.7575757575757576,
+          "cumulativeKd": 0.7575757575757576,
+          "roundAdr": 80.95121975609756,
+          "cumulativeAdr": 80.95121975609756,
+          "kills": 25,
+          "deaths": 33
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.7605247,
+          "cumulativeRating": 0.8831175499999999,
+          "roundKd": 0.9310344827586207,
+          "cumulativeKd": 0.8387096774193549,
+          "roundAdr": 75.83783837837838,
+          "cumulativeAdr": 78.5256414102564,
+          "kills": 27,
+          "deaths": 29
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.3951525,
+          "cumulativeRating": 1.0537958666666667,
+          "roundKd": 1.3666666666666667,
+          "cumulativeKd": 1.0108695652173914,
+          "roundAdr": 93.0909090909091,
+          "cumulativeAdr": 83.7786887704918,
+          "kills": 41,
+          "deaths": 30
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.988083035,
+          "cumulativeRating": 1.03736765875,
+          "roundKd": 0.9,
+          "cumulativeKd": 0.9836065573770492,
+          "roundAdr": 76.26829609756098,
+          "cumulativeAdr": 81.88957159509202,
+          "kills": 27,
+          "deaths": 30
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.98216305,
+          "cumulativeRating": 1.0263267370000002,
+          "roundKd": 0.8333333333333334,
+          "cumulativeKd": 0.9493670886075949,
+          "roundAdr": 74.76595753191489,
+          "cumulativeAdr": 80.29523892380952,
+          "kills": 30,
+          "deaths": 36
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.55,
+        "opp": "Natus Vintchere",
+        "score": "13–11",
+        "killsDeaths": "25/16",
+        "adr": 99.6
+      },
+      "worstMap": {
+        "map": "nuke",
+        "rating": 0,
+        "opp": "PINA GAMING",
+        "score": "0–13",
+        "killsDeaths": "1/13",
+        "adr": 34.5
+      },
+      "favoriteMap": {
+        "map": "mirage",
+        "avgRating": 1.25,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "CLUTCH MASTER",
+      "archeDesc": "Frieza absoluta vencendo 6 situações de 1vX sob pressão máxima."
+    },
+    "pedr0bear": {
+      "name": "pedr0bear",
+      "teamName": "REFX",
+      "pot": 4,
+      "potRank": "#4",
+      "potTotal": 5,
+      "totalMaps": 10,
+      "kills": 147,
+      "deaths": 172,
+      "assists": 59,
+      "avgRating": 1.01,
+      "kd": 0.85,
+      "adr": 75.4,
+      "hsPct": 49,
+      "headshots": 72,
+      "totalUd": 884,
+      "avgUd": 88.4,
+      "clutches": 4,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.0459293349999998,
+          "cumulativeRating": 1.0459293349999998,
+          "roundKd": 0.8857142857142857,
+          "cumulativeKd": 0.8857142857142857,
+          "roundAdr": 73.51020559183672,
+          "cumulativeAdr": 73.51020559183672,
+          "kills": 31,
+          "deaths": 35
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.255879,
+          "cumulativeRating": 1.1509041674999998,
+          "roundKd": 1.2142857142857142,
+          "cumulativeKd": 1.0317460317460319,
+          "roundAdr": 87.52380952380952,
+          "cumulativeAdr": 79.97802279120879,
+          "kills": 34,
+          "deaths": 28
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.6093334,
+          "cumulativeRating": 0.9703805783333332,
+          "roundKd": 0.4864864864864865,
+          "cumulativeKd": 0.83,
+          "roundAdr": 63.975,
+          "cumulativeAdr": 75.0916036183206,
+          "kills": 18,
+          "deaths": 37
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.86793058,
+          "cumulativeRating": 0.9447680787499999,
+          "roundKd": 0.7222222222222222,
+          "cumulativeKd": 0.8014705882352942,
+          "roundAdr": 62.93181672727273,
+          "cumulativeAdr": 72.03428577142857,
+          "kills": 26,
+          "deaths": 36
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.2720273,
+          "cumulativeRating": 1.010219923,
+          "roundKd": 1.0555555555555556,
+          "cumulativeKd": 0.8546511627906976,
+          "roundAdr": 87.9999994893617,
+          "cumulativeAdr": 75.41441435135134,
+          "kills": 38,
+          "deaths": 36
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.61,
+        "opp": "Sem Xocah",
+        "score": "13–10",
+        "killsDeaths": "24/14",
+        "adr": 106.3
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.57,
+        "opp": "Gnus Gladiators",
+        "score": "7–13",
+        "killsDeaths": "8/18",
+        "adr": 55.8
+      },
+      "favoriteMap": {
+        "map": "cache",
+        "avgRating": 1.26,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "snalpinha": {
+      "name": "SnalpinhA",
+      "teamName": "PINA GAMING",
+      "pot": 5,
+      "potRank": "#1",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 140,
+      "deaths": 162,
+      "assists": 66,
+      "avgRating": 1.01,
+      "kd": 0.86,
+      "adr": 68.7,
+      "hsPct": 30,
+      "headshots": 42,
+      "totalUd": 1611,
+      "avgUd": 161.1,
+      "clutches": 7,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.0124762,
+          "cumulativeRating": 1.0124762,
+          "roundKd": 1,
+          "cumulativeKd": 1,
+          "roundAdr": 67.34782799999999,
+          "cumulativeAdr": 67.34782799999999,
+          "kills": 32,
+          "deaths": 32
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 1.3003266,
+          "cumulativeRating": 1.1564014,
+          "roundKd": 1.1304347826086956,
+          "cumulativeKd": 1.0545454545454545,
+          "roundAdr": 84.83783583783783,
+          "cumulativeAdr": 75.1445784819277,
+          "kills": 26,
+          "deaths": 23
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.86273245,
+          "cumulativeRating": 1.05851175,
+          "roundKd": 0.7307692307692307,
+          "cumulativeKd": 0.9506172839506173,
+          "roundAdr": 64.89743461538463,
+          "cumulativeAdr": 71.86885216393442,
+          "kills": 19,
+          "deaths": 26
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.94480437,
+          "cumulativeRating": 1.030084905,
+          "roundKd": 0.8275862068965517,
+          "cumulativeKd": 0.9181818181818182,
+          "roundAdr": 69.25,
+          "cumulativeAdr": 71.17469857831324,
+          "kills": 24,
+          "deaths": 29
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.91501185,
+          "cumulativeRating": 1.007070294,
+          "roundKd": 0.75,
+          "cumulativeKd": 0.8641975308641975,
+          "roundAdr": 63.39473752631578,
+          "cumulativeAdr": 68.73140502479337,
+          "kills": 39,
+          "deaths": 52
+        }
+      ],
+      "bestMap": {
+        "map": "nuke",
+        "rating": 1.59,
+        "opp": "Sem Xocah",
+        "score": "13–0",
+        "killsDeaths": "11/6",
+        "adr": 101.8
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.66,
+        "opp": "Natus Vintchere",
+        "score": "10–13",
+        "killsDeaths": "10/17",
+        "adr": 49
+      },
+      "favoriteMap": {
+        "map": "dust2",
+        "avgRating": 0.99,
+        "winRate": 100,
+        "wins": 1,
+        "total": 1
+      },
+      "archetype": "SUPORTE LETAL",
+      "archeDesc": "Você causou 1611 de dano com utilitários (161.1/mapa) enquanto sustentava o time."
+    },
+    "medzr": {
+      "name": "MedzR",
+      "teamName": "Sem Xocah",
+      "pot": 5,
+      "potRank": "#2",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 124,
+      "deaths": 153,
+      "assists": 38,
+      "avgRating": 0.95,
+      "kd": 0.81,
+      "adr": 65,
+      "hsPct": 43.5,
+      "headshots": 54,
+      "totalUd": 912,
+      "avgUd": 91.2,
+      "clutches": 0,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.1557724999999999,
+          "cumulativeRating": 1.1557724999999999,
+          "roundKd": 1.0666666666666667,
+          "cumulativeKd": 1.0666666666666667,
+          "roundAdr": 78.51219756097561,
+          "cumulativeAdr": 78.51219756097561,
+          "kills": 32,
+          "deaths": 30
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.80518533,
+          "cumulativeRating": 0.980478915,
+          "roundKd": 0.6896551724137931,
+          "cumulativeKd": 0.8813559322033898,
+          "roundAdr": 61.78378545945946,
+          "cumulativeAdr": 70.57692515384616,
+          "kills": 20,
+          "deaths": 29
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.0063836,
+          "cumulativeRating": 0.98911381,
+          "roundKd": 0.8461538461538461,
+          "cumulativeKd": 0.8705882352941177,
+          "roundAdr": 55.31818109090909,
+          "cumulativeAdr": 65.07377155737706,
+          "kills": 22,
+          "deaths": 26
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 1.0155699999999999,
+          "cumulativeRating": 0.9957278574999999,
+          "roundKd": 0.8787878787878788,
+          "cumulativeKd": 0.8728813559322034,
+          "roundAdr": 76.87805165853658,
+          "cumulativeAdr": 68.04294630674846,
+          "kills": 29,
+          "deaths": 33
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.75561137,
+          "cumulativeRating": 0.94770456,
+          "roundKd": 0.6,
+          "cumulativeKd": 0.8104575163398693,
+          "roundAdr": 54.23404280851064,
+          "cumulativeAdr": 64.9523821904762,
+          "kills": 21,
+          "deaths": 35
+        }
+      ],
+      "bestMap": {
+        "map": "mirage",
+        "rating": 1.37,
+        "opp": "Natus Vintchere",
+        "score": "13–7",
+        "killsDeaths": "16/12",
+        "adr": 79.5
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.64,
+        "opp": "Natus Vintchere",
+        "score": "13–11",
+        "killsDeaths": "6/14",
+        "adr": 35.2
+      },
+      "favoriteMap": {
+        "map": "mirage",
+        "avgRating": 1.14,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "kgadoo": {
+      "name": "KgAdOo",
+      "teamName": "Gnus Gladiators",
+      "pot": 5,
+      "potRank": "#3",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 140,
+      "deaths": 178,
+      "assists": 57,
+      "avgRating": 0.93,
+      "kd": 0.79,
+      "adr": 64.4,
+      "hsPct": 46.4,
+      "headshots": 65,
+      "totalUd": 1198,
+      "avgUd": 119.8,
+      "clutches": 7,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 0.9904955,
+          "cumulativeRating": 0.9904955,
+          "roundKd": 0.75,
+          "cumulativeKd": 0.75,
+          "roundAdr": 70.2926831707317,
+          "cumulativeAdr": 70.2926831707317,
+          "kills": 24,
+          "deaths": 32
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.8219753249999999,
+          "cumulativeRating": 0.9062354125,
+          "roundKd": 0.7096774193548387,
+          "cumulativeKd": 0.7301587301587301,
+          "roundAdr": 60.20930027906977,
+          "cumulativeAdr": 65.13095145238096,
+          "kills": 22,
+          "deaths": 31
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 1.12030845,
+          "cumulativeRating": 0.9775930916666665,
+          "roundKd": 0.9583333333333334,
+          "cumulativeKd": 0.7931034482758621,
+          "roundAdr": 60.85,
+          "cumulativeAdr": 63.74999937096774,
+          "kills": 23,
+          "deaths": 24
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.77169573,
+          "cumulativeRating": 0.92611875125,
+          "roundKd": 0.6857142857142857,
+          "cumulativeKd": 0.7622950819672131,
+          "roundAdr": 59.2222202,
+          "cumulativeAdr": 62.54437769822486,
+          "kills": 24,
+          "deaths": 35
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.9608842,
+          "cumulativeRating": 0.933071841,
+          "roundKd": 0.8392857142857143,
+          "cumulativeKd": 0.7865168539325843,
+          "roundAdr": 68.46052884210526,
+          "cumulativeAdr": 64.37959193061225,
+          "kills": 47,
+          "deaths": 56
+        }
+      ],
+      "bestMap": {
+        "map": "ancient",
+        "rating": 1.27,
+        "opp": "REFX",
+        "score": "13–7",
+        "killsDeaths": "15/12",
+        "adr": 72.2
+      },
+      "worstMap": {
+        "map": "inferno",
+        "rating": 0.7,
+        "opp": "Natus Vintchere",
+        "score": "8–13",
+        "killsDeaths": "10/16",
+        "adr": 52.3
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.07,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "CLUTCH MASTER",
+      "archeDesc": "Frieza absoluta vencendo 7 situações de 1vX sob pressão máxima."
+    },
+    "zorkk": {
+      "name": "zorKk",
+      "teamName": "Natus Vintchere",
+      "pot": 5,
+      "potRank": "#4",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 129,
+      "deaths": 169,
+      "assists": 40,
+      "avgRating": 0.87,
+      "kd": 0.76,
+      "adr": 64.4,
+      "hsPct": 49.6,
+      "headshots": 64,
+      "totalUd": 352,
+      "avgUd": 35.2,
+      "clutches": 2,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.2040462,
+          "cumulativeRating": 1.2040462,
+          "roundKd": 1,
+          "cumulativeKd": 1,
+          "roundAdr": 83.934783,
+          "cumulativeAdr": 83.934783,
+          "kills": 34,
+          "deaths": 34
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.68794605,
+          "cumulativeRating": 0.945996125,
+          "roundKd": 0.6756756756756757,
+          "cumulativeKd": 0.8309859154929577,
+          "roundAdr": 59.38095452380952,
+          "cumulativeAdr": 72.21591031818183,
+          "kills": 25,
+          "deaths": 37
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.62262185,
+          "cumulativeRating": 0.8382047,
+          "roundKd": 0.4722222222222222,
+          "cumulativeKd": 0.7102803738317757,
+          "roundAdr": 51.93181890909091,
+          "cumulativeAdr": 65.45454651515152,
+          "kills": 17,
+          "deaths": 36
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.82024472,
+          "cumulativeRating": 0.833714705,
+          "roundKd": 0.7419354838709677,
+          "cumulativeKd": 0.717391304347826,
+          "roundAdr": 61.7777764,
+          "cumulativeAdr": 64.51977445197741,
+          "kills": 23,
+          "deaths": 31
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.033167775,
+          "cumulativeRating": 0.8736053189999999,
+          "roundKd": 0.967741935483871,
+          "cumulativeKd": 0.7633136094674556,
+          "roundAdr": 63.785715,
+          "cumulativeAdr": 64.37899592694065,
+          "kills": 30,
+          "deaths": 31
+        }
+      ],
+      "bestMap": {
+        "map": "ancient",
+        "rating": 1.23,
+        "opp": "PINA GAMING",
+        "score": "13–10",
+        "killsDeaths": "17/19",
+        "adr": 90.7
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.43,
+        "opp": "REFX",
+        "score": "6–13",
+        "killsDeaths": "9/18",
+        "adr": 44.5
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.11,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "jungee-": {
+      "name": "jungee-",
+      "teamName": "Sem Xocah",
+      "pot": 4,
+      "potRank": "#5",
+      "potTotal": 5,
+      "totalMaps": 8,
+      "kills": 84,
+      "deaths": 114,
+      "assists": 51,
+      "avgRating": 0.86,
+      "kd": 0.74,
+      "adr": 61.3,
+      "hsPct": 38.1,
+      "headshots": 32,
+      "totalUd": 923,
+      "avgUd": 115.4,
+      "clutches": 2,
+      "evolution": [
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.614284485,
+          "cumulativeRating": 0.614284485,
+          "roundKd": 0.4666666666666667,
+          "cumulativeKd": 0.4666666666666667,
+          "roundAdr": 50.27026883783784,
+          "cumulativeAdr": 50.27026883783784,
+          "kills": 14,
+          "deaths": 30
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.853610395,
+          "cumulativeRating": 0.73394744,
+          "roundKd": 0.7307692307692307,
+          "cumulativeKd": 0.5892857142857143,
+          "roundAdr": 52.99999927272727,
+          "cumulativeAdr": 51.75308537037037,
+          "kills": 19,
+          "deaths": 26
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.767295655,
+          "cumulativeRating": 0.7450635116666667,
+          "roundKd": 0.72,
+          "cumulativeKd": 0.6296296296296297,
+          "roundAdr": 54.951220829268294,
+          "cumulativeAdr": 52.82786859836066,
+          "kills": 18,
+          "deaths": 25
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 1.19221175,
+          "cumulativeRating": 0.8568505712500001,
+          "roundKd": 1,
+          "cumulativeKd": 0.7368421052631579,
+          "roundAdr": 83.17021310638297,
+          "cumulativeAdr": 61.26627210059172,
+          "kills": 33,
+          "deaths": 33
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.26,
+        "opp": "REFX",
+        "score": "10–13",
+        "killsDeaths": "16/14",
+        "adr": 87.1
+      },
+      "worstMap": {
+        "map": "nuke",
+        "rating": 0.43,
+        "opp": "PINA GAMING",
+        "score": "0–13",
+        "killsDeaths": "5/13",
+        "adr": 38.6
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.13,
+        "winRate": 100,
+        "wins": 1,
+        "total": 1
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "leo1800": {
+      "name": "Leo1800",
+      "teamName": "Luminoia Gaming",
+      "pot": 5,
+      "potRank": "#5",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 105,
+      "deaths": 160,
+      "assists": 55,
+      "avgRating": 0.84,
+      "kd": 0.66,
+      "adr": 62.5,
+      "hsPct": 32.4,
+      "headshots": 34,
+      "totalUd": 416,
+      "avgUd": 41.6,
+      "clutches": 2,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 0.9634942500000001,
+          "cumulativeRating": 0.9634942500000001,
+          "roundKd": 0.8421052631578947,
+          "cumulativeKd": 0.8421052631578947,
+          "roundAdr": 75.34693530612245,
+          "cumulativeAdr": 75.34693530612245,
+          "kills": 32,
+          "deaths": 38
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.8245274,
+          "cumulativeRating": 0.8940108250000001,
+          "roundKd": 0.6363636363636364,
+          "cumulativeKd": 0.7464788732394366,
+          "roundAdr": 56.627906604651166,
+          "cumulativeAdr": 66.5978240652174,
+          "kills": 21,
+          "deaths": 33
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.88053917,
+          "cumulativeRating": 0.8895202733333334,
+          "roundKd": 0.6785714285714286,
+          "cumulativeKd": 0.7272727272727273,
+          "roundAdr": 60.435897948717944,
+          "cumulativeAdr": 64.76335751145038,
+          "kills": 19,
+          "deaths": 28
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.9010784000000001,
+          "cumulativeRating": 0.892409805,
+          "roundKd": 0.6785714285714286,
+          "cumulativeKd": 0.7165354330708661,
+          "roundAdr": 62.682929609756094,
+          "cumulativeAdr": 64.26744155813954,
+          "kills": 19,
+          "deaths": 28
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.6283276,
+          "cumulativeRating": 0.839593364,
+          "roundKd": 0.42424242424242425,
+          "cumulativeKd": 0.65625,
+          "roundAdr": 55.5,
+          "cumulativeAdr": 62.546728728971964,
+          "kills": 14,
+          "deaths": 33
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.25,
+        "opp": "REFX",
+        "score": "16–13",
+        "killsDeaths": "24/22",
+        "adr": 86.4
+      },
+      "worstMap": {
+        "map": "mirage",
+        "rating": 0.58,
+        "opp": "Sem Xocah",
+        "score": "10–13",
+        "killsDeaths": "7/18",
+        "adr": 53.3
+      },
+      "favoriteMap": {
+        "map": "anubis",
+        "avgRating": 1.05,
+        "winRate": 75,
+        "wins": 3,
+        "total": 4
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "rogerin-xddd": {
+      "name": "rogeriN-xddd",
+      "teamName": "Natus Vintchere",
+      "pot": null,
+      "potRank": "#1",
+      "potTotal": 3,
+      "totalMaps": 10,
+      "kills": 121,
+      "deaths": 164,
+      "assists": 36,
+      "avgRating": 0.83,
+      "kd": 0.74,
+      "adr": 62.2,
+      "hsPct": 40.5,
+      "headshots": 49,
+      "totalUd": 463,
+      "avgUd": 46.3,
+      "clutches": 1,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 1.03856765,
+          "cumulativeRating": 1.03856765,
+          "roundKd": 0.9333333333333333,
+          "cumulativeKd": 0.9333333333333333,
+          "roundAdr": 62.891304,
+          "cumulativeAdr": 62.891304,
+          "kills": 28,
+          "deaths": 30
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.70428243,
+          "cumulativeRating": 0.8714250400000001,
+          "roundKd": 0.6571428571428571,
+          "cumulativeKd": 0.7846153846153846,
+          "roundAdr": 65.76190404761904,
+          "cumulativeAdr": 64.26136311363636,
+          "kills": 23,
+          "deaths": 35
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.964339125,
+          "cumulativeRating": 0.9023964016666667,
+          "roundKd": 0.967741935483871,
+          "cumulativeKd": 0.84375,
+          "roundAdr": 68.93181818181819,
+          "cumulativeAdr": 65.81818146969697,
+          "kills": 30,
+          "deaths": 31
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.6810963,
+          "cumulativeRating": 0.8470713762500001,
+          "roundKd": 0.5135135135135135,
+          "cumulativeKd": 0.7518796992481203,
+          "roundAdr": 59.155556,
+          "cumulativeAdr": 64.12429363841807,
+          "kills": 19,
+          "deaths": 37
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.78669695,
+          "cumulativeRating": 0.8349964910000001,
+          "roundKd": 0.6774193548387096,
+          "cumulativeKd": 0.7378048780487805,
+          "roundAdr": 54.0238115,
+          "cumulativeAdr": 62.18721487214611,
+          "kills": 21,
+          "deaths": 31
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 1.25,
+        "opp": "Sem Xocah",
+        "score": "11–13",
+        "killsDeaths": "20/15",
+        "adr": 76.5
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.48,
+        "opp": "REFX",
+        "score": "6–13",
+        "killsDeaths": "8/15",
+        "adr": 41.3
+      },
+      "favoriteMap": {
+        "map": "ancient",
+        "avgRating": 1.07,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "mwtheus": {
+      "name": "mwtheus",
+      "teamName": "REFX",
+      "pot": 5,
+      "potRank": "#6",
+      "potTotal": 6,
+      "totalMaps": 10,
+      "kills": 113,
+      "deaths": 172,
+      "assists": 46,
+      "avgRating": 0.79,
+      "kd": 0.66,
+      "adr": 61.4,
+      "hsPct": 54,
+      "headshots": 61,
+      "totalUd": 717,
+      "avgUd": 71.7,
+      "clutches": 1,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 0.86337715,
+          "cumulativeRating": 0.86337715,
+          "roundKd": 0.65,
+          "cumulativeKd": 0.65,
+          "roundAdr": 67.06122102040815,
+          "cumulativeAdr": 67.06122102040815,
+          "kills": 26,
+          "deaths": 40
+        },
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.86115948,
+          "cumulativeRating": 0.862268315,
+          "roundKd": 0.75,
+          "cumulativeKd": 0.6911764705882353,
+          "roundAdr": 50.619048547619045,
+          "cumulativeAdr": 59.472526032967025,
+          "kills": 21,
+          "deaths": 28
+        },
+        {
+          "round": 3,
+          "label": "R3",
+          "maps": 2,
+          "roundRating": 0.81937257,
+          "cumulativeRating": 0.8479697333333333,
+          "roundKd": 0.7272727272727273,
+          "cumulativeKd": 0.7029702970297029,
+          "roundAdr": 74,
+          "cumulativeAdr": 63.90839594656488,
+          "kills": 24,
+          "deaths": 33
+        },
+        {
+          "round": 4,
+          "label": "R4",
+          "maps": 2,
+          "roundRating": 0.69186042,
+          "cumulativeRating": 0.808942405,
+          "roundKd": 0.6,
+          "cumulativeKd": 0.6764705882352942,
+          "roundAdr": 65.77272872727272,
+          "cumulativeAdr": 64.3771424742857,
+          "kills": 21,
+          "deaths": 35
+        },
+        {
+          "round": 5,
+          "label": "R5",
+          "maps": 2,
+          "roundRating": 0.702473065,
+          "cumulativeRating": 0.787648537,
+          "roundKd": 0.5833333333333334,
+          "cumulativeKd": 0.6569767441860465,
+          "roundAdr": 50.425531404255324,
+          "cumulativeAdr": 61.423423013513506,
+          "kills": 21,
+          "deaths": 36
+        }
+      ],
+      "bestMap": {
+        "map": "ancient",
+        "rating": 1.11,
+        "opp": "Gnus Gladiators",
+        "score": "7–13",
+        "killsDeaths": "15/16",
+        "adr": 90.3
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.37,
+        "opp": "PINA GAMING",
+        "score": "7–13",
+        "killsDeaths": "5/18",
+        "adr": 54.6
+      },
+      "favoriteMap": {
+        "map": "cache",
+        "avgRating": 0.87,
+        "winRate": 100,
+        "wins": 2,
+        "total": 2
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "qgzera": {
+      "name": "QGZERA",
+      "teamName": "Sem Xocah",
+      "pot": null,
+      "potRank": "#2",
+      "potTotal": 3,
+      "totalMaps": 2,
+      "kills": 16,
+      "deaths": 30,
+      "assists": 12,
+      "avgRating": 0.76,
+      "kd": 0.53,
+      "adr": 53,
+      "hsPct": 43.8,
+      "headshots": 7,
+      "totalUd": 198,
+      "avgUd": 99,
+      "clutches": 0,
+      "evolution": [
+        {
+          "round": 1,
+          "label": "R1",
+          "maps": 2,
+          "roundRating": 0.76424285,
+          "cumulativeRating": 0.76424285,
+          "roundKd": 0.5333333333333333,
+          "cumulativeKd": 0.5333333333333333,
+          "roundAdr": 53,
+          "cumulativeAdr": 53,
+          "kills": 16,
+          "deaths": 30
+        }
+      ],
+      "bestMap": {
+        "map": "nuke",
+        "rating": 0.96,
+        "opp": "Gnus Gladiators",
+        "score": "13–7",
+        "killsDeaths": "9/13",
+        "adr": 57.2
+      },
+      "worstMap": {
+        "map": "anubis",
+        "rating": 0.57,
+        "opp": "Gnus Gladiators",
+        "score": "8–13",
+        "killsDeaths": "7/17",
+        "adr": 49
+      },
+      "favoriteMap": {
+        "map": "nuke",
+        "avgRating": 0.96,
+        "winRate": 100,
+        "wins": 1,
+        "total": 1
+      },
+      "archetype": "ESPECIALISTA TÁTICO",
+      "archeDesc": "Presença equilibrada e leitura de jogo consistente em todas as rodadas."
+    },
+    "iago complete": {
+      "name": "iago complete",
+      "teamName": "Natus Vintchere",
+      "pot": null,
+      "potRank": "#3",
+      "potTotal": 3,
+      "totalMaps": 2,
+      "kills": 20,
+      "deaths": 35,
+      "assists": 9,
+      "avgRating": 0.71,
+      "kd": 0.57,
+      "adr": 72.3,
+      "hsPct": 55,
+      "headshots": 11,
+      "totalUd": 147,
+      "avgUd": 73.5,
+      "clutches": 1,
+      "evolution": [
+        {
+          "round": 2,
+          "label": "R2",
+          "maps": 2,
+          "roundRating": 0.7059411849999999,
+          "cumulativeRating": 0.7059411849999999,
+          "roundKd": 0.5714285714285714,
+          "cumulativeKd": 0.5714285714285714,
+          "roundAdr": 72.28571333333333,
+          "cumulativeAdr": 72.28571333333333,
+          "kills": 20,
+          "deaths": 35
+        }
+      ],
+      "bestMap": {
+        "map": "anubis",
+        "rating": 0.76,
+        "opp": "REFX",
+        "score": "6–13",
+        "killsDeaths": "10/16",
+        "adr": 85.4
+      },
+      "worstMap": {
+        "map": "cache",
+        "rating": 0.66,
+        "opp": "REFX",
+        "score": "10–13",
+        "killsDeaths": "10/19",
+        "adr": 61.5
+      },
+      "favoriteMap": {
+        "map": "anubis",
+        "avgRating": 0.76,
+        "winRate": 0,
+        "wins": 0,
+        "total": 1
+      },
+      "archetype": "MIRA LASER",
+      "archeDesc": "Precisão cirúrgica de 55.0% de headshots em 20 abates registrados."
+    }
+  }
+}

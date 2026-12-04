@@ -1,0 +1,1841 @@
+{
+  "environment": "static synthetic loopback fixture, no database or transitions",
+  "layouts": [
+    {
+      "stage": "username-picker",
+      "width": 320,
+      "audit": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 59,
+          "incomplete": 1,
+          "passes": 29,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 10,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<h2 id=\"apostuca-dialog-title\">Criar Apostuca</h2>",
+                "target": [
+                  "#apostuca-dialog-title"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Tipo de proposta<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(1)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select>",
+                "target": [
+                  "select[name=\"kind\"]"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Enunciado da proposta<input class=\"input\" name=\"statement\" required=\"\" minlength=\"10\" maxlength=\"280\" value=\"\" placeholder=\"Caiosergio ser\u00e1 MVP da rodada 2\"></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(2)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como conferir o resultado<textarea class=\"input\" name=\"criterion\" required=\"\" minlength=\"10\" maxlength=\"1000\" rows=\"3\" placeholder=\"Descreva a fonte e o crit\u00e9rio para conferir o palpite.\"></textarea></label>",
+                "target": [
+                  "label:nth-child(3)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Rodada ou contexto (opcional)<input class=\"input\" name=\"context_note\" maxlength=\"80\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(4)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Prazo de aceite (hor\u00e1rio deste dispositivo)<input class=\"input\" type=\"datetime-local\" name=\"closes_at\" required=\"\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(5)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<p>Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o resultado de quem aceitar. Se n\u00e3o for poss\u00edvel confirmar o resultado, n\u00e3o h\u00e1 vencedor nem pontua\u00e7\u00e3o definida.</p>",
+                "target": [
+                  "#apostuca-fields > p:nth-child(6)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como definir as pastucas<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select></label>",
+                "target": [
+                  "label:nth-child(7)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select>",
+                "target": [
+                  "select[name=\"pricing_mode\"]"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "selects": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "kind",
+          "text": "Proposta livre"
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "pricing_mode",
+          "text": "Valores fixos"
+        }
+      ],
+      "manual": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-dialog-title",
+          "text": "Criar Apostuca",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(1)",
+          "text": "Tipo de propostaConfrontoProposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"kind\"]",
+          "text": "Proposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(2)",
+          "text": "Enunciado da proposta",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(3)",
+          "text": "Como conferir o resultado",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(4)",
+          "text": "Rodada ou contexto (opcional)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(5)",
+          "text": "Prazo de aceite (hor\u00e1rio deste dispositivo)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(156, 163, 175)",
+          "selector": "#apostuca-fields > p:nth-child(6)",
+          "text": "Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o re",
+          "visible": true,
+          "contrast_ratio": 7.28
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(7)",
+          "text": "Como definir as pastucasValores fixosODDs",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"pricing_mode\"]",
+          "text": "Valores fixos",
+          "visible": true,
+          "contrast_ratio": 18.49
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "stage": "username-picker",
+      "width": 390,
+      "audit": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 59,
+          "incomplete": 1,
+          "passes": 29,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 10,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<h2 id=\"apostuca-dialog-title\">Criar Apostuca</h2>",
+                "target": [
+                  "#apostuca-dialog-title"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Tipo de proposta<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(1)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select>",
+                "target": [
+                  "select[name=\"kind\"]"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Enunciado da proposta<input class=\"input\" name=\"statement\" required=\"\" minlength=\"10\" maxlength=\"280\" value=\"\" placeholder=\"Caiosergio ser\u00e1 MVP da rodada 2\"></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(2)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como conferir o resultado<textarea class=\"input\" name=\"criterion\" required=\"\" minlength=\"10\" maxlength=\"1000\" rows=\"3\" placeholder=\"Descreva a fonte e o crit\u00e9rio para conferir o palpite.\"></textarea></label>",
+                "target": [
+                  "label:nth-child(3)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Rodada ou contexto (opcional)<input class=\"input\" name=\"context_note\" maxlength=\"80\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(4)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Prazo de aceite (hor\u00e1rio deste dispositivo)<input class=\"input\" type=\"datetime-local\" name=\"closes_at\" required=\"\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(5)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<p>Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o resultado de quem aceitar. Se n\u00e3o for poss\u00edvel confirmar o resultado, n\u00e3o h\u00e1 vencedor nem pontua\u00e7\u00e3o definida.</p>",
+                "target": [
+                  "#apostuca-fields > p:nth-child(6)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como definir as pastucas<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select></label>",
+                "target": [
+                  "label:nth-child(7)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select>",
+                "target": [
+                  "select[name=\"pricing_mode\"]"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "selects": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "kind",
+          "text": "Proposta livre"
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "pricing_mode",
+          "text": "Valores fixos"
+        }
+      ],
+      "manual": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-dialog-title",
+          "text": "Criar Apostuca",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(1)",
+          "text": "Tipo de propostaConfrontoProposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"kind\"]",
+          "text": "Proposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(2)",
+          "text": "Enunciado da proposta",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(3)",
+          "text": "Como conferir o resultado",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(4)",
+          "text": "Rodada ou contexto (opcional)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(5)",
+          "text": "Prazo de aceite (hor\u00e1rio deste dispositivo)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(156, 163, 175)",
+          "selector": "#apostuca-fields > p:nth-child(6)",
+          "text": "Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o re",
+          "visible": true,
+          "contrast_ratio": 7.28
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(7)",
+          "text": "Como definir as pastucasValores fixosODDs",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"pricing_mode\"]",
+          "text": "Valores fixos",
+          "visible": true,
+          "contrast_ratio": 18.49
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "stage": "username-picker",
+      "width": 768,
+      "audit": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 59,
+          "incomplete": 1,
+          "passes": 29,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 10,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<h2 id=\"apostuca-dialog-title\">Criar Apostuca</h2>",
+                "target": [
+                  "#apostuca-dialog-title"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Tipo de proposta<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(1)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select>",
+                "target": [
+                  "select[name=\"kind\"]"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Enunciado da proposta<input class=\"input\" name=\"statement\" required=\"\" minlength=\"10\" maxlength=\"280\" value=\"\" placeholder=\"Caiosergio ser\u00e1 MVP da rodada 2\"></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(2)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como conferir o resultado<textarea class=\"input\" name=\"criterion\" required=\"\" minlength=\"10\" maxlength=\"1000\" rows=\"3\" placeholder=\"Descreva a fonte e o crit\u00e9rio para conferir o palpite.\"></textarea></label>",
+                "target": [
+                  "label:nth-child(3)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Rodada ou contexto (opcional)<input class=\"input\" name=\"context_note\" maxlength=\"80\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(4)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Prazo de aceite (hor\u00e1rio deste dispositivo)<input class=\"input\" type=\"datetime-local\" name=\"closes_at\" required=\"\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(5)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<p>Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o resultado de quem aceitar. Se n\u00e3o for poss\u00edvel confirmar o resultado, n\u00e3o h\u00e1 vencedor nem pontua\u00e7\u00e3o definida.</p>",
+                "target": [
+                  "#apostuca-fields > p:nth-child(6)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como definir as pastucas<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select></label>",
+                "target": [
+                  "label:nth-child(7)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select>",
+                "target": [
+                  "select[name=\"pricing_mode\"]"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "selects": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "kind",
+          "text": "Proposta livre"
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "pricing_mode",
+          "text": "Valores fixos"
+        }
+      ],
+      "manual": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-dialog-title",
+          "text": "Criar Apostuca",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(1)",
+          "text": "Tipo de propostaConfrontoProposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"kind\"]",
+          "text": "Proposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(2)",
+          "text": "Enunciado da proposta",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(3)",
+          "text": "Como conferir o resultado",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(4)",
+          "text": "Rodada ou contexto (opcional)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(5)",
+          "text": "Prazo de aceite (hor\u00e1rio deste dispositivo)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(156, 163, 175)",
+          "selector": "#apostuca-fields > p:nth-child(6)",
+          "text": "Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o re",
+          "visible": true,
+          "contrast_ratio": 7.28
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(7)",
+          "text": "Como definir as pastucasValores fixosODDs",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"pricing_mode\"]",
+          "text": "Valores fixos",
+          "visible": true,
+          "contrast_ratio": 18.49
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "stage": "username-picker",
+      "width": 1280,
+      "audit": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 59,
+          "incomplete": 1,
+          "passes": 29,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 10,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<h2 id=\"apostuca-dialog-title\">Criar Apostuca</h2>",
+                "target": [
+                  "#apostuca-dialog-title"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Tipo de proposta<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(1)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select>",
+                "target": [
+                  "select[name=\"kind\"]"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Enunciado da proposta<input class=\"input\" name=\"statement\" required=\"\" minlength=\"10\" maxlength=\"280\" value=\"\" placeholder=\"Caiosergio ser\u00e1 MVP da rodada 2\"></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(2)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como conferir o resultado<textarea class=\"input\" name=\"criterion\" required=\"\" minlength=\"10\" maxlength=\"1000\" rows=\"3\" placeholder=\"Descreva a fonte e o crit\u00e9rio para conferir o palpite.\"></textarea></label>",
+                "target": [
+                  "label:nth-child(3)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Rodada ou contexto (opcional)<input class=\"input\" name=\"context_note\" maxlength=\"80\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(4)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Prazo de aceite (hor\u00e1rio deste dispositivo)<input class=\"input\" type=\"datetime-local\" name=\"closes_at\" required=\"\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(5)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<p>Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o resultado de quem aceitar. Se n\u00e3o for poss\u00edvel confirmar o resultado, n\u00e3o h\u00e1 vencedor nem pontua\u00e7\u00e3o definida.</p>",
+                "target": [
+                  "#apostuca-fields > p:nth-child(6)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como definir as pastucas<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select></label>",
+                "target": [
+                  "label:nth-child(7)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select>",
+                "target": [
+                  "select[name=\"pricing_mode\"]"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "selects": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "kind",
+          "text": "Proposta livre"
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "pricing_mode",
+          "text": "Valores fixos"
+        }
+      ],
+      "manual": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-dialog-title",
+          "text": "Criar Apostuca",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(1)",
+          "text": "Tipo de propostaConfrontoProposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"kind\"]",
+          "text": "Proposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(2)",
+          "text": "Enunciado da proposta",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(3)",
+          "text": "Como conferir o resultado",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(4)",
+          "text": "Rodada ou contexto (opcional)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(5)",
+          "text": "Prazo de aceite (hor\u00e1rio deste dispositivo)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(156, 163, 175)",
+          "selector": "#apostuca-fields > p:nth-child(6)",
+          "text": "Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o re",
+          "visible": true,
+          "contrast_ratio": 7.28
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(7)",
+          "text": "Como definir as pastucasValores fixosODDs",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"pricing_mode\"]",
+          "text": "Valores fixos",
+          "visible": true,
+          "contrast_ratio": 18.49
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "stage": "selected-invite",
+      "width": 320,
+      "audit": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 62,
+          "incomplete": 1,
+          "passes": 26,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 10,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<h2 id=\"apostuca-dialog-title\">Criar Apostuca</h2>",
+                "target": [
+                  "#apostuca-dialog-title"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Tipo de proposta<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(1)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select>",
+                "target": [
+                  "select[name=\"kind\"]"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Enunciado da proposta<input class=\"input\" name=\"statement\" required=\"\" minlength=\"10\" maxlength=\"280\" value=\"\" placeholder=\"Caiosergio ser\u00e1 MVP da rodada 2\"></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(2)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como conferir o resultado<textarea class=\"input\" name=\"criterion\" required=\"\" minlength=\"10\" maxlength=\"1000\" rows=\"3\" placeholder=\"Descreva a fonte e o crit\u00e9rio para conferir o palpite.\"></textarea></label>",
+                "target": [
+                  "label:nth-child(3)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Rodada ou contexto (opcional)<input class=\"input\" name=\"context_note\" maxlength=\"80\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(4)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Prazo de aceite (hor\u00e1rio deste dispositivo)<input class=\"input\" type=\"datetime-local\" name=\"closes_at\" required=\"\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(5)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<p>Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o resultado de quem aceitar. Se n\u00e3o for poss\u00edvel confirmar o resultado, n\u00e3o h\u00e1 vencedor nem pontua\u00e7\u00e3o definida.</p>",
+                "target": [
+                  "#apostuca-fields > p:nth-child(6)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como definir as pastucas<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select></label>",
+                "target": [
+                  "label:nth-child(7)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select>",
+                "target": [
+                  "select[name=\"pricing_mode\"]"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "selects": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "kind",
+          "text": "Proposta livre"
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "pricing_mode",
+          "text": "Valores fixos"
+        }
+      ],
+      "manual": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-dialog-title",
+          "text": "Criar Apostuca",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(1)",
+          "text": "Tipo de propostaConfrontoProposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"kind\"]",
+          "text": "Proposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(2)",
+          "text": "Enunciado da proposta",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(3)",
+          "text": "Como conferir o resultado",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(4)",
+          "text": "Rodada ou contexto (opcional)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(5)",
+          "text": "Prazo de aceite (hor\u00e1rio deste dispositivo)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(156, 163, 175)",
+          "selector": "#apostuca-fields > p:nth-child(6)",
+          "text": "Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o re",
+          "visible": true,
+          "contrast_ratio": 7.28
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(7)",
+          "text": "Como definir as pastucasValores fixosODDs",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"pricing_mode\"]",
+          "text": "Valores fixos",
+          "visible": true,
+          "contrast_ratio": 18.49
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "stage": "selected-invite",
+      "width": 390,
+      "audit": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 62,
+          "incomplete": 1,
+          "passes": 26,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 10,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<h2 id=\"apostuca-dialog-title\">Criar Apostuca</h2>",
+                "target": [
+                  "#apostuca-dialog-title"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Tipo de proposta<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(1)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select>",
+                "target": [
+                  "select[name=\"kind\"]"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Enunciado da proposta<input class=\"input\" name=\"statement\" required=\"\" minlength=\"10\" maxlength=\"280\" value=\"\" placeholder=\"Caiosergio ser\u00e1 MVP da rodada 2\"></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(2)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como conferir o resultado<textarea class=\"input\" name=\"criterion\" required=\"\" minlength=\"10\" maxlength=\"1000\" rows=\"3\" placeholder=\"Descreva a fonte e o crit\u00e9rio para conferir o palpite.\"></textarea></label>",
+                "target": [
+                  "label:nth-child(3)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Rodada ou contexto (opcional)<input class=\"input\" name=\"context_note\" maxlength=\"80\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(4)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Prazo de aceite (hor\u00e1rio deste dispositivo)<input class=\"input\" type=\"datetime-local\" name=\"closes_at\" required=\"\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(5)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<p>Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o resultado de quem aceitar. Se n\u00e3o for poss\u00edvel confirmar o resultado, n\u00e3o h\u00e1 vencedor nem pontua\u00e7\u00e3o definida.</p>",
+                "target": [
+                  "#apostuca-fields > p:nth-child(6)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como definir as pastucas<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select></label>",
+                "target": [
+                  "label:nth-child(7)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select>",
+                "target": [
+                  "select[name=\"pricing_mode\"]"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "selects": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "kind",
+          "text": "Proposta livre"
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "pricing_mode",
+          "text": "Valores fixos"
+        }
+      ],
+      "manual": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-dialog-title",
+          "text": "Criar Apostuca",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(1)",
+          "text": "Tipo de propostaConfrontoProposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"kind\"]",
+          "text": "Proposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(2)",
+          "text": "Enunciado da proposta",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(3)",
+          "text": "Como conferir o resultado",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(4)",
+          "text": "Rodada ou contexto (opcional)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(5)",
+          "text": "Prazo de aceite (hor\u00e1rio deste dispositivo)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(156, 163, 175)",
+          "selector": "#apostuca-fields > p:nth-child(6)",
+          "text": "Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o re",
+          "visible": true,
+          "contrast_ratio": 7.28
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(7)",
+          "text": "Como definir as pastucasValores fixosODDs",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"pricing_mode\"]",
+          "text": "Valores fixos",
+          "visible": true,
+          "contrast_ratio": 18.49
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "stage": "selected-invite",
+      "width": 768,
+      "audit": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 62,
+          "incomplete": 1,
+          "passes": 26,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 9,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<h2 id=\"apostuca-dialog-title\">Criar Apostuca</h2>",
+                "target": [
+                  "#apostuca-dialog-title"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Tipo de proposta<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(1)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select>",
+                "target": [
+                  "select[name=\"kind\"]"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Enunciado da proposta<input class=\"input\" name=\"statement\" required=\"\" minlength=\"10\" maxlength=\"280\" value=\"\" placeholder=\"Caiosergio ser\u00e1 MVP da rodada 2\"></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(2)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como conferir o resultado<textarea class=\"input\" name=\"criterion\" required=\"\" minlength=\"10\" maxlength=\"1000\" rows=\"3\" placeholder=\"Descreva a fonte e o crit\u00e9rio para conferir o palpite.\"></textarea></label>",
+                "target": [
+                  "label:nth-child(3)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Rodada ou contexto (opcional)<input class=\"input\" name=\"context_note\" maxlength=\"80\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(4)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Prazo de aceite (hor\u00e1rio deste dispositivo)<input class=\"input\" type=\"datetime-local\" name=\"closes_at\" required=\"\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(5)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<p>Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o resultado de quem aceitar. Se n\u00e3o for poss\u00edvel confirmar o resultado, n\u00e3o h\u00e1 vencedor nem pontua\u00e7\u00e3o definida.</p>",
+                "target": [
+                  "#apostuca-fields > p:nth-child(6)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select>",
+                "target": [
+                  "select[name=\"pricing_mode\"]"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "selects": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "kind",
+          "text": "Proposta livre"
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "pricing_mode",
+          "text": "Valores fixos"
+        }
+      ],
+      "manual": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-dialog-title",
+          "text": "Criar Apostuca",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(1)",
+          "text": "Tipo de propostaConfrontoProposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"kind\"]",
+          "text": "Proposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(2)",
+          "text": "Enunciado da proposta",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(3)",
+          "text": "Como conferir o resultado",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(4)",
+          "text": "Rodada ou contexto (opcional)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(5)",
+          "text": "Prazo de aceite (hor\u00e1rio deste dispositivo)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(156, 163, 175)",
+          "selector": "#apostuca-fields > p:nth-child(6)",
+          "text": "Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o re",
+          "visible": true,
+          "contrast_ratio": 7.28
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"pricing_mode\"]",
+          "text": "Valores fixos",
+          "visible": true,
+          "contrast_ratio": 18.49
+        }
+      ],
+      "overflow": false
+    },
+    {
+      "stage": "selected-invite",
+      "width": 1280,
+      "audit": {
+        "axeVersion": "4.12.1",
+        "counts": {
+          "inapplicable": 62,
+          "incomplete": 1,
+          "passes": 26,
+          "violations": 0
+        },
+        "incomplete": [
+          {
+            "help": "Elements must meet minimum color contrast ratio thresholds",
+            "helpUrl": "https://dequeuniversity.com/rules/axe/4.12/color-contrast?application=axeAPI",
+            "id": "color-contrast",
+            "impact": "serious",
+            "nodeCount": 9,
+            "nodes": [
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<h2 id=\"apostuca-dialog-title\">Criar Apostuca</h2>",
+                "target": [
+                  "#apostuca-dialog-title"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Tipo de proposta<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(1)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"kind\"><option value=\"match\" disabled=\"\">Confronto</option><option value=\"free\" selected=\"\">Proposta livre</option></select>",
+                "target": [
+                  "select[name=\"kind\"]"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Enunciado da proposta<input class=\"input\" name=\"statement\" required=\"\" minlength=\"10\" maxlength=\"280\" value=\"\" placeholder=\"Caiosergio ser\u00e1 MVP da rodada 2\"></label>",
+                "target": [
+                  "#apostuca-fields > label:nth-child(2)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Como conferir o resultado<textarea class=\"input\" name=\"criterion\" required=\"\" minlength=\"10\" maxlength=\"1000\" rows=\"3\" placeholder=\"Descreva a fonte e o crit\u00e9rio para conferir o palpite.\"></textarea></label>",
+                "target": [
+                  "label:nth-child(3)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Rodada ou contexto (opcional)<input class=\"input\" name=\"context_note\" maxlength=\"80\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(4)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<label>Prazo de aceite (hor\u00e1rio deste dispositivo)<input class=\"input\" type=\"datetime-local\" name=\"closes_at\" required=\"\" value=\"\"></label>",
+                "target": [
+                  "label:nth-child(5)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element",
+                "html": "<p>Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o resultado de quem aceitar. Se n\u00e3o for poss\u00edvel confirmar o resultado, n\u00e3o h\u00e1 vencedor nem pontua\u00e7\u00e3o definida.</p>",
+                "target": [
+                  "#apostuca-fields > p:nth-child(6)"
+                ]
+              },
+              {
+                "failureSummary": "Fix any of the following:\n  Element's background color could not be determined due to a background image",
+                "html": "<select class=\"input\" name=\"pricing_mode\" required=\"\"><option value=\"fixed\" selected=\"\">Valores fixos</option><option value=\"odds\">ODDs</option></select>",
+                "target": [
+                  "select[name=\"pricing_mode\"]"
+                ]
+              }
+            ],
+            "tags": [
+              "cat.color",
+              "wcag2aa",
+              "wcag143",
+              "TTv5",
+              "TT13.c",
+              "EN-301-549",
+              "EN-9.1.4.3",
+              "ACT",
+              "RGAAv4",
+              "RGAA-3.2.1"
+            ]
+          }
+        ],
+        "lifecycle": {
+          "effectiveLaunch": {
+            "browserLaunched": true,
+            "engine": "chrome",
+            "launchHash": 11677035664275012000
+          },
+          "launched": false,
+          "relaunchedBrowser": false,
+          "restartedBackground": false,
+          "restoreStatus": "not_configured",
+          "reused": true,
+          "saveStatus": "not_attempted"
+        },
+        "url": "http://127.0.0.1:4357/apostuca?season=COPA_JUNGE_7",
+        "violations": []
+      },
+      "selects": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "kind",
+          "text": "Proposta livre"
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "color": "rgb(255, 255, 255)",
+          "font": "14px",
+          "height": 44,
+          "name": "pricing_mode",
+          "text": "Valores fixos"
+        }
+      ],
+      "manual": [
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-dialog-title",
+          "text": "Criar Apostuca",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(1)",
+          "text": "Tipo de propostaConfrontoProposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"kind\"]",
+          "text": "Proposta livre",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "#apostuca-fields > label:nth-child(2)",
+          "text": "Enunciado da proposta",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(3)",
+          "text": "Como conferir o resultado",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(4)",
+          "text": "Rodada ou contexto (opcional)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(255, 255, 255)",
+          "selector": "label:nth-child(5)",
+          "text": "Prazo de aceite (hor\u00e1rio deste dispositivo)",
+          "visible": true,
+          "contrast_ratio": 18.49
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "none",
+          "color": "rgb(156, 163, 175)",
+          "selector": "#apostuca-fields > p:nth-child(6)",
+          "text": "Se o palpite acontecer, vale o resultado do criador. Se o palpite n\u00e3o acontecer, vale o re",
+          "visible": true,
+          "contrast_ratio": 7.28
+        },
+        {
+          "background": "rgb(19, 19, 26)",
+          "backgroundImage": "url(\"http://127.0.0.1:4357/assets/chevron-select.svg\")",
+          "color": "rgb(255, 255, 255)",
+          "selector": "select[name=\"pricing_mode\"]",
+          "text": "Valores fixos",
+          "visible": true,
+          "contrast_ratio": 18.49
+        }
+      ],
+      "overflow": false
+    }
+  ],
+  "limitAlert": {
+    "role": "alert",
+    "selected": "teste_beta",
+    "stillOpen": true,
+    "text": "Limite de convites atingido. H\u00e1 limites por autor, por destinat\u00e1rio e entre convites repetidos. Aguarde antes de tentar novamente. As propostas j\u00e1 abertas continuam dispon\u00edveis. Para criar uma proposta aberta, remova o convidado antes de enviar."
+  },
+  "errors": [],
+  "manual_summary": {
+    "minimum_ratio": 7.28,
+    "all_targets_scrolled_fully_visible": true,
+    "notes": "Computed foreground/background after scrolling every incomplete target; gradients/chevron visually inspected in screenshots; this is scoped manual review, not blanket accessibility certification."
+  }
+}

@@ -1,0 +1,239 @@
+(node:63004) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authenticated client forwards only terms and stable idempotency key, no actor ID (26.578709ms)
+✔ logged-out mutation is rejected before network; public listing uses public key (0.573209ms)
+✔ local clients reject remote/privileged config and network errors retain uncertainty (0.215666ms)
+✔ expiring session refreshes against the configured local gateway before protected RPC (0.745125ms)
+✔ 401 renewal retries the same RPC and idempotency key once on the configured gateway (0.702583ms)
+✔ revoked refresh rejects a protected RPC and clears only the expired synthetic session (0.399875ms)
+✖ isolated PostgreSQL: authenticated transitions, immutable agreement, ownership, races and deadlines (445.548958ms)
+✔ local email preview stays disabled, generic and accepts only known event kinds (0.737958ms)
+✖ fixed contracts preserve the actual transactional notification producer (428.561042ms)
+✔ fixed terms validate each independent quantity without deriving odds or rounding (0.772083ms)
+✖ fixed proposal contract and v3/v4 preservation (406.931625ms)
+✖ initial odds offer: optional overrides, explicit consent boundary and existing notification transaction (405.707916ms)
+✔ single flight, capped backoff, recovery and explicit reconnect (0.776417ms)
+✔ hidden page pauses; visibility resumes; logout and account change discard late data/errors (0.611875ms)
+✔ identity changing without auth event and teardown cannot deliver stale results (0.081792ms)
+✖ persistent transactional private notifications (disposable PostgreSQL) (400.681709ms)
+✖ notification migration fails atomically before V2 is installed (389.111708ms)
+✔ quantity-only proposal preserves the original odd and direction, ignoring injected overrides (1.310708ms)
+✔ counterproposal edits exact terms independently without changing the original (0.108583ms)
+✖ open odds: migration compatibility, private negotiations, atomic agreement and exact quantities (471.941084ms)
+✔ creator receives base on victory; delivers base × odds on defeat, without deposit (1.249041ms)
+✔ no rounding, fractional final amounts and unbounded/invalid input rejected (0.147333ms)
+✔ public identity rendering escapes HTML and rejects executable/non Steam avatar URLs (0.121125ms)
+✔ open odds have no initial quantity and both multiplier directions show exact obligations (0.2305ms)
+✖ atomic SQL bundle preserves existing Apostuca records and does not backfill (398.576708ms)
+✖ missing public source rolls back private migration too, leaving no partial installation (390.364334ms)
+(node:63515) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ notification links use trusted routes and source-specific keys, never arbitrary payload links (0.877125ms)
+✔ global client reads only notification RPCs; guests and remote local-QA requests fail closed (27.486834ms)
+✔ 401 refresh after account replacement cannot retry a read mutation with the new account (1.300417ms)
+✖ global notification feed observes actual public transitions and preserves private recipients (492.163375ms)
+✖ notification migrations coexist with published Pastola partial ranking without backfill or financial writes (412.150667ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 20
+ℹ fail 11
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5785.967625
+
+✖ failing tests:
+
+test at tests/apostuca/database.test.mjs:5:1
+✖ isolated PostgreSQL: authenticated transitions, immutable agreement, ownership, races and deadlines (445.548958ms)
+  Error: 2026-10-19 18:03:21.515 -03 [63059] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:21.515 -03 [63059] DETAIL:  Failed system call was shmget(key=214672750, size=56, 03600).
+  2026-10-19 18:03:21.515 -03 [63059] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-b5ghlI/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/database.test.mjs:6:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/apostuca/fixed-notifications.test.mjs:5:1
+✖ fixed contracts preserve the actual transactional notification producer (428.561042ms)
+  Error: 2026-10-19 18:03:22.111 -03 [63115] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:22.111 -03 [63115] DETAIL:  Failed system call was shmget(key=214672809, size=56, 03600).
+  2026-10-19 18:03:22.111 -03 [63115] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-6oM7AT/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/fixed-notifications.test.mjs:7:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/apostuca/fixed-quantities.test.mjs:12:1
+✖ fixed proposal contract and v3/v4 preservation (406.931625ms)
+  Error: 2026-10-19 18:03:22.589 -03 [63172] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:22.589 -03 [63172] DETAIL:  Failed system call was shmget(key=214672873, size=56, 03600).
+  2026-10-19 18:03:22.589 -03 [63172] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-Sb46g1/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/fixed-quantities.test.mjs:13:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/apostuca/initial-offer-terms.test.mjs:4:1
+✖ initial odds offer: optional overrides, explicit consent boundary and existing notification transaction (405.707916ms)
+  Error: 2026-10-19 18:03:23.062 -03 [63229] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:23.062 -03 [63229] DETAIL:  Failed system call was shmget(key=214672929, size=56, 03600).
+  2026-10-19 18:03:23.062 -03 [63229] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-jyiNT4/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/initial-offer-terms.test.mjs:5:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/apostuca/notifications.test.mjs:6:1
+✖ persistent transactional private notifications (disposable PostgreSQL) (400.681709ms)
+  Error: 2026-10-19 18:03:23.594 -03 [63287] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:23.594 -03 [63287] DETAIL:  Failed system call was shmget(key=214672985, size=56, 03600).
+  2026-10-19 18:03:23.594 -03 [63287] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-NdhyLd/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/notifications.test.mjs:7:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/apostuca/notifications.test.mjs:63:1
+✖ notification migration fails atomically before V2 is installed (389.111708ms)
+  Error: 2026-10-19 18:03:23.983 -03 [63342] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:23.983 -03 [63342] DETAIL:  Failed system call was shmget(key=214673041, size=56, 03600).
+  2026-10-19 18:03:23.983 -03 [63342] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-iW6KV3/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/notifications.test.mjs:64:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/apostuca/open-odds.test.mjs:6:1
+✖ open odds: migration compatibility, private negotiations, atomic agreement and exact quantities (471.941084ms)
+  Error: 2026-10-19 18:03:24.605 -03 [63400] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:24.605 -03 [63400] DETAIL:  Failed system call was shmget(key=214673098, size=56, 03600).
+  2026-10-19 18:03:24.605 -03 [63400] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-KA6urK/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/open-odds.test.mjs:7:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/notifications/atomic-release.test.mjs:5:1
+✖ atomic SQL bundle preserves existing Apostuca records and does not backfill (398.576708ms)
+  Error: 2026-10-19 18:03:25.138 -03 [63460] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:25.138 -03 [63460] DETAIL:  Failed system call was shmget(key=214673159, size=56, 03600).
+  2026-10-19 18:03:25.138 -03 [63460] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-4ka6kp/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/notifications/atomic-release.test.mjs:6:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/notifications/atomic-release.test.mjs:14:1
+✖ missing public source rolls back private migration too, leaving no partial installation (390.364334ms)
+  Error: 2026-10-19 18:03:25.529 -03 [63512] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:25.529 -03 [63512] DETAIL:  Failed system call was shmget(key=214673215, size=56, 03600).
+  2026-10-19 18:03:25.529 -03 [63512] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-GhgNFv/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/notifications/atomic-release.test.mjs:15:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at tests/notifications/database.test.mjs:4:1
+✖ global notification feed observes actual public transitions and preserves private recipients (492.163375ms)
+  Error: 2026-10-19 18:03:26.200 -03 [63578] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:26.200 -03 [63578] DETAIL:  Failed system call was shmget(key=214673271, size=56, 03600).
+  2026-10-19 18:03:26.200 -03 [63578] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-SHbWob/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/notifications/database.test.mjs:5:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at tests/notifications/pastola-compatibility.test.mjs:4:1
+✖ notification migrations coexist with published Pastola partial ranking without backfill or financial writes (412.150667ms)
+  Error: 2026-10-19 18:03:26.684 -03 [63630] FATAL:  could not create shared memory segment: No space left on device
+  2026-10-19 18:03:26.684 -03 [63630] DETAIL:  Failed system call was shmget(key=214673329, size=56, 03600).
+  2026-10-19 18:03:26.684 -03 [63630] HINT:  This error does *not* mean that you have run out of disk space.  It occurs either if all available shared memory IDs have been taken, in which case you need to raise the SHMMNI parameter in your kernel, or because the system's overall limit for shared memory has been reached.
+  	The PostgreSQL documentation contains more information about shared memory configuration.
+  child process exited with exit code 1
+  initdb: removing data directory "/var/folders/pc/v67d_61n6dlg4rdl_xhbqzyc0000gn/T/apostuca-synthetic-evjpmA/data"
+  
+      at run (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:9:150)
+      at startDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/apostuca/db-harness.mjs:14:2)
+      at setupRankingDatabase (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/fantasy-ranking-fixture.mjs:4:11)
+      at TestContext.<anonymous> (file:///private/tmp/simulador-cj-apostuca-fixed-and-odds/tests/notifications/pastola-compatibility.test.mjs:5:11)
+      at Test.runInAsyncScope (node:async_hooks:213:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)

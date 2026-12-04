@@ -1,0 +1,15 @@
+/* CJ7 official-logo colors. Opt-in only: never theme historical editions. */
+[data-cj7-team] { --cj7-team-color:var(--border-light); --cj7-team-heading-color:var(--text-primary); }
+[data-cj7-team="jubalecsttv"] { --cj7-team-color:#d82018; --cj7-team-heading-color:#e04d46; }
+[data-cj7-team="iagolas"] { --cj7-team-color:#a09880; --cj7-team-heading-color:#a09880; }
+[data-cj7-team="imb4"] { --cj7-team-color:#e82830; --cj7-team-heading-color:#ed5359; }
+[data-cj7-team="daftzera"] { --cj7-team-color:#9000f8; --cj7-team-heading-color:#b759fa; }
+[data-cj7-team="lbasqueira"] { --cj7-team-color:#f80000; --cj7-team-heading-color:#f93333; }
+[data-cj7-team="umone1"] { --cj7-team-color:#38b8d8; --cj7-team-heading-color:#38b8d8; }
+[data-cj7-team] .cj7-team-stat { display:flex; flex-direction:column; gap:var(--space-1); min-width:0; padding:var(--space-2); border:1px solid var(--cj7-team-color,var(--border-light)); border-radius:var(--radius-sm); background:transparent; }
+[data-cj7-team] .cj7-team-stat dt { overflow-wrap:anywhere; }
+[data-cj7-team] .cj7-team-stat dd { margin:0; margin-top:auto; }
+[data-cj7-team] .cj7-team-portrait { --cj7-portrait-size:calc(var(--space-16) + var(--space-4)); display:inline-flex; align-items:center; justify-content:center; flex:0 0 var(--cj7-portrait-size); width:var(--cj7-portrait-size); height:var(--cj7-portrait-size); padding:0; border:1px solid var(--cj7-team-color,var(--border-light)); border-radius:var(--radius-md); background:transparent; }
+[data-cj7-team] .cj7-team-portrait > img { display:block; width:100%; height:100%; min-width:0; border:0; border-radius:calc(var(--radius-md) - 1px); object-fit:contain; object-position:center; background:transparent; }
+.cj7-team-title { display:flex; align-items:center; gap:var(--space-3); color:var(--cj7-team-heading-color,var(--text-primary)); overflow-wrap:anywhere; }
+.cj7-team-title img { width:40px; height:40px; flex:0 0 40px; object-fit:contain; }

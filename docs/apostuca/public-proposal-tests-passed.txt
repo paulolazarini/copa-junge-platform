@@ -1,0 +1,17 @@
+▶ public proposal lookup: bounded read,30-day public window and no private data or write bypass
+  ✔ displaced within-window record resolves; expired public window stays hidden for everyone (507.665334ms)
+  ✔ public window uses proposal closing time, preserves recent expiry, and excludes past30days (330.764083ms)
+  ✔ visitor and authenticated get same public projection, with person fields allowlisted (114.61875ms)
+  ✔ unaccepted private offers never leak, including when caller is their author or recipient (96.639708ms)
+  ✔ agreement exposes only original/agreed versions and public cancellation remains accessible (73.592041ms)
+  ✔ exclusive invite snapshot stays public, never grants participation to another account (72.133458ms)
+  ✔ invalid, missing and maintenance return null; grants/RLS and replay guards remain strict (211.476292ms)
+✔ public proposal lookup: bounded read,30-day public window and no private data or write bypass (4075.24075ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4262.486708

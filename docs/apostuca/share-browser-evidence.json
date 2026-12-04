@@ -1,0 +1,55 @@
+{
+  "environment": "static synthetic loopback; no database; no WhatsApp navigation or message sent",
+  "layouts": [
+    {
+      "name": "share",
+      "width": 320,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 69,
+        "incomplete": 1,
+        "passes": 19,
+        "violations": 0
+      }
+    },
+    {
+      "name": "share",
+      "width": 390,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 69,
+        "incomplete": 1,
+        "passes": 19,
+        "violations": 0
+      }
+    },
+    {
+      "name": "share",
+      "width": 768,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 69,
+        "incomplete": 1,
+        "passes": 19,
+        "violations": 0
+      }
+    },
+    {
+      "name": "share",
+      "width": 1280,
+      "overflow": false,
+      "a11y": {
+        "inapplicable": 69,
+        "incomplete": 1,
+        "passes": 19,
+        "violations": 0
+      }
+    }
+  ],
+  "checks": [
+    "Guest deep link opens public exclusive card; draft has exact public terms/restriction; editable WhatsApp URL; copy success/fallback; focus trapped/restored; no external send",
+    "Unavailable deep link gives explicit state without accepting or exposing another card"
+  ],
+  "commands": 0,
+  "errors": []
+}

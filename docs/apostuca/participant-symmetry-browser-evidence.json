@@ -1,0 +1,37 @@
+{
+  "environment": "Synthetic local PostgreSQL/API/browser",
+  "widths": [
+    {
+      "width": 320,
+      "creator_avatar": "left",
+      "acceptor_avatar": "right",
+      "long_names": true,
+      "fallback": true,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "creator_avatar": "left",
+      "acceptor_avatar": "right",
+      "long_names": true,
+      "fallback": true,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "creator_avatar": "left",
+      "acceptor_avatar": "right",
+      "long_names": true,
+      "fallback": true,
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "creator_avatar": "left",
+      "acceptor_avatar": "right",
+      "long_names": true,
+      "fallback": true,
+      "overflow": false
+    }
+  ]
+}

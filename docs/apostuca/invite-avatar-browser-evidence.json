@@ -1,0 +1,172 @@
+{
+  "environment": "synthetic static loopback fixture; no database",
+  "layouts": [
+    {
+      "width": 320,
+      "metrics": [
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        }
+      ],
+      "a11y": {
+        "inapplicable": 66,
+        "incomplete": 0,
+        "passes": 22,
+        "violations": 0
+      },
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "metrics": [
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        }
+      ],
+      "a11y": {
+        "inapplicable": 66,
+        "incomplete": 0,
+        "passes": 22,
+        "violations": 0
+      },
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "metrics": [
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        }
+      ],
+      "a11y": {
+        "inapplicable": 66,
+        "incomplete": 0,
+        "passes": 22,
+        "violations": 0
+      },
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "metrics": [
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        },
+        {
+          "avatarHeight": 28,
+          "avatarWidth": 28,
+          "center": true,
+          "left": true,
+          "touchHeight": 46
+        }
+      ],
+      "a11y": {
+        "inapplicable": 66,
+        "incomplete": 0,
+        "passes": 22,
+        "violations": 0
+      },
+      "overflow": false
+    }
+  ],
+  "checks": [
+    "Valid public photo loads; absent/invalid/broken images use initials; extra email never renders; decorative avatar avoids duplicate accessible name",
+    "Arrow navigation/Enter chooses exact identity with or without photo; typing clears previous selection",
+    "Escape dismisses list before modal and restores focus"
+  ],
+  "commands": 0,
+  "errors": []
+}

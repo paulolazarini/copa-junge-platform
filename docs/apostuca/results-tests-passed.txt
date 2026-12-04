@@ -1,0 +1,17 @@
+▶ resultado bilateral: autorização, atomicidade, contestação e proteção do histórico
+  ✔ participantes estáveis, campos estritos, sem autoconfirmação ou spoofing (268.339084ms)
+  ✔ confirmação bilateral é terminal e replay exato não duplica nada (190.384541ms)
+  ✔ contestação mantém pendente; somente Admin global real decide com justificativa (178.164583ms)
+  ✔ empate, cancelado e inconclusivo ficam finais sem vencedor e sem contabilização (163.329667ms)
+  ✔ falha de notificação reverte resultado, evento, auditoria e request (100.108917ms)
+  ✔ corridas de proposta, confirmação/contestação e cancelamento são serializadas (179.382458ms)
+  ✔ cadeia OFF, sem contabilidade e sem mudança de consentimento (36.845ms)
+✔ resultado bilateral: autorização, atomicidade, contestação e proteção do histórico (2081.140958ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2147.355958

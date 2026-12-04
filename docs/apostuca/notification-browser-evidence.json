@@ -1,0 +1,65 @@
+{
+  "environment": "loopback only + ephemeral PostgreSQL + synthetic identities",
+  "withoutReload": true,
+  "persistentReadState": true,
+  "oldItemReadUnread": true,
+  "burstPagination": true,
+  "deepLink": true,
+  "widths": [
+    {
+      "left": 40,
+      "right": 40,
+      "scrollWidth": 1280,
+      "smallTargets": 0,
+      "width": 1280,
+      "a11y": {
+        "inapplicable": 68,
+        "incomplete": 1,
+        "passes": 20,
+        "violations": 0
+      }
+    },
+    {
+      "left": 24,
+      "right": 24,
+      "scrollWidth": 768,
+      "smallTargets": 0,
+      "width": 768,
+      "a11y": {
+        "inapplicable": 68,
+        "incomplete": 1,
+        "passes": 20,
+        "violations": 0
+      }
+    },
+    {
+      "left": 12,
+      "right": 12,
+      "scrollWidth": 390,
+      "smallTargets": 0,
+      "width": 390,
+      "a11y": {
+        "inapplicable": 68,
+        "incomplete": 1,
+        "passes": 20,
+        "violations": 0
+      }
+    },
+    {
+      "left": 12,
+      "right": 12,
+      "scrollWidth": 320,
+      "smallTargets": 0,
+      "width": 320,
+      "a11y": {
+        "inapplicable": 68,
+        "incomplete": 1,
+        "passes": 20,
+        "violations": 0
+      }
+    }
+  ],
+  "keyboardToggle": true,
+  "accountIsolation": true,
+  "logoutClearsImmediately": true
+}

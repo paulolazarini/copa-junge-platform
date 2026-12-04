@@ -1,0 +1,27 @@
+# LOCAL CANDIDATE: deploying/applying any of this requires the parent's release signal.
+project_id = "ofutztjbepyurgcvhegn"
+
+[functions.apostuca-email-worker]
+# Dedicated worker-only token authorization in runtime.mjs, NOT a Supabase/user credential.
+verify_jwt = false
+entrypoint = "./functions/apostuca-email-worker/index.mjs"
+
+[functions.apostuca-email-webhook]
+# Resend uses Svix signature; cannot send a Supabase user JWT.
+verify_jwt = false
+entrypoint = "./functions/apostuca-email-webhook/index.mjs"
+
+[functions.support-ticket]
+# Public endpoint validates an optional user JWT itself; requests still require the project API key.
+verify_jwt = false
+entrypoint = "./functions/support-ticket/index.mjs"
+
+[functions.support-cleanup]
+# Authorization is a dedicated runtime secret, checked by the handler.
+verify_jwt = false
+entrypoint = "./functions/support-cleanup/index.mjs"
+
+[functions.polls]
+# HUD requests authenticate via X-API-Key; mobile vote requests validate user JWT in RPC.
+verify_jwt = false
+entrypoint = "./functions/polls/index.mjs"

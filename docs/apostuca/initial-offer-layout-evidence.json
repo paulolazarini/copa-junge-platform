@@ -1,0 +1,74 @@
+{
+  "environment": "Synthetic loopback fixture only",
+  "submitted": false,
+  "widths": [
+    {
+      "width": 320,
+      "overflow": false,
+      "modal_overflow": false,
+      "close_visible": true,
+      "control_heights": [
+        44,
+        44,
+        44
+      ],
+      "a11y": {
+        "inapplicable": 63,
+        "incomplete": 1,
+        "passes": 25,
+        "violations": 0
+      }
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "modal_overflow": false,
+      "close_visible": true,
+      "control_heights": [
+        44,
+        44,
+        44
+      ],
+      "a11y": {
+        "inapplicable": 63,
+        "incomplete": 1,
+        "passes": 25,
+        "violations": 0
+      }
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "modal_overflow": false,
+      "close_visible": true,
+      "control_heights": [
+        44,
+        44,
+        44
+      ],
+      "a11y": {
+        "inapplicable": 64,
+        "incomplete": 1,
+        "passes": 24,
+        "violations": 0
+      }
+    },
+    {
+      "width": 1280,
+      "overflow": false,
+      "modal_overflow": false,
+      "close_visible": true,
+      "control_heights": [
+        44,
+        44,
+        44
+      ],
+      "a11y": {
+        "inapplicable": 64,
+        "incomplete": 1,
+        "passes": 24,
+        "violations": 0
+      }
+    }
+  ]
+}

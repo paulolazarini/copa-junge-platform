@@ -1,0 +1,4423 @@
+{
+  "schemaVersion": 1,
+  "description": "Registro público de identidades do diretório. SteamID64 é sempre string. Nomes são atributos históricos; vínculos de elenco e estatísticas usam referências estáveis.",
+  "provenance": {
+    "steamSource": "scout-cj7.json participant ids and steam64, cross-checked against scripts/steam-valve-audit.json by FACEIT id, Steam64 format, and CS2 Steam ID match.",
+    "historySource": "data/copa-junge-history.json; playerId is a FACEIT ID and roster memberships are persisted by edition/team/slot. No authentication, email, or private account fields."
+  },
+  "summary": {
+    "baselineProfiles": 104,
+    "profilesAfterVerifiedIdMerges": 99,
+    "confirmedSteamProfiles": 30,
+    "pendingSteamProfiles": 51,
+    "baselineProfilesCoveredBySteamId": 34,
+    "pendingProfileNames": [
+      "Armand",
+      "B1t",
+      "bitzera_",
+      "BLK",
+      "Bob Marley",
+      "BReaC",
+      "Bressan1",
+      "buxada",
+      "Caetano",
+      "caiobafk",
+      "Cãopiroto",
+      "CapVane",
+      "Chapz",
+      "Crippa",
+      "Deds",
+      "Demolidor",
+      "dududoHS",
+      "gboorges",
+      "Htn",
+      "htnbc",
+      "JapaMarley",
+      "Leonzera",
+      "malkava",
+      "Mandrake",
+      "mateustoto",
+      "meneziis",
+      "Messias",
+      "Nan",
+      "nansch",
+      "Negão1",
+      "NegaoReinert",
+      "P0K4B4L4",
+      "pablitanus",
+      "Pablito",
+      "Paulinho",
+      "Pedron",
+      "Pimpão",
+      "PiMPauMMMM",
+      "QG",
+      "QGZERA",
+      "Quandt",
+      "Renanzord",
+      "roveRRRR",
+      "Rudy",
+      "Sr Oto",
+      "tHuG-",
+      "Tôto1",
+      "VeKasss",
+      "ViniDrMM",
+      "widmann",
+      "WsS"
+    ],
+    "steamIdCollisions": 0,
+    "faceitIdConflicts": 0,
+    "ambiguousRosterLinks": 0,
+    "verifiedIdMerges": 5,
+    "profilesAfterConfirmedAliasMerges": 98,
+    "confirmedAliasMergesAfterVerifiedIdMerges": 1,
+    "profilesAfterNameVariantMerges": 81,
+    "nameVariantMerges": 17
+  },
+  "identities": [
+    {
+      "id": "76561198050938067",
+      "steamId64": "76561198050938067",
+      "faceitIds": [
+        "a5d43fc4-5f60-4202-8023-8067e3da5c3b"
+      ],
+      "displayName": "_hoTz",
+      "historicalNames": [
+        "_hoTz",
+        "Hotz"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "lbasqueira",
+              "playerIndex": 3,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:9c4a1b24-e776-49b9-a3f4-f7efb5ee7389",
+            "historicalName": "Hotz",
+            "rosterEditions": [
+              "cj3",
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:9c4a1b24-e776-49b9-a3f4-f7efb5ee7389"
+      ]
+    },
+    {
+      "id": "cj-player:06c84066-8fd4-44f7-9c2f-7d58246337fd",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Armand",
+      "historicalNames": [
+        "Armand"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "cj-player:15e5af6a-3a5b-4de2-8708-de873ea14afd",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "B1t",
+      "historicalNames": [
+        "B1t",
+        "Bit",
+        "b1t"
+      ],
+      "confirmedAliases": [
+        "Bit",
+        "b1t"
+      ],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        },
+        "confirmedAlias": {
+          "method": "hall-of-fame-confirmed-alias-with-case-only-variant",
+          "source": "services/copa-history.js::HALL_OF_FAME_PLAYER_ALIAS_ENTRIES",
+          "mapping": "b1t -> B1t; B1t is also confirmed as the Hall of Fame canonical for Bit"
+        }
+      },
+      "legacyIds": [
+        "cj-player:ff6bb9ca-d804-4778-ba75-ef06930265f2"
+      ]
+    },
+    {
+      "id": "cj-player:35fbd906-0e17-4415-ad75-b337446e70b1",
+      "steamId64": null,
+      "faceitIds": [
+        "d3564a9b-cb99-4bb2-a89b-a25b98703cea"
+      ],
+      "displayName": "bitzera_",
+      "historicalNames": [
+        "BITENCOURT95",
+        "bitzera_"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:2923f1c2-2f2d-41ae-bebb-6c30da37dcec",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "BLK",
+      "historicalNames": [
+        "BLK"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "cj-player:3fb78a1a-24ce-4a26-aee8-dec7b673b5b7",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Bob Marley",
+      "historicalNames": [
+        "Bob Marley",
+        "BobMarley"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:d3242e3a-4c9c-4a62-bb37-140596e0f9d9",
+            "historicalName": "BobMarley",
+            "rosterEditions": [
+              "cj3"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:d3242e3a-4c9c-4a62-bb37-140596e0f9d9"
+      ]
+    },
+    {
+      "id": "76561198368617314",
+      "steamId64": "76561198368617314",
+      "faceitIds": [
+        "1d327b74-7186-47b0-94d4-0f3a6b9bed98"
+      ],
+      "displayName": "bobz1k4hs",
+      "historicalNames": [
+        "bobz1k4hs"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "lbasqueira",
+              "playerIndex": 0,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:48bb4339-91f2-4db1-9e1e-e9db582c96ab",
+      "steamId64": null,
+      "faceitIds": [
+        "d4e8b6fa-5ace-41e2-9501-fbd14294cbd9"
+      ],
+      "displayName": "BReaC",
+      "historicalNames": [
+        "BReaC"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:3e3e9b06-7750-41bd-9d34-7f93686c621a",
+      "steamId64": null,
+      "faceitIds": [
+        "0ef2bc03-e55f-4f28-b698-76015b4cf359"
+      ],
+      "displayName": "Bressan1",
+      "historicalNames": [
+        "Bressan1"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:87fa7b23-4824-4967-a247-9a75e2db56b9",
+      "steamId64": null,
+      "faceitIds": [
+        "467a60a1-91a8-46fa-8fed-6d42bda99d90"
+      ],
+      "displayName": "buxada",
+      "historicalNames": [
+        "buxada"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:0c37d5a3-83d8-4080-a967-2523984a8334",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Caetano",
+      "historicalNames": [
+        "Caetano"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "cj-player:4bf5d6aa-cc03-454d-9f19-6c98fd9a3935",
+      "steamId64": null,
+      "faceitIds": [
+        "9bd6c408-6bb1-47c9-813d-39e8ecdb7403"
+      ],
+      "displayName": "caiobafk",
+      "historicalNames": [
+        "caiobafk"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561197995960688",
+      "steamId64": "76561197995960688",
+      "faceitIds": [
+        "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c"
+      ],
+      "displayName": "caiosergioo",
+      "historicalNames": [
+        "caiosergioo",
+        "CaioSergio"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "jubalecsttv",
+              "playerIndex": 3,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:ac2a86c9-4f78-483a-a0ba-116cc327705c",
+            "historicalName": "CaioSergio",
+            "rosterEditions": [
+              "cj1",
+              "cj2",
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:ac2a86c9-4f78-483a-a0ba-116cc327705c"
+      ]
+    },
+    {
+      "id": "cj-player:9151f220-bb9f-4a67-9f70-ed9e063ee56a",
+      "steamId64": null,
+      "faceitIds": [
+        "f02e01fe-d490-4c80-b5ab-f7fe530535d2"
+      ],
+      "displayName": "Cãopiroto",
+      "historicalNames": [
+        "Cãopiroto",
+        "Caopiroto"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:49fcc066-49f5-4f0a-8036-f49bc402f3ee",
+            "historicalName": "Caopiroto",
+            "rosterEditions": [
+              "cj5"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:49fcc066-49f5-4f0a-8036-f49bc402f3ee"
+      ]
+    },
+    {
+      "id": "cj-player:ecd38ed7-805d-4fce-b3bd-b89a852cb96c",
+      "steamId64": null,
+      "faceitIds": [
+        "25eb04af-9aec-4177-8170-b8de1e80f1e4"
+      ],
+      "displayName": "CapVane",
+      "historicalNames": [
+        "CapVane"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:a146172b-749d-4980-8315-f22e664ade5d",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Chapz",
+      "historicalNames": [
+        "Chapz"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "76561198201659327",
+      "steamId64": "76561198201659327",
+      "faceitIds": [
+        "90c3c139-93e8-45ad-a883-f84a163229ec"
+      ],
+      "displayName": "Cissuu",
+      "historicalNames": [
+        "Cissuu",
+        "Cissu"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "90c3c139-93e8-45ad-a883-f84a163229ec",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "iagolas",
+              "playerIndex": 3,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:3987af14-fd7b-45cc-b937-022aef215254",
+            "historicalName": "Cissu",
+            "rosterEditions": [
+              "cj1",
+              "cj2",
+              "cj3",
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:3987af14-fd7b-45cc-b937-022aef215254"
+      ]
+    },
+    {
+      "id": "cj-player:6abf2177-9347-4ec3-b015-a1a28bece5d4",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Crippa",
+      "historicalNames": [
+        "Crippa"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "76561197986709534",
+      "steamId64": "76561197986709534",
+      "faceitIds": [
+        "227222a3-8112-4135-89aa-68b2173728a6"
+      ],
+      "displayName": "daftzera",
+      "historicalNames": [
+        "daftzera",
+        "Daft"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "227222a3-8112-4135-89aa-68b2173728a6",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "daftzera",
+              "playerIndex": 2,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:4126a6c5-c728-4190-b931-72b1f9f7a5a4",
+            "historicalName": "Daft",
+            "rosterEditions": [
+              "cj1",
+              "cj2",
+              "cj3",
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:4126a6c5-c728-4190-b931-72b1f9f7a5a4"
+      ]
+    },
+    {
+      "id": "cj-player:f8b48365-2921-4838-8903-e1b6b8b1ea0a",
+      "steamId64": null,
+      "faceitIds": [
+        "737d684c-70c9-446b-8007-f6364f0f3cc0"
+      ],
+      "displayName": "Deds",
+      "historicalNames": [
+        "Deds",
+        "DEDS5"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:0dbf0735-ea0f-4347-b8d9-368c91c79159",
+            "historicalName": "DEDS5",
+            "rosterEditions": [
+              "cj5"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:0dbf0735-ea0f-4347-b8d9-368c91c79159"
+      ]
+    },
+    {
+      "id": "cj-player:a857ba36-0571-41ff-bb1d-12a7c98209c7",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Demolidor",
+      "historicalNames": [
+        "Demolidor"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "76561198287108482",
+      "steamId64": "76561198287108482",
+      "faceitIds": [
+        "b5074e20-1de3-4b2e-92c9-1580823d5262"
+      ],
+      "displayName": "Dhigo",
+      "historicalNames": [
+        "dhigo92",
+        "Dhigo"
+      ],
+      "confirmedAliases": [
+        "dhigo92"
+      ],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "umone1",
+              "playerIndex": 3,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:57af2a53-445d-4471-8782-2196eb97ebcf",
+      "steamId64": null,
+      "faceitIds": [
+        "7a47b3de-71e5-4a39-997e-07b734514464"
+      ],
+      "displayName": "dududoHS",
+      "historicalNames": [
+        "dududoHS"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:96f06b63-bfa9-423c-b94b-28dcd2f40f72",
+      "steamId64": null,
+      "faceitIds": [
+        "a9b83be9-e095-4581-b18f-8257eb9095ac"
+      ],
+      "displayName": "gboorges",
+      "historicalNames": [
+        "gboorges"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:40c78514-2204-4353-88c5-211dee94c430",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Htn",
+      "historicalNames": [
+        "Htn",
+        "htn"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:91b6e768-7645-44fc-b5f9-0cc604652b64",
+            "historicalName": "htn",
+            "rosterEditions": [
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:91b6e768-7645-44fc-b5f9-0cc604652b64"
+      ]
+    },
+    {
+      "id": "cj-player:56864c4a-c1a4-4d31-beeb-88f00d179747",
+      "steamId64": null,
+      "faceitIds": [
+        "2b94d4eb-47e1-40b9-bfb4-2748c30d90f3"
+      ],
+      "displayName": "htnbc",
+      "historicalNames": [
+        "htnbc"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561197975307019",
+      "steamId64": "76561197975307019",
+      "faceitIds": [
+        "0e0c4429-2870-4c62-a4ea-b69190b5153b"
+      ],
+      "displayName": "iAgoLas",
+      "historicalNames": [
+        "iAgoLas",
+        "iagok",
+        "Iagok"
+      ],
+      "confirmedAliases": [
+        "iagok"
+      ],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "iagolas",
+              "playerIndex": 1,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198006845233",
+      "steamId64": "76561198006845233",
+      "faceitIds": [
+        "8f3e63b9-ba80-437f-a7cf-cb5554969d8f"
+      ],
+      "displayName": "imb4",
+      "historicalNames": [
+        "imb4"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "imb4",
+              "playerIndex": 2,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:31e1be9c-bcb6-4e98-8534-d60cf2420b57",
+      "steamId64": null,
+      "faceitIds": [
+        "0802b322-12d5-40a0-973b-20797e894463"
+      ],
+      "displayName": "JapaMarley",
+      "historicalNames": [
+        "JapaMarley",
+        "Japa"
+      ],
+      "confirmedAliases": [
+        "Japa"
+      ],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198067013481",
+      "steamId64": "76561198067013481",
+      "faceitIds": [
+        "d98b972e-4b07-49a9-98cd-1af5177d2c9e"
+      ],
+      "displayName": "JubalecsTTV",
+      "historicalNames": [
+        "Jubale",
+        "JubalecsTTV"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "jubalecsttv",
+              "playerIndex": 1,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198002148532",
+      "steamId64": "76561198002148532",
+      "faceitIds": [
+        "cafe1285-addc-4833-b0aa-d5a93bb9d8ce"
+      ],
+      "displayName": "Junge",
+      "historicalNames": [
+        "jungee-",
+        "Junge",
+        "junge"
+      ],
+      "confirmedAliases": [
+        "jungee-",
+        "junge"
+      ],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "cafe1285-addc-4833-b0aa-d5a93bb9d8ce",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "imb4",
+              "playerIndex": 3,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561199549115679",
+      "steamId64": "76561199549115679",
+      "faceitIds": [
+        "d20ade98-dc32-4522-8494-6fb18c9b683f"
+      ],
+      "displayName": "KgAdOo",
+      "historicalNames": [
+        "KgAdOo"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "d20ade98-dc32-4522-8494-6fb18c9b683f",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "iagolas",
+              "playerIndex": 4,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198119199965",
+      "steamId64": "76561198119199965",
+      "faceitIds": [
+        "e2bd8811-4fee-4321-8a6a-035dee51d910"
+      ],
+      "displayName": "L1TTLE-xddd",
+      "historicalNames": [
+        "L1TTLE-xddd",
+        "rogeriN-xddd"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "jubalecsttv",
+              "playerIndex": 2,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198803363468",
+      "steamId64": "76561198803363468",
+      "faceitIds": [
+        "282387ce-89ff-47c5-a192-8ac4d6ee6c5e"
+      ],
+      "displayName": "LBasqueira",
+      "historicalNames": [
+        "LBasqueira"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "lbasqueira",
+              "playerIndex": 2,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198049443654",
+      "steamId64": "76561198049443654",
+      "faceitIds": [
+        "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b"
+      ],
+      "displayName": "Léo",
+      "historicalNames": [
+        "Leo1800",
+        "Léo",
+        "Leo"
+      ],
+      "confirmedAliases": [
+        "Leo1800"
+      ],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "umone1",
+              "playerIndex": 4,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:f4cf81b9-a001-4dd5-927b-b4dcb55ff784",
+            "historicalName": "Leo",
+            "rosterEditions": [
+              "cj3",
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:f4cf81b9-a001-4dd5-927b-b4dcb55ff784"
+      ]
+    },
+    {
+      "id": "76561197986221353",
+      "steamId64": "76561197986221353",
+      "faceitIds": [
+        "b3028039-2d17-4a5e-a43b-506b19d7d952"
+      ],
+      "displayName": "LEON1D4S",
+      "historicalNames": [
+        "LEON1D4S"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "imb4",
+              "playerIndex": 0,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:0621ac2e-99e3-41e2-aefd-f190632fb38f",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Leonzera",
+      "historicalNames": [
+        "Leonzera"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "cj-player:4af84bc9-1a6e-433b-8e21-6d5949afa1da",
+      "steamId64": null,
+      "faceitIds": [
+        "78300ecc-5bfd-4623-a3b6-b69584037755"
+      ],
+      "displayName": "malkava",
+      "historicalNames": [
+        "malkava"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:56f36071-054a-4fb1-8e6d-0d32ff1516a4",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Mandrake",
+      "historicalNames": [
+        "Mandrake"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "cj-player:c8e15013-77a0-45d2-be11-478d60b953e3",
+      "steamId64": null,
+      "faceitIds": [
+        "d05c50f8-fa9f-44ae-aee9-a7a9da85bdd4"
+      ],
+      "displayName": "mateustoto",
+      "historicalNames": [
+        "mateustoto"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198020134748",
+      "steamId64": "76561198020134748",
+      "faceitIds": [
+        "6cdc12dc-beb1-4c9d-95f3-84c193f844cb"
+      ],
+      "displayName": "MedzR",
+      "historicalNames": [
+        "MedzR"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "imb4",
+              "playerIndex": 4,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:d8951509-915f-4274-aff0-001fc315934c",
+      "steamId64": null,
+      "faceitIds": [
+        "93a390b4-c69d-48cd-aa94-8ef55ab561d9"
+      ],
+      "displayName": "meneziis",
+      "historicalNames": [
+        "meneziis",
+        "Menezes"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:364877e0-052e-44b0-9e58-2dd0f0624c85",
+            "historicalName": "Menezes",
+            "rosterEditions": [
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:364877e0-052e-44b0-9e58-2dd0f0624c85"
+      ]
+    },
+    {
+      "id": "cj-player:45b2ff8a-b687-4745-906b-7ba9e2aea9d2",
+      "steamId64": null,
+      "faceitIds": [
+        "9cf84f1d-1dc3-4ef6-b55d-9b0d8b5cf354"
+      ],
+      "displayName": "Messias",
+      "historicalNames": [
+        "MESS1ASf",
+        "Messias",
+        "OC_MESS1ASF"
+      ],
+      "confirmedAliases": [
+        "MESS1ASf"
+      ],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:51015dd7-e436-4395-aca0-69e1b65d87c1",
+            "historicalName": "OC_MESS1ASF",
+            "rosterEditions": [
+              "cj6"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:51015dd7-e436-4395-aca0-69e1b65d87c1"
+      ]
+    },
+    {
+      "id": "76561198386874942",
+      "steamId64": "76561198386874942",
+      "faceitIds": [
+        "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375"
+      ],
+      "displayName": "Mromanino",
+      "historicalNames": [
+        "Mromanino"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "daftzera",
+              "playerIndex": 1,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198100749499",
+      "steamId64": "76561198100749499",
+      "faceitIds": [
+        "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8"
+      ],
+      "displayName": "mwtheus",
+      "historicalNames": [
+        "Matheusgsr1",
+        "MT",
+        "mwtheus"
+      ],
+      "confirmedAliases": [
+        "MT"
+      ],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "daftzera",
+              "playerIndex": 4,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:c33a9081-be15-4b14-a34e-a050624de8a9",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Nan",
+      "historicalNames": [
+        "Nan"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "cj-player:8da5891b-c375-40a7-a3e5-c110b4e2f359",
+      "steamId64": null,
+      "faceitIds": [
+        "84018bbe-7f46-47b3-94d4-c3e14ad8edab"
+      ],
+      "displayName": "nansch",
+      "historicalNames": [
+        "nansch"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:145cbf44-d719-4a39-95a6-bc82c4c81ae9",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Negão1",
+      "historicalNames": [
+        "Negão1"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "cj-player:54ce016f-1683-4319-8336-660980929b4e",
+      "steamId64": null,
+      "faceitIds": [
+        "f9c38c41-6077-4e78-97eb-1eb1e45b971b"
+      ],
+      "displayName": "NegaoReinert",
+      "historicalNames": [
+        "NegaoReinert"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561197988174997",
+      "steamId64": "76561197988174997",
+      "faceitIds": [
+        "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e"
+      ],
+      "displayName": "nollan9",
+      "historicalNames": [
+        "nollan9"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "iagolas",
+              "playerIndex": 0,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:d5a07790-8ec2-40ed-be1d-3e1ca252ac33",
+      "steamId64": null,
+      "faceitIds": [
+        "0f4c6b18-5156-46b2-8f38-06bc40916bf1"
+      ],
+      "displayName": "P0K4B4L4",
+      "historicalNames": [
+        "P0K4B4L4"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:42e79a90-87ac-4202-a0fe-70b6d00e84bd",
+      "steamId64": null,
+      "faceitIds": [
+        "b1c4ebb4-e85c-41f0-8a58-72e75ad21460"
+      ],
+      "displayName": "pablitanus",
+      "historicalNames": [
+        "pablitanus"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:f9de3e38-7c89-403c-a2b6-881a90f717ff",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Pablito",
+      "historicalNames": [
+        "Pablito"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "76561198097906583",
+      "steamId64": "76561198097906583",
+      "faceitIds": [
+        "5554f418-e424-4727-a208-cb9b3bfbd0de"
+      ],
+      "displayName": "Pauletovski",
+      "historicalNames": [
+        "Pauletovski"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "daftzera",
+              "playerIndex": 0,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:a205cffc-8fa4-4375-ad3c-1e9a7cbc3cd1",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Paulinho",
+      "historicalNames": [
+        "Paulinho"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "76561197986378536",
+      "steamId64": "76561197986378536",
+      "faceitIds": [
+        "72e8945a-7488-4544-91e0-85286f29b25c"
+      ],
+      "displayName": "pedr0bear",
+      "historicalNames": [
+        "pedr0bear",
+        "PedroBear"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "72e8945a-7488-4544-91e0-85286f29b25c",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "daftzera",
+              "playerIndex": 3,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:6b932599-76ef-4a98-95e8-f725671aa1a9",
+            "historicalName": "PedroBear",
+            "rosterEditions": [
+              "cj2",
+              "cj3",
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:6b932599-76ef-4a98-95e8-f725671aa1a9"
+      ]
+    },
+    {
+      "id": "cj-player:5d1cfbf0-2487-4090-86cd-380e44cc5e45",
+      "steamId64": null,
+      "faceitIds": [
+        "5f869c3b-3791-4f9a-bd4c-5eefaaaf4ff2"
+      ],
+      "displayName": "Pedron",
+      "historicalNames": [
+        "Pedron",
+        "Pedronn",
+        "pedronnnnN"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:1378041d-6861-4523-a7cc-29385fe54261",
+            "historicalName": "Pedronn",
+            "rosterEditions": [
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          },
+          {
+            "legacyId": "cj-player:fa394035-d67d-4441-8732-ba07f9991fc0",
+            "historicalName": "pedronnnnN",
+            "rosterEditions": [
+              "cj5"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:1378041d-6861-4523-a7cc-29385fe54261",
+        "cj-player:fa394035-d67d-4441-8732-ba07f9991fc0"
+      ]
+    },
+    {
+      "id": "cj-player:1216f9a8-5520-458e-a741-b18453006e24",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Pimpão",
+      "historicalNames": [
+        "Pimpão"
+      ],
+      "confirmedAliases": [
+        "Pimpaum"
+      ],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "cj-player:25eb5cc0-0d97-45b9-b68c-2cd4edaf77e0",
+      "steamId64": null,
+      "faceitIds": [
+        "efec1fbc-ff25-48f4-acb2-d42529c15066"
+      ],
+      "displayName": "PiMPauMMMM",
+      "historicalNames": [
+        "PiMPauMMMM"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198341745819",
+      "steamId64": "76561198341745819",
+      "faceitIds": [
+        "bb1df2af-9deb-41fa-83c4-9ae0c06fd386"
+      ],
+      "displayName": "polippera",
+      "historicalNames": [
+        "polippera"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "imb4",
+              "playerIndex": 1,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:a2d93f25-e3b5-4f6c-89e5-4d481a148fc1",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "QG",
+      "historicalNames": [
+        "QG",
+        "Qg"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:2bc6f55f-9088-45c8-aa09-74e942646224",
+            "historicalName": "Qg",
+            "rosterEditions": [
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:2bc6f55f-9088-45c8-aa09-74e942646224"
+      ]
+    },
+    {
+      "id": "cj-player:0de41a21-5bcb-4834-9e06-6b3ccdf6e7d3",
+      "steamId64": null,
+      "faceitIds": [
+        "eb5bf629-d7f0-44ff-8570-5b9d3fea3f53"
+      ],
+      "displayName": "QGZERA",
+      "historicalNames": [
+        "QGZERA"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:074de8c9-d4b3-4e00-87b3-f01a21e78b8c",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Quandt",
+      "historicalNames": [
+        "Quandt"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "76561199029694858",
+      "steamId64": "76561199029694858",
+      "faceitIds": [
+        "fa388bf4-b168-4f3b-89d4-12fc845e2b41"
+      ],
+      "displayName": "R1tzx",
+      "historicalNames": [
+        "R1tzx"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "iagolas",
+              "playerIndex": 2,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:353d65fc-83c6-4c96-853b-9dfadd155328",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Renanzord",
+      "historicalNames": [
+        "Renanzord"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "76561198992351468",
+      "steamId64": "76561198992351468",
+      "faceitIds": [
+        "a2937361-bf0b-48b3-a5c4-e1f3b906ac64"
+      ],
+      "displayName": "rhandreco",
+      "historicalNames": [
+        "rhandreco",
+        "Rhandreco"
+      ],
+      "confirmedAliases": [
+        "Rhandreco"
+      ],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "jubalecsttv",
+              "playerIndex": 0,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:e78274bb-742f-4a04-b516-2b46b3d760e8",
+      "steamId64": null,
+      "faceitIds": [
+        "e56940df-6b97-4490-b92e-a5004805eb9d"
+      ],
+      "displayName": "roveRRRR",
+      "historicalNames": [
+        "roveRRRR"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198342489386",
+      "steamId64": "76561198342489386",
+      "faceitIds": [
+        "5412ce50-08e8-476a-ac22-89ac98d90550"
+      ],
+      "displayName": "Roxu__",
+      "historicalNames": [
+        "Roxu__",
+        "Roxu"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "5412ce50-08e8-476a-ac22-89ac98d90550",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "umone1",
+              "playerIndex": 0,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:cc8110e1-9469-496f-91d5-c359acae2749",
+            "historicalName": "Roxu",
+            "rosterEditions": [
+              "cj1",
+              "cj2",
+              "cj3",
+              "cj4"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:cc8110e1-9469-496f-91d5-c359acae2749"
+      ]
+    },
+    {
+      "id": "cj-player:25f835d3-8972-453d-a637-5cfc6db82005",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Rudy",
+      "historicalNames": [
+        "Rudy"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "76561198097597208",
+      "steamId64": "76561198097597208",
+      "faceitIds": [
+        "c4ece52b-9f2f-4160-9022-db76b0025896"
+      ],
+      "displayName": "SnalpinhA",
+      "historicalNames": [
+        "SnalpinhA"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "c4ece52b-9f2f-4160-9022-db76b0025896",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "lbasqueira",
+              "playerIndex": 4,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198749214505",
+      "steamId64": "76561198749214505",
+      "faceitIds": [
+        "ef91378b-dddc-4e1f-a5ba-79a1bffe6850"
+      ],
+      "displayName": "Snoop-D0gg",
+      "historicalNames": [
+        "Snoop-D0gg"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "lbasqueira",
+              "playerIndex": 1,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:911eaa7b-ec8c-4a9f-94a3-95106c24ac3b",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Sr Oto",
+      "historicalNames": [
+        "Sr Oto"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "cj-player:08f2732d-5c4e-4d13-8b2b-428312e83583",
+      "steamId64": null,
+      "faceitIds": [
+        "fa01d810-3303-4c21-b3ed-aaddc1b0c724"
+      ],
+      "displayName": "tHuG-",
+      "historicalNames": [
+        "tHuG-"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561197986712351",
+      "steamId64": "76561197986712351",
+      "faceitIds": [
+        "01a68b16-a24d-4513-971f-9134cd620cad"
+      ],
+      "displayName": "tohru_sc",
+      "historicalNames": [
+        "tohru_sc",
+        "Tohru"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "01a68b16-a24d-4513-971f-9134cd620cad",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "umone1",
+              "playerIndex": 2,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        },
+        "nameVariantMerges": [
+          {
+            "legacyId": "cj-player:277c3d58-88c6-4c3c-a0f6-2d1ab555ae39",
+            "historicalName": "Tohru",
+            "rosterEditions": [
+              "cj1",
+              "cj3"
+            ],
+            "basis": "unique name variant across disjoint editions; no shared Steam/FACEIT ID in older archive"
+          }
+        ]
+      },
+      "legacyIds": [
+        "cj-player:277c3d58-88c6-4c3c-a0f6-2d1ab555ae39"
+      ]
+    },
+    {
+      "id": "cj-player:c137e8fe-5f83-4297-b0b0-9e78a3bd6f0b",
+      "steamId64": null,
+      "faceitIds": [],
+      "displayName": "Tôto1",
+      "historicalNames": [
+        "Tôto1"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "internalId": {
+          "method": "persistent-generated-id",
+          "source": "data/player-identities.json"
+        }
+      }
+    },
+    {
+      "id": "76561198055609459",
+      "steamId64": "76561198055609459",
+      "faceitIds": [
+        "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac"
+      ],
+      "displayName": "Umone1",
+      "historicalNames": [
+        "umone1",
+        "Umone1"
+      ],
+      "confirmedAliases": [
+        "umone1"
+      ],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "umone1",
+              "playerIndex": 1,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:4f43bb3c-6bfc-48f6-bd40-68c29731f3b2",
+      "steamId64": null,
+      "faceitIds": [
+        "684c75c8-1237-440c-b8b8-71f01aa2043a"
+      ],
+      "displayName": "VeKasss",
+      "historicalNames": [
+        "VeKasss"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:694ac327-cc40-4b84-9262-e22b1d50e405",
+      "steamId64": null,
+      "faceitIds": [
+        "65407144-2973-4dea-b958-9ecea8e3e720"
+      ],
+      "displayName": "ViniDrMM",
+      "historicalNames": [
+        "ViniDrMM"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:5caf4e3d-ce80-4cc7-bca6-130a5a14d529",
+      "steamId64": null,
+      "faceitIds": [
+        "c6d27c41-57a9-4cca-924b-43bbfffb252c"
+      ],
+      "displayName": "widmann",
+      "historicalNames": [
+        "widmann"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "cj-player:36abcac4-eeaf-441f-a017-ec5a606c24d2",
+      "steamId64": null,
+      "faceitIds": [
+        "ba30ff27-215d-4d66-b2f8-dea4d7b11cb6"
+      ],
+      "displayName": "WsS",
+      "historicalNames": [
+        "WsS"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "faceitId": {
+          "method": "faceit-player-id",
+          "sourceRecords": [
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "76561198268005846",
+      "steamId64": "76561198268005846",
+      "faceitIds": [
+        "96e39c6f-0b9c-455d-9890-7926d4cc84c2"
+      ],
+      "displayName": "zorKk",
+      "historicalNames": [
+        "zorKk",
+        "zzorkkk"
+      ],
+      "confirmedAliases": [],
+      "provenance": {
+        "steamId64": {
+          "method": "faceit-account-cross-reference",
+          "faceitId": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+          "sourceRecords": [
+            {
+              "file": "scout-cj7.json",
+              "fields": [
+                "participants[].id",
+                "participants[].steam64"
+              ]
+            },
+            {
+              "file": "scripts/steam-valve-audit.json",
+              "fields": [
+                "athletes[].identity.faceitId",
+                "athletes[].identity.steam64",
+                "athletes[].identity.isValidFormat",
+                "athletes[].identity.faceitCs2MatchesSteam64",
+                "athletes[].identity.faceitCs2GameId"
+              ]
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj5",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj6",
+              "field": "editions[].players[].playerId"
+            },
+            {
+              "file": "data/copa-junge-history.json",
+              "editionId": "cj7",
+              "teamId": "jubalecsttv",
+              "playerIndex": 4,
+              "field": "editions.cj7.teams[].players[]",
+              "link": "exact unique roster name to public Scout participant.name"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "faceitIdentityBindings": [
+    {
+      "faceitId": "a5d43fc4-5f60-4202-8023-8067e3da5c3b",
+      "identityId": "76561198050938067"
+    },
+    {
+      "faceitId": "d3564a9b-cb99-4bb2-a89b-a25b98703cea",
+      "identityId": "cj-player:35fbd906-0e17-4415-ad75-b337446e70b1"
+    },
+    {
+      "faceitId": "1d327b74-7186-47b0-94d4-0f3a6b9bed98",
+      "identityId": "76561198368617314"
+    },
+    {
+      "faceitId": "d4e8b6fa-5ace-41e2-9501-fbd14294cbd9",
+      "identityId": "cj-player:48bb4339-91f2-4db1-9e1e-e9db582c96ab"
+    },
+    {
+      "faceitId": "0ef2bc03-e55f-4f28-b698-76015b4cf359",
+      "identityId": "cj-player:3e3e9b06-7750-41bd-9d34-7f93686c621a"
+    },
+    {
+      "faceitId": "467a60a1-91a8-46fa-8fed-6d42bda99d90",
+      "identityId": "cj-player:87fa7b23-4824-4967-a247-9a75e2db56b9"
+    },
+    {
+      "faceitId": "9bd6c408-6bb1-47c9-813d-39e8ecdb7403",
+      "identityId": "cj-player:4bf5d6aa-cc03-454d-9f19-6c98fd9a3935"
+    },
+    {
+      "faceitId": "5ced14e7-0a78-4b35-b1a1-20cd6a92bd8c",
+      "identityId": "76561197995960688"
+    },
+    {
+      "faceitId": "f02e01fe-d490-4c80-b5ab-f7fe530535d2",
+      "identityId": "cj-player:9151f220-bb9f-4a67-9f70-ed9e063ee56a"
+    },
+    {
+      "faceitId": "25eb04af-9aec-4177-8170-b8de1e80f1e4",
+      "identityId": "cj-player:ecd38ed7-805d-4fce-b3bd-b89a852cb96c"
+    },
+    {
+      "faceitId": "90c3c139-93e8-45ad-a883-f84a163229ec",
+      "identityId": "76561198201659327"
+    },
+    {
+      "faceitId": "227222a3-8112-4135-89aa-68b2173728a6",
+      "identityId": "76561197986709534"
+    },
+    {
+      "faceitId": "737d684c-70c9-446b-8007-f6364f0f3cc0",
+      "identityId": "cj-player:f8b48365-2921-4838-8903-e1b6b8b1ea0a"
+    },
+    {
+      "faceitId": "b5074e20-1de3-4b2e-92c9-1580823d5262",
+      "identityId": "76561198287108482"
+    },
+    {
+      "faceitId": "7a47b3de-71e5-4a39-997e-07b734514464",
+      "identityId": "cj-player:57af2a53-445d-4471-8782-2196eb97ebcf"
+    },
+    {
+      "faceitId": "a9b83be9-e095-4581-b18f-8257eb9095ac",
+      "identityId": "cj-player:96f06b63-bfa9-423c-b94b-28dcd2f40f72"
+    },
+    {
+      "faceitId": "2b94d4eb-47e1-40b9-bfb4-2748c30d90f3",
+      "identityId": "cj-player:56864c4a-c1a4-4d31-beeb-88f00d179747"
+    },
+    {
+      "faceitId": "0e0c4429-2870-4c62-a4ea-b69190b5153b",
+      "identityId": "76561197975307019"
+    },
+    {
+      "faceitId": "8f3e63b9-ba80-437f-a7cf-cb5554969d8f",
+      "identityId": "76561198006845233"
+    },
+    {
+      "faceitId": "0802b322-12d5-40a0-973b-20797e894463",
+      "identityId": "cj-player:31e1be9c-bcb6-4e98-8534-d60cf2420b57"
+    },
+    {
+      "faceitId": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+      "identityId": "76561198067013481"
+    },
+    {
+      "faceitId": "cafe1285-addc-4833-b0aa-d5a93bb9d8ce",
+      "identityId": "76561198002148532"
+    },
+    {
+      "faceitId": "d20ade98-dc32-4522-8494-6fb18c9b683f",
+      "identityId": "76561199549115679"
+    },
+    {
+      "faceitId": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+      "identityId": "76561198119199965"
+    },
+    {
+      "faceitId": "282387ce-89ff-47c5-a192-8ac4d6ee6c5e",
+      "identityId": "76561198803363468"
+    },
+    {
+      "faceitId": "b254f7a7-ad84-49e1-ac8e-4d8bf86e9b4b",
+      "identityId": "76561198049443654"
+    },
+    {
+      "faceitId": "b3028039-2d17-4a5e-a43b-506b19d7d952",
+      "identityId": "76561197986221353"
+    },
+    {
+      "faceitId": "78300ecc-5bfd-4623-a3b6-b69584037755",
+      "identityId": "cj-player:4af84bc9-1a6e-433b-8e21-6d5949afa1da"
+    },
+    {
+      "faceitId": "d05c50f8-fa9f-44ae-aee9-a7a9da85bdd4",
+      "identityId": "cj-player:c8e15013-77a0-45d2-be11-478d60b953e3"
+    },
+    {
+      "faceitId": "6cdc12dc-beb1-4c9d-95f3-84c193f844cb",
+      "identityId": "76561198020134748"
+    },
+    {
+      "faceitId": "93a390b4-c69d-48cd-aa94-8ef55ab561d9",
+      "identityId": "cj-player:d8951509-915f-4274-aff0-001fc315934c"
+    },
+    {
+      "faceitId": "9cf84f1d-1dc3-4ef6-b55d-9b0d8b5cf354",
+      "identityId": "cj-player:45b2ff8a-b687-4745-906b-7ba9e2aea9d2"
+    },
+    {
+      "faceitId": "fbff5a74-0fe2-4a04-bf7c-8efdabfa6375",
+      "identityId": "76561198386874942"
+    },
+    {
+      "faceitId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+      "identityId": "76561198100749499"
+    },
+    {
+      "faceitId": "84018bbe-7f46-47b3-94d4-c3e14ad8edab",
+      "identityId": "cj-player:8da5891b-c375-40a7-a3e5-c110b4e2f359"
+    },
+    {
+      "faceitId": "f9c38c41-6077-4e78-97eb-1eb1e45b971b",
+      "identityId": "cj-player:54ce016f-1683-4319-8336-660980929b4e"
+    },
+    {
+      "faceitId": "3d5b41ae-2e86-4fe3-b0ed-9769cec0d91e",
+      "identityId": "76561197988174997"
+    },
+    {
+      "faceitId": "0f4c6b18-5156-46b2-8f38-06bc40916bf1",
+      "identityId": "cj-player:d5a07790-8ec2-40ed-be1d-3e1ca252ac33"
+    },
+    {
+      "faceitId": "b1c4ebb4-e85c-41f0-8a58-72e75ad21460",
+      "identityId": "cj-player:42e79a90-87ac-4202-a0fe-70b6d00e84bd"
+    },
+    {
+      "faceitId": "5554f418-e424-4727-a208-cb9b3bfbd0de",
+      "identityId": "76561198097906583"
+    },
+    {
+      "faceitId": "72e8945a-7488-4544-91e0-85286f29b25c",
+      "identityId": "76561197986378536"
+    },
+    {
+      "faceitId": "5f869c3b-3791-4f9a-bd4c-5eefaaaf4ff2",
+      "identityId": "cj-player:5d1cfbf0-2487-4090-86cd-380e44cc5e45"
+    },
+    {
+      "faceitId": "efec1fbc-ff25-48f4-acb2-d42529c15066",
+      "identityId": "cj-player:25eb5cc0-0d97-45b9-b68c-2cd4edaf77e0"
+    },
+    {
+      "faceitId": "bb1df2af-9deb-41fa-83c4-9ae0c06fd386",
+      "identityId": "76561198341745819"
+    },
+    {
+      "faceitId": "eb5bf629-d7f0-44ff-8570-5b9d3fea3f53",
+      "identityId": "cj-player:0de41a21-5bcb-4834-9e06-6b3ccdf6e7d3"
+    },
+    {
+      "faceitId": "fa388bf4-b168-4f3b-89d4-12fc845e2b41",
+      "identityId": "76561199029694858"
+    },
+    {
+      "faceitId": "a2937361-bf0b-48b3-a5c4-e1f3b906ac64",
+      "identityId": "76561198992351468"
+    },
+    {
+      "faceitId": "e56940df-6b97-4490-b92e-a5004805eb9d",
+      "identityId": "cj-player:e78274bb-742f-4a04-b516-2b46b3d760e8"
+    },
+    {
+      "faceitId": "5412ce50-08e8-476a-ac22-89ac98d90550",
+      "identityId": "76561198342489386"
+    },
+    {
+      "faceitId": "c4ece52b-9f2f-4160-9022-db76b0025896",
+      "identityId": "76561198097597208"
+    },
+    {
+      "faceitId": "ef91378b-dddc-4e1f-a5ba-79a1bffe6850",
+      "identityId": "76561198749214505"
+    },
+    {
+      "faceitId": "fa01d810-3303-4c21-b3ed-aaddc1b0c724",
+      "identityId": "cj-player:08f2732d-5c4e-4d13-8b2b-428312e83583"
+    },
+    {
+      "faceitId": "01a68b16-a24d-4513-971f-9134cd620cad",
+      "identityId": "76561197986712351"
+    },
+    {
+      "faceitId": "f4314c0b-4b8d-4af2-b0d0-0f913bd23aac",
+      "identityId": "76561198055609459"
+    },
+    {
+      "faceitId": "684c75c8-1237-440c-b8b8-71f01aa2043a",
+      "identityId": "cj-player:4f43bb3c-6bfc-48f6-bd40-68c29731f3b2"
+    },
+    {
+      "faceitId": "65407144-2973-4dea-b958-9ecea8e3e720",
+      "identityId": "cj-player:694ac327-cc40-4b84-9262-e22b1d50e405"
+    },
+    {
+      "faceitId": "c6d27c41-57a9-4cca-924b-43bbfffb252c",
+      "identityId": "cj-player:5caf4e3d-ce80-4cc7-bca6-130a5a14d529"
+    },
+    {
+      "faceitId": "ba30ff27-215d-4d66-b2f8-dea4d7b11cb6",
+      "identityId": "cj-player:36abcac4-eeaf-441f-a017-ec5a606c24d2"
+    },
+    {
+      "faceitId": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+      "identityId": "76561198268005846"
+    }
+  ],
+  "rosters": [
+    {
+      "editionId": "cj1",
+      "teamId": "team-tohru",
+      "memberIds": [
+        "76561197986712351",
+        "76561198287108482",
+        "76561198002148532",
+        "cj-player:9151f220-bb9f-4a67-9f70-ed9e063ee56a",
+        "cj-player:ecd38ed7-805d-4fce-b3bd-b89a852cb96c"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj1",
+      "teamId": "team-daft",
+      "memberIds": [
+        "76561197986709534",
+        "cj-player:1216f9a8-5520-458e-a741-b18453006e24",
+        "76561198049443654",
+        "cj-player:15e5af6a-3a5b-4de2-8708-de873ea14afd",
+        "cj-player:a205cffc-8fa4-4375-ad3c-1e9a7cbc3cd1"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj1",
+      "teamId": "team-iago",
+      "memberIds": [
+        "76561197975307019",
+        "cj-player:40c78514-2204-4353-88c5-211dee94c430",
+        "cj-player:145cbf44-d719-4a39-95a6-bc82c4c81ae9",
+        "76561198201659327",
+        "cj-player:a146172b-749d-4980-8315-f22e664ade5d"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj1",
+      "teamId": "team-roxu",
+      "memberIds": [
+        "76561198342489386",
+        "76561197995960688",
+        "cj-player:f8b48365-2921-4838-8903-e1b6b8b1ea0a",
+        "cj-player:c137e8fe-5f83-4297-b0b0-9e78a3bd6f0b",
+        "cj-player:a857ba36-0571-41ff-bb1d-12a7c98209c7"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj2",
+      "teamId": "cacetasso",
+      "memberIds": [
+        "76561198002148532",
+        "cj-player:3fb78a1a-24ce-4a26-aee8-dec7b673b5b7",
+        "76561197986378536",
+        "cj-player:5d1cfbf0-2487-4090-86cd-380e44cc5e45",
+        "cj-player:15e5af6a-3a5b-4de2-8708-de873ea14afd"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj2",
+      "teamId": "to-mirados-arabes",
+      "memberIds": [
+        "76561197986709534",
+        "cj-player:31e1be9c-bcb6-4e98-8534-d60cf2420b57",
+        "cj-player:2923f1c2-2f2d-41ae-bebb-6c30da37dcec",
+        "76561198049443654",
+        "76561197995960688"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj2",
+      "teamId": "panelasso",
+      "memberIds": [
+        "76561198342489386",
+        "cj-player:0c37d5a3-83d8-4080-a967-2523984a8334",
+        "cj-player:f8b48365-2921-4838-8903-e1b6b8b1ea0a",
+        "cj-player:145cbf44-d719-4a39-95a6-bc82c4c81ae9",
+        "cj-player:c137e8fe-5f83-4297-b0b0-9e78a3bd6f0b"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj2",
+      "teamId": "pimperial",
+      "memberIds": [
+        "cj-player:1216f9a8-5520-458e-a741-b18453006e24",
+        "76561198055609459",
+        "cj-player:6abf2177-9347-4ec3-b015-a1a28bece5d4",
+        "cj-player:074de8c9-d4b3-4e00-87b3-f01a21e78b8c",
+        "cj-player:a146172b-749d-4980-8315-f22e664ade5d"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj2",
+      "teamId": "full-w",
+      "memberIds": [
+        "76561197975307019",
+        "76561198287108482",
+        "cj-player:56f36071-054a-4fb1-8e6d-0d32ff1516a4",
+        "76561198201659327",
+        "cj-player:ecd38ed7-805d-4fce-b3bd-b89a852cb96c"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj3",
+      "teamId": "inimigos-da-clt",
+      "memberIds": [
+        "76561198342489386",
+        "cj-player:31e1be9c-bcb6-4e98-8534-d60cf2420b57",
+        "76561197975307019",
+        "76561198201659327",
+        "cj-player:15e5af6a-3a5b-4de2-8708-de873ea14afd"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj3",
+      "teamId": "fofuria",
+      "memberIds": [
+        "cj-player:45b2ff8a-b687-4745-906b-7ba9e2aea9d2",
+        "cj-player:1216f9a8-5520-458e-a741-b18453006e24",
+        "76561198050938067",
+        "cj-player:353d65fc-83c6-4c96-853b-9dfadd155328",
+        "cj-player:911eaa7b-ec8c-4a9f-94a3-95106c24ac3b"
+      ],
+      "captainId": "cj-player:1216f9a8-5520-458e-a741-b18453006e24"
+    },
+    {
+      "editionId": "cj3",
+      "teamId": "4-filhos-de-francisco",
+      "memberIds": [
+        "cj-player:0621ac2e-99e3-41e2-aefd-f190632fb38f",
+        "76561198055609459",
+        "cj-player:a2d93f25-e3b5-4f6c-89e5-4d481a148fc1",
+        "cj-player:0c37d5a3-83d8-4080-a967-2523984a8334",
+        "cj-player:ecd38ed7-805d-4fce-b3bd-b89a852cb96c"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj3",
+      "teamId": "peaky-baiters",
+      "memberIds": [
+        "76561197986712351",
+        "76561198287108482",
+        "cj-player:06c84066-8fd4-44f7-9c2f-7d58246337fd",
+        "76561197986378536",
+        "cj-player:25f835d3-8972-453d-a637-5cfc6db82005"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj3",
+      "teamId": "bad-news-leo",
+      "memberIds": [
+        "cj-player:40c78514-2204-4353-88c5-211dee94c430",
+        "76561197986709534",
+        "76561198049443654",
+        "cj-player:f8b48365-2921-4838-8903-e1b6b8b1ea0a",
+        "76561198100749499"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj3",
+      "teamId": "al-catra",
+      "memberIds": [
+        "cj-player:3fb78a1a-24ce-4a26-aee8-dec7b673b5b7",
+        "cj-player:5d1cfbf0-2487-4090-86cd-380e44cc5e45",
+        "76561198002148532",
+        "cj-player:145cbf44-d719-4a39-95a6-bc82c4c81ae9",
+        "cj-player:c137e8fe-5f83-4297-b0b0-9e78a3bd6f0b"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj5",
+      "teamId": "9g",
+      "memberIds": [
+        "76561198992351468",
+        "76561198055609459",
+        "76561198119199965",
+        "cj-player:8da5891b-c375-40a7-a3e5-c110b4e2f359",
+        "cj-player:42e79a90-87ac-4202-a0fe-70b6d00e84bd"
+      ],
+      "captainId": "76561198055609459"
+    },
+    {
+      "editionId": "cj5",
+      "teamId": "tiltality",
+      "memberIds": [
+        "cj-player:45b2ff8a-b687-4745-906b-7ba9e2aea9d2",
+        "76561198386874942",
+        "cj-player:5d1cfbf0-2487-4090-86cd-380e44cc5e45",
+        "76561198049443654",
+        "76561198100749499"
+      ],
+      "captainId": "76561198049443654"
+    },
+    {
+      "editionId": "cj5",
+      "teamId": "b8ados",
+      "memberIds": [
+        "76561197986221353",
+        "76561197986712351",
+        "cj-player:0de41a21-5bcb-4834-9e06-6b3ccdf6e7d3",
+        "76561198097597208",
+        "cj-player:54ce016f-1683-4319-8336-660980929b4e"
+      ],
+      "captainId": "76561197986221353"
+    },
+    {
+      "editionId": "cj5",
+      "teamId": "mauz",
+      "memberIds": [
+        "76561198368617314",
+        "76561198287108482",
+        "76561197986709534",
+        "76561198050938067",
+        "cj-player:35fbd906-0e17-4415-ad75-b337446e70b1"
+      ],
+      "captainId": "76561198368617314"
+    },
+    {
+      "editionId": "cj5",
+      "teamId": "eternal-f",
+      "memberIds": [
+        "cj-player:31e1be9c-bcb6-4e98-8534-d60cf2420b57",
+        "cj-player:d8951509-915f-4274-aff0-001fc315934c",
+        "76561198002148532",
+        "76561197995960688",
+        "cj-player:ecd38ed7-805d-4fce-b3bd-b89a852cb96c"
+      ],
+      "captainId": "cj-player:31e1be9c-bcb6-4e98-8534-d60cf2420b57"
+    },
+    {
+      "editionId": "cj5",
+      "teamId": "t0t0nation",
+      "memberIds": [
+        "76561198342489386",
+        "76561197975307019",
+        "cj-player:f8b48365-2921-4838-8903-e1b6b8b1ea0a",
+        "76561198201659327",
+        "cj-player:c8e15013-77a0-45d2-be11-478d60b953e3"
+      ],
+      "captainId": "76561198342489386"
+    },
+    {
+      "editionId": "cj5",
+      "teamId": "5dbad",
+      "memberIds": [
+        "76561198006845233",
+        "cj-player:25eb5cc0-0d97-45b9-b68c-2cd4edaf77e0",
+        "76561197986378536",
+        "76561198067013481",
+        "cj-player:9151f220-bb9f-4a67-9f70-ed9e063ee56a"
+      ],
+      "captainId": "76561198006845233"
+    },
+    {
+      "editionId": "cj6",
+      "teamId": "cisseille",
+      "memberIds": [
+        "cj-player:45b2ff8a-b687-4745-906b-7ba9e2aea9d2",
+        "76561198341745819",
+        "cj-player:56864c4a-c1a4-4d31-beeb-88f00d179747",
+        "76561198201659327",
+        "cj-player:54ce016f-1683-4319-8336-660980929b4e"
+      ],
+      "captainId": "76561198201659327"
+    },
+    {
+      "editionId": "cj6",
+      "teamId": "shakhtar",
+      "memberIds": [
+        "76561198749214505",
+        "cj-player:31e1be9c-bcb6-4e98-8534-d60cf2420b57",
+        "76561198119199965",
+        "76561198050938067",
+        "cj-player:35fbd906-0e17-4415-ad75-b337446e70b1"
+      ],
+      "captainId": "76561198119199965"
+    },
+    {
+      "editionId": "cj6",
+      "teamId": "lau",
+      "memberIds": [
+        "76561198368617314",
+        "76561197986709534",
+        "76561198386874942",
+        "76561198268005846",
+        "cj-player:48bb4339-91f2-4db1-9e1e-e9db582c96ab"
+      ],
+      "captainId": "76561197986709534"
+    },
+    {
+      "editionId": "cj6",
+      "teamId": "jubentus",
+      "memberIds": [
+        "76561198097906583",
+        "76561197975307019",
+        "76561199029694858",
+        "76561198067013481",
+        "cj-player:42e79a90-87ac-4202-a0fe-70b6d00e84bd"
+      ],
+      "captainId": "76561198067013481"
+    },
+    {
+      "editionId": "cj6",
+      "teamId": "pynarol",
+      "memberIds": [
+        "76561198992351468",
+        "76561198287108482",
+        "cj-player:96f06b63-bfa9-423c-b94b-28dcd2f40f72",
+        "76561198002148532",
+        "cj-player:5caf4e3d-ce80-4cc7-bca6-130a5a14d529"
+      ],
+      "captainId": "76561198002148532"
+    },
+    {
+      "editionId": "cj6",
+      "teamId": "qarabagre",
+      "memberIds": [
+        "76561197988174997",
+        "76561197986712351",
+        "76561197986378536",
+        "cj-player:0de41a21-5bcb-4834-9e06-6b3ccdf6e7d3",
+        "76561198100749499"
+      ],
+      "captainId": "76561197986378536"
+    },
+    {
+      "editionId": "cj6",
+      "teamId": "olympcaios",
+      "memberIds": [
+        "cj-player:25eb5cc0-0d97-45b9-b68c-2cd4edaf77e0",
+        "cj-player:694ac327-cc40-4b84-9262-e22b1d50e405",
+        "76561197995960688",
+        "76561198049443654",
+        "76561198020134748"
+      ],
+      "captainId": "cj-player:25eb5cc0-0d97-45b9-b68c-2cd4edaf77e0"
+    },
+    {
+      "editionId": "cj6",
+      "teamId": "barcelona",
+      "memberIds": [
+        "76561198342489386",
+        "76561198803363468",
+        "76561198055609459",
+        "cj-player:8da5891b-c375-40a7-a3e5-c110b4e2f359",
+        "76561198097597208"
+      ],
+      "captainId": "76561198342489386"
+    },
+    {
+      "editionId": "cj7",
+      "teamId": "jubalecsttv",
+      "memberIds": [
+        "76561198992351468",
+        "76561198067013481",
+        "76561198119199965",
+        "76561197995960688",
+        "76561198268005846"
+      ],
+      "captainId": "76561198067013481"
+    },
+    {
+      "editionId": "cj7",
+      "teamId": "iagolas",
+      "memberIds": [
+        "76561197988174997",
+        "76561197975307019",
+        "76561199029694858",
+        "76561198201659327",
+        "76561199549115679"
+      ],
+      "captainId": "76561197975307019"
+    },
+    {
+      "editionId": "cj7",
+      "teamId": "imb4",
+      "memberIds": [
+        "76561197986221353",
+        "76561198341745819",
+        "76561198006845233",
+        "76561198002148532",
+        "76561198020134748"
+      ],
+      "captainId": "76561198006845233"
+    },
+    {
+      "editionId": "cj7",
+      "teamId": "daftzera",
+      "memberIds": [
+        "76561198097906583",
+        "76561198386874942",
+        "76561197986709534",
+        "76561197986378536",
+        "76561198100749499"
+      ],
+      "captainId": "76561197986709534"
+    },
+    {
+      "editionId": "cj7",
+      "teamId": "lbasqueira",
+      "memberIds": [
+        "76561198368617314",
+        "76561198749214505",
+        "76561198803363468",
+        "76561198050938067",
+        "76561198097597208"
+      ],
+      "captainId": "76561198803363468"
+    },
+    {
+      "editionId": "cj7",
+      "teamId": "umone1",
+      "memberIds": [
+        "76561198342489386",
+        "76561198055609459",
+        "76561197986712351",
+        "76561198287108482",
+        "76561198049443654"
+      ],
+      "captainId": "76561198055609459"
+    },
+    {
+      "editionId": "cj4",
+      "teamId": "candidate-2",
+      "memberIds": [
+        "76561198992351468",
+        "cj-player:d8951509-915f-4274-aff0-001fc315934c",
+        "76561198002148532",
+        "76561197995960688",
+        "76561198100749499"
+      ],
+      "captainId": "76561198002148532"
+    },
+    {
+      "editionId": "cj4",
+      "teamId": "candidate-nib",
+      "memberIds": [
+        "cj-player:0621ac2e-99e3-41e2-aefd-f190632fb38f",
+        "76561198055609459",
+        "cj-player:f8b48365-2921-4838-8903-e1b6b8b1ea0a",
+        "cj-player:c33a9081-be15-4b14-a34e-a050624de8a9",
+        "cj-player:145cbf44-d719-4a39-95a6-bc82c4c81ae9"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj4",
+      "teamId": "candidate-3",
+      "memberIds": [
+        "cj-player:1216f9a8-5520-458e-a741-b18453006e24",
+        "76561198287108482",
+        "cj-player:a2d93f25-e3b5-4f6c-89e5-4d481a148fc1",
+        "76561198201659327",
+        "cj-player:15e5af6a-3a5b-4de2-8708-de873ea14afd"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj4",
+      "teamId": "candidate-1",
+      "memberIds": [
+        "76561198006845233",
+        "76561197975307019",
+        "76561197986378536",
+        "cj-player:5d1cfbf0-2487-4090-86cd-380e44cc5e45",
+        "cj-player:9151f220-bb9f-4a67-9f70-ed9e063ee56a"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj4",
+      "teamId": "candidate-4",
+      "memberIds": [
+        "cj-player:3fb78a1a-24ce-4a26-aee8-dec7b673b5b7",
+        "cj-player:353d65fc-83c6-4c96-853b-9dfadd155328",
+        "76561197986709534",
+        "76561198049443654",
+        "cj-player:f9de3e38-7c89-403c-a2b6-881a90f717ff"
+      ],
+      "captainId": null
+    },
+    {
+      "editionId": "cj4",
+      "teamId": "candidate-8",
+      "memberIds": [
+        "cj-player:31e1be9c-bcb6-4e98-8534-d60cf2420b57",
+        "76561198342489386",
+        "76561198050938067",
+        "cj-player:40c78514-2204-4353-88c5-211dee94c430",
+        "cj-player:c137e8fe-5f83-4297-b0b0-9e78a3bd6f0b"
+      ],
+      "captainId": null
+    }
+  ],
+  "awardBindings": [
+    {
+      "editionId": "cj1",
+      "type": "title",
+      "teamName": "Team Tohru",
+      "memberIds": [
+        "76561197986712351",
+        "76561198287108482",
+        "76561198002148532",
+        "cj-player:9151f220-bb9f-4a67-9f70-ed9e063ee56a",
+        "cj-player:ecd38ed7-805d-4fce-b3bd-b89a852cb96c"
+      ]
+    },
+    {
+      "editionId": "cj1",
+      "type": "runner-up",
+      "teamName": "Team Daft",
+      "memberIds": [
+        "76561197986709534",
+        "cj-player:1216f9a8-5520-458e-a741-b18453006e24",
+        "76561198049443654",
+        "cj-player:15e5af6a-3a5b-4de2-8708-de873ea14afd",
+        "cj-player:a205cffc-8fa4-4375-ad3c-1e9a7cbc3cd1"
+      ]
+    },
+    {
+      "editionId": "cj2",
+      "type": "title",
+      "teamName": "Cacetasso",
+      "memberIds": [
+        "76561198002148532",
+        "cj-player:3fb78a1a-24ce-4a26-aee8-dec7b673b5b7",
+        "76561197986378536",
+        "cj-player:5d1cfbf0-2487-4090-86cd-380e44cc5e45",
+        "cj-player:15e5af6a-3a5b-4de2-8708-de873ea14afd"
+      ]
+    },
+    {
+      "editionId": "cj2",
+      "type": "runner-up",
+      "teamName": "To Mirados Árabes",
+      "memberIds": [
+        "76561197986709534",
+        "cj-player:31e1be9c-bcb6-4e98-8534-d60cf2420b57",
+        "cj-player:2923f1c2-2f2d-41ae-bebb-6c30da37dcec",
+        "76561198049443654",
+        "76561197995960688"
+      ]
+    },
+    {
+      "editionId": "cj3",
+      "type": "title",
+      "teamName": "Inimigos da CLT",
+      "memberIds": [
+        "76561198342489386",
+        "cj-player:31e1be9c-bcb6-4e98-8534-d60cf2420b57",
+        "76561197975307019",
+        "76561198201659327",
+        "cj-player:15e5af6a-3a5b-4de2-8708-de873ea14afd"
+      ]
+    },
+    {
+      "editionId": "cj3",
+      "type": "runner-up",
+      "teamName": "Fofuria",
+      "memberIds": [
+        "cj-player:45b2ff8a-b687-4745-906b-7ba9e2aea9d2",
+        "cj-player:1216f9a8-5520-458e-a741-b18453006e24",
+        "76561198050938067",
+        "cj-player:353d65fc-83c6-4c96-853b-9dfadd155328",
+        "cj-player:911eaa7b-ec8c-4a9f-94a3-95106c24ac3b"
+      ]
+    },
+    {
+      "editionId": "cj5",
+      "type": "title",
+      "teamName": "9G",
+      "memberIds": [
+        "76561198992351468",
+        "76561198055609459",
+        "76561198119199965",
+        "cj-player:8da5891b-c375-40a7-a3e5-c110b4e2f359",
+        "cj-player:42e79a90-87ac-4202-a0fe-70b6d00e84bd"
+      ]
+    },
+    {
+      "editionId": "cj5",
+      "type": "runner-up",
+      "teamName": "Tiltality",
+      "memberIds": [
+        "cj-player:45b2ff8a-b687-4745-906b-7ba9e2aea9d2",
+        "76561198386874942",
+        "cj-player:5d1cfbf0-2487-4090-86cd-380e44cc5e45",
+        "76561198049443654",
+        "76561198100749499"
+      ]
+    },
+    {
+      "editionId": "cj6",
+      "type": "title",
+      "teamName": "Pynarol",
+      "memberIds": [
+        "76561198992351468",
+        "76561198287108482",
+        "cj-player:96f06b63-bfa9-423c-b94b-28dcd2f40f72",
+        "76561198002148532",
+        "cj-player:5caf4e3d-ce80-4cc7-bca6-130a5a14d529"
+      ]
+    },
+    {
+      "editionId": "cj6",
+      "type": "runner-up",
+      "teamName": "Jubentus",
+      "memberIds": [
+        "76561198097906583",
+        "76561197975307019",
+        "76561199029694858",
+        "76561198067013481",
+        "cj-player:42e79a90-87ac-4202-a0fe-70b6d00e84bd"
+      ]
+    },
+    {
+      "editionId": "cj4",
+      "type": "title",
+      "teamName": "Alastralis",
+      "memberIds": [
+        "76561198992351468",
+        "cj-player:d8951509-915f-4274-aff0-001fc315934c",
+        "76561198002148532",
+        "76561197995960688",
+        "76561198100749499"
+      ]
+    },
+    {
+      "editionId": "cj4",
+      "type": "runner-up",
+      "teamName": "NIB",
+      "memberIds": [
+        "cj-player:0621ac2e-99e3-41e2-aefd-f190632fb38f",
+        "76561198055609459",
+        "cj-player:f8b48365-2921-4838-8903-e1b6b8b1ea0a",
+        "cj-player:c33a9081-be15-4b14-a34e-a050624de8a9",
+        "cj-player:145cbf44-d719-4a39-95a6-bc82c4c81ae9"
+      ]
+    }
+  ],
+  "verifiedIdMergeEvidence": [
+    {
+      "identityId": "cj-player:35fbd906-0e17-4415-ad75-b337446e70b1",
+      "names": [
+        "BITENCOURT95",
+        "bitzera_"
+      ],
+      "stableIdType": "FACEIT playerId",
+      "stableId": "d3564a9b-cb99-4bb2-a89b-a25b98703cea",
+      "records": [
+        {
+          "file": "data/copa-junge-history.json",
+          "editionId": "cj5",
+          "field": "editions[].players[].playerId"
+        },
+        {
+          "file": "data/copa-junge-history.json",
+          "editionId": "cj6",
+          "field": "editions[].players[].playerId"
+        }
+      ]
+    },
+    {
+      "identityId": "76561198067013481",
+      "names": [
+        "Jubale",
+        "JubalecsTTV"
+      ],
+      "stableIdType": "FACEIT playerId",
+      "stableId": "d98b972e-4b07-49a9-98cd-1af5177d2c9e",
+      "steamId64": "76561198067013481",
+      "records": [
+        {
+          "file": "data/copa-junge-history.json",
+          "editions": [
+            "cj5",
+            "cj6"
+          ],
+          "field": "editions[].players[].playerId"
+        },
+        {
+          "file": "scout-cj7.json",
+          "field": "participants[].id"
+        },
+        {
+          "file": "scripts/steam-valve-audit.json",
+          "fields": [
+            "athletes[].identity.faceitId",
+            "athletes[].identity.steam64",
+            "athletes[].identity.faceitCs2MatchesSteam64"
+          ]
+        }
+      ]
+    },
+    {
+      "identityId": "76561198119199965",
+      "names": [
+        "rogeriN-xddd",
+        "L1TTLE-xddd"
+      ],
+      "stableIdType": "FACEIT playerId",
+      "stableId": "e2bd8811-4fee-4321-8a6a-035dee51d910",
+      "steamId64": "76561198119199965",
+      "records": [
+        {
+          "file": "data/copa-junge-history.json",
+          "editionId": "cj5",
+          "field": "editions[].players[].playerId"
+        },
+        {
+          "file": "scout-cj7.json",
+          "field": "participants[].id"
+        },
+        {
+          "file": "scripts/steam-valve-audit.json",
+          "fields": [
+            "athletes[].identity.faceitId",
+            "athletes[].identity.steam64",
+            "athletes[].identity.faceitCs2MatchesSteam64"
+          ]
+        }
+      ]
+    },
+    {
+      "identityId": "76561198268005846",
+      "names": [
+        "zzorkkk",
+        "zorKk"
+      ],
+      "stableIdType": "FACEIT playerId",
+      "stableId": "96e39c6f-0b9c-455d-9890-7926d4cc84c2",
+      "steamId64": "76561198268005846",
+      "records": [
+        {
+          "file": "data/copa-junge-history.json",
+          "editions": [
+            "cj5",
+            "cj6"
+          ],
+          "field": "editions[].players[].playerId"
+        },
+        {
+          "file": "scout-cj7.json",
+          "field": "participants[].id"
+        },
+        {
+          "file": "scripts/steam-valve-audit.json",
+          "fields": [
+            "athletes[].identity.faceitId",
+            "athletes[].identity.steam64",
+            "athletes[].identity.faceitCs2MatchesSteam64"
+          ]
+        }
+      ]
+    },
+    {
+      "identityId": "76561198100749499",
+      "names": [
+        "MT",
+        "Matheusgsr1"
+      ],
+      "stableIdType": "FACEIT playerId",
+      "stableId": "d0eb4bad-79a7-41a2-b7cb-c9f42d39ffb8",
+      "steamId64": "76561198100749499",
+      "linkedCurrentName": "mwtheus",
+      "records": [
+        {
+          "file": "data/copa-junge-history.json",
+          "editions": [
+            "cj5",
+            "cj6"
+          ],
+          "field": "editions[].players[].playerId"
+        },
+        {
+          "file": "scout-cj7.json",
+          "fields": [
+            "participants[].id",
+            "participants[].name"
+          ]
+        },
+        {
+          "file": "scripts/steam-valve-audit.json",
+          "fields": [
+            "athletes[].identity.faceitId",
+            "athletes[].identity.steam64",
+            "athletes[].identity.faceitCs2MatchesSteam64"
+          ]
+        }
+      ]
+    }
+  ],
+  "nameVariantMergeEvidence": [
+    {
+      "canonicalId": "76561198050938067",
+      "canonicalName": "_hoTz",
+      "mergedNames": [
+        "Hotz"
+      ],
+      "rosterEditions": [
+        "cj3",
+        "cj4",
+        "cj5",
+        "cj6",
+        "cj7"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "cj-player:3fb78a1a-24ce-4a26-aee8-dec7b673b5b7",
+      "canonicalName": "Bob Marley",
+      "mergedNames": [
+        "BobMarley"
+      ],
+      "rosterEditions": [
+        "cj2",
+        "cj3",
+        "cj4"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "76561197995960688",
+      "canonicalName": "caiosergioo",
+      "mergedNames": [
+        "CaioSergio"
+      ],
+      "rosterEditions": [
+        "cj1",
+        "cj2",
+        "cj4",
+        "cj5",
+        "cj6",
+        "cj7"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "cj-player:9151f220-bb9f-4a67-9f70-ed9e063ee56a",
+      "canonicalName": "Cãopiroto",
+      "mergedNames": [
+        "Caopiroto"
+      ],
+      "rosterEditions": [
+        "cj1",
+        "cj4",
+        "cj5"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "76561198201659327",
+      "canonicalName": "Cissuu",
+      "mergedNames": [
+        "Cissu"
+      ],
+      "rosterEditions": [
+        "cj1",
+        "cj2",
+        "cj3",
+        "cj4",
+        "cj5",
+        "cj6",
+        "cj7"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "cj-player:f8b48365-2921-4838-8903-e1b6b8b1ea0a",
+      "canonicalName": "Deds",
+      "mergedNames": [
+        "DEDS5"
+      ],
+      "rosterEditions": [
+        "cj1",
+        "cj2",
+        "cj3",
+        "cj4",
+        "cj5"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "cj-player:40c78514-2204-4353-88c5-211dee94c430",
+      "canonicalName": "Htn",
+      "mergedNames": [
+        "htn"
+      ],
+      "rosterEditions": [
+        "cj1",
+        "cj3",
+        "cj4"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "76561198049443654",
+      "canonicalName": "Léo",
+      "mergedNames": [
+        "Leo"
+      ],
+      "rosterEditions": [
+        "cj1",
+        "cj2",
+        "cj3",
+        "cj4",
+        "cj5",
+        "cj6",
+        "cj7"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "76561197986378536",
+      "canonicalName": "pedr0bear",
+      "mergedNames": [
+        "PedroBear"
+      ],
+      "rosterEditions": [
+        "cj2",
+        "cj3",
+        "cj4",
+        "cj5",
+        "cj6",
+        "cj7"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "cj-player:5d1cfbf0-2487-4090-86cd-380e44cc5e45",
+      "canonicalName": "Pedron",
+      "mergedNames": [
+        "Pedronn",
+        "pedronnnnN"
+      ],
+      "rosterEditions": [
+        "cj2",
+        "cj3",
+        "cj4",
+        "cj5"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "cj-player:a2d93f25-e3b5-4f6c-89e5-4d481a148fc1",
+      "canonicalName": "QG",
+      "mergedNames": [
+        "Qg"
+      ],
+      "rosterEditions": [
+        "cj3",
+        "cj4"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "76561198342489386",
+      "canonicalName": "Roxu__",
+      "mergedNames": [
+        "Roxu"
+      ],
+      "rosterEditions": [
+        "cj1",
+        "cj2",
+        "cj3",
+        "cj4",
+        "cj5",
+        "cj6",
+        "cj7"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "76561197986712351",
+      "canonicalName": "tohru_sc",
+      "mergedNames": [
+        "Tohru"
+      ],
+      "rosterEditions": [
+        "cj1",
+        "cj3",
+        "cj5",
+        "cj6",
+        "cj7"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "76561197986709534",
+      "canonicalName": "daftzera",
+      "mergedNames": [
+        "Daft"
+      ],
+      "rosterEditions": [
+        "cj1",
+        "cj2",
+        "cj3",
+        "cj4",
+        "cj5",
+        "cj6",
+        "cj7"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "cj-player:d8951509-915f-4274-aff0-001fc315934c",
+      "canonicalName": "meneziis",
+      "mergedNames": [
+        "Menezes"
+      ],
+      "rosterEditions": [
+        "cj4",
+        "cj5"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    },
+    {
+      "canonicalId": "cj-player:45b2ff8a-b687-4745-906b-7ba9e2aea9d2",
+      "canonicalName": "Messias",
+      "mergedNames": [
+        "OC_MESS1ASF"
+      ],
+      "rosterEditions": [
+        "cj3",
+        "cj5",
+        "cj6"
+      ],
+      "method": "historical-name-variant-and-disjoint-editions"
+    }
+  ]
+}

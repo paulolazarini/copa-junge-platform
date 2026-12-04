@@ -1,0 +1,55 @@
+{
+  "environment": "Disposable loopback-only Docker stack; cached images; PostgreSQL + GoTrue + PostgREST + Kong; synthetic users only",
+  "images": {
+    "postgres": "pgvector/pgvector:pg16",
+    "auth": "public.ecr.aws/supabase/gotrue:v2.197.0",
+    "rest": "public.ecr.aws/supabase/postgrest:v16.4",
+    "gateway": "public.ecr.aws/supabase/kong:2.8.1"
+  },
+  "results": [
+    {
+      "name": "real GoTrue signup/password login creates only synthetic users",
+      "passed": true
+    },
+    {
+      "name": "gateway denies guest mutations, forged identity and self acceptance",
+      "passed": true
+    },
+    {
+      "name": "real PostgREST validates JWT signature and expiration",
+      "passed": true
+    },
+    {
+      "name": "RPC retries with same key are idempotent and cannot change immutable terms",
+      "passed": true
+    },
+    {
+      "name": "concurrent real authenticated takers produce one acceptance and one audit event",
+      "passed": true
+    },
+    {
+      "name": "private schema/tables and private profile fields are not exposed by gateway",
+      "passed": true
+    },
+    {
+      "name": "open odds gateway: both directions, private offers and recipient-only counter acceptance",
+      "passed": true
+    },
+    {
+      "name": "open odds gateway: competing private offers freeze exactly one agreement",
+      "passed": true
+    },
+    {
+      "name": "justified cancellation: accepted participant, private ownership, idempotency and preserved terms",
+      "passed": true
+    },
+    {
+      "name": "real GoTrue refresh recovers an expired client token on configured local gateway",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "JWT expiration case uses a deliberately expired token signed only with the disposable local test key.",
+    "No production environment, real account, external email, payment or result settlement was used."
+  ]
+}

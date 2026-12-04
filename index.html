@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <script src="/modules/auth-recovery-route.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>@view-transition { navigation: auto; }</style>
+<meta name="description" content="Simule o draft da Copa Junge 7, compartilhe seus times e acompanhe as formações escolhidas pela comunidade.">
+<meta property="og:title" content="CJ7 — Como você montaria os times?">
+<meta property="og:description" content="Abra esta simulação da Copa Junge 7 e confira os seis elencos.">
+<meta name="theme-color" content="#0A0A0F">
+<title>CJ League · Dashboard &amp; Copa Junge</title>
+<link rel="stylesheet" href="styles/design-system.css">
+<style>
+
+:root {
+  color-scheme: dark;
+  --bg: var(--bg-canvas, #0A0A0F);
+  --surface: var(--bg-surface, #13131A);
+  --raised: var(--bg-card, #1F1F2E);
+  --line: var(--border-subtle, #2D2D3D);
+  --text: var(--text-primary, #FFFFFF);
+  --muted: var(--text-secondary, #9CA3AF);
+  --coral: var(--color-faceit-orange, #FF5500);
+  --lime: var(--color-faceit-orange, #FF5500);
+  --blue: var(--color-hud-cyan, #0EA5E9);
+  --font: var(--font-sans, 'Inter', system-ui, sans-serif);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 30px; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.5; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+button, a, input, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+a { color: inherit; text-decoration: none; }
+button { color: inherit; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+.shell { width: min(var(--shell-max-width, 1360px), calc(100% - 80px)); margin-inline: auto; }
+.topbar { border-bottom: 1px solid var(--line); }
+.topbar-inner { min-height: 88px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { display: flex; align-items: center; gap: 18px; }
+.brand-word { color: var(--coral); font-family: var(--font-display, 'Bebas Neue'), sans-serif; font-size: 34px; font-weight: 900; letter-spacing: 0.05em; line-height: 1; text-transform: uppercase; }
+.brand-caption { border-left: 1px solid var(--line); padding-left: 18px; font-size: 11px; font-weight: 600; letter-spacing: 1.8px; line-height: 1.7; text-transform: uppercase; }
+.brand-caption span { display: block; color: var(--muted); letter-spacing: 1px; font-size: 10px; }
+.topnav { display: flex; align-items: center; gap: 28px; color: var(--muted); font-size: 13px; }
+.topnav a:hover { color: var(--text); }
+.text-button { border: 1px solid var(--line); background: transparent; border-radius: 8px; padding: 10px 16px; font-size: 12px; font-weight: 600; transition: background .18s, border-color .18s; }
+.text-button:hover { background: var(--raised); border-color: var(--muted); }
+main { padding: 36px 0 0; }
+.page-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 26px; }
+.eyebrow { color: var(--coral); font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 7px; }
+h1 { font-family: var(--font-display, 'Bebas Neue'), sans-serif; font-size: clamp(32px, 3.5vw, 48px); font-weight: 400; letter-spacing: 0.05em; line-height: 1.1; text-transform: uppercase; }
+.subtitle { margin-top: 8px; color: var(--muted); font-size: 13px; }
+.event-meta { display: flex; gap: 28px; }
+.meta-item { color: var(--muted); font-size: 11px; }
+.meta-item strong { color: var(--text); display: block; font-size: 23px; font-weight: 600; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.draft-panel { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; margin-bottom: 28px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); }
+.draft-main { padding: 25px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.draft-label { color: var(--lime); text-transform: uppercase; font-size: 10px; font-weight: 700; letter-spacing: 1.7px; margin-bottom: 8px; }
+#status-text { font-size: clamp(22px, 2.2vw, 30px); font-weight: 650; letter-spacing: -.8px; line-height: 1.25; }
+#status-text strong { color: var(--lime); font-weight: inherit; }
+#status-hint { color: var(--muted); margin-top: 7px; font-size: 12px; }
+.draft-actions { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+.primary-button { border: 0; border-radius: 8px; background: var(--lime); color: #FFFFFF; padding: 13px 24px; font-size: 13px; font-weight: 750; min-height: 46px; transition: transform .18s, background .18s, box-shadow .18s; box-shadow: 0 0 15px rgba(255, 85, 0, 0.25); }
+.primary-button:hover { background: #FF6B1A; transform: translateY(-2px); box-shadow: 0 0 20px rgba(255, 85, 0, 0.45); }
+.primary-button:active { transform: translateY(0); }
+.pick-count { text-align: right; }
+.pick-count strong { display: block; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.pick-count span { font-size: 10px; color: var(--muted); }
+.draft-setup { padding: 0 28px 22px; }
+.order-modes { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.order-modes legend { float: left; padding: 9px 14px 9px 0; font-size: 11px; color: var(--muted); }
+.order-option { display: flex; align-items: center; gap: 8px; cursor: pointer; border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; font-size: 11px; }
+.order-option:has(input:checked) { color: var(--lime); border-color: var(--lime); background: rgba(255, 85, 0, 0.12); }
+.order-option input { margin: 0; accent-color: var(--lime); width: 14px; height: 14px; }
+.manual-heading { margin: 18px 0 12px; color: var(--muted); font-size: 11px; }
+.manual-order { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.manual-position { display: grid; gap: 6px; min-width: 0; }
+.manual-position span { color: var(--lime); font-size: 10px; font-weight: 600; }
+.manual-note { color: var(--muted); font-size: 10px; margin-top: 10px; }
+.progress-track { height: 3px; background: var(--line); }
+#draft-progress { height: 100%; width: 0; background: var(--lime); transition: width .45s ease; box-shadow: 0 0 10px rgba(255, 85, 0, 0.5); }
+.rounds { display: grid; grid-template-columns: repeat(4, 1fr); padding: 18px 28px; gap: 18px; }
+.round-step { display: flex; align-items: center; gap: 10px; color: var(--muted); }
+.step-number { width: 28px; height: 28px; border: 1px solid #444b52; border-radius: 7px; display: grid; place-items: center; font-size: 11px; font-weight: 650; flex-shrink: 0; }
+.step-title { font-size: 12px; font-weight: 600; }
+.step-desc { font-size: 10px; color: var(--muted); }
+.round-step.active { color: var(--lime); }
+.round-step.active .step-number { background: var(--lime); border-color: var(--lime); color: #FFFFFF; box-shadow: 0 0 10px rgba(255, 85, 0, 0.4); }
+.round-step.done .step-number { border-color: var(--blue); color: var(--blue); }
+.turn-order { border-top: 1px solid var(--line); padding: 13px 28px; display: flex; align-items: center; gap: 14px; }
+.queue-label { flex-shrink: 0; font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+#turn-queue { display: flex; flex-wrap: wrap; gap: 7px; }
+.queue-item { padding: 5px 9px; border-radius: 5px; font-size: 11px; color: var(--muted); background: var(--raised); }
+.queue-item b { margin-right: 6px; font-size: 10px; opacity: .75; }
+.queue-item.current { color: var(--lime); background: rgba(255, 85, 0, 0.15); border: 1px solid var(--lime); }
+.queue-item.past { opacity: .55; }
+.queue-idle { font-size: 12px; color: var(--muted); }
+.queue-item.past { opacity: .55; }
+.queue-idle { font-size: 12px; color: var(--muted); }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1fr) 352px; gap: 28px; align-items: start; }
+.section-header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 17px; }
+h2 { font-size: 19px; font-weight: 650; letter-spacing: -.4px; }
+.section-header h2 small { color: var(--muted); font-size: 11px; font-weight: 400; letter-spacing: 0; margin-left: 8px; }
+.section-note { font-size: 10px; color: var(--muted); }
+.toolbar { display: flex; gap: 12px; margin-bottom: 18px; align-items: center; }
+.filters { display: flex; gap: 4px; border: 1px solid var(--line); padding: 4px; border-radius: 9px; background: var(--surface); flex-shrink: 0; }
+.filter-button { border: 0; padding: 7px 12px; border-radius: 6px; background: transparent; color: var(--muted); font-size: 11px; font-weight: 600; min-height: 32px; transition: color .18s, background .18s; }
+.filter-button:hover { color: var(--text); }
+.filter-button[aria-pressed="true"] { background: #363c42; color: var(--text); }
+.search { min-width: 0; flex: 1; }
+.search input { width: 100%; min-height: 43px; border: 1px solid var(--line); border-radius: 9px; padding: 10px 13px; background: var(--surface); color: var(--text); font-size: 12px; }
+.search input::placeholder { color: var(--muted); }
+.pool-section { margin-bottom: 25px; }
+.pool-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 12px; }
+.pool-title { font-size: 13px; font-weight: 650; display: flex; align-items: center; gap: 9px; }
+.pool-subtitle { color: var(--muted); font-size: 10px; margin-top: 3px; }
+.pool-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--coral); }
+#sec-pote5 .pool-dot { background: var(--lime); }
+#sec-potao .pool-dot { background: var(--blue); }
+.pool-status { font-size: 10px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 4px 8px; }
+.pool-section.available .pool-status { color: var(--blue); border-color: var(--blue); background: rgba(14, 165, 233, 0.12); }
+.players-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.player-card { width: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); text-align: left; min-width: 0; transition: border-color .18s, background .18s, transform .18s, box-shadow .18s; position: relative; box-shadow: 0 4px 12px rgba(0,0,0,0.25); }
+.player-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 13px; }
+.player-index { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.pote-badge { font-size: 9px; color: var(--muted); background: var(--raised); border-radius: 4px; padding: 2px 6px; }
+.scout-chip { font-size: 9px; color: var(--blue); background: rgba(14, 165, 233, 0.12); border: 1px solid rgba(14, 165, 233, 0.3); border-radius: 4px; padding: 1px 6px; cursor: pointer; transition: all .15s; font-weight: 700; }
+.scout-chip:hover { background: var(--blue); color: #FFFFFF; }
+.p-name { display: block; font-weight: 650; font-size: 13px; overflow-wrap: anywhere; margin-bottom: 9px; }
+.player-bottom { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.p-info { font-size: 10px; color: var(--muted); }
+.p-info strong { color: var(--text); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; margin-left: 3px; }
+.pick-label { font-size: 9px; color: var(--muted); }
+.player-card:not(:disabled) .pick-label { color: var(--lime); font-weight: 700; }
+.player-card:hover:not(:disabled) { border-color: var(--lime); background: var(--raised); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(255, 85, 0, 0.2); }
+.player-card:active:not(:disabled) { transform: translateY(0); }
+.player-card.blocked .p-name { color: #c2c7cd; }
+.player-card.chosen { background: #15181a; border-style: dashed; }
+.player-card.chosen .p-name { color: var(--muted); text-decoration: line-through; }
+.player-card.chosen .pick-label { color: var(--coral); }
+.empty-results { border: 1px dashed var(--line); border-radius: 10px; padding: 36px 20px; text-align: center; color: var(--muted); }
+.empty-results strong { color: var(--text); display: block; margin-bottom: 5px; }
+.teams-container { display: grid; gap: 11px; }
+.team-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 15px 16px; transition: border-color .2s, background .2s, box-shadow .2s; }
+.team-card.active-turn { border-color: var(--lime); background: rgba(255, 85, 0, 0.08); box-shadow: 0 0 20px rgba(255, 85, 0, 0.18); }
+.team-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 11px; }
+.team-name { font-size: 13px; font-weight: 650; overflow-wrap: anywhere; }
+.team-pr { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.team-pr small { font-size: 9px; color: var(--muted); margin-right: 4px; }
+.team-pr strong { color: var(--blue); font-size: 14px; font-weight: 650; }
+.team-card.active-turn .team-pr strong { color: var(--lime); }
+.team-meta { display: flex; align-items: center; gap: 8px; margin-top: 11px; border-top: 1px solid var(--line); padding-top: 9px; }
+.team-slot { font-size: 10px; color: var(--muted); }
+.team-turn { margin-left: auto; font-size: 9px; font-weight: 600; color: var(--lime); display: none; }
+.active-turn .team-turn { display: inline; }
+.player-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; font-size: 11px; color: #c2c7cd; }
+.player-row > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+.player-row > span:last-child { color: var(--muted); font-size: 10px; font-variant-numeric: tabular-nums; }
+.role-tag { display: inline-block; text-align: center; min-width: 23px; font-size: 9px; background: var(--raised); border-radius: 4px; padding: 2px 4px; margin-right: 6px; color: var(--muted); }
+.captain .role-tag { color: var(--coral); background: #382723; }
+.new-pick { animation: pick-in .4s ease both; }
+.rules-note { margin-top: 14px; padding: 14px 16px; color: var(--muted); border: 1px solid var(--line); border-radius: 9px; font-size: 11px; line-height: 1.7; }
+.rules-note strong { color: var(--text); }
+.history { margin: 24px 0 0; padding: 22px 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.history summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.history summary span { color: var(--muted); font-size: 11px; font-weight: 400; margin-left: 10px; }
+.log-box { max-height: 210px; overflow-y: auto; margin-top: 15px; scrollbar-color: #48515a transparent; }
+.log-entry { display: flex; gap: 14px; border-top: 1px solid var(--line); padding: 10px 0; font-size: 11px; color: #c2c7cd; }
+.log-entry time { color: var(--muted); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+footer { display: flex; justify-content: space-between; gap: 20px; padding: 25px 0 30px; color: var(--muted); font-size: 10px; }
+footer strong { color: var(--coral); font-weight: 650; }
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 13px 20px; border-radius: 9px; border: 1px solid #566446; background: #252f20; color: var(--lime); font-size: 12px; z-index: 10; box-shadow: 0 8px 30px #0005; }
+.toast:not([hidden]) { animation: toast-in .25s ease both; }
+dialog { width: min(480px, calc(100% - 32px)); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--text); padding: 28px; max-height: 85vh; }
+dialog::backdrop { background: #050709c9; }
+.dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+dialog h2 { font-size: 23px; }
+dialog p, dialog li { color: #c2c7cd; font-size: 13px; line-height: 1.8; }
+dialog ol { padding-left: 20px; margin: 18px 0; }
+dialog li { margin-bottom: 12px; }
+dialog strong { color: var(--text); }
+.dialog-actions { display: flex; gap: 10px; justify-content: end; margin-top: 24px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.page-heading, .draft-panel, .dashboard { animation: reveal .55s ease both; }
+.draft-panel { animation-delay: .06s; }
+.dashboard { animation-delay: .12s; }
+@keyframes reveal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pick-in { from { opacity: 0; transform: translateX(-7px); background: #35402b; } to { opacity: 1; transform: translateX(0); background: transparent; } }
+@keyframes toast-in { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+@media (min-width: 1500px) { .dashboard { grid-template-columns: minmax(0, 1fr) 400px; } }
+@media (max-width: 1120px) {
+  .dashboard { grid-template-columns: minmax(0, 1fr) 300px; gap: 20px; }
+  .players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .toolbar { flex-wrap: wrap; }
+  .search { flex-basis: 100%; }
+}
+@media (max-width: 800px) {
+  .dashboard { grid-template-columns: minmax(0, 1fr); gap: 25px; }
+  .players-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .teams-container { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .toolbar { flex-wrap: nowrap; }
+  .search { flex-basis: auto; }
+  .topnav a { display: none; }
+  .rounds { gap: 12px; padding: 18px 22px; }
+  .manual-order { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .draft-setup { padding: 0 22px 22px; }
+  .step-desc { font-size: 9px; }
+  .draft-main { padding: 23px 22px; }
+  .turn-order { padding: 13px 22px; }
+  .event-meta { gap: 16px; }
+}
+@media (max-width: 560px) {
+  .topbar-inner { min-height: 74px; gap: 12px; }
+  .brand { gap: 12px; }
+  .brand-word { font-size: 30px; }
+  .brand-caption { padding-left: 12px; font-size: 9px; letter-spacing: 1.1px; }
+  .brand-caption span { font-size: 8px; letter-spacing: .7px; }
+  .topnav { gap: 0; }
+  .topnav .text-button { font-size: 10px; padding: 9px 11px; }
+  main { padding-top: 26px; }
+  .page-heading { align-items: start; margin-bottom: 20px; }
+  h1 { font-size: 32px; }
+  .subtitle { font-size: 11px; max-width: 215px; }
+  .event-meta { gap: 12px; padding-top: 20px; }
+  .meta-item { font-size: 9px; }
+  .meta-item strong { font-size: 18px; }
+  .meta-item:last-child { display: none; }
+  .draft-main { flex-direction: column; align-items: stretch; gap: 18px; padding: 22px 18px; }
+  .draft-actions { justify-content: space-between; }
+  .primary-button { flex: 1; padding: 12px 18px; }
+  .pick-count { order: 2; }
+  #status-text { font-size: 25px; }
+  #status-hint { font-size: 11px; }
+  .draft-setup { padding: 0 18px 20px; }
+  .manual-order { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .order-modes legend { width: 100%; padding: 0; margin-bottom: 3px; }
+  .order-option { flex: 1; justify-content: center; padding: 10px 8px; }
+  .rounds { padding: 16px 18px; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .step-desc { font-size: 10px; }
+  .turn-order { padding: 13px 18px; align-items: start; flex-direction: column; gap: 8px; }
+  .toolbar { flex-wrap: wrap; gap: 10px; }
+  .filters { width: 100%; flex-wrap: wrap; }
+  .filter-button { flex: 1; }
+  .search { flex-basis: 100%; }
+  .players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .player-card { padding: 13px 12px; }
+  .p-name { font-size: 12px; }
+  .teams-container { grid-template-columns: minmax(0, 1fr); }
+  .pool-status { font-size: 9px; }
+  .section-note { font-size: 9px; }
+  .history { padding: 18px; }
+  .history summary span { display: block; margin: 4px 0 0 15px; }
+  footer { flex-direction: column; gap: 4px; }
+  .text-button { min-height: 36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.view-switch { display: flex; gap: 6px; margin-bottom: 24px; border-bottom: 1px solid var(--line); padding-bottom: 14px; }
+.view-button { background: transparent; color: var(--muted); border: 1px solid transparent; border-radius: 7px; padding: 9px 16px; font-size: 12px; font-weight: 600; }
+.view-button[aria-pressed="true"] { color: var(--lime); border-color: var(--lime); background: rgba(255, 85, 0, 0.15); }
+.result-panel { margin-bottom: 28px; border: 1px solid var(--line); border-radius: 15px; padding: 28px; background: var(--surface); animation: reveal .4s ease both; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
+.result-heading { display: flex; gap: 20px; justify-content: space-between; align-items: start; margin-bottom: 22px; }
+.result-heading h2 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -1px; }
+.result-heading .eyebrow { color: var(--lime); }
+.result-number { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 6px 9px; white-space: nowrap; }
+.result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.result-card { border: 1px solid var(--line); border-radius: 10px; padding: 17px; background: var(--bg); min-width: 0; }
+.result-card .team-header { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.result-card .player-row { font-size: 12px; padding: 6px 0; }
+.result-card .player-row > span:last-child { font-size: 11px; }
+.result-card .team-name { font-size: 14px; }
+.result-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+.result-actions .primary-button { min-height: 42px; }
+.result-actions button:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+.result-foot { display: flex; gap: 16px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); margin-top: 20px; padding-top: 16px; }
+.save-status { color: var(--muted); font-size: 11px; }
+.save-status.saved { color: var(--lime); }
+.result-link { margin-top: 14px; width: 100%; display: block; font-size: 11px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 7px; color: var(--muted); background: var(--bg); }
+.stats-intro { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 22px; }
+.stats-intro h2 { font-size: 28px; letter-spacing: -.8px; }
+.stats-intro .subtitle { max-width: 620px; }
+.stats-summary { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 12px; margin: 20px 0; }
+.stats-stat { padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.stats-stat strong { display: block; font-size: 28px; color: var(--lime); letter-spacing: -.7px; line-height: 1.2; margin-bottom: 8px; }
+.stats-stat span { font-size: 11px; color: var(--muted); }
+.stats-stat.note strong { font-size: 13px; color: var(--text); letter-spacing: 0; }
+.stats-controls { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+.stats-controls label { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.stats-controls select.input { width: auto; }
+.stats-controls .filter-button { padding: 7px 11px; }
+.stats-card { border: 1px solid var(--line); border-radius: 12px; padding: 24px; background: var(--surface); }
+.stats-title { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-bottom: 16px; }
+.stats-title h3 { font-size: 18px; letter-spacing: -.4px; }
+.stats-title span { color: var(--muted); font-size: 11px; }
+.probability-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 30px; }
+.probability-top { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 6px; font-size: 12px; }
+.probability-top strong { color: var(--lime); font-variant-numeric: tabular-nums; }
+.probability-top span { overflow-wrap: anywhere; }
+.probability-track { height: 5px; background: #343b40; border-radius: 4px; overflow: hidden; }
+.probability-track span { display: block; height: 100%; background: var(--lime); border-radius: 4px; transition: width .4s ease; }
+.probability-detail { font-size: 10px; color: var(--muted); margin-top: 5px; }
+.likely-teams { margin-bottom: 24px; }
+.likely-teams .result-grid { margin-top: 16px; }
+.likely-teams-note { margin-top: 12px; color: var(--muted); font-size: 11px; }
+.likely-teams .formation-percent { font-size: 22px; }
+.formations-section { margin-top: 24px; }
+.formations-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 15px; }
+.formation { border: 1px solid var(--line); padding: 18px; border-radius: 10px; background: var(--surface); }
+.formation-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 13px; }
+.formation-rank { color: var(--muted); font-size: 10px; }
+.formation-percent { color: var(--lime); font-size: 23px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.formation-name { font-size: 12px; padding: 6px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.formation .probability-detail { margin-top: 12px; }
+.stats-empty { padding: 38px 24px; text-align: center; border: 1px dashed var(--line); border-radius: 12px; color: var(--muted); }
+.stats-empty strong { display: block; color: var(--text); font-size: 19px; margin-bottom: 9px; }
+.stats-empty p { max-width: 520px; margin: auto; font-size: 12px; }
+.stats-footnote { color: var(--muted); font-size: 11px; margin: 24px 0; line-height: 1.8; }
+@media(max-width: 900px) { .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media(max-width: 560px) {
+  .result-panel { padding: 20px 16px; }
+  .result-heading { flex-direction: column; gap: 12px; }
+  .result-grid { grid-template-columns: minmax(0, 1fr); }
+  .result-foot { flex-direction: column; align-items: start; }
+  .result-actions .text-button { flex: 1; }
+  .result-actions .primary-button { flex-basis: 100%; }
+  .stats-summary { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stats-stat { padding: 16px; }
+  .stats-stat.note { grid-column: 1 / -1; }
+  .stats-controls { align-items: stretch; }
+  .stats-controls label { flex: 1; }
+  .stats-controls select { flex: 1; min-width: 0; }
+  .stats-controls .filters { width: 100%; }
+  .stats-card { padding: 20px 16px; }
+  .stats-title { align-items: start; flex-direction: column; gap: 6px; }
+  .probability-list, .formations-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Touch controls and safe areas apply independently of viewport width. */
+button, select, input { touch-action: manipulation; }
+.text-button, .filter-button, .view-button, .order-option { min-height: 44px; }
+.result-actions button { min-height: 46px; }
+.result-panel, .stats-card, .formation { min-width: 0; }
+.topbar-inner { padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right); }
+footer { padding-bottom: max(30px, env(safe-area-inset-bottom)); }
+.toast { bottom: max(24px, calc(env(safe-area-inset-bottom) + 12px)); }
+@media (hover: none) { .player-card:hover:not(:disabled), .primary-button:hover { transform: none; box-shadow: none; } }
+@media (max-width: 560px) {
+  .search input, .manual-position select, .stats-controls select, .result-link { font-size: 16px; }
+  .result-link { font-size: 16px; min-height: 46px; }
+  .topnav .text-button { min-height: 44px; }
+  .view-switch { gap: 5px; }
+  .view-button { flex: 1; padding: 10px 8px; font-size: 11px; }
+  .stats-controls label { flex-basis: 100%; }
+  .stats-controls > .text-button { width: 100%; }
+  .stats-controls .filters { flex-wrap: wrap; }
+  .stats-mode { flex: 1; }
+  .pool-heading { align-items: start; }
+  .pool-status { max-width: 42%; text-align: center; }
+  .pool-subtitle { max-width: 210px; }
+  .result-foot > .text-button { width: 100%; }
+  .result-heading .result-number { white-space: normal; }
+  dialog { padding: 22px 18px; }
+  .dialog-actions { flex-wrap: wrap; }
+  .dialog-actions button { flex: 1; }
+  #status-text { overflow-wrap: anywhere; }
+}
+@media (max-width: 360px) {
+  .brand-caption { font-size: 8px; padding-left: 8px; }
+  .brand { gap: 8px; }
+  .brand-caption span { font-size: 7px; }
+  .topnav .text-button { padding: 8px; }
+  .page-heading { flex-direction: column; gap: 12px; }
+  .event-meta { padding-top: 0; gap: 20px; }
+  .meta-item:last-child { display: block; }
+  .subtitle { max-width: 100%; }
+  .p-info strong { font-size: 12px; }
+  .player-bottom { flex-wrap: wrap; }
+}
+
+@media print {
+  body { background: white; color: #111; }
+  .topbar, .page-heading, .view-switch, .draft-panel, .dashboard, .history, footer, #stats-view, dialog, .toast, .result-actions, .result-foot, .result-link { display: none !important; }
+  #draft-view, #result-panel { display: block !important; }
+  main { padding: 0; }
+  .result-panel { background: white; border: 0; margin: 0; padding: 0; animation: none; }
+  .result-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .result-card { background: white; border-color: #ccc; break-inside: avoid; }
+  .result-card .player-row, .result-card .player-row > span:last-child { color: #333; }
+  .result-card .team-name, .result-card .team-pr strong, .result-heading .eyebrow { color: #111; }
+  .result-number, .result-heading .subtitle { color: #555; }
+  .result-card .role-tag { color: #444; background: #eee; }
+}
+
+
+:root { --turn-dock-bottom: max(16px, env(safe-area-inset-bottom)); }
+.turn-dock { position: fixed; bottom: var(--turn-dock-bottom); left: 50%; transform: translateX(-50%); width: min(880px, calc(100% - 32px)); display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 13px; background: var(--raised); box-shadow: 0 8px 32px rgba(0,0,0,0.8); z-index: 20; }
+.turn-captain { flex: 1; min-width: 0; text-align: left; border: 0; background: transparent; padding: 4px 8px; min-height: 44px; }
+.turn-captain strong { display: block; color: var(--lime); font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.turn-captain span { color: #c5cbbf; font-size: 10px; }
+.turn-captain .floating-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+.floating-pick { display: block; min-width: 0; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+.floating-pick small { display: block; font-size: 10px; }
+.turn-captain .floating-player { display: block; color: var(--text); font-size: 12px; font-weight: 600; overflow-wrap: anywhere; }
+.floating-pick.current { border-color: var(--lime); }
+.floating-pick.current .floating-player { color: var(--lime); }
+.turn-dock .text-button { flex-shrink: 0; background: var(--surface); border-color: var(--line); overflow-wrap: anywhere; }
+.turn-dock button:disabled, .history-controls button:disabled { opacity: .45; }
+body.draft-active { padding-bottom: calc(var(--turn-dock-height, 240px) + var(--turn-dock-bottom) + 24px); }
+body.draft-active .toast { bottom: calc(var(--turn-dock-height, 240px) + var(--turn-dock-bottom) + 12px); border-color: var(--line); background: var(--raised); color: var(--lime); }
+.history-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 8px; }
+.history-controls p { width: 100%; color: var(--muted); font-size: 11px; }
+.log-entry > span { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.history-return { background: transparent; color: var(--lime); border: 1px solid var(--line); border-radius: 6px; min-height: 44px; padding: 8px 10px; font-size: 10px; flex-shrink: 0; }
+.history-return:disabled { color: var(--muted); opacity: .55; cursor: default; }
+@media (max-width: 560px) {
+  :root { --turn-dock-bottom: max(10px, env(safe-area-inset-bottom)); }
+  .turn-dock { width: calc(100% - 24px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 10px; }
+  .turn-captain { grid-column: 1 / -1; }
+  .turn-captain .floating-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .turn-captain strong { font-size: 17px; }
+  .turn-dock .text-button { width: 100%; }
+  .log-entry { flex-wrap: wrap; gap: 8px; }
+  .log-entry time { flex-basis: 100%; font-size: 10px; }
+}
+@media print { .turn-dock { display: none !important; } body.draft-active { padding-bottom: 0; } }
+
+</style>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="stylesheet" href="/styles/design-system.css">
+<link rel="stylesheet" href="/styles/dashboard.css">
+  <script src="https://browser.sentry-cdn.com/11.7.0/bundle.tracing.min.js" integrity="sha384-IA8Pp7Ivj9Oxc0mcsyMNkWT3ukPtFlLvNVcclfNaxR3x4Rvk/i5vuAAA4WlCYyJm" crossorigin="anonymous"></script>
+  <script src="/services/sentry-init.js"></script>
+</head>
+<body>
+<header class="portal-header">
+  <div class="shell portal-bar">
+    <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início"><img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ"><span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span></a>
+    <div class="portal-context-switcher" role="group" aria-label="Competição">
+      <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+      <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="false">Copa Junge</button>
+    </div>
+    <div class="portal-season-control"><label><span class="sr-only">Temporada ou edição</span><select id="portal-season" class="input" disabled><option>Carregando temporadas…</option></select></label><span id="portal-season-status" class="portal-status">—</span></div>
+    <nav class="portal-utilities" aria-label="Ferramentas">
+      <div class="portal-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-more-menu" hidden>
+          <a class="portal-menu-item" href="/historico">Histórico das Copas</a>
+          <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+          <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+          <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+          <a class="portal-menu-item" href="/admin">Admin</a>
+        </div>
+      </div>
+      <button class="text-button" id="auth-nav-btn" type="button" onclick="if(typeof openAuthModal==='function')openAuthModal();else{const url=new URL('/?auth=true',location.origin);const season=document.getElementById('portal-season')?.value;if(season)url.searchParams.set('season',season);location.href=url;}">Entrar</button>
+      <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+        <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+        <span id="user-nav-email"></span>
+        <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+      </div>
+    </nav>
+  </div>
+  <nav class="shell portal-nav" aria-label="Áreas da competição">
+    <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+      <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+      <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+      <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+      <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+    </div>
+    <span class="portal-nav-divider" aria-hidden="true"></span>
+    <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+      <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+      <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+      <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-community-menu" hidden>
+          <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+          <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+          <a class="portal-menu-item" data-portal-route="/apostuca" href="/apostuca?season=COPA_JUNGE_7">Apostuca</a>
+          <a class="portal-menu-item" data-portal-route="/rifas" href="/rifas">Rifas</a>
+        </div>
+      </div>
+      <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+          <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <script type="module" src="/modules/portal-header.js"></script>
+</header>
+<main id="inicio" class="shell portal-main">
+  <div id="portal-heading" class="portal-heading"><div><span class="portal-kicker">O palco da comunidade</span><h1 class="font-display" id="portal-season-name">Dashboard da competição</h1><p>Todo round conta. Acompanhe quem está fazendo a diferença.</p></div><div class="portal-sync-group"><button id="portal-sync" type="button" class="btn-cyan portal-sync-btn" disabled>Sincronizar</button><small id="portal-updated">Aguardando atualização</small></div></div>
+  <p id="portal-feedback" class="portal-feedback" role="status" aria-live="polite">Carregando temporadas…</p>
+  <section id="portal-ranking" aria-label="Ranking da temporada">
+    <div id="portal-podium" class="portal-podium" aria-label="Pódio da temporada"></div>
+    <div class="portal-section-heading"><h2 class="section-title">Classificação geral</h2><p id="ranking-count" aria-live="polite">Carregando jogadores…</p></div>
+    <div class="portal-filters" role="search" aria-label="Filtrar classificação"><label class="portal-search"><span class="sr-only">Buscar por nickname</span><input id="ranking-search" class="input" type="search" placeholder="Buscar por nickname…" autocomplete="off"></label><label class="portal-pot-select"><span class="sr-only">Filtrar por pote</span><select id="ranking-pot" class="input"><option value="">Todos os potes</option><option value="1">Pote 1</option><option value="2">Pote 2</option><option value="3">Pote 3</option><option value="4">Pote 4</option><option value="5">Pote 5</option></select></label><label class="portal-toggle"><input id="ranking-regular" type="checkbox" role="switch">10+ partidas disputadas</label></div>
+    <p id="ranking-empty" class="portal-empty" role="status" hidden>Nenhum jogador encontrado. Ajuste a busca ou os filtros.</p>
+    <div id="ranking-table" class="table-container portal-table" role="region" aria-label="Tabela classificatória; role horizontalmente para ver todas as métricas" tabindex="0"><table><caption class="sr-only">Classificação dos jogadores da temporada; clique nos cabeçalhos para ordenar</caption><thead><tr id="ranking-head"></tr></thead><tbody id="ranking-body"></tbody></table></div>
+  </section>
+  <section id="portal-destaques" aria-label="Destaques da temporada" hidden></section>
+  <section id="portal-global-stats" aria-label="Estatísticas globais" hidden>
+    <div class="portal-section-heading"><h2 class="section-title">Mapas da temporada</h2><p id="map-summary"></p></div><div id="portal-maps" class="portal-maps"></div>
+    <section class="card portal-heatmap-card" aria-labelledby="heatmap-title"><div class="portal-section-heading"><h2 id="heatmap-title" class="section-title">Quando a liga joga</h2><p id="heatmap-summary"></p></div><p class="portal-kicker">Partidas por dia e hora · passe o cursor ou foque uma célula para ver o total</p><div class="portal-heatmap-scroll"><div id="portal-heatmap" class="portal-heatmap" role="group" aria-label="Mapa de calor de segunda a domingo, de 0h a 23h"></div></div><div class="heatmap-legend"><span>Menos partidas</span><i></i><i></i><i></i><i></i><span>Mais partidas</span></div></section>
+  </section>
+  <section id="portal-grupos-playoffs" aria-label="Grupos e Playoffs da competição" hidden></section>
+  <section id="portal-matches" aria-label="Partidas e Clipes da temporada" hidden></section>
+  <section id="portal-pickem" aria-label="Pick'em CJ7" hidden></section>
+  <section id="portal-cj7" aria-label="Copa Junge 7 Hub" hidden></section>
+  <section id="portal-times" aria-label="Times da Copa Junge 7" hidden></section>
+  <section id="portal-cj6" aria-label="Copa Junge 6 Hub" hidden></section>
+  <div id="legacy-shell" hidden>
+  <div class="page-heading">
+    <div><p class="eyebrow">O jogo começa na escolha</p><h1>Sala de draft<span style="color:var(--coral)">.</span></h1><p class="subtitle">Seis capitães. Quatro rodadas. Seu próximo time.</p></div>
+    <div class="event-meta" aria-label="Resumo da competição"><div class="meta-item"><strong>06</strong>Equipes</div><div class="meta-item"><strong>24</strong>Jogadores</div><div class="meta-item"><strong>04</strong>Rodadas</div></div>
+  </div>
+  <div class="view-switch" role="group" aria-label="Áreas do simulador"><button id="draft-tab" class="view-button" type="button" aria-pressed="true" onclick="showView('draft')">Simular draft</button><button id="stats-tab" class="view-button" type="button" aria-pressed="false" onclick="showView('stats')">Tendências da comunidade</button></div>
+  <div id="draft-view">
+  <section class="draft-panel" aria-label="Controle do draft">
+    <div class="draft-main">
+      <div><p id="draft-label" class="draft-label">Tudo pronto para começar</p><div id="status-text" role="status" aria-live="polite">Quem escolhe primeiro?</div><p id="status-hint">Sorteie a ordem por PR ou defina manualmente quem escolhe primeiro.</p></div>
+      <div class="draft-actions"><div class="pick-count"><strong id="pick-counter">0 / 24</strong><span>escolhas realizadas</span></div><button id="action-btn" class="primary-button" type="button" onclick="initDraft()">Sortear ordem inicial</button><button id="restart-btn" class="text-button" type="button" onclick="requestReset()" hidden>Reiniciar</button></div>
+    </div>
+    <div id="draft-setup" class="draft-setup">
+      <fieldset class="order-modes"><legend>Ordem inicial</legend><label class="order-option"><input type="radio" name="order-mode" value="pr" checked onchange="setOrderMode(this.value)">Sorteio por PR</label><label class="order-option"><input type="radio" name="order-mode" value="manual" onchange="setOrderMode(this.value)">Definir manualmente</label></fieldset>
+      <div id="manual-setup" hidden><p class="manual-heading">Defina a ordem dos capitães na primeira rodada.</p><div id="manual-order" class="manual-order"></div><p class="manual-note">Escolher um capitão troca as duas posições. Nas rodadas 2, 3 e 4, a ordem segue a menor soma de PR.</p></div>
+    </div>
+    <div class="progress-track" role="progressbar" aria-label="Progresso do draft" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" id="progress"><div id="draft-progress"></div></div>
+    <div class="rounds" aria-label="Rodadas do draft">
+      <div class="round-step" data-round="1"><span class="step-number">01</span><div><div class="step-title">Pote 1</div><div class="step-desc">Primeira escolha</div></div></div>
+      <div class="round-step" data-round="2"><span class="step-number">02</span><div><div class="step-title">Pote 5</div><div class="step-desc">Equilibre o time</div></div></div>
+      <div class="round-step" data-round="3"><span class="step-number">03</span><div><div class="step-title">Potão</div><div class="step-desc">Complete o elenco</div></div></div>
+      <div class="round-step" data-round="4"><span class="step-number">04</span><div><div class="step-title">Potão</div><div class="step-desc">Última escolha</div></div></div>
+    </div>
+    <div class="turn-order"><span class="queue-label">Ordem da rodada</span><div id="turn-queue"><span class="queue-idle">Sorteie ou defina a ordem inicial para começar.</span></div></div>
+  </section>
+  <section id="result-panel" class="result-panel" tabindex="-1" aria-labelledby="result-title" hidden>
+    <div class="result-heading"><div><p id="result-eyebrow" class="eyebrow">Seu draft está completo</p><h2 id="result-title">Se fosse por você,<br>o jogo começaria assim.</h2><p class="subtitle" id="result-subtitle">Seis elencos. Uma simulação para colocar na conversa.</p></div><span id="result-number" class="result-number">Copa Junge 7</span></div>
+    <div id="result-grid" class="result-grid"></div>
+    <div class="result-actions"><button type="button" id="share-result-btn" class="primary-button" onclick="shareResult()" disabled>Compartilhar simulação</button><button type="button" id="copy-link-btn" class="text-button" onclick="copyResultLink()" disabled>Copiar link</button><button type="button" class="text-button" onclick="window.print()">Salvar PDF</button><button type="button" id="result-undo-btn" class="text-button" onclick="undoLastPick()" hidden>Desfazer última escolha</button><button type="button" class="text-button" onclick="resetDraft()">Fazer outro draft</button></div>
+    <label id="share-link-field" hidden><span class="sr-only">Link da simulação</span><input id="result-link" class="result-link" type="text" readonly onclick="this.select()"></label>
+    <div class="result-foot"><p id="save-status" class="save-status" role="status"></p><button id="retry-save" class="text-button" type="button" onclick="saveSimulation()" hidden>Tentar salvar novamente</button><button type="button" class="text-button" onclick="showView('stats')">Ver tendências da comunidade</button></div>
+  </section>
+  <div class="dashboard">
+    <section id="jogadores" aria-labelledby="players-heading">
+      <div class="section-header"><h2 id="players-heading">Jogadores <small id="available-count">24 disponíveis</small></h2><span class="section-note">Ordenados por PR</span></div>
+      <div class="toolbar">
+        <div class="filters" role="group" aria-label="Filtrar jogadores por pote"><button class="filter-button" type="button" data-pool="all" aria-pressed="true" onclick="filterPool('all')">Todos</button><button class="filter-button" type="button" data-pool="1" aria-pressed="false" onclick="filterPool('1')">Pote 1</button><button class="filter-button" type="button" data-pool="5" aria-pressed="false" onclick="filterPool('5')">Pote 5</button><button class="filter-button" type="button" data-pool="potao" aria-pressed="false" onclick="filterPool('potao')">Potão</button></div>
+        <label class="search"><span class="sr-only">Buscar jogador</span><input id="player-search" type="search" placeholder="Buscar jogador..." autocomplete="off" oninput="applyFilters()"></label>
+      </div>
+      <div id="empty-results" class="empty-results" role="status" hidden><strong>Nenhum jogador encontrado</strong>Experimente outro nome ou selecione outro pote.</div>
+      <div class="pools-container">
+        <section class="pool-section" id="sec-pote1" data-pool="1" aria-labelledby="title-pote1"><div class="pool-heading"><div><h3 id="title-pote1" class="pool-title"><span class="pool-dot" aria-hidden="true"></span>Pote 1</h3><p class="pool-subtitle">Rodada 1 · A primeira peça do seu time</p></div><span class="pool-status" id="status-pote1">6 jogadores</span></div><div id="pool-1" class="players-grid"></div></section>
+        <section class="pool-section" id="sec-pote5" data-pool="5" aria-labelledby="title-pote5"><div class="pool-heading"><div><h3 id="title-pote5" class="pool-title"><span class="pool-dot" aria-hidden="true"></span>Pote 5</h3><p class="pool-subtitle">Rodada 2 · Uma escolha para equilibrar</p></div><span class="pool-status" id="status-pote5">6 jogadores</span></div><div id="pool-5" class="players-grid"></div></section>
+        <section class="pool-section" id="sec-potao" data-pool="potao" aria-labelledby="title-potao"><div class="pool-heading"><div><h3 id="title-potao" class="pool-title"><span class="pool-dot" aria-hidden="true"></span>Potão <span class="pote-badge">Potes 2, 3 e 4</span></h3><p class="pool-subtitle">Rodadas 3 e 4 · As peças finais do elenco</p></div><span class="pool-status" id="status-potao">12 jogadores</span></div><div id="pool-potao" class="players-grid"></div></section>
+      </div>
+    </section>
+    <aside id="equipes" aria-labelledby="teams-heading"><div class="section-header"><h2 id="teams-heading">Equipes <small>6 times</small></h2><span class="section-note">Capitão + 4 escolhas</span></div><div id="teams" class="teams-container"></div><p class="rules-note"><strong>Equilíbrio a cada rodada.</strong><br>A partir da rodada 2, a equipe com a menor soma de PR escolhe primeiro.</p></aside>
+  </div>
+  <details id="historico" class="history"><summary>Histórico do draft <span id="history-caption">Acompanhe cada escolha</span></summary><div class="history-controls"><button type="button" id="history-undo-btn" class="text-button" onclick="undoLastPick()" disabled>Desfazer última escolha</button><button type="button" id="history-start-btn" class="text-button" onclick="restoreDraft(0)" disabled>Voltar ao início da rodada 1</button><p>“Voltar aqui” mantém as escolhas até aquele ponto e remove as posteriores da simulação atual.</p></div><div id="log" class="log-box" role="log" aria-label="Histórico de escolhas"><p class="queue-idle" id="log-empty">O histórico aparecerá quando o draft começar.</p></div></details>
+  </div>
+  <section id="stats-view" aria-labelledby="stats-heading" hidden>
+    <div class="stats-intro"><div><p class="eyebrow">Os palpites viram tendências</p><h2 id="stats-heading">Como os times podem ficar?</h2><p class="subtitle">Explore as escolhas feitas por pessoas e descubra quais jogadores e formações mais aparecem para cada capitão.</p></div></div>
+    <div class="stats-summary"><div class="stats-stat"><strong id="stats-total">—</strong><span>simulações completas na amostra</span></div><div class="stats-stat"><strong>06</strong><span>capitães · 24 escolhas por draft</span></div><div class="stats-stat note"><strong>Uma comunidade, muitos palpites.</strong><span>Os percentuais mostram frequência nas simulações, como estimativa das escolhas do draft real.</span></div></div>
+    <section id="likely-teams-overview" class="likely-teams" hidden aria-labelledby="likely-teams-title"><div class="section-header"><h2 id="likely-teams-title">Times mais prováveis</h2><span class="section-note">Todos os capitães</span></div><p class="subtitle">A formação completa que mais apareceu para cada capitão nas simulações.</p><div id="likely-teams-grid" class="result-grid"></div><p class="likely-teams-note">Cada time é analisado separadamente: um jogador pode aparecer em mais de um destaque. Empates são sinalizados.</p></section>
+    <div class="stats-controls"><div class="filters" role="group" aria-label="Escopo das tendências"><button class="filter-button stats-scope" id="scope-community-btn" type="button" data-scope="community" aria-pressed="true" onclick="setStatsScope('community')">Comunidade Geral</button><button class="filter-button stats-scope" id="scope-user-btn" type="button" data-scope="user" aria-pressed="false" onclick="setStatsScope('user')">Minha Conta</button></div><label>Capitão <select id="stats-captain" class="input" onchange="renderStats()"></select></label><div class="filters" role="group" aria-label="Origem da ordem inicial"><button class="filter-button stats-mode" type="button" data-mode="all" aria-pressed="true" onclick="setStatsMode('all')">Todas</button><button class="filter-button stats-mode" type="button" data-mode="pr" aria-pressed="false" onclick="setStatsMode('pr')">Sorteio por PR</button><button class="filter-button stats-mode" type="button" data-mode="manual" aria-pressed="false" onclick="setStatsMode('manual')">Ordem manual</button></div><button type="button" class="text-button" id="stats-refresh-btn" onclick="loadStats()">Atualizar</button></div>
+    <div id="stats-empty" class="stats-empty" role="status"><strong id="stats-empty-title">As primeiras escolhas vão abrir o placar.</strong><p id="stats-empty-text">As tendências aparecerão quando as simulações da comunidade estiverem disponíveis.</p></div>
+    <div id="stats-content" hidden><section id="captain-detail" class="stats-card"><div class="stats-title"><h3 id="probability-title">Jogadores por capitão</h3><span id="probability-sample"></span></div><div id="probability-list" class="probability-list"></div></section><section class="formations-section"><div class="section-header"><h2>Formações que mais apareceram</h2><span class="section-note">Elencos completos observados</span></div><div id="formations-grid" class="formations-grid"></div></section></div>
+    <p class="stats-footnote">Cada draft completo conta uma vez; abrir ou compartilhar o resultado não cria uma nova simulação. Os números representam escolhas desta amostra, sem garantir o resultado real. As formações abaixo foram escolhidas juntas: seus percentuais não são calculados multiplicando probabilidades individuais.</p>
+  </section>
+  <footer><span><strong>CJ7</strong> · Copa Junge 7</span><span>Simulador oficial de draft · Escolha. Equilibre. Jogue.</span></footer>
+  </div>
+  <footer class="portal-footer"><span>CJL · Copa Junge &amp; CJ League</span><span>Escolha. Equilibre. Jogue.</span></footer>
+</main>
+<div id="turn-dock" class="turn-dock" aria-label="Turno atual do draft" hidden><button type="button" id="turn-captain-btn" class="turn-captain" onclick="focusActiveTeam()"><strong id="floating-captain"></strong><span id="floating-round"></span><span id="floating-picks" class="floating-picks" aria-hidden="true"></span></button><button type="button" id="floating-undo-btn" class="text-button" onclick="undoLastPick()" disabled>Desfazer escolha</button><button type="button" class="text-button" onclick="openDraftHistory()">Ver histórico</button></div>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<dialog id="rules-dialog" aria-labelledby="rules-title"><div class="dialog-header"><h2 id="rules-title">Como funciona</h2><form method="dialog"><button class="text-button">Fechar</button></form></div><p>Cada equipe começa com um capitão e escolhe quatro jogadores para completar seu elenco.</p><ol><li><strong>Rodada 1 · Pote 1.</strong> Escolha entre sorteio ponderado pelo PR do capitão, favorecendo os menores valores, ou uma ordem definida manualmente.</li><li><strong>Rodada 2 · Pote 5.</strong> A menor soma de PR tem a primeira escolha.</li><li><strong>Rodadas 3 e 4 · Potão.</strong> Escolha entre os potes 2, 3 e 4. A ordem é recalculada por menor soma de PR no início de cada rodada.</li></ol><p>PR é o valor usado para equilibrar as equipes. Cada jogador pode ser escolhido apenas uma vez.</p><form method="dialog" class="dialog-actions"><button class="primary-button">Entendi, vamos jogar</button></form></dialog>
+<dialog id="reset-dialog" aria-labelledby="reset-title"><h2 id="reset-title">Começar um novo draft?</h2><p style="margin-top:12px">As escolhas desta simulação serão apagadas e um novo sorteio poderá ser realizado.</p><div class="dialog-actions"><button class="text-button" type="button" onclick="document.getElementById('reset-dialog').close()">Continuar draft</button><button class="primary-button" type="button" onclick="resetDraft()">Reiniciar draft</button></div></dialog>
+<dialog id="scout-quick-dialog" aria-labelledby="scout-dlg-name" style="max-width:560px; width:calc(100% - 32px); border-radius:16px; background:#171a21; color:#f3f5f8; border:1px solid #2b313d; padding:20px; box-shadow:0 20px 40px rgba(0,0,0,0.6);">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
+    <div style="display:flex; gap:12px; align-items:center;">
+      <img id="scout-dlg-avatar" src="" style="width:48px; height:48px; border-radius:10px; border:1px solid #2b313d; object-fit:cover;">
+      <div>
+        <h3 id="scout-dlg-name" style="font-size:18px; font-weight:800; margin:0;"></h3>
+        <span id="scout-dlg-sub" style="font-size:12px; color:#9aa2b0;"></span>
+      </div>
+    </div>
+    <form method="dialog"><button class="text-button" type="submit" style="color:#9aa2b0; font-size:14px; cursor:pointer;">Fechar ✕</button></form>
+  </div>
+  <div id="scout-dlg-content" style="font-size:13px; line-height:1.5;"></div>
+  <div style="display:flex; gap:8px; margin-top:16px; padding-top:12px; border-top:1px solid #2b313d; justify-content:space-between; align-items:center; flex-wrap:wrap;">
+    <a id="scout-dlg-full" href="/scout" target="_blank" style="color:var(--lime); font-weight:700; font-size:12px;">Ver Dossiê Completo no Scout →</a>
+    <div id="scout-dlg-links" style="display:flex; gap:6px;"></div>
+  </div>
+</dialog>
+<dialog id="team-dossier-dialog" aria-labelledby="team-dossier-title" style="max-width:860px; width:calc(100% - 32px); border-radius:16px; background:#171a21; color:#f3f5f8; border:1px solid #2b313d; padding:0; box-shadow:0 24px 48px rgba(0,0,0,0.7); margin:auto; outline:none;">
+  <div style="padding:16px 20px; border-bottom:1px solid #2b313d; display:flex; justify-content:space-between; align-items:center; background:#20242e; border-top-left-radius:16px; border-top-right-radius:16px;">
+    <div>
+      <h3 id="team-dossier-title" style="font-size:18px; font-weight:800; margin:0;"></h3>
+      <span id="team-dossier-sub" style="font-size:12px; color:#9aa2b0;"></span>
+    </div>
+    <form method="dialog"><button class="text-button" type="submit" style="color:#9aa2b0; font-size:16px; cursor:pointer; background:none; border:none;">Fechar ✕</button></form>
+  </div>
+  <div style="padding:16px 20px; max-height:80vh; overflow-y:auto;" id="team-dossier-body"></div>
+</dialog>
+<dialog id="player-map-dialog" aria-labelledby="player-map-dialog-title" style="max-width:580px; width:calc(100% - 32px); border-radius:16px; background:#171a21; color:#f3f5f8; border:1px solid #2b313d; padding:20px; box-shadow:0 24px 48px rgba(0,0,0,0.7); margin:auto; outline:none;">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; border-bottom:1px solid #2b313d; padding-bottom:12px;">
+    <h3 style="font-size:17px; font-weight:800; margin:0;" id="player-map-dialog-title">🗺️ Estatísticas Individuais no Mapa</h3>
+    <form method="dialog"><button class="text-button" type="submit" style="color:#9aa2b0; font-size:14px; cursor:pointer; background:none; border:none;">Fechar ✕</button></form>
+  </div>
+  <div id="player-map-modal-content" style="font-size:13px; line-height:1.5;"></div>
+</dialog>
+<script>
+    const captainsData = [
+        { name: "umone1", pr: 1.154, drawWeight: 13.0 },
+        { name: "iAgoLas", pr: 1.140, drawWeight: 13.0 },
+        { name: "daftzera", pr: 1.127, drawWeight: 17.4 },
+        { name: "LBasqueira", pr: 1.138, drawWeight: 17.4 },
+        { name: "JubalecsTTV", pr: 1.146, drawWeight: 17.4 },
+        { name: "imb4", pr: 1.103, drawWeight: 21.7 }
+    ];
+
+    const playersData = [
+        { name: "rhandreco", pr: 1.594, pote: 1 },
+        { name: "nollan9", pr: 1.421, pote: 1 },
+        { name: "LEON1D4S", pr: 1.409, pote: 1 },
+        { name: "Pauletovski", pr: 1.423, pote: 1 },
+        { name: "bobz1k4hs", pr: 1.387, pote: 1 },
+        { name: "Snoop-D0gg", pr: 1.255, pote: 2 },
+        { name: "Roxu__", pr: 1.259, pote: 1 },
+        { name: "L1TTLE-xddd", pr: 0.986, pote: 2 },
+        { name: "polippera", pr: 1.144, pote: 2 },
+        { name: "Mromanino", pr: 1.143, pote: 3 },
+        { name: "R1tzx", pr: 1.128, pote: 3 },
+        { name: "tohru_sc", pr: 1.107, pote: 3 },
+        { name: "dhigo92", pr: 1.071, pote: 4 },
+        { name: "jungee-", pr: 1.010, pote: 4 },
+        { name: "Cissuu", pr: 0.972, pote: 4 },
+        { name: "caiosergioo", pr: 0.955, pote: 4 },
+        { name: "pedr0bear", pr: 0.953, pote: 4 },
+        { name: "_hoTz", pr: 0.888, pote: 4 },
+        { name: "zorKk", pr: 0.887, pote: 5 },
+        { name: "KgAdOo", pr: 0.883, pote: 5 },
+        { name: "mwtheus", pr: 0.885, pote: 5 },
+        { name: "MedzR", pr: 0.866, pote: 5 },
+        { name: "Leo1800", pr: 0.858, pote: 5 },
+        { name: "SnalpinhA", pr: 0.846, pote: 5 }
+    ];
+
+
+    let teams = [];
+    let currentRound = 0;
+    let turnOrder = [];
+    let currentTurnIndex = 0;
+    let selectedPool = 'all';
+    let toastTimer;
+    let orderMode = 'pr';
+    let manualOrder = captainsData.map((_, index) => index);
+    // Configure only the public project URL and publishable/anon key after running supabase/schema.sql.
+    const SUPABASE_CONFIG = { url: 'https://ofutztjbepyurgcvhegn.supabase.co', publishableKey: 'sb_publishable_9Lj6vURTBMn5pXt-nrfklg_BejlxwR0' };
+    window.CJ7SupabaseConfig = SUPABASE_CONFIG;
+    const PUBLIC_SITE_URL = 'https://simulador-cj7.vercel.app/';
+    const DATA_VERSION = 'cj7-v4';
+    let initialOrder = [];
+    let draftPicks = [];
+    let completedSimulation = null;
+    let savedSimulationId = null;
+    let savingSimulationId = null;
+    let sharedView = false;
+    let statsMode = 'all';
+    let statsScope = 'community';
+    let currentAuthUser = null;
+    let currentAuthToken = null;
+    const AUTH_SESSION_KEY = 'cj7_supabase_auth_session';
+    let statsData = null;
+    let statsRequest = 0;
+    let replayingDraft = false;
+    let historyEntries = [];
+
+
+    function renderManualOrder() {
+        document.getElementById('manual-order').innerHTML = manualOrder.map((id, position) => `<label class="manual-position"><span>${position + 1}ª escolha</span><select id="manual-position-${position}" class="input" aria-label="Capitão da ${position + 1}ª escolha" onchange="moveCaptain(${position}, Number(this.value))">${captainsData.map((cap, capId) => `<option value="${capId}"${id === capId ? ' selected' : ''}>${cap.name}</option>`).join('')}</select></label>`).join('');
+    }
+
+    function setOrderMode(mode) {
+        if (currentRound !== 0 || !['pr', 'manual'].includes(mode)) return;
+        orderMode = mode;
+        document.getElementById('manual-setup').hidden = mode !== 'manual';
+        document.getElementById('action-btn').textContent = mode === 'manual' ? 'Iniciar ordem manual' : 'Sortear ordem inicial';
+        document.getElementById('status-text').textContent = mode === 'manual' ? 'Você decide quem começa.' : 'Quem escolhe primeiro?';
+        document.getElementById('status-hint').textContent = mode === 'manual' ? 'Organize os seis capitães abaixo e inicie a primeira rodada.' : 'Sorteie a ordem por PR ou defina manualmente quem escolhe primeiro.';
+    }
+
+    function moveCaptain(position, captainId) {
+        if (currentRound !== 0 || !Number.isInteger(position) || position < 0 || position >= manualOrder.length) return;
+        const previousPosition = manualOrder.indexOf(captainId);
+        if (previousPosition < 0) return;
+        [manualOrder[position], manualOrder[previousPosition]] = [manualOrder[previousPosition], manualOrder[position]];
+        manualOrder.forEach((id, index) => document.getElementById(`manual-position-${index}`).value = String(id));
+    }
+
+
+    function renderStatic() {
+        const totalDrawWeight = captainsData.reduce((sum, cap) => sum + cap.drawWeight, 0);
+        document.getElementById('teams').innerHTML = captainsData.map((cap, index) => `
+            <article class="team-card" id="team-${index}" aria-label="Time ${cap.name}">
+                <div class="team-header"><span class="team-name">Time ${cap.name}</span><span class="team-pr" id="team-pr-${index}"><small>PR</small><strong>${cap.pr.toFixed(3)}</strong></span></div>
+                <div id="team-list-${index}"><div class="player-row captain"><span><span class="role-tag">C</span>${cap.name}</span><span>${cap.pr.toFixed(3)}</span></div></div>
+                <div class="player-row"><span>Chance de começar no sorteio</span><span>${formatFrequency(cap.drawWeight, totalDrawWeight)}</span></div>
+                <div class="team-meta"><span class="team-slot" id="team-slots-${index}">1 / 5 jogadores · 4 vagas</span><span class="team-turn">Escolhendo agora</span></div>
+            </article>`).join('');
+        for (const pool of ['1', '5', 'potao']) document.getElementById(`pool-${pool}`).innerHTML = '';
+        playersData.map((p, idx) => ({p, idx})).sort((a, b) => b.p.pr - a.p.pr).forEach(({p, idx}, rank) => {
+            const pool = p.pote === 1 ? '1' : p.pote === 5 ? '5' : 'potao';
+            document.getElementById(`pool-${pool}`).insertAdjacentHTML('beforeend', `
+                <button type="button" class="player-card blocked" id="p-card-${idx}" onclick="pickPlayer(${idx})" disabled aria-label="Escolher ${p.name}, PR ${p.pr.toFixed(3)}, Pote ${p.pote}">
+                    <span class="player-top"><span class="player-index">${String(rank + 1).padStart(2, '0')}</span><span style="display:flex;gap:4px;align-items:center;"><span class="pote-badge">Pote ${p.pote}</span><span class="scout-chip" onclick="openScoutModal(event, '${p.name}')" title="Ver Scout de ${p.name}">📊</span></span></span>
+                    <span class="p-name">${p.name}</span><span class="player-bottom"><span class="p-info">PR <strong>${p.pr.toFixed(3)}</strong></span><span class="pick-label">Aguardando</span></span>
+                </button>`);
+        });
+        updatePlayerCardsState();
+        updateProgress();
+    }
+
+    function initDraft() {
+        if (currentRound !== 0) return;
+        teams = captainsData.map((cap, idx) => ({id: idx, captain: cap.name, currentPRSum: cap.pr, players: []}));
+        if (orderMode === 'manual') {
+            // A valid permutation prevents duplicate or missing captain turns.
+            if (manualOrder.length !== teams.length || new Set(manualOrder).size !== teams.length || manualOrder.some(id => !Number.isInteger(id) || id < 0 || id >= teams.length)) return;
+            turnOrder = [...manualOrder];
+        } else {
+            // Draw without replacement using the supplied percentage weights (sum: 99.9).
+            const remaining = captainsData.map((cap, id) => ({id, weight: cap.drawWeight}));
+            turnOrder = [];
+            while (remaining.length) {
+                let ticket = Math.random() * remaining.reduce((sum, cap) => sum + cap.weight, 0);
+                let index = 0;
+                while (index < remaining.length - 1 && ticket >= remaining[index].weight) {
+                    ticket -= remaining[index++].weight;
+                }
+                turnOrder.push(remaining.splice(index, 1)[0].id);
+            }
+        }
+        initialOrder = [...turnOrder];
+        draftPicks = [];
+        currentRound = 1;
+        currentTurnIndex = 0;
+        document.getElementById('action-btn').hidden = true;
+        document.getElementById('draft-setup').hidden = true;
+        document.getElementById('restart-btn').hidden = false;
+        logMessage(`${orderMode === 'manual' ? 'Ordem inicial manual' : 'Sorteio inicial por PR'}: ${turnOrder.map(id => teams[id].captain).join(' → ')}`);
+        startTurn();
+    }
+
+    function startTurn() {
+        document.querySelectorAll('.team-card').forEach(c => c.classList.remove('active-turn'));
+        let newRound = false;
+        if (currentTurnIndex >= turnOrder.length) {
+            currentRound++;
+            if (currentRound > 4) { endDraft(); return; }
+            turnOrder = [...teams].sort((a, b) => Math.round(a.currentPRSum * 1000) - Math.round(b.currentPRSum * 1000)).map(t => t.id);
+            currentTurnIndex = 0;
+            newRound = true;
+            logMessage(`Rodada ${currentRound} · Ordem por menor soma de PR: ${turnOrder.map(id => teams[id].captain).join(' → ')}`);
+        }
+        const activeTeamId = turnOrder[currentTurnIndex];
+        document.getElementById(`team-${activeTeamId}`).classList.add('active-turn');
+        document.getElementById('draft-label').textContent = `Rodada ${currentRound} de 4 · Escolha ${currentTurnIndex + 1} de 6`;
+        document.getElementById('status-text').innerHTML = `<strong>${teams[activeTeamId].captain}</strong>, sua vez.`;
+        const poolName = currentRound === 1 ? 'Pote 1' : currentRound === 2 ? 'Pote 5' : 'Potão';
+        document.getElementById('status-hint').textContent = `Escolha um jogador do ${poolName} para adicionar à sua equipe.`;
+        updatePlayerCardsState();
+        updateProgress();
+        renderQueue();
+        refreshHistoryButtons();
+        if (newRound) {
+            document.getElementById('player-search').value = '';
+            filterPool('all');
+        }
+    }
+
+    function canPick(player) {
+        if (player.chosen || currentRound < 1 || currentRound > 4) return false;
+        if (currentRound === 1) return player.pote === 1;
+        if (currentRound === 2) return player.pote === 5;
+        return player.pote >= 2 && player.pote <= 4;
+    }
+
+    function updatePlayerCardsState() {
+        playersData.forEach((p, idx) => {
+            const card = document.getElementById(`p-card-${idx}`);
+            const available = canPick(p);
+            card.disabled = !available;
+            card.className = `player-card${p.chosen ? ' chosen' : available ? '' : ' blocked'}`;
+            card.querySelector('.pick-label').textContent = p.chosen ? 'Escolhido' : available ? 'Escolher' : currentRound === 0 ? 'Aguardando' : 'Bloqueado';
+            card.title = p.chosen ? 'Jogador já escolhido' : available ? `Escolher ${p.name}` : `Disponível ${p.pote === 1 ? 'na rodada 1' : p.pote === 5 ? 'na rodada 2' : 'nas rodadas 3 e 4'}`;
+        });
+        const pools = [{id:'pote1', match:p => p.pote === 1}, {id:'pote5', match:p => p.pote === 5}, {id:'potao', match:p => p.pote >= 2 && p.pote <= 4}];
+        pools.forEach(pool => {
+            const remaining = playersData.filter(p => pool.match(p) && !p.chosen);
+            const available = remaining.some(canPick);
+            document.getElementById(`sec-${pool.id}`).classList.toggle('available', available);
+            document.getElementById(`status-${pool.id}`).textContent = remaining.length === 0 ? 'Pote completo' : available ? `${remaining.length} disponíveis · Sua escolha` : `${remaining.length} jogadores`;
+        });
+        document.getElementById('available-count').textContent = `${playersData.filter(p => !p.chosen).length} disponíveis`;
+        applyFilters();
+    }
+
+    function pickPlayer(playerIdx) {
+        const player = playersData[playerIdx];
+        if (!player || !canPick(player)) return;
+        const activeTeamId = turnOrder[currentTurnIndex];
+        const team = teams[activeTeamId];
+        draftPicks.push({team: activeTeamId, player: playerIdx});
+        player.chosen = true;
+        team.players.push(player);
+        team.currentPRSum += player.pr;
+        document.getElementById(`team-pr-${activeTeamId}`).innerHTML = `<small>PR</small><strong>${team.currentPRSum.toFixed(3)}</strong>`;
+        document.getElementById(`team-list-${activeTeamId}`).insertAdjacentHTML('beforeend', `<div class="player-row new-pick"><span><span class="role-tag">R${currentRound}</span>${player.name}</span><span>${player.pr.toFixed(3)}</span></div>`);
+        const vacancies = 4 - team.players.length;
+        document.getElementById(`team-slots-${activeTeamId}`).textContent = `${team.players.length + 1} / 5 jogadores${vacancies ? ` · ${vacancies} ${vacancies === 1 ? 'vaga' : 'vagas'}` : ' · Elenco completo'}`;
+        logMessage(`${team.captain} escolheu ${player.name} · PR ${player.pr.toFixed(3)}`, draftPicks.length);
+        if (!replayingDraft) showToast(`${player.name} entrou no time de ${team.captain}.`);
+        currentTurnIndex++;
+        startTurn();
+        if (replayingDraft) return;
+        // Keep keyboard users in the player selection flow after the chosen button is disabled.
+        const next = [...document.querySelectorAll('.player-card')].find(card => !card.disabled && !card.hidden && !card.closest('.pool-section').hidden);
+        (currentRound > 4 ? document.getElementById('result-panel') : next || document.getElementById('restart-btn')).focus({preventScroll: true});
+    }
+
+    function renderQueue() {
+        document.getElementById('turn-queue').innerHTML = turnOrder.map((id, index) => `<span class="queue-item${index === currentTurnIndex && currentRound <= 4 ? ' current' : index < currentTurnIndex ? ' past' : ''}"${index === currentTurnIndex && currentRound <= 4 ? ' aria-current="step"' : ''}><b>${String(index + 1).padStart(2, '0')}</b>${teams[id].captain}</span>`).join('');
+    }
+
+    function updateProgress() {
+        updateFloatingTurn();
+        const picked = playersData.filter(p => p.chosen).length;
+        document.getElementById('pick-counter').textContent = `${picked} / 24`;
+        document.getElementById('draft-progress').style.width = `${picked / 24 * 100}%`;
+        document.getElementById('progress').setAttribute('aria-valuenow', picked);
+        document.querySelectorAll('.round-step').forEach(step => {
+            const round = Number(step.dataset.round);
+            step.classList.toggle('active', round === currentRound);
+            step.classList.toggle('done', round < currentRound);
+            if (round === currentRound) step.setAttribute('aria-current', 'step');
+            else step.removeAttribute('aria-current');
+        });
+    }
+
+    function endDraft() {
+        document.getElementById('draft-label').textContent = '24 escolhas · 6 elencos completos';
+        document.getElementById('status-text').textContent = 'Times prontos. Que comece o jogo.';
+        document.getElementById('status-hint').textContent = 'Draft concluído! Confira as equipes e o histórico de escolhas abaixo.';
+        document.getElementById('restart-btn').textContent = 'Novo draft';
+        document.getElementById('history-caption').textContent = '24 escolhas realizadas · Draft concluído';
+        logMessage('Draft concluído. Todos os times têm 5 jogadores: 1 capitão + 4 escolhas.');
+        updatePlayerCardsState();
+        updateProgress();
+        renderQueue();
+        showToast('Draft concluído. Os seis times estão completos!');
+        completedSimulation = {id: crypto.randomUUID(), version: DATA_VERSION, mode: orderMode, initial_order: [...initialOrder], picks: draftPicks.map(pick => ({...pick}))};
+        renderResult(completedSimulation);
+        document.querySelector('.draft-panel').hidden = true;
+        document.querySelector('.dashboard').hidden = true;
+        document.getElementById('result-panel').scrollIntoView({behavior: 'auto', block: 'start'});
+        saveSimulation();
+    }
+
+    function filterPool(pool) {
+        selectedPool = pool;
+        document.querySelectorAll('.filter-button[data-pool]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.pool === pool)));
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const query = document.getElementById('player-search').value.trim().toLocaleLowerCase('pt-BR');
+        playersData.forEach((p, idx) => document.getElementById(`p-card-${idx}`).hidden = !p.name.toLocaleLowerCase('pt-BR').includes(query));
+        let visible = 0;
+        document.querySelectorAll('.pool-section').forEach(section => {
+            const matching = section.querySelectorAll('.player-card:not([hidden])').length;
+            section.hidden = (selectedPool !== 'all' && section.dataset.pool !== selectedPool) || matching === 0;
+            if (!section.hidden) visible += matching;
+        });
+        document.getElementById('empty-results').hidden = visible > 0;
+    }
+
+    function appendHistoryEntry(entry) {
+        document.getElementById('log-empty')?.remove();
+        const row = document.createElement('div');
+        row.className = 'log-entry';
+        const time = document.createElement('time');
+        time.dateTime = entry.time;
+        time.textContent = new Date(entry.time).toLocaleTimeString('pt-BR', {hour:'2-digit', minute:'2-digit'});
+        const text = document.createElement('span');
+        text.textContent = entry.message;
+        row.append(time, text);
+        if (entry.checkpoint !== null) {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'history-return';
+            button.dataset.checkpoint = entry.checkpoint;
+            button.textContent = 'Voltar aqui';
+            button.setAttribute('aria-label', `Voltar ao draft após a escolha ${entry.checkpoint}`);
+            button.disabled = entry.checkpoint >= draftPicks.length;
+            button.onclick = () => restoreDraft(entry.checkpoint);
+            row.append(button);
+        }
+        const log = document.getElementById('log');
+        log.append(row);
+        log.scrollTop = log.scrollHeight;
+    }
+
+    function logMessage(message, checkpoint = null) {
+        if (replayingDraft) return;
+        const entry = {message, checkpoint, afterPicks:draftPicks.length, time:new Date().toISOString()};
+        historyEntries.push(entry);
+        appendHistoryEntry(entry);
+    }
+
+    function refreshHistoryButtons() {
+        document.querySelectorAll('.history-return').forEach(button => button.disabled = Number(button.dataset.checkpoint) >= draftPicks.length || sharedView);
+    }
+
+    function updateFloatingTurn() {
+        const active = !sharedView && currentRound >= 1 && currentRound <= 4 && !document.getElementById('draft-view').hidden;
+        document.getElementById('turn-dock').hidden = !active;
+        document.body.classList.toggle('draft-active', active);
+        const canUndo = !sharedView && draftPicks.length > 0;
+        for (const id of ['floating-undo-btn','history-undo-btn','history-start-btn']) document.getElementById(id).disabled = !canUndo;
+        const picks = document.getElementById('floating-picks');
+        if (!active) { picks.innerHTML = ''; return; }
+        const team = teams[turnOrder[currentTurnIndex]];
+        const captain = team.captain;
+        document.getElementById('floating-captain').textContent = captain;
+        document.getElementById('floating-round').textContent = `Escolhendo agora · Rodada ${currentRound}/4 · ${currentRound === 1 ? 'Pote 1' : currentRound === 2 ? 'Pote 5' : 'Potão'}`;
+        picks.innerHTML = Array.from({length:4}, (_, index) => `<span class="floating-pick${index === team.players.length ? ' current' : ''}"><small>${index + 1}ª escolha</small><span class="floating-player">${team.players[index]?.name || (index === team.players.length ? 'Escolhendo' : '—')}</span></span>`).join('');
+        document.getElementById('turn-captain-btn').setAttribute('aria-label', `${captain}. ${document.getElementById('floating-round').textContent}. ${team.players.length ? `Já escolheu: ${team.players.map(player => player.name).join(', ')}` : 'Nenhum jogador escolhido'}. ${team.players.length + 1}ª escolha. Ver sua equipe.`);
+    }
+
+    function focusActiveTeam() {
+        if (sharedView || currentRound < 1 || currentRound > 4) return;
+        document.getElementById(`team-${turnOrder[currentTurnIndex]}`).scrollIntoView({behavior:'instant',block:'start'});
+    }
+
+    function openDraftHistory() {
+        document.getElementById('historico').open = true;
+        document.getElementById('historico').scrollIntoView({behavior:'auto',block:'start'});
+    }
+
+    function undoLastPick() { restoreDraft(draftPicks.length - 1); }
+
+    function restoreDraft(pickCount) {
+        if (sharedView || !Number.isInteger(pickCount) || pickCount < 0 || pickCount >= draftPicks.length) return;
+        const retained = draftPicks.slice(0, pickCount);
+        const order = [...initialOrder];
+        const mode = orderMode;
+        const entries = historyEntries.filter(entry => entry.afterPicks <= pickCount);
+        const wasCompleted = currentRound > 4;
+        resetDraft();
+        orderMode = mode;
+        initialOrder = order;
+        turnOrder = [...order];
+        teams = captainsData.map((cap,id) => ({id,captain:cap.name,currentPRSum:cap.pr,players:[]}));
+        currentRound = 1;
+        currentTurnIndex = 0;
+        document.getElementById('action-btn').hidden = true;
+        document.getElementById('draft-setup').hidden = true;
+        document.getElementById('restart-btn').hidden = false;
+        replayingDraft = true;
+        try {
+            startTurn();
+            retained.forEach(pick => pickPlayer(pick.player));
+        } finally { replayingDraft = false; }
+        historyEntries = entries;
+        document.getElementById('log').innerHTML = '';
+        entries.forEach(appendHistoryEntry);
+        document.getElementById('turn-captain-btn').focus({preventScroll:true});
+        document.getElementById('history-caption').textContent = `${pickCount} escolhas · Retomado deste ponto`;
+        refreshHistoryButtons();
+        showToast(wasCompleted ? 'Draft retomado. A simulação já salva permanece disponível; concluir novamente cria outro resultado.' : `Draft retomado após ${pickCount} ${pickCount === 1 ? 'escolha' : 'escolhas'}.`);
+    }
+
+    function showToast(message) {
+        clearTimeout(toastTimer);
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.hidden = false;
+        toastTimer = setTimeout(() => toast.hidden = true, 3200);
+    }
+
+    function requestReset() {
+        if (currentRound > 4) resetDraft();
+        else document.getElementById('reset-dialog').showModal();
+    }
+
+    function resetDraft() {
+        document.getElementById('reset-dialog').close();
+        clearTimeout(toastTimer);
+        document.getElementById('toast').hidden = true;
+        playersData.forEach(p => delete p.chosen);
+        teams = [];
+        initialOrder = [];
+        draftPicks = [];
+        historyEntries = [];
+        completedSimulation = null;
+        savedSimulationId = null;
+        sharedView = false;
+        document.getElementById('result-panel').hidden = true;
+        document.getElementById('players-nav').href = '#jogadores';
+        document.getElementById('teams-nav').href = '#equipes';
+        document.querySelector('.draft-panel').hidden = false;
+        document.querySelector('.dashboard').hidden = false;
+        document.getElementById('historico').hidden = false;
+        const search = new URLSearchParams(location.search);
+        search.delete('s');
+        history.replaceState(null, '', location.pathname + (search.size ? '?' + search.toString() : '') + (location.hash.startsWith('#s=') ? '' : location.hash));
+        currentRound = 0;
+        showView('draft');
+        turnOrder = [];
+        currentTurnIndex = 0;
+        selectedPool = 'all';
+        manualOrder = captainsData.map((_, index) => index);
+        document.getElementById('draft-setup').hidden = false;
+        document.querySelector('input[name="order-mode"][value="pr"]').checked = true;
+        setOrderMode('pr');
+        renderManualOrder();
+        document.getElementById('player-search').value = '';
+        document.getElementById('action-btn').hidden = false;
+        document.getElementById('restart-btn').hidden = true;
+        document.getElementById('restart-btn').textContent = 'Reiniciar';
+        document.getElementById('draft-label').textContent = 'Tudo pronto para começar';
+        document.getElementById('status-text').textContent = 'Quem escolhe primeiro?';
+        document.getElementById('status-hint').textContent = 'Sorteie a ordem por PR ou defina manualmente quem escolhe primeiro.';
+        document.getElementById('turn-queue').innerHTML = '<span class="queue-idle">Sorteie ou defina a ordem inicial para começar.</span>';
+        document.getElementById('history-caption').textContent = 'Acompanhe cada escolha';
+        document.getElementById('log').innerHTML = '<p class="queue-idle" id="log-empty">O histórico aparecerá quando o draft começar.</p>';
+        renderStatic();
+        filterPool('all');
+        document.getElementById('action-btn').focus({preventScroll:true});
+        updateResultSharing();
+        updateFloatingTurn();
+    }
+
+    function isValidSimulation(simulation) {
+        if (!simulation || !['cj7-v1', 'cj7-v2', 'cj7-v3', DATA_VERSION].includes(simulation.version) || !['pr', 'manual'].includes(simulation.mode)) return false;
+        if (typeof simulation.id !== 'string' || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(simulation.id)) return false;
+        const order = simulation.initial_order;
+        if (!Array.isArray(order) || order.length !== 6 || new Set(order).size !== 6 || order.some(id => !Number.isInteger(id) || id < 0 || id >= 6)) return false;
+        if (!Array.isArray(simulation.picks) || simulation.picks.length !== 24) return false;
+        // Validate old picks with their original PRs; results display the current roster.
+        const historical = simulation.version !== DATA_VERSION;
+        const legacyPR = ['cj7-v1', 'cj7-v2'].includes(simulation.version);
+        const scores = legacyPR ? [1154,1150,1138,1137,1135,1111] : captainsData.map(cap => Math.round(cap.pr * 1000));
+        const playerScores = legacyPR ? [1594,1434,1410,1393,1374,1292,1236,996,1143,1132,1126,1107,1071,1020,972,955,953,897,896,892,868,857,850,838] : playersData.map(player => Math.round(player.pr * 1000));
+        if (simulation.version === 'cj7-v1') playerScores[7] = 1209;
+        const seen = new Set();
+        let expectedOrder = [...order];
+        for (let index = 0; index < 24; index++) {
+            if (index && index % 6 === 0) expectedOrder = captainsData.map((_, id) => id).sort((a, b) => scores[a] - scores[b] || a - b);
+            const pick = simulation.picks[index];
+            if (!pick || !Number.isInteger(pick.player) || pick.player < 0 || pick.player >= 24 || pick.team !== expectedOrder[index % 6] || seen.has(pick.player)) return false;
+            const player = playersData[pick.player];
+            const pote = historical && pick.player === 5 ? 1 : historical && pick.player === 6 ? 2 : player.pote;
+            const round = Math.floor(index / 6) + 1;
+            if ((round === 1 && pote !== 1) || (round === 2 && pote !== 5) || (round > 2 && (pote < 2 || pote > 4))) return false;
+            seen.add(pick.player);
+            scores[pick.team] += playerScores[pick.player];
+        }
+        return true;
+    }
+
+    function resultLink(simulation) {
+        const bytes = simulation.id.replaceAll('-', '').match(/.{2}/g).map(byte => parseInt(byte, 16));
+        const token = btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replaceAll('=', '');
+        const url = new URL(PUBLIC_SITE_URL);
+        url.searchParams.set('s', token);
+        return url.href;
+    }
+
+    function simulationIdFromLink(token) {
+        if (!/^[A-Za-z0-9_-]{22}$/.test(token)) throw new Error('Invalid simulation link');
+        const hex = Array.from(atob(token.replaceAll('-', '+').replaceAll('_', '/')), char => char.charCodeAt(0).toString(16).padStart(2, '0')).join('');
+        const id = hex.replace(/^(.{8})(.{4})(.{4})(.{4})(.{12})$/, '$1-$2-$3-$4-$5');
+        if (new URL(resultLink({id})).searchParams.get('s') !== token) throw new Error('Invalid simulation ID');
+        return id;
+    }
+
+    function updateResultSharing() {
+        const ready = Boolean(completedSimulation && savedSimulationId === completedSimulation.id);
+        document.getElementById('share-result-btn').disabled = !ready;
+        document.getElementById('copy-link-btn').disabled = !ready;
+        document.getElementById('share-link-field').hidden = !ready;
+        document.getElementById('result-link').value = ready ? resultLink(completedSimulation) : '';
+    }
+
+    function decodeResult(token) {
+        if (!token || token.length > 4000 || !/^[A-Za-z0-9_-]+$/.test(token)) throw new Error('Invalid result link');
+        const simulation = JSON.parse(atob(token.replaceAll('-', '+').replaceAll('_', '/')));
+        if (!isValidSimulation(simulation)) throw new Error('Invalid draft');
+        // Accept only the public result fields; no names or HTML from shared links are rendered.
+        return {id:simulation.id, version:simulation.version, mode:simulation.mode, initial_order:simulation.initial_order, picks:simulation.picks.map(p => ({team:p.team, player:p.player}))};
+    }
+
+    function renderResult(simulation) {
+        if (!isValidSimulation(simulation)) return;
+        const panel = document.getElementById('result-panel');
+        panel.hidden = false;
+        document.getElementById('players-nav').href = '#result-panel';
+        document.getElementById('teams-nav').href = '#result-panel';
+        document.getElementById('result-eyebrow').textContent = sharedView ? 'Uma simulação para entrar na conversa' : 'Seu draft está completo';
+        document.getElementById('result-title').innerHTML = sharedView ? 'Este foi o palpite.<br>Como ficariam os seus times?' : 'Se fosse por você,<br>o jogo começaria assim.';
+        document.getElementById('result-undo-btn').hidden = sharedView;
+        document.getElementById('result-number').textContent = simulation.mode === 'pr' ? 'Ordem inicial · Sorteio por PR' : 'Ordem inicial · Manual';
+        document.getElementById('result-grid').innerHTML = captainsData.map((cap, id) => {
+            const picks = simulation.picks.map((pick, index) => ({...pick, round:Math.floor(index / 6) + 1})).filter(p => p.team === id);
+            const sum = (Math.round(cap.pr * 1000) + picks.reduce((total, p) => total + Math.round(playersData[p.player].pr * 1000), 0)) / 1000;
+            return `<article class="result-card"><div class="team-header"><span class="team-name">Time ${cap.name}</span><span class="team-pr"><small>PR</small><strong>${sum.toFixed(3)}</strong></span></div><div class="player-row captain"><span><span class="role-tag">C</span>${cap.name}</span><span>${cap.pr.toFixed(3)}</span></div>${picks.map(p => `<div class="player-row"><span><span class="role-tag">R${p.round}</span>${playersData[p.player].name}</span><span>${playersData[p.player].pr.toFixed(3)}</span></div>`).join('')}<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line);text-align:center;"><button type="button" class="team-dossier-btn" onclick="openTeamDossier(${id})" style="width:100%;padding:7px 10px;background:var(--raised);border:1px solid var(--line);border-radius:6px;color:var(--lime);font-size:11px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .15s;">📊 Dossiê Tático do Time</button></div></article>`;
+        }).join('');
+        updateResultSharing();
+        document.getElementById('retry-save').hidden = true;
+        document.getElementById('save-status').classList.remove('saved');
+        document.getElementById('save-status').textContent = sharedView ? 'Esta simulação já está salva e contabilizada nas tendências da comunidade. Abrir o link novamente não duplica o registro.' : 'Salvando a simulação para preparar seu link...';
+    }
+
+    async function copyResultLink() {
+        if (!completedSimulation || savedSimulationId !== completedSimulation.id) return;
+        const link = resultLink(completedSimulation);
+        try {
+            await navigator.clipboard.writeText(link);
+            showToast('Link copiado. Compartilhe seu palpite!');
+        } catch {
+            const input = document.getElementById('result-link');
+            input.focus();
+            input.select();
+            showToast('Selecione e copie o link abaixo dos times.');
+        }
+    }
+
+    async function shareResult() {
+        if (!completedSimulation || savedSimulationId !== completedSimulation.id) return;
+        const data = {title:'Meu draft da Copa Junge 7', text:'Montei os seis times da CJ7. Como ficariam os seus?', url:resultLink(completedSimulation)};
+        if (!navigator.share) { await copyResultLink(); return; }
+        try { await navigator.share(data); }
+        catch (error) { if (error.name !== 'AbortError') await copyResultLink(); }
+    }
+
+    function cloudConfigured() {
+        return Boolean(SUPABASE_CONFIG.url && SUPABASE_CONFIG.publishableKey);
+    }
+
+    async function cloudRequest(endpoint, options = {}) {
+        if (!cloudConfigured()) throw new Error('Database not configured');
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 12000);
+        try {
+            const response = await fetch(`${SUPABASE_CONFIG.url.replace(/\/$/, '')}/rest/v1/${endpoint}`, {
+                ...options, signal:controller.signal,
+                headers:{apikey:SUPABASE_CONFIG.publishableKey, 'Content-Type':'application/json', ...options.headers},
+            });
+            if (!response.ok) throw new Error(`Database request failed (${response.status})`);
+            return response.status === 204 ? null : await response.json();
+        } finally { clearTimeout(timer); }
+    }
+
+    async function saveSimulation() {
+        const simulation = completedSimulation;
+        if (sharedView || !isValidSimulation(simulation) || savedSimulationId === simulation.id || savingSimulationId === simulation.id) return;
+        const status = document.getElementById('save-status');
+        const retryBtn = document.getElementById('retry-save');
+        if (!cloudConfigured()) {
+            status.textContent = 'O compartilhamento por link estará disponível após a conexão do banco. Você pode salvar o resultado em PDF.';
+            return;
+        }
+        savingSimulationId = simulation.id;
+        if (retryBtn) {
+            retryBtn.classList.add('is-loading');
+            retryBtn.disabled = true;
+            retryBtn.hidden = true;
+        }
+        status.innerHTML = '<span class="hud-spinner hud-spinner--sm" aria-hidden="true" style="margin-right:6px; vertical-align:middle;"></span> <span>Salvando sua simulação para somar aos palpites da comunidade...</span>';
+        window.CJPortalLoading?.start('Salvando sua simulação…');
+        try {
+            const bodyPayload = {
+                id:simulation.id,
+                version:simulation.version,
+                mode:simulation.mode,
+                initial_order:simulation.initial_order,
+                picks:simulation.picks
+            };
+            const reqHeaders = { Prefer:'resolution=ignore-duplicates,return=representation' };
+            if (currentAuthUser && currentAuthToken) {
+                bodyPayload.user_id = currentAuthUser.id;
+                reqHeaders.Authorization = `Bearer ${currentAuthToken}`;
+            }
+            await cloudRequest('cj7_simulations?on_conflict=id', {
+                method:'POST', headers:reqHeaders,
+                body:JSON.stringify(bodyPayload),
+            });
+            if (completedSimulation?.id !== simulation.id || sharedView) return;
+            savedSimulationId = simulation.id;
+            updateResultSharing();
+            status.classList.add('saved');
+            status.textContent = currentAuthUser
+                ? 'Simulação salva e vinculada à sua conta! Ela agora faz parte das suas tendências e da comunidade.'
+                : 'Simulação salva. Seu palpite agora faz parte das tendências da comunidade.';
+            statsData = null;
+        } catch {
+            if (completedSimulation?.id !== simulation.id || sharedView) return;
+            status.textContent = 'Não foi possível salvar agora. Tente novamente para preparar o link; seu resultado continua disponível em PDF.';
+            if (retryBtn) {
+                retryBtn.classList.remove('is-loading');
+                retryBtn.disabled = false;
+                retryBtn.hidden = false;
+            }
+        } finally {
+            if (savingSimulationId === simulation.id) savingSimulationId = null;
+            if (retryBtn) {
+                retryBtn.classList.remove('is-loading');
+                retryBtn.disabled = false;
+            }
+            window.CJPortalLoading?.stop();
+        }
+    }
+
+    function showView(view) {
+        if (window.CJDashboard) window.CJDashboard.showLegacy(view);
+        const stats = view === 'stats';
+        document.querySelector('#legacy-shell .page-heading').hidden = stats;
+        document.getElementById('draft-view').hidden = stats;
+        document.getElementById('stats-view').hidden = !stats;
+        document.getElementById('draft-tab').setAttribute('aria-pressed', String(!stats));
+        document.getElementById('stats-tab').setAttribute('aria-pressed', String(stats));
+        updateFloatingTurn();
+        if (stats) loadStats();
+    }
+
+    function setStatsScope(scope) {
+        if (!['community', 'user'].includes(scope)) return;
+        statsScope = scope;
+        document.querySelectorAll('.stats-scope').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.scope === scope)));
+        statsData = null;
+        return loadStats();
+    }
+
+    function setStatsMode(mode) {
+        if (!['pr', 'manual', 'all'].includes(mode)) return;
+        statsMode = mode;
+        document.querySelectorAll('.stats-mode').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.mode === mode)));
+        statsData = null;
+        return loadStats();
+    }
+
+    function renderLikelyTeamsSkeleton() {
+        const grid = document.getElementById('likely-teams-grid');
+        if (!grid) return;
+        grid.innerHTML = Array.from({length: 6}, () => `
+            <article class="result-card is-skeleton" aria-busy="true">
+                <div class="team-header" style="display:flex; justify-content:space-between; margin-bottom:12px;">
+                    <div class="hud-skeleton" style="width:120px; height:20px; border-radius:4px;"></div>
+                    <div class="hud-skeleton" style="width:48px; height:20px; border-radius:4px;"></div>
+                </div>
+                <div class="player-row captain" style="border-bottom:1px solid rgba(255,255,255,0.06); padding:8px 0; display:flex; justify-content:space-between;">
+                    <div class="hud-skeleton" style="width:100px; height:14px; border-radius:4px;"></div>
+                    <div class="hud-skeleton" style="width:50px; height:12px; border-radius:4px;"></div>
+                </div>
+                <div class="player-row" style="padding:6px 0; display:flex; justify-content:space-between;"><div class="hud-skeleton" style="width:90px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:40px; height:12px; border-radius:4px;"></div></div>
+                <div class="player-row" style="padding:6px 0; display:flex; justify-content:space-between;"><div class="hud-skeleton" style="width:85px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:40px; height:12px; border-radius:4px;"></div></div>
+                <div class="player-row" style="padding:6px 0; display:flex; justify-content:space-between;"><div class="hud-skeleton" style="width:95px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:40px; height:12px; border-radius:4px;"></div></div>
+                <div class="player-row" style="padding:6px 0; display:flex; justify-content:space-between;"><div class="hud-skeleton" style="width:80px; height:14px; border-radius:4px;"></div><div class="hud-skeleton" style="width:40px; height:12px; border-radius:4px;"></div></div>
+                <div class="hud-skeleton" style="width:140px; height:12px; border-radius:4px; margin-top:10px;"></div>
+            </article>
+        `).join('');
+        document.getElementById('likely-teams-overview').hidden = false;
+    }
+
+    function statsMessage(title, text, isLoading = false) {
+        if (!isLoading) {
+            document.getElementById('likely-teams-overview').hidden = true;
+        }
+        document.getElementById('stats-content').hidden = true;
+        const emptyEl = document.getElementById('stats-empty');
+        emptyEl.hidden = false;
+        let spinnerWrap = emptyEl.querySelector('.hud-loading-state');
+        if (isLoading) {
+            if (!spinnerWrap) {
+                spinnerWrap = document.createElement('div');
+                spinnerWrap.className = 'hud-loading-state';
+                spinnerWrap.style.cssText = 'margin-bottom:16px; padding:20px; background:transparent; border:none;';
+                spinnerWrap.innerHTML = '<span class="hud-spinner hud-spinner--lg" aria-hidden="true"></span>';
+                emptyEl.prepend(spinnerWrap);
+            }
+            spinnerWrap.hidden = false;
+            renderLikelyTeamsSkeleton();
+        } else {
+            if (spinnerWrap) spinnerWrap.hidden = true;
+        }
+        document.getElementById('stats-empty-title').textContent = title;
+        document.getElementById('stats-empty-text').textContent = text;
+    }
+
+    async function loadStats() {
+        const request = ++statsRequest;
+        statsData = null;
+        const totalEl = document.getElementById('stats-total');
+        if (totalEl) totalEl.textContent = '—';
+        const refreshBtn = document.getElementById('stats-refresh-btn');
+        if (refreshBtn) {
+            refreshBtn.classList.add('is-loading');
+            refreshBtn.setAttribute('aria-busy', 'true');
+            refreshBtn.disabled = true;
+            refreshBtn.innerHTML = '<span class="hud-spinner hud-spinner--sm" aria-hidden="true" style="margin-right:6px; vertical-align:middle;"></span> Atualizando…';
+        }
+        window.CJPortalLoading?.start('Carregando tendências da comunidade…');
+
+        try {
+            if (!cloudConfigured()) {
+                statsMessage('A comunidade ainda vai abrir o placar.', 'O painel está preparado. Os resultados coletivos aparecerão quando o banco de simulações estiver conectado.');
+                return;
+            }
+
+            if (statsScope === 'user') {
+                if (!currentAuthUser) {
+                    statsMessage('Faça login para ver suas tendências.', 'Entre na sua conta para visualizar as preferências e picks dos drafts concluídos por você.');
+                    window.CJ7RequireLogin?.(() => loadStats());
+                    return;
+                }
+                statsMessage('Carregando tendências da sua conta...', 'Estamos consultando as simulações vinculadas ao seu usuário.', true);
+            } else {
+                statsMessage('Reunindo os palpites...', 'Estamos consultando as simulações completas desta categoria.', true);
+            }
+
+            const rpcBody = { p_mode: statsMode };
+            if (statsScope === 'user' && currentAuthUser?.id) {
+                rpcBody.p_user_id = currentAuthUser.id;
+            }
+            const data = await cloudRequest('rpc/cj7_stats', { method: 'POST', body: JSON.stringify(rpcBody) });
+            if (request !== statsRequest) return;
+            if (!data || !Number.isSafeInteger(data.total) || data.total < 0 || !Array.isArray(data.players) || !Array.isArray(data.formations)) throw new Error('Invalid statistics');
+            statsData = data;
+            if (statsScope === 'user' && data.total === 0) {
+                statsMessage('Nenhum draft concluído nesta conta ainda.', 'Faça uma simulação completa conectado à sua conta para ver suas tendências e preferências aqui!');
+                return;
+            }
+            renderStats();
+        } catch {
+            if (request !== statsRequest) return;
+            statsMessage('Não foi possível carregar os palpites.', 'Tente atualizar o painel em instantes. Nenhum percentual está sendo exibido com dados incompletos.');
+        } finally {
+            if (refreshBtn) {
+                refreshBtn.classList.remove('is-loading');
+                refreshBtn.removeAttribute('aria-busy');
+                refreshBtn.disabled = false;
+                refreshBtn.innerHTML = 'Atualizar';
+            }
+            window.CJPortalLoading?.stop();
+        }
+    }
+
+
+    function resolveSafeAuthReturnTo(search = typeof location !== 'undefined' ? location.search : '') {
+        const raw = new URLSearchParams(search || '').get('returnTo') || '';
+        const candidate = raw.trim();
+        if (candidate === '/conta') return '/conta';
+        if (/^\/(v|enquete|polls)(\/[a-zA-Z0-9_-]{2,36})?(\?[a-zA-Z0-9_=&%-]*)?$/.test(candidate)) {
+            return candidate;
+        }
+        return null;
+    }
+
+    async function submitAuth({mode,email,password,signupMetadata = {}}) {
+        const safeReturnTo = resolveSafeAuthReturnTo(location.search);
+        const redirectOrigin = window.location?.origin && !window.location.origin.includes('localhost')
+            ? window.location.origin
+            : 'https://simulador-cj7.vercel.app';
+        const redirectUrl = `${redirectOrigin}${safeReturnTo || '/'}`;
+        const url = SUPABASE_CONFIG.url.replace(/\/$/, '');
+        const endpoint = mode === 'signup'
+            ? `${url}/auth/v1/signup?redirect_to=${encodeURIComponent(redirectUrl)}`
+            : `${url}/auth/v1/token?grant_type=password`;
+        const reqBody = {email,password};
+        if (mode === 'signup') {
+            const username = String(signupMetadata.username || '').normalize('NFC').trim();
+            if (!/^[\p{L}\p{N}_.-]{2,24}$/u.test(username)) throw new Error('Use de 2 a 24 letras, números, ponto, traço ou sublinhado para o username Copa Junge.');
+            reqBody.options = {emailRedirectTo:redirectUrl,email_redirect_to:redirectUrl};
+            reqBody.data = {
+                username,
+                ...(typeof signupMetadata.steam_username === 'string' ? {steam_username:signupMetadata.steam_username} : {}),
+                ...(typeof signupMetadata.steam_profile_url === 'string' ? {steam_profile_url:signupMetadata.steam_profile_url} : {}),
+            };
+        }
+
+        const response = await fetch(endpoint, {
+            method:'POST',
+            headers:{'Content-Type':'application/json','apikey':SUPABASE_CONFIG.publishableKey},
+            body:JSON.stringify(reqBody),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error_description || data.msg || data.message || 'Falha na autenticação');
+        if (mode === 'signup' && !data.access_token) return {message:'Conta criada com sucesso! Verifique seu email para confirmar a conta e entrar.',tone:'success'};
+
+        const user = data.user || data;
+        currentAuthUser = user;
+        currentAuthToken = data.access_token;
+        try {
+            localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({
+                user:{id:user.id,email:user.email,user_metadata:user.user_metadata || {}},
+                access_token:data.access_token,
+                refresh_token:data.refresh_token,
+                expires_at:Date.now() + (data.expires_in || 3600) * 1000,
+            }));
+        } catch {}
+        updateAuthNav();
+        showToast(`Conectado como ${user.email}!`);
+        if (safeReturnTo) { location.assign(safeReturnTo); return {authenticated:true}; }
+        if (statsScope === 'user') loadStats();
+        return {authenticated:true};
+    }
+    window.CJ7AuthSubmit = submitAuth;
+
+    async function handleAuthHash() {
+        if (window.CJ7RecoveryRedirecting) return;
+        const hash = typeof location !== 'undefined' ? location.hash : '';
+        if (!hash || !hash.includes('access_token=')) return;
+        try {
+            const raw = hash.startsWith('#') ? hash.slice(1) : hash;
+            const params = new URLSearchParams(raw);
+            const accessToken = params.get('access_token');
+            const refreshToken = params.get('refresh_token');
+            const expiresIn = Number(params.get('expires_in') || 3600);
+
+            if (!accessToken) return;
+
+            let user = null;
+            try {
+                const parts = accessToken.split('.');
+                if (parts.length >= 2) {
+                    const payload = JSON.parse(atob(parts[1].replace(/-/g, '+').replace(/_/g, '/')));
+                    user = { id: payload.sub, email: payload.email };
+                }
+            } catch (e) {}
+
+            if (cloudConfigured()) {
+                try {
+                    const url = SUPABASE_CONFIG.url.replace(/\/$/, '');
+                    const res = await fetch(`${url}/auth/v1/user`, {
+                        headers: {
+                            'apikey': SUPABASE_CONFIG.publishableKey,
+                            'Authorization': `Bearer ${accessToken}`
+                        }
+                    });
+                    if (res.ok) {
+                        const uData = await res.json();
+                        if (uData?.id) user = uData;
+                    }
+                } catch (e) {}
+            }
+
+            if (user) {
+                currentAuthUser = user;
+                currentAuthToken = accessToken;
+                try {
+                    localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify({
+                        user: { id: user.id, email: user.email, user_metadata: user.user_metadata || {} },
+                        access_token: accessToken,
+                        refresh_token: refreshToken,
+                        expires_at: Date.now() + expiresIn * 1000
+                    }));
+                } catch (e) {}
+                updateAuthNav();
+                showToast(`E-mail confirmado com sucesso! Bem-vindo, ${user.email}!`);
+                const safeReturnTo = resolveSafeAuthReturnTo(location.search);
+                if (safeReturnTo) {
+                    location.assign(safeReturnTo);
+                    return;
+                }
+                if (statsScope === 'user') loadStats();
+            }
+
+            try {
+                const clean = window.location.pathname + window.location.search;
+                history.replaceState(null, '', clean);
+            } catch (e) {}
+        } catch (err) {
+            console.warn('Erro ao processar hash de autenticação:', err);
+        }
+    }
+
+    function checkStoredAuth() {
+        try {
+            const raw = localStorage.getItem(AUTH_SESSION_KEY);
+            if (!raw) return;
+            const session = JSON.parse(raw);
+            if (session?.user && session?.access_token) {
+                currentAuthUser = session.user;
+                currentAuthToken = session.access_token;
+                updateAuthNav();
+                const params = new URLSearchParams(location.search || '');
+                const safeReturnTo = resolveSafeAuthReturnTo(location.search);
+                if (params.get('auth') === 'true' && safeReturnTo) {
+                    location.assign(safeReturnTo);
+                }
+            }
+        } catch (err) {}
+    }
+
+    function updateAuthNav() {
+        const authBtn = document.getElementById('auth-nav-btn');
+        const userChip = document.getElementById('user-nav-chip');
+        const userEmail = document.getElementById('user-nav-email');
+        if (!authBtn || !userChip || !userEmail) return;
+
+        if (currentAuthUser) {
+            authBtn.style.display = 'none';
+            userChip.style.display = 'inline-flex';
+            userEmail.textContent = currentAuthUser.user_metadata?.username
+                ? `@${currentAuthUser.user_metadata.username}`
+                : currentAuthUser.email ? currentAuthUser.email.split('@')[0] : 'Conta';
+            window.dispatchEvent(new Event('cj7:account-updated'));
+        } else {
+            authBtn.style.display = 'inline-block';
+            userChip.style.display = 'none';
+        }
+
+        // Sincroniza com a aba do Pick'em caso esteja aberta
+        const pickemContainer = document.getElementById('portal-pickem');
+        if (pickemContainer && !pickemContainer.hidden && window.Pickem) {
+            window.Pickem.renderInto(pickemContainer);
+        }
+    }
+
+    function logoutSupabase() {
+        currentAuthUser = null;
+        currentAuthToken = null;
+        try { localStorage.removeItem(AUTH_SESSION_KEY); } catch (err) {}
+        updateAuthNav();
+        showToast('Você saiu da sua conta.');
+        if (statsScope === 'user') loadStats();
+    }
+    window.logoutSupabase = logoutSupabase;
+    window.addEventListener('cj7:session-ended', logoutSupabase);
+
+
+
+    function formatFrequency(count, total) {
+        return new Intl.NumberFormat('pt-BR', {style:'percent', maximumFractionDigits:1}).format(total ? count / total : 0);
+    }
+
+    function renderStats() {
+        if (!statsData) return;
+        const {total, players, formations} = statsData;
+        document.getElementById('stats-total').textContent = total.toLocaleString('pt-BR');
+        if (!total) {
+            statsMessage('Seu palpite pode ser o primeiro.', 'Ainda não há simulações completas nesta categoria. Termine um draft para começar a formar esta amostra.');
+            return;
+        }
+        const captainId = Number(document.getElementById('stats-captain').value);
+        if (!captainsData[captainId]) return;
+        document.getElementById('stats-empty').hidden = true;
+        document.getElementById('stats-content').hidden = false;
+        document.getElementById('likely-teams-overview').hidden = false;
+        const validFormations = formations.filter(item => item && Number.isInteger(item.team) && item.team >= 0 && item.team < captainsData.length && Number.isSafeInteger(item.count) && item.count > 0 && item.count <= total && Array.isArray(item.players) && item.players.length === 4 && new Set(item.players).size === 4 && item.players.every(id => Number.isInteger(id) && playersData[id])).sort((a,b) => b.count - a.count);
+        document.getElementById('likely-teams-grid').innerHTML = captainsData.map((captain, id) => {
+            const candidates = validFormations.filter(item => item.team === id);
+            const top = candidates[0];
+            if (!top) return `<article class="result-card" data-captain="${id}"><h3 class="team-name">Time ${captain.name}</h3><p class="subtitle">Ainda não há uma formação completa nesta amostra.</p></article>`;
+            const tied = candidates.filter(item => item.count === top.count).length > 1;
+            const members = [...top.players].sort((a,b) => {
+                const order = player => player.pote === 1 ? 0 : player.pote === 5 ? 1 : 2;
+                return order(playersData[a]) - order(playersData[b]) || playersData[b].pr - playersData[a].pr;
+            });
+            return `<article class="result-card" data-captain="${id}"><div class="team-header"><h3 class="team-name">Time ${captain.name}</h3><strong class="formation-percent">${formatFrequency(top.count,total)}</strong></div><div class="player-row captain"><span><span class="role-tag">C</span>${captain.name}</span><span>Capitão</span></div>${members.map(playerId => `<div class="player-row"><span>${playersData[playerId].name}</span><span>Pote ${playersData[playerId].pote}</span></div>`).join('')}<p class="probability-detail">${top.count.toLocaleString('pt-BR')} de ${total.toLocaleString('pt-BR')} drafts${tied ? ' · Empatado no topo' : ''}</p></article>`;
+        }).join('');
+        document.getElementById('probability-title').textContent = `Quem aparece com ${captainsData[captainId].name}?`;
+        document.getElementById('probability-sample').textContent = `Base: ${total.toLocaleString('pt-BR')} ${total === 1 ? 'simulação' : 'simulações'}`;
+        const counts = new Map(players.filter(item => item.team === captainId && Number.isSafeInteger(item.count) && item.count >= 0 && item.count <= total).map(item => [item.player, item.count]));
+        const ranked = playersData.map((player, id) => ({player, id, count:counts.get(id) || 0})).sort((a,b) => b.count - a.count || b.player.pr - a.player.pr);
+        document.getElementById('probability-list').innerHTML = ranked.map(({player, count}) => `<div class="probability-row"><div class="probability-top"><span>${player.name} <span class="pote-badge">Pote ${player.pote}</span></span><strong>${formatFrequency(count,total)}</strong></div><div class="probability-track" aria-hidden="true"><span style="width:${count / total * 100}%"></span></div><div class="probability-detail">${count.toLocaleString('pt-BR')} de ${total.toLocaleString('pt-BR')} drafts com este capitão</div></div>`).join('');
+        const observed = validFormations.filter(item => item.team === captainId).slice(0,3);
+        document.getElementById('formations-grid').innerHTML = observed.map((formation, index) => `<article class="formation"><div class="formation-header"><span class="formation-rank">FORMAÇÃO ${String(index + 1).padStart(2,'0')}</span><strong class="formation-percent">${formatFrequency(formation.count,total)}</strong></div><div class="formation-name"><span class="role-tag">C</span>${captainsData[captainId].name}</div>${formation.players.map(id => `<div class="formation-name">${playersData[id].name}</div>`).join('')}<p class="probability-detail">Este elenco apareceu em ${formation.count} de ${total} drafts.</p></article>`).join('');
+    }
+
+    async function openSharedResult() {
+        const token = new URLSearchParams(location.search).get('s');
+        const legacy = !token && location.hash.startsWith('#s=');
+        if (!token && !legacy) return;
+        const requestedLocation = location.search + location.hash;
+        try {
+            let simulation;
+            if (legacy) simulation = decodeResult(location.hash.slice(3));
+            else {
+                const id = simulationIdFromLink(token);
+                const rows = await cloudRequest(`cj7_simulations?id=eq.${id}&select=id,version,mode,initial_order,picks&limit=1`);
+                simulation = rows?.[0];
+                if (!isValidSimulation(simulation) || simulation.id !== id) throw new Error('Unavailable result');
+            }
+            if (location.search + location.hash !== requestedLocation) return;
+            completedSimulation = simulation;
+            sharedView = true;
+            savedSimulationId = legacy ? null : simulation.id;
+            document.querySelector('.draft-panel').hidden = true;
+            document.querySelector('.dashboard').hidden = true;
+            document.getElementById('historico').hidden = true;
+            showView('draft');
+            renderResult(simulation);
+            if (legacy) {
+                // Old links remain readable; shortening them only reads an existing record.
+                try {
+                    const rows = await cloudRequest(`cj7_simulations?id=eq.${simulation.id}&select=id,version,mode,initial_order,picks&limit=1`);
+                    const stored = rows?.[0];
+                    const sameResult = isValidSimulation(stored) && stored.id === simulation.id && stored.version === simulation.version && stored.mode === simulation.mode && JSON.stringify(stored.initial_order) === JSON.stringify(simulation.initial_order) && stored.picks.every((pick,index) => pick.team === simulation.picks[index].team && pick.player === simulation.picks[index].player);
+                    if (completedSimulation?.id === simulation.id && sharedView && location.search + location.hash === requestedLocation && sameResult) {
+                        savedSimulationId = simulation.id;
+                        updateResultSharing();
+                    }
+                } catch { /* The embedded legacy result still works if the database is unavailable. */ }
+                if (completedSimulation?.id === simulation.id && savedSimulationId !== simulation.id) document.getElementById('save-status').textContent = 'Este resultado antigo está disponível para leitura e PDF, mas não foi encontrado no banco para compartilhar um link curto.';
+            }
+        } catch {
+            showToast('Não foi possível abrir esta simulação. Confira o link e tente novamente.');
+        }
+    }
+
+    const DEFAULT_AVATAR = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231b2029'/%3E%3Ccircle cx='32' cy='24' r='11' fill='%23555e70'/%3E%3Cpath d='M16 52c0-8 7.2-14 16-14s16 6 16 14z' fill='%23555e70'/%3E%3C/svg%3E";
+    let scoutDbCache = null;
+
+    function renderPlayerModalContent(player, tf = '1y') {
+        const scStats = (player.statsByTimeframe && player.statsByTimeframe[tf]) || player;
+        const prov = (player.provenanceByTimeframe && player.provenanceByTimeframe[tf]) || player.matchProvenance;
+        const mapsList = Object.values(scStats.maps || {}).map(m => {
+            const pctOfSample = (scStats.statsCJ?.matchesPlayed || 0) > 0 ? Math.round((m.matches / scStats.statsCJ.matchesPlayed) * 100) : 0;
+            return `
+            <button type="button" class="quick-map-pill" onclick="openPlayerMapModal('${player.name}', '${m.id}', '${tf}')" title="${m.name}: ${m.matches} partidas (${m.wins}V - ${m.losses}D · ${m.winRate}%) · ${pctOfSample}% da amostragem avaliada" style="background:#171a21; border:1px solid #2b313d; color:#f3f5f8; border-radius:6px; padding:3px 7px; font-size:11px; cursor:pointer; display:inline-flex; align-items:center; gap:4px; margin:2px 3px 2px 0; transition:all .15s;">
+                <strong style="color:var(--text);">${m.short}</strong>
+                <span style="font-weight:700; color:${m.matches > 0 ? (m.winRate >= 50 ? '#51cf66' : '#ff6b6b') : '#9aa2b0'};">${m.matches > 0 ? m.winRate + '%' : '—'}</span>
+            </button>
+            `;
+        }).join('');
+
+        document.getElementById('scout-dlg-content').innerHTML = `
+            <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:6px; background:#20242e; border:1px solid #2b313d; border-radius:8px; padding:8px; text-align:center; margin-bottom:10px;">
+                <div><div style="font-size:10px; color:#9aa2b0;">Rating</div><div style="font-size:14px; font-weight:800; color:var(--lime);">${(scStats.statsCJ?.rating||0).toFixed(2)}</div></div>
+                <div><div style="font-size:10px; color:#9aa2b0;">ADR</div><div style="font-size:14px; font-weight:800;">${(scStats.statsCJ?.adr||0).toFixed(1)}</div></div>
+                <div><div style="font-size:10px; color:#9aa2b0;">K/D</div><div style="font-size:14px; font-weight:800;">${Number(scStats.statsCJ?.kd||0).toFixed(2)}</div></div>
+                <div><div style="font-size:10px; color:#9aa2b0;">Winrate</div><div style="font-size:14px; font-weight:800;">${Number(scStats.statsCJ?.winRate||0).toFixed(1)}%</div></div>
+            </div>
+            <div style="background:#1b2029; border:1px solid #2b313d; border-radius:8px; padding:6px 10px; margin-bottom:10px;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <span style="font-size:10px; color:#9aa2b0; text-transform:uppercase; font-weight:700;">Amostra de Partidas (${tf==='3m'?'3 Meses':(tf==='6m'?'6 Meses':'1 Ano')}):</span>
+                    <div style="display:inline-flex; gap:3px; background:#171a21; border:1px solid #2b313d; border-radius:6px; padding:2px;">
+                        <button type="button" class="scout-dlg-tf-btn ${tf==='3m'?'active':''}" data-tf="3m" onclick="updatePlayerModalTf('${player.id}', '3m')" style="background:${tf==='3m'?'var(--raised)':'transparent'}; border:${tf==='3m'?'1px solid rgba(212,245,138,0.3)':'none'}; color:${tf==='3m'?'var(--lime)':'#9aa2b0'}; font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px; cursor:pointer;">3M</button>
+                        <button type="button" class="scout-dlg-tf-btn ${tf==='6m'?'active':''}" data-tf="6m" onclick="updatePlayerModalTf('${player.id}', '6m')" style="background:${tf==='6m'?'var(--raised)':'transparent'}; border:${tf==='6m'?'1px solid rgba(212,245,138,0.3)':'none'}; color:${tf==='6m'?'var(--lime)':'#9aa2b0'}; font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px; cursor:pointer;">6M</button>
+                        <button type="button" class="scout-dlg-tf-btn ${tf==='1y'?'active':''}" data-tf="1y" onclick="updatePlayerModalTf('${player.id}', '1y')" style="background:${tf==='1y'?'var(--raised)':'transparent'}; border:${tf==='1y'?'1px solid rgba(212,245,138,0.3)':'none'}; color:${tf==='1y'?'var(--lime)':'#9aa2b0'}; font-size:10px; font-weight:700; padding:1px 6px; border-radius:4px; cursor:pointer;">1A</button>
+                    </div>
+                </div>
+                <div id="scout-modal-prov-chips" style="display:flex; gap:6px; flex-wrap:wrap; font-size:11px;">
+                    <span style="background:rgba(212,245,138,0.15); color:var(--lime); padding:2px 6px; border-radius:4px; font-weight:700;" title="Partidas nos hubs da Copa Junge">🏆 CJ: ${(prov?.cjStats ?? scStats.statsCJ?.matchesPlayed ?? 0)}</span>
+                    <span style="background:rgba(255,169,77,0.15); color:#ffa94d; padding:2px 6px; border-radius:4px; font-weight:700;" title="Partidas competitivas na FaceIT">🟠 FaceIT: ${(prov?.faceit ?? 0)}</span>
+                    <span style="background:rgba(116,192,252,0.15); color:#74c0fc; padding:2px 6px; border-radius:4px; font-weight:700;" title="Partidas no CS normal/Premier">🎯 CS normal: ${(prov?.csNormal ?? 0)}</span>
+                    <span style="color:#9aa2b0; margin-left:auto; font-weight:600;">Total: ${(prov?.total ?? scStats.statsCJ?.matchesPlayed ?? 0)} (mapas)</span>
+                </div>
+            </div>
+            <div style="margin-bottom:8px;"><strong>🎯 Estilo:</strong> ${scStats.playstyle?.archetypeDesc || player.playstyle.archetypeDesc}</div>
+            <div style="margin-bottom:8px;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>🗺️ Mapas (${prov?.total ?? scStats.statsCJ?.matchesPlayed ?? 0} partidas disputadas - CJ + Faceit + Valve):</strong>
+                    <span style="font-size:11px; color:var(--lime); font-weight:700;">${scStats.mapPoolSummary?.wins ?? Object.values(scStats.maps||{}).reduce((a,b)=>a+(b.wins||0),0)}V - ${scStats.mapPoolSummary?.losses ?? Object.values(scStats.maps||{}).reduce((a,b)=>a+(b.losses||0),0)}D</span>
+                </div>
+                <div style="font-size:12px; color:#9aa2b0; margin-top:4px; display:flex; flex-wrap:wrap;">${mapsList}</div>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:10px;">
+                ${scStats.costBenefit?.diff >= 0.08 ? '<span style="background:rgba(212,245,138,0.2); color:var(--lime); border:1px solid rgba(212,245,138,0.4); padding:2px 6px; border-radius:4px; font-size:11px; font-weight:700;">💎 Barganha no Pote</span>' : ''}
+                ${(scStats.playstyle?.strengths || player.playstyle.strengths).slice(0, 2).map(s => `<span style="background:rgba(81,207,102,0.15); color:#79d888; border:1px solid rgba(81,207,102,0.25); padding:2px 6px; border-radius:4px; font-size:11px;">✓ ${s}</span>`).join('')}
+            </div>
+        `;
+    }
+
+    async function openScoutModal(e, name) {
+        if (e) e.stopPropagation();
+        try {
+            if (!scoutDbCache) {
+                const res = await fetch('/scout-cj7.json');
+                scoutDbCache = await res.json();
+            }
+            const player = scoutDbCache?.participants?.find(p => p.name === name);
+            if (!player) {
+                window.open('/scout', '_blank');
+                return;
+            }
+            document.getElementById('scout-dlg-name').textContent = player.name;
+            const dlgAvatar = document.getElementById('scout-dlg-avatar');
+            dlgAvatar.src = player.avatar || DEFAULT_AVATAR;
+            dlgAvatar.onerror = function() { this.onerror = null; this.src = DEFAULT_AVATAR; };
+            document.getElementById('scout-dlg-sub').textContent = `${player.role === 'captain' ? 'Capitão' : 'Pote ' + player.pote} · Level ${player.faceit.level || '?'} (${player.faceit.elo || '?'} ELO) · ${player.playstyle.archetypeIcon} ${player.playstyle.archetype}`;
+            
+            renderPlayerModalContent(player, '1y');
+
+            const fullLink = document.getElementById('scout-dlg-full');
+            if (fullLink) fullLink.href = `/scout#player=${encodeURIComponent(player.name)}`;
+
+            document.getElementById('scout-dlg-links').innerHTML = `
+                <a href="${player.links.statscj}" target="_blank" class="text-button" style="padding:3px 6px; font-size:11px; background:#20242e; border:1px solid #2b313d; border-radius:4px; color:#9aa2b0;">StatsCJ</a>
+                <a href="${player.links.faceit}" target="_blank" class="text-button" style="padding:3px 6px; font-size:11px; background:#20242e; border:1px solid #2b313d; border-radius:4px; color:#9aa2b0;">Faceit</a>
+                ${player.links.csstats ? `<a href="${player.links.csstats}" target="_blank" class="text-button" style="padding:3px 6px; font-size:11px; background:#20242e; border:1px solid #2b313d; border-radius:4px; color:#9aa2b0;">CSStats</a>` : ''}
+                ${player.links.steam ? `<a href="${player.links.steam}" target="_blank" class="text-button" style="padding:3px 6px; font-size:11px; background:#20242e; border:1px solid #2b313d; border-radius:4px; color:#9aa2b0;">Steam</a>` : ''}
+            `;
+
+            document.getElementById('scout-quick-dialog').showModal();
+        } catch (err) {
+            window.open('/scout', '_blank');
+        }
+    }
+
+    window.updatePlayerModalTf = function(playerId, tf) {
+        if (!scoutDbCache || !scoutDbCache.participants) return;
+        const player = scoutDbCache.participants.find(p => p.id === playerId);
+        if (!player) return;
+        renderPlayerModalContent(player, tf);
+    };
+
+    let currentModalTimeframe = '1y';
+
+    window.openPlayerMapModal = async function(playerName, mapId, tf) {
+        try {
+            if (!scoutDbCache) {
+                const res = await fetch('/scout-cj7.json');
+                scoutDbCache = await res.json();
+            }
+            const player = scoutDbCache?.participants?.find(p => p.name.toLowerCase() === playerName.toLowerCase());
+            if (!player) return;
+
+            const activeTf = tf || currentModalTimeframe || '1y';
+            currentModalTimeframe = activeTf;
+
+            const curStats = (player.statsByTimeframe && player.statsByTimeframe[activeTf]) || player;
+            const mapData = (curStats.maps && curStats.maps[mapId]) || { id: mapId, name: mapId, short: mapId, matches: 0, wins: 0, losses: 0, winRate: 0, avgRating: 0, avgAdr: 0 };
+            const tfName = activeTf === '3m' ? 'Últimos 3 Meses' : (activeTf === '6m' ? 'Últimos 6 Meses' : 'Último 1 Ano');
+
+            const ratingDiff = (mapData.matches > 0 && curStats.statsCJ?.rating > 0)
+                ? (mapData.avgRating - curStats.statsCJ.rating).toFixed(2)
+                : null;
+            const adrDiff = (mapData.matches > 0 && curStats.statsCJ?.adr > 0)
+                ? (mapData.avgAdr - curStats.statsCJ.adr).toFixed(1)
+                : null;
+
+            let mapStatus = '⚪ Amostragem Neutra';
+            let mapStatusColor = '#9aa2b0';
+            let mapStatusBg = 'rgba(255,255,255,0.06)';
+            if (mapData.matches >= (activeTf === '3m' ? 1 : 2)) {
+                if (mapData.winRate >= 55) {
+                    mapStatus = '🏆 Mapa Forte / Conforto';
+                    mapStatusColor = 'var(--lime)';
+                    mapStatusBg = 'rgba(212,245,138,0.15)';
+                } else if (mapData.winRate <= 40) {
+                    mapStatus = '🚫 Zona de Risco / Veto';
+                    mapStatusColor = '#ff6b6b';
+                    mapStatusBg = 'rgba(255,107,107,0.15)';
+                } else {
+                    mapStatus = '🟢 Desempenho Equilibrado';
+                    mapStatusColor = '#74c0fc';
+                    mapStatusBg = 'rgba(116,192,252,0.15)';
+                }
+            }
+
+            const activeDutyList = [
+                { id: 'de_mirage', name: 'Mirage', short: 'MIR' },
+                { id: 'de_inferno', name: 'Inferno', short: 'INF' },
+                { id: 'de_nuke', name: 'Nuke', short: 'NUK' },
+                { id: 'de_ancient', name: 'Ancient', short: 'ANC' },
+                { id: 'de_anubis', name: 'Anubis', short: 'ANB' },
+                { id: 'de_dust2', name: 'Dust II', short: 'D2' },
+                { id: 'de_vertigo', name: 'Vertigo', short: 'VTG' }
+            ];
+
+            const mapSwitcherHtml = `
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid #2b313d;">
+                    <span style="font-size:11px; font-weight:700; color:#9aa2b0; align-self:center; margin-right:4px; text-transform:uppercase;">Alternar Mapa:</span>
+                    ${activeDutyList.map(m => {
+                        const isCurrent = m.id === mapId;
+                        const mInfo = curStats.maps?.[m.id] || { winRate: 0, matches: 0 };
+                        return `
+                            <button type="button" onclick="openPlayerMapModal('${player.name}', '${m.id}', '${activeTf}')" style="padding:4px 8px; border-radius:6px; font-size:11px; font-weight:700; cursor:pointer; border:1px solid ${isCurrent ? 'var(--lime)' : '#2b313d'}; background:${isCurrent ? 'rgba(212,245,138,0.15)' : '#20242e'}; color:${isCurrent ? 'var(--lime)' : '#9aa2b0'}; transition:all .15s;">
+                                ${m.short} ${mInfo.matches > 0 ? '(' + mInfo.winRate + '%)' : '—'}
+                            </button>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+
+            const content = document.getElementById('player-map-modal-content');
+            content.innerHTML = `
+                ${mapSwitcherHtml}
+
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; background:#20242e; border:1px solid #2b313d; border-radius:12px; padding:16px; margin-bottom:16px;">
+                    <div style="display:flex; align-items:center; gap:12px;">
+                        <img src="${player.avatar || DEFAULT_AVATAR}" onerror="this.onerror=null; this.src=DEFAULT_AVATAR;" style="width:52px; height:52px; border-radius:12px; object-fit:cover; border:2px solid #2b313d;" alt="${player.name}">
+                        <div>
+                            <div style="display:flex; align-items:center; gap:8px;">
+                                <h3 style="font-size:20px; font-weight:800; margin:0;">${player.name}</h3>
+                                <span style="font-size:11px; font-weight:800; padding:2px 8px; border-radius:6px; background:${player.role==='captain'?'rgba(212,245,138,0.2)':'rgba(116,192,252,0.15)'}; color:${player.role==='captain'?'var(--lime)':'#74c0fc'};">
+                                    ${player.role === 'captain' ? 'Capitão' : 'Pote ' + player.pote}
+                                </span>
+                            </div>
+                            <div style="font-size:12px; color:#9aa2b0; margin-top:3px;">
+                                Level ${player.faceit?.level || '?'} · ${player.faceit?.elo ? player.faceit.elo + ' ELO' : 'Faceit'} · ${curStats.playstyle?.archetypeIcon || '🎯'} ${curStats.playstyle?.archetype || 'Geral'}
+                            </div>
+                        </div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:22px; font-weight:900; color:#f3f5f8; letter-spacing:-0.5px;">${mapData.name}</div>
+                        <div style="display:inline-block; margin-top:3px; padding:3px 8px; border-radius:6px; font-size:11px; font-weight:800; background:${mapStatusBg}; color:${mapStatusColor}; border:1px solid ${mapStatusColor}40;">
+                            ${mapStatus}
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px; color:#9aa2b0; margin-bottom:12px; padding:0 4px;">
+                    <span>Amostragem ativa: <strong style="color:var(--lime);">${tfName}</strong></span>
+                    <span>Faceit Active Duty Rotation</span>
+                </div>
+
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(120px, 1fr)); gap:10px; margin-bottom:16px;">
+                    <div style="background:#171a21; border:1px solid #2b313d; border-radius:10px; padding:12px; text-align:center;">
+                        <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#9aa2b0;">Taxa de Vitória</div>
+                        <div style="font-size:22px; font-weight:800; color:${mapData.matches === 0 ? '#6b7280' : (mapData.winRate >= 50 ? '#51cf66' : '#ff6b6b')};">
+                            ${mapData.matches > 0 ? mapData.winRate + '%' : '—'}
+                        </div>
+                        <div style="font-size:11px; color:#9aa2b0; margin-top:2px;">
+                            ${mapData.wins}V - ${mapData.losses}D
+                        </div>
+                    </div>
+
+                    <div style="background:#171a21; border:1px solid #2b313d; border-radius:10px; padding:12px; text-align:center;">
+                        <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#9aa2b0;">Partidas no Mapa</div>
+                        <div style="font-size:22px; font-weight:800; color:#f3f5f8;">${mapData.matches}</div>
+                        <div style="font-size:11px; color:#9aa2b0; margin-top:2px;">
+                            ${curStats.statsCJ?.matchesPlayed > 0 ? Math.round((mapData.matches / curStats.statsCJ.matchesPlayed) * 100) + '% do total' : '0%'}
+                        </div>
+                    </div>
+
+                    <div style="background:#171a21; border:1px solid #2b313d; border-radius:10px; padding:12px; text-align:center;">
+                        <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#9aa2b0;">Rating no Mapa</div>
+                        <div style="font-size:22px; font-weight:800; color:${mapData.avgRating >= 1.15 ? 'var(--lime)' : '#f3f5f8'};">
+                            ${mapData.matches > 0 ? (mapData.avgRating || 0).toFixed(2) : '—'}
+                        </div>
+                        <div style="font-size:11px; color:${ratingDiff !== null && Number(ratingDiff) >= 0 ? '#51cf66' : (ratingDiff !== null ? '#ff6b6b' : '#9aa2b0')}; margin-top:2px;">
+                            ${ratingDiff !== null ? (Number(ratingDiff) >= 0 ? '+' + ratingDiff : ratingDiff) + ' vs geral' : 'Sem histórico'}
+                        </div>
+                    </div>
+
+                    <div style="background:#171a21; border:1px solid #2b313d; border-radius:10px; padding:12px; text-align:center;">
+                        <div style="font-size:10px; font-weight:700; text-transform:uppercase; color:#9aa2b0;">ADR no Mapa</div>
+                        <div style="font-size:22px; font-weight:800; color:#f3f5f8;">
+                            ${mapData.matches > 0 ? (mapData.avgAdr || 0).toFixed(1) : '—'}
+                        </div>
+                        <div style="font-size:11px; color:${adrDiff !== null && Number(adrDiff) >= 0 ? '#51cf66' : (adrDiff !== null ? '#ff6b6b' : '#9aa2b0')}; margin-top:2px;">
+                            ${adrDiff !== null ? (Number(adrDiff) >= 0 ? '+' + adrDiff : adrDiff) + ' vs geral' : 'Sem histórico'}
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background:#171a21; border:1px solid #2b313d; border-radius:10px; padding:14px; margin-bottom:16px;">
+                    <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:6px;">
+                        <span>Aproveitamento: <strong>${mapData.wins} vitórias</strong> / <strong>${mapData.losses} derrotas</strong></span>
+                        <span style="font-weight:800; color:${mapData.winRate >= 50 ? '#51cf66' : '#ff6b6b'};">${mapData.matches > 0 ? mapData.winRate + '%' : 'Sem jogos'}</span>
+                    </div>
+                    <div style="height:10px; background:#12151b; border-radius:5px; overflow:hidden; display:flex;">
+                        <div style="height:100%; width:${mapData.matches > 0 ? mapData.winRate : 0}%; background:#51cf66; transition:width .3s;"></div>
+                        <div style="height:100%; width:${mapData.matches > 0 ? 100 - mapData.winRate : 0}%; background:#ff6b6b; transition:width .3s;"></div>
+                    </div>
+                </div>
+
+                <div style="background:#20242e; border:1px solid #2b313d; border-radius:10px; padding:14px; font-size:13px; line-height:1.5;">
+                    <strong style="color:var(--lime); display:block; margin-bottom:4px;">🎯 Parecer Tático no Mapa (${mapData.name}):</strong>
+                    ${mapData.matches === 0 ? `
+                        <span style="color:#9aa2b0;">${player.name} ainda não possui partidas registradas na rotação competitiva de <strong>${mapData.name}</strong> nesta amostragem (${tfName}). Avalie se a equipe possui outros especialistas para cobrir este mapa.</span>
+                    ` : mapData.winRate >= 55 ? `
+                        <span>Excelente opção de <strong>Pick Prioritário</strong>! ${player.name} tem um aproveitamento sólido de <strong>${mapData.winRate}%</strong> em ${mapData.matches} partidas em <strong>${mapData.name}</strong> com Rating ${(mapData.avgRating || 0).toFixed(2)}, trazendo conforto e segurança nas execuções táticas.</span>
+                    ` : mapData.winRate <= 40 ? `
+                        <span>Alerta de <strong>Veto Recomendado</strong>. O histórico de ${player.name} em <strong>${mapData.name}</strong> indica apenas <strong>${mapData.winRate}%</strong> de vitórias em ${mapData.matches} partidas. Recomenda-se evitar o mapa no draft caso o adversário possua especialistas.</span>
+                    ` : `
+                        <span>Desempenho regular em <strong>${mapData.name}</strong> (${mapData.winRate}% de vitórias em ${mapData.matches} jogos). O mapa pode ser considerado uma escolha flexível de confronto dependendo da sinergia dos companheiros de equipe.</span>
+                    `}
+                </div>
+            `;
+
+            document.getElementById('player-map-dialog').showModal();
+        } catch (err) {
+            console.error('Error opening player map modal:', err);
+        }
+    };
+
+    async function openTeamDossier(teamId, tf = '1y') {
+        try {
+            if (!scoutDbCache) {
+                const res = await fetch('/scout-cj7.json');
+                scoutDbCache = await res.json();
+            }
+            const activeTf = tf || '1y';
+            const captain = captainsData[teamId];
+            if (!captain) return;
+
+            const picks = (completedSimulation?.picks || []).filter(p => p.team === teamId);
+            const teamRoster = [
+                { name: captain.name, role: 'captain', pr: captain.pr, poteLabel: 'Capitão' },
+                ...picks.map(p => ({
+                    ...playersData[p.player],
+                    role: 'player',
+                    poteLabel: `Pote ${playersData[p.player].pote}`
+                }))
+            ];
+
+            const playersWithScout = teamRoster.map(m => {
+                const rawScout = scoutDbCache?.participants?.find(p => p.name.toLowerCase() === m.name.toLowerCase()) || {
+                    name: m.name, role: m.role, pote: m.pote,
+                    avatar: DEFAULT_AVATAR,
+                    faceit: { level: 10, elo: 2000 },
+                    statsCJ: { rating: m.pr, adr: 75, kd: 1.0, winRate: 50, firstKills: 0, firstDeaths: 0, firstKillRatio: 1.0, clutch1v1: 0, clutch1v2: 0, utilityDamage: 0 },
+                    playstyle: { archetype: 'Jogador Equilibrado', archetypeIcon: '🎯', archetypeDesc: 'Estilo tático versátil', strengths: [], weaknesses: [] },
+                    costBenefit: { diff: 0, category: 'Neutro' },
+                    maps: {}, links: { statscj: '#', faceit: '#' }
+                };
+                const tfData = (rawScout.statsByTimeframe && rawScout.statsByTimeframe[activeTf]) || rawScout;
+                const scout = {
+                    ...rawScout,
+                    statsCJ: tfData.statsCJ || rawScout.statsCJ,
+                    tactical: tfData.tactical || rawScout.tactical,
+                    costBenefit: tfData.costBenefit || rawScout.costBenefit,
+                    maps: tfData.maps || rawScout.maps,
+                    bestMap: tfData.bestMap || rawScout.bestMap,
+                    worstMap: tfData.worstMap || rawScout.worstMap,
+                    playstyle: tfData.playstyle || rawScout.playstyle
+                };
+                return { ...m, scout };
+            });
+
+            // Collective KPIs
+            const totalPR = teamRoster.reduce((acc, p) => acc + p.pr, 0);
+            const avgPR = totalPR / teamRoster.length;
+            const validRatings = playersWithScout.map(p => p.scout.statsCJ?.rating).filter(r => r > 0);
+            const avgRating = validRatings.length ? (validRatings.reduce((a, b) => a + b, 0) / validRatings.length) : avgPR;
+            const validADRs = playersWithScout.map(p => p.scout.statsCJ?.adr).filter(a => a > 0);
+            const avgADR = validADRs.length ? (validADRs.reduce((a, b) => a + b, 0) / validADRs.length) : 75;
+            const validElos = playersWithScout.map(p => p.scout.faceit?.elo).filter(e => e > 0);
+            const avgElo = validElos.length ? Math.round(validElos.reduce((a, b) => a + b, 0) / validElos.length) : 2000;
+            const totalClutches = playersWithScout.reduce((acc, p) => acc + (p.scout.statsCJ?.clutch1v1 || 0) + (p.scout.statsCJ?.clutch1v2 || 0), 0);
+            const totalFK = playersWithScout.reduce((acc, p) => acc + (p.scout.statsCJ?.firstKills || 0), 0);
+            const totalFD = playersWithScout.reduce((acc, p) => acc + (p.scout.statsCJ?.firstDeaths || 0), 0);
+            const teamFKRatio = totalFD > 0 ? (totalFK / totalFD).toFixed(2) : (totalFK > 0 ? totalFK.toFixed(2) : '1.00');
+
+            // Archetypes
+            const archetypes = {};
+            playersWithScout.forEach(p => {
+                const arch = p.scout.playstyle?.archetype || 'Flex';
+                archetypes[arch] = (archetypes[arch] || 0) + 1;
+            });
+
+            let diagnosis = 'Equipe com balanço tático equilibrado entre poder de fogo e posições de suporte.';
+            if (archetypes['Entry Fragger'] && archetypes['Entry Fragger'] >= 2) {
+                diagnosis = 'Formação altamente ofensiva: múltiplos Entry Fraggers garantem alta pressão de abertura e ritmo rápido de execução.';
+            } else if (!archetypes['Entry Fragger']) {
+                diagnosis = 'Atenção Tática: Ausência de Entry Fragger de ofício. A responsabilidade das primeiras miras exigirá execução coletiva de utilitárias.';
+            } else if (archetypes['Clutcher / Âncora'] && archetypes['Clutcher / Âncora'] >= 2) {
+                diagnosis = 'Alta Resiliência Defensiva: Âncoras e clutchers experientes garantem segurança em pós-plants e fechamento de rounds.';
+            } else if (archetypes['Star Fragger'] && archetypes['Star Fragger'] >= 2) {
+                diagnosis = 'Poder de Fogo Excepcional: Múltiplos Star Fraggers oferecem capacidade massiva de conversão de multikills e impacto de dano.';
+            }
+
+            // Map Pool calculation for 7 active duty maps
+            const activeDutyMaps = [
+                { id: 'de_mirage', name: 'Mirage' },
+                { id: 'de_inferno', name: 'Inferno' },
+                { id: 'de_nuke', name: 'Nuke' },
+                { id: 'de_ancient', name: 'Ancient' },
+                { id: 'de_anubis', name: 'Anubis' },
+                { id: 'de_dust2', name: 'Dust II' },
+                { id: 'de_vertigo', name: 'Vertigo' }
+            ];
+
+            const mapPoolStats = activeDutyMaps.map(m => {
+                let totalMatches = 0;
+                let weightedWinRateSum = 0;
+                let winRateCount = 0;
+                let ratingSum = 0;
+                let ratingCount = 0;
+
+                playersWithScout.forEach(p => {
+                    const mapData = p.scout.maps?.[m.id];
+                    if (mapData && mapData.matches > 0) {
+                        totalMatches += mapData.matches;
+                        weightedWinRateSum += mapData.winRate;
+                        winRateCount++;
+                        if (mapData.rating) {
+                            ratingSum += mapData.rating;
+                            ratingCount++;
+                        }
+                    }
+                });
+
+                const avgMapWinRate = winRateCount > 0 ? Math.round(weightedWinRateSum / winRateCount) : 50;
+                const avgMapRating = ratingCount > 0 ? (ratingSum / ratingCount) : 1.0;
+                const score = (avgMapWinRate * 0.7) + (avgMapRating * 30);
+
+                return {
+                    id: m.id,
+                    name: m.name,
+                    matches: totalMatches,
+                    winRate: avgMapWinRate,
+                    rating: avgMapRating,
+                    score
+                };
+            }).sort((a, b) => b.score - a.score);
+
+            mapPoolStats.forEach((m, idx) => {
+                if (idx === 0) m.tag = { text: '🏆 Pick #1 (Forte)', color: '#51cf66', bg: 'rgba(81,207,102,0.15)' };
+                else if (idx === 1) m.tag = { text: '🟢 Pick #2 (Conforto)', color: '#79d888', bg: 'rgba(121,216,136,0.12)' };
+                else if (idx === mapPoolStats.length - 1) m.tag = { text: '🚫 Ban #1 (Prioritário)', color: '#ff6b6b', bg: 'rgba(255,107,107,0.15)' };
+                else if (idx === mapPoolStats.length - 2) m.tag = { text: '⚠️ Ban #2 (Atenção)', color: '#ffa94d', bg: 'rgba(255,169,77,0.15)' };
+                else m.tag = { text: '⚪ Flexível', color: '#9aa2b0', bg: 'rgba(154,162,176,0.1)' };
+            });
+
+            document.getElementById('team-dossier-title').textContent = `Dossiê Tático · Time ${captain.name}`;
+            document.getElementById('team-dossier-sub').textContent = `Análise detalhada de sinergia, arquétipos e map pool dos 5 atletas`;
+
+            const switcherHtml = `
+                <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; border-bottom:1px solid #2b313d; padding-bottom:12px;">
+                    ${captainsData.map((c, idx) => `
+                        <button type="button" onclick="openTeamDossier(${idx})" style="padding:6px 12px; border-radius:6px; font-size:12px; font-weight:700; cursor:pointer; border:1px solid ${idx === teamId ? 'var(--lime)' : '#2b313d'}; background:${idx === teamId ? 'rgba(212,245,138,0.15)' : '#20242e'}; color:${idx === teamId ? 'var(--lime)' : '#9aa2b0'}; transition:all .15s;">
+                            Time ${c.name}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+
+            const kpiGridHtml = `
+                <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px; margin-bottom:16px;">
+                    <div style="background:#20242e; border:1px solid #2b313d; border-radius:8px; padding:10px; text-align:center;">
+                        <div style="font-size:11px; color:#9aa2b0;">Soma / Média PR</div>
+                        <div style="font-size:16px; font-weight:800; color:var(--lime);">${totalPR.toFixed(3)} <span style="font-size:11px; font-weight:400; color:#9aa2b0;">(${avgPR.toFixed(3)})</span></div>
+                    </div>
+                    <div style="background:#20242e; border:1px solid #2b313d; border-radius:8px; padding:10px; text-align:center;">
+                        <div style="font-size:11px; color:#9aa2b0;">Rating Médio</div>
+                        <div style="font-size:16px; font-weight:800; color:#51cf66;">${avgRating.toFixed(2)}</div>
+                    </div>
+                    <div style="background:#20242e; border:1px solid #2b313d; border-radius:8px; padding:10px; text-align:center;">
+                        <div style="font-size:11px; color:#9aa2b0;">ADR Médio</div>
+                        <div style="font-size:16px; font-weight:800; color:#f3f5f8;">${avgADR.toFixed(1)}</div>
+                    </div>
+                    <div style="background:#20242e; border:1px solid #2b313d; border-radius:8px; padding:10px; text-align:center;">
+                        <div style="font-size:11px; color:#9aa2b0;">ELO Faceit Médio</div>
+                        <div style="font-size:16px; font-weight:800; color:#ffd43b;">${avgElo} pts</div>
+                    </div>
+                    <div style="background:#20242e; border:1px solid #2b313d; border-radius:8px; padding:10px; text-align:center;">
+                        <div style="font-size:11px; color:#9aa2b0;">Taxa Aberturas (FK)</div>
+                        <div style="font-size:16px; font-weight:800; color:#74c0fc;">${teamFKRatio}</div>
+                    </div>
+                    <div style="background:#20242e; border:1px solid #2b313d; border-radius:8px; padding:10px; text-align:center;">
+                        <div style="font-size:11px; color:#9aa2b0;">Clutches Ganhos</div>
+                        <div style="font-size:16px; font-weight:800; color:#b197fc;">${totalClutches} vitórias</div>
+                    </div>
+                </div>
+            `;
+
+            const archetypesBadges = Object.entries(archetypes).map(([arch, count]) => {
+                let icon = '🎯';
+                if (arch.includes('Star')) icon = '⭐';
+                if (arch.includes('Clutcher')) icon = '🛡️';
+                if (arch.includes('Suporte')) icon = '💡';
+                return `<span style="background:#20242e; border:1px solid #343b40; border-radius:6px; padding:4px 8px; font-size:12px; font-weight:600;">${icon} ${arch}: <strong style="color:var(--lime);">${count}</strong></span>`;
+            }).join(' ');
+
+            const tacticalHtml = `
+                <div style="background:#1b2029; border:1px solid #2b313d; border-radius:10px; padding:14px; margin-bottom:18px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                        <strong style="font-size:13px; color:#f3f5f8; display:flex; align-items:center; gap:6px;">⚖️ Composição de Funções</strong>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">${archetypesBadges}</div>
+                    </div>
+                    <p style="margin:0; font-size:12px; color:#c5ccd6; line-height:1.5;">${diagnosis}</p>
+                </div>
+            `;
+
+            const mapPoolHtml = `
+                <div style="margin-bottom:20px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <strong style="font-size:14px; color:#f3f5f8; display:flex; align-items:center; gap:6px;">🗺️ Estratégia de Map Pool (7 Mapas Faceit Active Duty)</strong>
+                        <span style="font-size:11px; color:#9aa2b0;">Calculado sobre as stats individuais do elenco</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:8px;">
+                        ${mapPoolStats.map(m => `
+                            <div style="background:#20242e; border:1px solid #2b313d; border-radius:8px; padding:10px;">
+                                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                                    <span style="font-weight:700; font-size:13px;">${m.name}</span>
+                                    <span style="background:${m.tag.bg}; color:${m.tag.color}; font-size:10px; font-weight:800; padding:2px 6px; border-radius:4px;">${m.tag.text}</span>
+                                </div>
+                                <div style="display:flex; justify-content:space-between; font-size:11px; color:#9aa2b0; margin-bottom:4px;">
+                                    <span>Winrate Coletivo: <strong style="color:#f3f5f8;">${m.winRate}%</strong></span>
+                                    <span>Rating: <strong style="color:#f3f5f8;">${m.rating.toFixed(2)}</strong></span>
+                                </div>
+                                <div style="height:4px; background:#12151b; border-radius:2px; overflow:hidden;">
+                                    <div style="height:100%; width:${m.winRate}%; background:${m.tag.color}; border-radius:2px;"></div>
+                                </div>
+                                <div style="font-size:10px; color:#6b7280; margin-top:4px; text-align:right;">${m.matches} partidas na base</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            const tfLabelMap = {
+                '3m': 'Últimos 3 Meses',
+                '6m': 'Últimos 6 Meses',
+                '1y': 'Último 1 Ano'
+            };
+            const teamCJMatches = playersWithScout.reduce((acc, p) => {
+                const prov = (p.scout.provenanceByTimeframe && p.scout.provenanceByTimeframe[activeTf]) || p.scout.matchProvenance;
+                return acc + (prov?.cjStats ?? p.scout.statsCJ?.matchesPlayed ?? 0);
+            }, 0);
+            const teamFaceitMatches = playersWithScout.reduce((acc, p) => {
+                const prov = (p.scout.provenanceByTimeframe && p.scout.provenanceByTimeframe[activeTf]) || p.scout.matchProvenance;
+                return acc + (prov?.faceit ?? 0);
+            }, 0);
+            const teamCSNormalMatches = playersWithScout.reduce((acc, p) => {
+                const prov = (p.scout.provenanceByTimeframe && p.scout.provenanceByTimeframe[activeTf]) || p.scout.matchProvenance;
+                return acc + (prov?.csNormal ?? 0);
+            }, 0);
+            const teamTotalMatches = teamCJMatches + teamFaceitMatches + teamCSNormalMatches;
+
+            const provenanceTeamHtml = `
+                <div style="background:#1b2029; border:1px solid #2b313d; border-radius:10px; padding:12px 14px; margin-bottom:18px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                        <strong style="font-size:13px; color:#f3f5f8; display:flex; align-items:center; gap:6px;">📦 Amostra de Partidas (${tfLabelMap[activeTf] || 'Período'}: ${teamTotalMatches.toLocaleString('pt-BR')} partidas)</strong>
+                        <div style="display:inline-flex; gap:3px; background:#171a21; border:1px solid #2b313d; border-radius:6px; padding:2px;">
+                            <button type="button" onclick="openTeamDossier('${teamId}', '3m')" style="background:${activeTf==='3m'?'var(--raised)':'transparent'}; border:${activeTf==='3m'?'1px solid rgba(212,245,138,0.3)':'none'}; color:${activeTf==='3m'?'var(--lime)':'#9aa2b0'}; font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; cursor:pointer;">3M</button>
+                            <button type="button" onclick="openTeamDossier('${teamId}', '6m')" style="background:${activeTf==='6m'?'var(--raised)':'transparent'}; border:${activeTf==='6m'?'1px solid rgba(212,245,138,0.3)':'none'}; color:${activeTf==='6m'?'var(--lime)':'#9aa2b0'}; font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; cursor:pointer;">6M</button>
+                            <button type="button" onclick="openTeamDossier('${teamId}', '1y')" style="background:${activeTf==='1y'?'var(--raised)':'transparent'}; border:${activeTf==='1y'?'1px solid rgba(212,245,138,0.3)':'none'}; color:${activeTf==='1y'?'var(--lime)':'#9aa2b0'}; font-size:10px; font-weight:700; padding:2px 6px; border-radius:4px; cursor:pointer;">1A</button>
+                        </div>
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:8px; text-align:center;">
+                        <div style="background:#20242e; border:1px solid rgba(212,245,138,0.3); border-radius:8px; padding:8px;">
+                            <div style="font-size:10px; color:#9aa2b0; text-transform:uppercase;">🏆 CJ Stats</div>
+                            <div style="font-size:16px; font-weight:800; color:var(--lime);">${teamCJMatches.toLocaleString('pt-BR')} <span style="font-size:11px; font-weight:400; color:#9aa2b0;">(${teamTotalMatches > 0 ? ((teamCJMatches/teamTotalMatches)*100).toFixed(1) : 0}%)</span></div>
+                            <div style="font-size:10px; color:#6b7280;">Hubs Copa Junge</div>
+                        </div>
+                        <div style="background:#20242e; border:1px solid rgba(255,169,77,0.3); border-radius:8px; padding:8px;">
+                            <div style="font-size:10px; color:#9aa2b0; text-transform:uppercase;">🟠 FaceIT</div>
+                            <div style="font-size:16px; font-weight:800; color:#ffa94d;">${teamFaceitMatches.toLocaleString('pt-BR')} <span style="font-size:11px; font-weight:400; color:#9aa2b0;">(${teamTotalMatches > 0 ? ((teamFaceitMatches/teamTotalMatches)*100).toFixed(1) : 0}%)</span></div>
+                            <div style="font-size:10px; color:#6b7280;">Ranked / PUGs FaceIT</div>
+                        </div>
+                        <div style="background:#20242e; border:1px solid rgba(116,192,252,0.3); border-radius:8px; padding:8px;">
+                            <div style="font-size:10px; color:#9aa2b0; text-transform:uppercase;">🎯 CS normal</div>
+                            <div style="font-size:16px; font-weight:800; color:#74c0fc;">${teamCSNormalMatches.toLocaleString('pt-BR')} <span style="font-size:11px; font-weight:400; color:#9aa2b0;">(${teamTotalMatches > 0 ? ((teamCSNormalMatches/teamTotalMatches)*100).toFixed(1) : 0}%)</span></div>
+                            <div style="font-size:10px; color:#6b7280;">Valve MM & Premier</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            const individualPlayersHtml = `
+                <div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                        <strong style="font-size:14px; color:#f3f5f8; display:flex; align-items:center; gap:6px;">👥 Dossiê Individual dos 5 Atletas</strong>
+                        <span style="font-size:11px; color:#9aa2b0;">Stats consolidadas Faceit + StatsCJ</span>
+                    </div>
+                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:10px;">
+                        ${playersWithScout.map(p => {
+                            const sc = p.scout;
+                            const pProv = (sc.provenanceByTimeframe && sc.provenanceByTimeframe[activeTf]) || sc.matchProvenance;
+                            const bestMapEntry = Object.values(sc.maps || {}).filter(m => m.matches > 0).sort((a,b) => b.winRate - a.winRate || b.rating - a.rating)[0];
+                            const bestMapText = bestMapEntry ? `${bestMapEntry.short} (${bestMapEntry.winRate}%)` : '—';
+                            return `
+                                <div style="background:#20242e; border:1px solid #2b313d; border-radius:10px; padding:12px; display:flex; flex-direction:column; justify-content:space-between;">
+                                    <div>
+                                        <div style="display:flex; gap:10px; align-items:center; margin-bottom:8px;">
+                                            <img src="${sc.avatar || DEFAULT_AVATAR}" onerror="this.onerror=null; this.src=DEFAULT_AVATAR;" style="width:40px; height:40px; border-radius:8px; object-fit:cover; border:1px solid #343b40;" alt="${p.name}">
+                                            <div style="min-width:0; flex:1;">
+                                                <div style="display:flex; align-items:center; justify-content:space-between; gap:4px;">
+                                                    <strong style="font-size:14px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${p.name}</strong>
+                                                    <span style="font-size:10px; font-weight:800; padding:1px 5px; border-radius:4px; background:${p.role === 'captain' ? 'rgba(212,245,138,0.2)' : 'rgba(116,192,252,0.15)'}; color:${p.role === 'captain' ? 'var(--lime)' : '#74c0fc'};">${p.poteLabel}</span>
+                                                </div>
+                                                <div style="font-size:11px; color:#9aa2b0; margin-top:2px;">
+                                                    PR ${p.pr.toFixed(3)} · Lvl ${sc.faceit?.level || '?'} (${sc.faceit?.elo || '?'} ELO)
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:8px;">
+                                            <span style="background:#171a21; border:1px solid #2b313d; padding:2px 6px; border-radius:4px; font-size:11px; color:#c5ccd6;">${sc.playstyle?.archetypeIcon || '🎯'} ${sc.playstyle?.archetype || 'Geral'}</span>
+                                            ${sc.costBenefit?.diff >= 0.08 ? '<span style="background:rgba(212,245,138,0.15); color:var(--lime); border:1px solid rgba(212,245,138,0.3); padding:2px 6px; border-radius:4px; font-size:10px; font-weight:700;">💎 Barganha</span>' : ''}
+                                        </div>
+
+                                        <!-- Provenance chips -->
+                                        <div style="display:flex; gap:4px; flex-wrap:wrap; margin-bottom:8px; font-size:10px;">
+                                            <span style="background:rgba(212,245,138,0.1); border:1px solid rgba(212,245,138,0.25); color:var(--lime); padding:1px 5px; border-radius:4px;">🏆 CJ: <strong>${pProv?.cjStats ?? sc.statsCJ?.matchesPlayed ?? 0}</strong></span>
+                                            <span style="background:rgba(255,169,77,0.1); border:1px solid rgba(255,169,77,0.25); color:#ffa94d; padding:1px 5px; border-radius:4px;">🟠 FaceIT: <strong>${pProv?.faceit ?? 0}</strong></span>
+                                            <span style="background:rgba(116,192,252,0.1); border:1px solid rgba(116,192,252,0.25); color:#74c0fc; padding:1px 5px; border-radius:4px;">🎯 CS normal: <strong>${pProv?.csNormal ?? 0}</strong></span>
+                                        </div>
+
+                                        <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; background:#171a21; border:1px solid #2b313d; border-radius:6px; padding:6px; text-align:center; margin-bottom:8px;">
+                                            <div><div style="font-size:9px; color:#9aa2b0;">Rating</div><div style="font-size:12px; font-weight:800; color:var(--lime);">${(sc.statsCJ?.rating || 0).toFixed(2)}</div></div>
+                                            <div><div style="font-size:9px; color:#9aa2b0;">ADR</div><div style="font-size:12px; font-weight:800;">${(sc.statsCJ?.adr || 0).toFixed(1)}</div></div>
+                                            <div><div style="font-size:9px; color:#9aa2b0;">K/D</div><div style="font-size:12px; font-weight:800;">${Number(sc.statsCJ?.kd || 0).toFixed(2)}</div></div>
+                                            <div><div style="font-size:9px; color:#9aa2b0;">Win%</div><div style="font-size:12px; font-weight:800;">${Number(sc.statsCJ?.winRate || 0).toFixed(1)}%</div></div>
+                                        </div>
+
+                                        <div style="font-size:11px; color:#9aa2b0; margin-bottom:6px;">
+                                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+                                                <span><strong>Melhor:</strong> ${bestMapEntry ? `<button type="button" onclick="openPlayerMapModal('${p.name}', '${bestMapEntry.id}', '${activeTf}')" style="background:none; border:none; color:var(--lime); text-decoration:underline; cursor:pointer; font-size:11px; padding:0; font-weight:700;">${bestMapEntry.short} (${bestMapEntry.winRate}%)</button>` : '—'}</span>
+                                            </div>
+                                            <div style="display:flex; gap:3px; flex-wrap:wrap;">
+                                                ${Object.values(sc.maps || {}).map(m => `
+                                                    <button type="button" onclick="openPlayerMapModal('${p.name}', '${m.id}', '${activeTf}')" title="${m.name}: ${m.matches} partidas, ${m.winRate}% WR" style="background:#171a21; border:1px solid #2b313d; border-radius:4px; padding:2px 5px; font-size:10px; color:${m.matches > 0 ? (m.winRate >= 50 ? '#51cf66' : '#ff6b6b') : '#9aa2b0'}; cursor:pointer;">
+                                                        <strong>${m.short}</strong> ${m.matches > 0 ? m.winRate + '%' : '—'}
+                                                    </button>
+                                                `).join('')}
+                                            </div>
+                                        </div>
+
+                                        ${sc.playstyle?.strengths?.length ? `
+                                            <div style="font-size:10px; color:#79d888; margin-bottom:6px;">
+                                                ✓ ${sc.playstyle.strengths.slice(0, 2).join(' · ')}
+                                            </div>
+                                        ` : ''}
+                                    </div>
+
+                                    <div style="display:flex; justify-content:space-between; align-items:center; border-top:1px solid #2b313d; padding-top:8px; margin-top:6px;">
+                                        <div style="display:flex; gap:4px;">
+                                            <a href="${sc.links?.statscj || '#'}" target="_blank" style="padding:2px 6px; font-size:10px; background:#171a21; border:1px solid #2b313d; border-radius:4px; color:#9aa2b0; text-decoration:none;">StatsCJ</a>
+                                            <a href="${sc.links?.faceit || '#'}" target="_blank" style="padding:2px 6px; font-size:10px; background:#171a21; border:1px solid #2b313d; border-radius:4px; color:#9aa2b0; text-decoration:none;">Faceit</a>
+                                            ${sc.links?.csstats ? `<a href="${sc.links.csstats}" target="_blank" style="padding:2px 6px; font-size:10px; background:#171a21; border:1px solid #2b313d; border-radius:4px; color:#9aa2b0; text-decoration:none;">CSStats</a>` : ''}
+                                            ${sc.links?.steam ? `<a href="${sc.links.steam}" target="_blank" style="padding:2px 6px; font-size:10px; background:#171a21; border:1px solid #2b313d; border-radius:4px; color:#9aa2b0; text-decoration:none;">Steam</a>` : ''}
+                                        </div>
+                                        <button type="button" onclick="openScoutModal(event, '${p.name}')" style="background:none; border:none; color:var(--lime); font-size:11px; font-weight:700; cursor:pointer; padding:2px;">Ver 🔍</button>
+                                    </div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('team-dossier-body').innerHTML = `
+                ${switcherHtml}
+                ${kpiGridHtml}
+                ${provenanceTeamHtml}
+                ${tacticalHtml}
+                ${mapPoolHtml}
+                ${individualPlayersHtml}
+            `;
+
+            document.getElementById('team-dossier-dialog').showModal();
+        } catch (err) {
+            console.error('Error opening team dossier:', err);
+        }
+    }
+
+    document.getElementById('stats-captain').innerHTML = captainsData.map((cap, id) => `<option value="${id}">${cap.name}</option>`).join('');
+    window.addEventListener('hashchange', () => { handleAuthHash(); openSharedResult(); });
+    handleAuthHash();
+    openSharedResult();
+
+    renderManualOrder();
+    renderStatic();
+    checkStoredAuth();
+    new ResizeObserver(([entry]) => {
+        document.body.style.setProperty('--turn-dock-height', `${entry.target.offsetHeight}px`);
+    }).observe(document.getElementById('turn-dock'));
+</script>
+<script src="/modules/cj7-player-photos.js"></script>
+<script src="modules/player-profile.js"></script>
+<script src="modules/destaques.js"></script>
+<script src="/modules/cj7-match-results.js"></script>
+<script src="/modules/cj7-standings.js"></script>
+<script src="modules/grupos-playoffs.js"></script>
+<script src="modules/matches.js"></script>
+<script type="module" src="/modules/pickem.js"></script>
+<script src="modules/cj7-anthems.js"></script>
+<script src="modules/cj7-hub.js"></script>
+<script type="module" src="/modules/cj7-agenda-odds.js"></script>
+<script src="modules/cj6-hub.js"></script>
+<script type="module" src="dashboard.js"></script>
+</body>
+</html>

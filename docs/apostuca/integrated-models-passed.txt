@@ -1,0 +1,44 @@
+(node:43944) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ authenticated client forwards only terms and stable idempotency key, no actor ID (26.532292ms)
+✔ logged-out mutation is rejected before network; public listing uses public key (2.224375ms)
+✔ local clients reject remote/privileged config and network errors retain uncertainty (0.665667ms)
+✔ expiring session refreshes against the configured local gateway before protected RPC (2.128459ms)
+✔ 401 renewal retries the same RPC and idempotency key once on the configured gateway (0.955167ms)
+✔ revoked refresh rejects a protected RPC and clears only the expired synthetic session (0.473375ms)
+✔ meter is public CJ7; results require auth and never submit an actor ID (0.438166ms)
+✔ local email preview stays disabled, generic and accepts only known event kinds (0.72925ms)
+(node:43946) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ public username picker normalizes query and escapes selected identity without rendering unrequested metadata (0.792125ms)
+✔ username lookup uses the authenticated RPC and never requests auth.users or email fields (39.552125ms)
+✔ invite and decline notices only open the proposal, never accept it or use an arbitrary link (0.232792ms)
+✔ single flight, capped backoff, recovery and explicit reconnect (0.802459ms)
+✔ hidden page pauses; visibility resumes; logout and account change discard late data/errors (0.644792ms)
+✔ identity changing without auth event and teardown cannot deliver stale results (0.337834ms)
+(node:43948) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ guest can request only public single-proposal RPC without actor ID or privileged credentials (33.907167ms)
+✔ release SQL is exactly the reviewed components in one outer transaction (2.552875ms)
+✔ result notices are visible with trusted proposal links for local and global inboxes (0.822125ms)
+✔ share selects only original or agreed public terms, never private latest version (2.495417ms)
+✔ both odds orientations preserve quantity-open semantics and exclusive status (0.438416ms)
+✔ canonical link has no private tab/session fields and WhatsApp has only encoded user-chosen text (2.3655ms)
+✔ legacy and accepted odds share exact integers with retained numeric scale (0.307375ms)
+✔ creator receives base on victory; delivers base × odds on defeat, without deposit (1.240959ms)
+✔ no rounding, fractional final amounts and unbounded/invalid input rejected (0.146375ms)
+✔ public identity rendering escapes HTML and rejects executable/non Steam avatar URLs (0.133916ms)
+✔ open odds have no initial quantity and both multiplier directions show exact obligations (0.246959ms)
+(node:43953) Warning: `--localstorage-file` was provided without a valid path
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ notification links use trusted routes and source-specific keys, never arbitrary payload links (0.734417ms)
+✔ global client reads only notification RPCs; guests and remote local-QA requests fail closed (21.696958ms)
+✔ 401 refresh after account replacement cannot retry a read mutation with the new account (0.960333ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.054792

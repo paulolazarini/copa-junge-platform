@@ -1,0 +1,11 @@
+{
+  "publicStateStatus": 200,
+  "proposalCount": 12,
+  "projectionCount": 12,
+  "finalCount": 0,
+  "pendingNotPublic": true,
+  "permalinkStatus": 200,
+  "permalinkProjected": true,
+  "invalidAuthenticationStatus": 401,
+  "privateHelperNotPublic": true
+}

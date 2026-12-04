@@ -1,0 +1,796 @@
+/* Redesign Pick'em (copajunge-design-parte1 §3). Só apresentação: a lógica é modules/pickem.js. */
+#portal-pickem { --pk-card: #1F1F2E; --pk-line: #3D3D4D; font-variant-numeric: tabular-nums; }
+#portal-pickem .pickem-root { max-width: 1280px; margin: 0 auto; }
+#portal-pickem .pickem-page-heading h1 { font-family: var(--font-display, "Bebas Neue"), Impact, sans-serif; font-size: 40px; line-height: 44px; letter-spacing: .5px; }
+@media (max-width: 679px) { #portal-pickem .pickem-page-heading h1 { font-size: 32px; line-height: 36px; } }
+#portal-pickem .pickem-page-heading p, #portal-pickem .pickem-stage-heading p { color: #9CA3AF; font-size: 15px; line-height: 22px; }
+
+/* Abas e etapas: chips de 44px */
+#portal-pickem .pickem-view-tabs { display: flex; gap: 4px; padding: 4px; border: 1px solid #2D2D3D; border-radius: 12px; background: #0A0A0F; width: fit-content; max-width: 100%; }
+#portal-pickem .pickem-view-tabs button { min-height: 44px; padding: 0 18px; border-radius: 9px; border: 0; background: transparent; color: #9CA3AF; font-weight: 600; font-size: 14px; }
+#portal-pickem .pickem-view-tabs button[aria-pressed="true"] { background: var(--pk-card); color: #fff; box-shadow: inset 0 0 0 1px #FF5500; }
+#portal-pickem .pickem-stage-tabs { overflow-x: auto; scroll-snap-type: x mandatory; }
+#portal-pickem .pickem-stage-tabs button { min-height: 44px; scroll-snap-align: start; border-color: var(--pk-line); }
+#portal-pickem .pickem-stage-tabs button.is-active { border-color: #FF5500; box-shadow: inset 0 0 0 1px #FF5500; }
+
+/* Banner de deadline (Alert info) */
+
+/* Contexto sem login */
+#portal-pickem .pickem-login-context { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 16px 0; padding: 12px 16px; border-radius: 12px; border: 1px solid rgba(14,165,233,.45); background: rgba(14,165,233,.08); color: #fff; font-size: 15px; }
+#portal-pickem .pickem-login-context-actions { display: flex; gap: 8px; }
+
+/* PickCard */
+#portal-pickem .pickem-match { background: var(--pk-card); border-radius: 12px; padding: 16px; border: 1px solid transparent; }
+@media (max-width: 679px) { #portal-pickem .pickem-match { padding: 12px; } }
+#portal-pickem .pickem-duel-name { font-size: 15px; font-weight: 600; }
+#portal-pickem .pickem-duel-logo { width: 32px; height: 32px; }
+#portal-pickem .pickem-options button { min-height: 56px; border-radius: 10px; background: var(--pk-card); border: 1px solid var(--pk-line); color: #fff; position: relative; transition: transform .18s cubic-bezier(.34,1.56,.64,1), border-color .15s ease, background-color .15s ease; }
+@media (max-width: 679px) { #portal-pickem .pickem-options button { min-height: 64px; } }
+#portal-pickem .pickem-options button:not(:disabled):hover { border-color: #FF5500; }
+#portal-pickem .pickem-options button[aria-pressed="true"] { border: 2px solid #FF5500; background: rgba(255,85,0,.12); animation: pkSelect .24s cubic-bezier(.34,1.56,.64,1); }
+#portal-pickem .pickem-options button[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 4px; right: 8px; color: #FF5500; font-weight: 800; font-size: 13px; }
+#portal-pickem .pickem-options button:disabled { cursor: not-allowed; opacity: .75; }
+#portal-pickem .pickem-options button small { color: #9CA3AF; }
+@keyframes pkSelect { from { transform: scale(.97); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { #portal-pickem .pickem-options button[aria-pressed="true"] { animation: none; } }
+
+/* Badges */
+#portal-pickem .pickem-round-badge.is-locked, #portal-pickem .pickem-locked-badge { display: inline-flex; align-items: center; gap: 4px; }
+#portal-pickem .pickem-round-badge.is-locked::before, #portal-pickem .pickem-locked-badge::before { content: ""; width: 12px; height: 12px; background: currentColor; -webkit-mask: url(/assets/icons8/lock.png) center/contain no-repeat; mask: url(/assets/icons8/lock.png) center/contain no-repeat; }
+
+/* Botões: primário laranja AA (#FFF sobre #D44400) */
+#portal-pickem .btn-primary, #portal-pickem [data-pickem-save] { min-height: 48px; background: var(--action-orange-bg, #D44400) !important; color: #fff !important; border: 0 !important; box-shadow: none !important; }
+#portal-pickem .btn-primary:hover, #portal-pickem [data-pickem-save]:hover { background: var(--action-orange-hover, #BF3F00) !important; }
+#portal-pickem .btn-primary:disabled, #portal-pickem [data-pickem-save]:disabled { background: var(--action-orange-disabled, #71341C) !important; }
+#portal-pickem .btn-secondary { min-height: 48px; }
+
+/* Sidebar sticky (desktop) e barra de salvar sticky (mobile, acima da bottom bar) */
+@media (min-width: 900px) { #portal-pickem .pickem-sidebar { position: sticky; top: 80px; align-self: start; } }
+@media (max-width: 899px) {
+  #portal-pickem .pickem-save-panel { position: sticky; bottom: calc(64px + env(safe-area-inset-bottom)); z-index: 30; background: rgba(19,19,26,.97); border-top: 1px solid #3D3D4D; padding: 12px 16px; margin: 0 -16px; backdrop-filter: blur(10px); }
+}
+
+/* Ranking */
+#portal-pickem .pickem-public-table tr { height: 48px; }
+
+/* Pick'em React (CJ-010): o shell React já mostra título e abas; esconde os do legado montado. */
+[data-pickem-react] #portal-pickem .pickem-page-heading,
+[data-pickem-react] #portal-pickem .pickem-view-tabs,
+[data-pickem-react] #portal-pickem .portal-breadcrumb { display: none; }
+
+/* Editor CJ7: rodadas navegáveis e nomes completos em cada opção. */
+[data-pickem-editor] [hidden] { display: none !important; }
+[data-pickem-editor] .pickem-round-nav { scrollbar-width: thin; scrollbar-color: var(--border-default, #2D2D3D) transparent; }
+[data-pickem-editor] .pickem-round-chip { border-color: var(--border-default, #2D2D3D); background: var(--bg-surface, #13131A); color: var(--text-secondary, #9CA3AF); }
+[data-pickem-editor] .pickem-round-chip[aria-current="step"] { border-color: var(--color-faceit-orange, #FF5500); background: var(--bg-card, #1F1F2E); color: var(--text-primary, #fff); }
+[data-pickem-editor] .pickem-round-chip:hover { border-color: var(--color-faceit-orange, #FF5500); }
+[data-pickem-editor] .pickem-round-chip:focus-visible,
+[data-pickem-editor] .pickem-projection-disclosure summary:focus-visible { outline: 2px solid var(--color-hud-cyan, #0EA5E9); outline-offset: 2px; }
+[data-pickem-editor] .pickem-projection-disclosure summary::marker { color: var(--color-faceit-orange, #FF5500); }
+[data-pickem-editor] .pickem-option { min-height: 64px; }
+[data-pickem-editor] .pickem-option small { color: #B7BDCA; }
+@media (min-width: 640px) {
+  [data-pickem-editor] .pickem-option { flex-direction: column; justify-content: center; gap: 5px; min-height: 88px; padding: 12px; text-align: center; }
+  [data-pickem-editor] .pickem-option > span:nth-child(2) { flex: 0 1 auto; }
+}
+@media (max-width: 639px) {
+  [data-pickem-editor] .pickem-deadline-card { position: static; }
+  [data-pickem-editor] .pickem-option { font-size: 14px; }
+  [data-pickem-editor] .pickem-mobile-save { margin-inline: -12px; padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-pickem-editor] .pickem-option { transition: none; }
+}
+
+/* ==========================================================================
+   FLUXO 5: MISSÕES DA MOEDA DA CJ7 (CANÔNICO DS)
+   ========================================================================== */
+.missions-hero-panel {
+  background: radial-gradient(circle at 50% 20%, rgba(14, 165, 233, 0.18) 0%, rgba(19, 19, 26, 0.95) 50%, rgba(10, 10, 15, 0.98) 100%);
+  border: 1px solid var(--color-hud-cyan, #0EA5E9);
+  box-shadow: 0 0 32px var(--color-hud-cyan-dim, rgba(14, 165, 233, 0.2));
+  border-radius: var(--radius-lg, 16px);
+  padding: 28px;
+  margin-bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.missions-hero-panel::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-hud-cyan, #0EA5E9), transparent);
+}
+
+.missions-coin-3d-box {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 16px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.missions-coin-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.8));
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.missions-coin-img:hover {
+  transform: scale(1.08);
+}
+
+.missions-tier-badge {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #FFFFFF;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.missions-subtext {
+  font-size: 13px;
+  color: var(--text-secondary, #94A3B8);
+  max-width: 520px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+/* Tactile Progress Bar */
+.missions-progress-wrapper {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 20px;
+}
+
+.missions-progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary, #94A3B8);
+  margin-bottom: 8px;
+}
+
+.missions-bar-track {
+  height: 10px;
+  background: #0A0A0F;
+  border: 1px solid var(--border-light, #3D3D4D);
+  border-radius: 999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.missions-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--action-orange-bg, #FF5500), var(--color-hud-cyan, #0EA5E9));
+  border-radius: 999px;
+  transition: width 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.6);
+}
+
+.missions-checkpoints {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  font-size: 11px;
+  color: var(--text-muted, #6B7280);
+}
+
+.checkpoint-tier {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.checkpoint-tier.achieved {
+  color: #FFF;
+  font-weight: 700;
+}
+
+/* Simulation Control Strip */
+.simulation-control-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-default, #2D2D3D);
+  width: 100%;
+  max-width: 600px;
+}
+
+.sim-btn {
+  background: var(--bg-card, #1F1F2E);
+  border: 1px solid var(--border-light, #3D3D4D);
+  color: var(--text-secondary, #94A3B8);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm, 6px);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.sim-btn:hover {
+  border-color: var(--color-hud-cyan, #0EA5E9);
+  color: #FFF;
+  background: var(--bg-card-hover, #2D2D3D);
+}
+
+/* Challenges Interactive List */
+.challenges-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.challenge-row-item {
+  background: var(--bg-card, #1F1F2E);
+  border: 1px solid var(--border-default, #2D2D3D);
+  border-radius: var(--radius-md, 12px);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: default;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.challenge-row-item:hover {
+  border-color: var(--border-light, #3D3D4D);
+  background: var(--bg-card-hover, #252538);
+}
+
+.challenge-row-item.completed {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.challenge-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.challenge-checkbox {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 2px solid var(--border-light, #3D3D4D);
+  background: #0A0A0F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  font-weight: 900;
+  font-size: 15px;
+  transition: all 0.15s ease;
+  flex-shrink: 0;
+}
+
+.challenge-row-item.completed .challenge-checkbox {
+  background: var(--status-success, #10B981);
+  border-color: var(--status-success, #10B981);
+  color: #000000;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.5);
+}
+
+.challenge-text-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.challenge-num {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-hud-cyan, #0EA5E9);
+}
+
+.challenge-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.challenge-desc {
+  font-size: 12px;
+  color: var(--text-secondary, #94A3B8);
+}
+
+.challenge-status-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.challenge-status-tag.done {
+  background: var(--status-success-bg, rgba(16, 185, 129, 0.12));
+  color: var(--status-success, #10B981);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.challenge-status-tag.pending {
+  background: rgba(156, 163, 175, 0.1);
+  color: #9CA3AF;
+  border: 1px solid rgba(156, 163, 175, 0.2);
+}
+
+/* ==========================================================================
+   PICK'EM REDESIGN CANÔNICO (MD2 CONFRONTOS TÁTEIS & TABELA AO VIVO)
+   ========================================================================== */
+.pickem-nav-container {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border-default, #2D2D3D);
+  scrollbar-width: thin;
+}
+
+.pickem-nav-pill {
+  background: var(--bg-card, #1F1F2E);
+  border: 1px solid var(--border-default, #2D2D3D);
+  color: var(--text-secondary, #9CA3AF);
+  font-family: var(--font-sans, "Inter", sans-serif);
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-full, 9999px);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.15s ease-out;
+  min-height: 40px;
+}
+
+.pickem-nav-pill:hover {
+  border-color: var(--border-light, #3D3D4D);
+  color: var(--text-primary, #FFFFFF);
+}
+
+.pickem-nav-pill.active {
+  background: rgba(14, 165, 233, 0.15);
+  border-color: var(--color-hud-cyan, #0EA5E9);
+  color: #38BDF8;
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.25);
+}
+
+.pill-badge-count {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+}
+
+.pickem-nav-pill.active .pill-badge-count {
+  background: rgba(14, 165, 233, 0.35);
+  color: #FFFFFF;
+}
+
+/* HUD Bar */
+.pickem-hud {
+  background: var(--bg-card, #1F1F2E);
+  border: 1px solid var(--border-default, #2D2D3D);
+  border-radius: var(--radius-lg, 16px);
+  padding: 16px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pickem-hud-title {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pickem-hud-meta {
+  font-size: 12px;
+  color: var(--text-muted, #9CA3AF);
+}
+
+.pickem-progress-track {
+  width: 180px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: var(--radius-full, 9999px);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.pickem-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-hud-cyan, #0EA5E9), var(--color-faceit-orange, #FF5500));
+  transition: width 0.3s ease-out;
+}
+
+/* Match Duel Card */
+.pickem-match-card {
+  background: var(--bg-surface, #13131A);
+  border: 1px solid var(--border-default, #2D2D3D);
+  border-radius: var(--radius-lg, 16px);
+  padding: 18px;
+  margin-bottom: 16px;
+  transition: all 0.2s ease-out;
+  position: relative;
+}
+
+.pickem-match-card:hover {
+  border-color: var(--border-light, #3D3D4D);
+  background: var(--bg-card, #1F1F2E);
+}
+
+.pickem-match-card.is-complete {
+  border-left: 4px solid var(--color-hud-cyan, #0EA5E9);
+}
+
+.match-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 11px;
+  color: var(--text-muted, #9CA3AF);
+  text-transform: uppercase;
+  font-family: var(--font-mono, monospace);
+  letter-spacing: 0.04em;
+}
+
+.match-status-tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full, 9999px);
+  background: rgba(255, 255, 255, 0.06);
+  color: #9CA3AF;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.match-status-tag.is-picked {
+  background: rgba(16, 185, 129, 0.15);
+  color: #34D399;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.match-teams-duel {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: var(--radius-md, 12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.duel-team {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.duel-team.away {
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.team-badge-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--bg-elevated, #2D2D3D);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-light, #3D3D4D);
+  flex-shrink: 0;
+}
+
+.team-info-block .team-title {
+  font-weight: 700;
+  font-size: 14px;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.team-info-block .team-sub {
+  font-size: 11px;
+  color: var(--text-muted, #9CA3AF);
+}
+
+.duel-vs-separator {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: 18px;
+  color: var(--text-muted, #6B7280);
+  padding: 0 8px;
+  letter-spacing: 0.05em;
+}
+
+/* Tactical Pick Options */
+.tactical-pick-group {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 639px) {
+  .tactical-pick-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tactical-pick-btn {
+  background: var(--bg-card, #1F1F2E);
+  border: 1px solid var(--border-default, #2D2D3D);
+  border-radius: var(--radius-md, 12px);
+  padding: 12px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: all 0.15s ease-out;
+  min-height: 60px;
+  position: relative;
+  text-align: center;
+}
+
+.tactical-pick-btn:not(:disabled):hover {
+  border-color: var(--border-light, #3D3D4D);
+  background: var(--bg-elevated, #262638);
+  transform: translateY(-1px);
+}
+
+.tactical-pick-btn:active {
+  transform: scale(0.98);
+}
+
+.tactical-pick-btn.selected {
+  background: var(--action-orange-bg, #D44400);
+  border-color: var(--color-faceit-orange, #FF5500);
+  box-shadow: 0 4px 16px rgba(212, 68, 0, 0.35);
+}
+
+.tactical-pick-btn.selected.draw {
+  background: #1E293B;
+  border-color: #64748B;
+  box-shadow: 0 4px 16px rgba(100, 116, 139, 0.25);
+}
+
+.pick-result-label {
+  font-weight: 700;
+  font-size: 13px;
+  color: #FFFFFF;
+}
+
+.pick-odds-indicator {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  color: var(--text-muted, #9CA3AF);
+}
+
+.tactical-pick-btn.selected .pick-odds-indicator {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 600;
+}
+
+.pick-badge-active {
+  display: none;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 6px;
+  border-radius: var(--radius-full, 9999px);
+  background: #FFFFFF;
+  color: #D44400;
+  margin-top: 2px;
+}
+
+.tactical-pick-btn.selected .pick-badge-active {
+  display: inline-block;
+}
+
+.tactical-pick-btn.selected.draw .pick-badge-active {
+  color: #1E293B;
+}
+
+.tactical-pick-btn.is-correct {
+  border: 2px solid #10B981 !important;
+  background: rgba(16, 185, 129, 0.15) !important;
+}
+
+.tactical-pick-btn.is-incorrect {
+  border: 2px solid #EF4444 !important;
+  background: rgba(239, 68, 68, 0.12) !important;
+}
+
+/* Live Projected Standings Table */
+.standings-preview-panel {
+  background: var(--bg-card, #1F1F2E);
+  border: 1px solid var(--border-default, #2D2D3D);
+  border-radius: var(--radius-lg, 16px);
+  padding: 18px;
+  margin-top: 24px;
+}
+
+.standings-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.standings-preview-header h4 {
+  font-family: var(--font-display, "Bebas Neue", sans-serif);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+
+.standings-live-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: #38BDF8;
+  background: rgba(14, 165, 233, 0.12);
+  border: 1px solid rgba(14, 165, 233, 0.3);
+  padding: 3px 8px;
+  border-radius: var(--radius-full, 9999px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.standings-live-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38BDF8;
+  animation: pulse-dot 1.5s infinite;
+}
+
+.projected-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.projected-table th {
+  padding: 10px 10px;
+  font-size: 11px;
+  font-family: var(--font-mono, monospace);
+  color: var(--text-muted, #9CA3AF);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border-default, #2D2D3D);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.projected-table th.th-team { text-align: left; }
+
+.projected-table td {
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-family: var(--font-mono, monospace);
+  vertical-align: middle;
+}
+
+.projected-table td.td-team {
+  text-align: left;
+  font-family: var(--font-sans, "Inter", sans-serif);
+  font-weight: 600;
+  color: #FFFFFF;
+  vertical-align: middle;
+  padding: 12px 10px;
+}
+
+.td-team-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.projected-row.is-playoffs {
+  background: rgba(16, 185, 129, 0.04);
+}
+
+.projected-row.is-playoffs td.td-pos {
+  color: #34D399;
+  font-weight: 700;
+}
+
+.status-badge-g4 {
+  font-size: 10px;
+  font-weight: 700;
+  color: #34D399;
+  background: rgba(16, 185, 129, 0.12);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm, 6px);
+  margin-left: 6px;
+}
+
+.status-badge-elim {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--text-muted, #9CA3AF);
+  background: rgba(255, 255, 255, 0.06);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm, 6px);
+  margin-left: 6px;
+}
+
+/* Tie Breaker Callout */
+.tie-breaker-callout {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  border-radius: var(--radius-md, 12px);
+  padding: 12px 16px;
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.tie-breaker-btn {
+  background: rgba(245, 158, 11, 0.2);
+  border: 1px solid #F59E0B;
+  color: #FCD34D;
+  padding: 6px 14px;
+  border-radius: var(--radius-sm, 6px);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.15s ease-out;
+}
+
+.tie-breaker-btn:hover {
+  background: rgba(245, 158, 11, 0.35);
+}

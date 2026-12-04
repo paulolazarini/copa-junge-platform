@@ -1,0 +1,70 @@
+/* CJ-010 · camada base do DS novo para TODAS as páginas montadas pelo LegacyMount
+   (apostuca, admin, stats, histórico, player, ranking-oficial, scout, match, times, wrapped, suporte, fantasy…).
+   Rifas, Conta, /v e Pastola têm CSS próprio (redesign/*.css) e ficam fora (data-ds só nas demais).
+   Só apresentação: nenhum id/data-attr/estrutura muda, então os módulos legados seguem iguais.
+   Tokens: copajunge-design-parte1 §0 (botão laranja #D44400, cards #1F1F2E, bordas #2D2D3D/#3D3D4D, Bebas/Inter). */
+.cj-legacy-page[data-ds="v2"] {
+  --cj-orange-bg: #D44400; --cj-orange-hover: #BF3F00; --cj-orange-active: #AA3800; --cj-orange-disabled: #71341C;
+  --cj-card: #1F1F2E; --cj-card-hover: #262638; --cj-line: #2D2D3D; --cj-line-light: #3D3D4D;
+  font-family: var(--font-inter, Inter), system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.cj-legacy-page[data-ds="v2"] h1, .cj-legacy-page[data-ds="v2"] .font-display { font-family: var(--font-display, "Bebas Neue"), Impact, sans-serif; letter-spacing: .5px; }
+.cj-legacy-page[data-ds="v2"] h1 { font-size: clamp(32px, 4vw, 40px); line-height: 1.1; }
+
+/* Botões: primário laranja (4.54:1 com texto branco), secundário neutro, alvo mínimo 44px */
+.cj-legacy-page[data-ds="v2"] .btn-primary, .cj-legacy-page[data-ds="v2"] .account-button-primary {
+  min-height: 44px; border-radius: 10px; border: 0; background-color: var(--cj-orange-bg); color: #fff; font-weight: 600;
+  box-shadow: none; transition: background-color .12s ease, transform .18s cubic-bezier(.34,1.56,.64,1);
+}
+.cj-legacy-page[data-ds="v2"] .btn-primary:hover, .cj-legacy-page[data-ds="v2"] .account-button-primary:hover { background-color: var(--cj-orange-hover); box-shadow: none; transform: none; }
+.cj-legacy-page[data-ds="v2"] .btn-primary:active, .cj-legacy-page[data-ds="v2"] .account-button-primary:active { background-color: var(--cj-orange-active); transform: scale(.98); }
+.cj-legacy-page[data-ds="v2"] .btn-primary:disabled, .cj-legacy-page[data-ds="v2"] .btn-primary[aria-disabled="true"],
+.cj-legacy-page[data-ds="v2"] .account-button-primary:disabled { background-color: var(--cj-orange-disabled); color: rgba(255,255,255,.7); cursor: not-allowed; transform: none; }
+.cj-legacy-page[data-ds="v2"] .btn-secondary, .cj-legacy-page[data-ds="v2"] .account-button-secondary {
+  min-height: 44px; border-radius: 10px; background: var(--cj-card); border: 1px solid var(--cj-line-light); color: #fff; font-weight: 600;
+}
+.cj-legacy-page[data-ds="v2"] .btn-secondary:hover, .cj-legacy-page[data-ds="v2"] .account-button-secondary:hover { background: var(--cj-card-hover); border-color: #4B4B5E; }
+.cj-legacy-page[data-ds="v2"] .btn:focus-visible, .cj-legacy-page[data-ds="v2"] button:focus-visible, .cj-legacy-page[data-ds="v2"] a:focus-visible,
+.cj-legacy-page[data-ds="v2"] .input:focus-visible { outline: 2px solid #0EA5E9; outline-offset: 2px; }
+
+/* Superfícies */
+.cj-legacy-page[data-ds="v2"] .card, .cj-legacy-page[data-ds="v2"] .stat-card, .cj-legacy-page[data-ds="v2"] .stat-box, .cj-legacy-page[data-ds="v2"] .pr-summary-card, .cj-legacy-page[data-ds="v2"] .player-card {
+  background-color: var(--cj-card); border: 1px solid var(--cj-line); border-radius: 12px; box-shadow: none;
+}
+.cj-legacy-page[data-ds="v2"] .stat-label { color: #9CA3AF; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.cj-legacy-page[data-ds="v2"] .stat-value { font-family: var(--font-display, "Bebas Neue"), Impact, sans-serif; font-size: 28px; color: #fff; }
+.cj-legacy-page[data-ds="v2"] .portal-kicker { color: #9CA3AF; font-size: 12px; letter-spacing: .08em; }
+
+/* Inputs */
+.cj-legacy-page[data-ds="v2"] .input, .cj-legacy-page[data-ds="v2"] input[type="text"], .cj-legacy-page[data-ds="v2"] input[type="email"], .cj-legacy-page[data-ds="v2"] input[type="search"],
+.cj-legacy-page[data-ds="v2"] input[type="number"], .cj-legacy-page[data-ds="v2"] select, .cj-legacy-page[data-ds="v2"] textarea {
+  min-height: 44px; border-radius: 10px; background: #13131A; border: 1px solid var(--cj-line-light); color: #fff; font-size: 15px;
+}
+
+/* Chips/pills e filtros */
+.cj-legacy-page[data-ds="v2"] .pill, .cj-legacy-page[data-ds="v2"] .pr-pill, .cj-legacy-page[data-ds="v2"] .pot-filter-chip, .cj-legacy-page[data-ds="v2"] .nav-btn {
+  border-radius: 999px; border: 1px solid var(--cj-line-light); background: var(--cj-card); color: #fff; min-height: 32px;
+}
+.cj-legacy-page[data-ds="v2"] .nav-btn, .cj-legacy-page[data-ds="v2"] .pot-filter-chip { min-height: 44px; padding-inline: 16px; }
+.cj-legacy-page[data-ds="v2"] .nav-btn.active, .cj-legacy-page[data-ds="v2"] .nav-btn[aria-pressed="true"], .cj-legacy-page[data-ds="v2"] .pot-filter-chip.active,
+.cj-legacy-page[data-ds="v2"] .pot-filter-chip[aria-pressed="true"] { box-shadow: inset 0 0 0 1px #FF5500; border-color: #FF5500; }
+
+/* Tabelas */
+.cj-legacy-page[data-ds="v2"] table { border-collapse: separate; border-spacing: 0; }
+.cj-legacy-page[data-ds="v2"] th { color: #9CA3AF; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; background: #13131A; }
+.cj-legacy-page[data-ds="v2"] td, .cj-legacy-page[data-ds="v2"] th { border-bottom: 1px solid var(--cj-line); }
+.cj-legacy-page[data-ds="v2"] tbody tr:hover td { background: var(--cj-card-hover); }
+
+/* Skeleton neutro (sem brilho azul) e breadcrumb */
+.cj-legacy-page[data-ds="v2"] .hud-skeleton { background: linear-gradient(90deg, #1F1F2E 25%, #262638 50%, #1F1F2E 75%); background-size: 200% 100%; }
+.cj-legacy-page[data-ds="v2"] .breadcrumb-item { color: #9CA3AF; }
+.cj-legacy-page[data-ds="v2"] .breadcrumb-item:hover { color: #fff; }
+
+/* Mobile: botões de 48px (a folga da bottom bar já vem do body em globals.css) */
+@media (max-width: 679px) {
+  .cj-legacy-page[data-ds="v2"] .btn-primary, .cj-legacy-page[data-ds="v2"] .btn-secondary { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cj-legacy-page[data-ds="v2"] *, .cj-legacy-page[data-ds="v2"] *::before, .cj-legacy-page[data-ds="v2"] *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}

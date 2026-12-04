@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<style>@view-transition { navigation: auto; }</style>
+  <title>StatsCJ — Sala de Partida Detalhada</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/styles/design-system.css">
+  <link rel="stylesheet" href="/styles/dashboard.css">
+  <script src="https://browser.sentry-cdn.com/11.7.0/bundle.tracing.min.js" integrity="sha384-IA8Pp7Ivj9Oxc0mcsyMNkWT3ukPtFlLvNVcclfNaxR3x4Rvk/i5vuAAA4WlCYyJm" crossorigin="anonymous"></script>
+  <script src="/services/sentry-init.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'bg-canvas': '#0A0A0F',
+            'bg-surface': '#13131A',
+            'bg-card': '#1F1F2E',
+            'border-default': '#2D2D3D',
+            'faceit-orange': '#FF5500',
+            'hud-cyan': '#0EA5E9',
+            'status-success': '#10B981',
+            'status-danger': '#EF4444'
+          },
+          fontFamily: {
+            display: ['"Bebas Neue"', 'sans-serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="min-h-screen bg-[#0A0A0F] text-[#E5E7EB] font-sans antialiased">
+
+  <!-- PORTAL HEADER CANÔNICO (REGRA DE CONTINUIDADE) -->
+  <header class="portal-header">
+  <div class="shell portal-bar">
+    <a class="portal-brand" href="/?tab=ranking" aria-label="Copa Junge · início"><img class="portal-logo" src="/assets/CJL-logo-color-s1.png" alt="CJ"><span><strong class="font-display">Copa Junge</strong><span class="portal-kicker">A casa dos bagres</span></span></a>
+    <div class="portal-context-switcher" role="group" aria-label="Competição">
+      <button class="portal-context-option" data-competition-context="league" type="button" aria-pressed="false">CJ League</button>
+      <button class="portal-context-option" data-competition-context="tournament" type="button" aria-pressed="false">Copa Junge</button>
+    </div>
+    <div class="portal-season-control"><label><span class="sr-only">Temporada ou edição</span><select id="portal-season" class="input" disabled><option>Carregando temporadas…</option></select></label><span id="portal-season-status" class="portal-status">—</span></div>
+    <nav class="portal-utilities" aria-label="Ferramentas">
+      <div class="portal-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-more-menu">Mais <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-more-menu" hidden>
+          <a class="portal-menu-item" href="/historico">Histórico das Copas</a>
+          <a class="portal-menu-item" data-portal-tab="cj6" href="/?tab=cj6">Hub CJ6</a>
+          <a class="portal-menu-item" href="/player">Perfil de Jogador</a>
+          <a class="portal-menu-item" href="/wrapped">Wrapped</a>
+          <a class="portal-menu-item" href="/admin">Admin</a>
+        </div>
+      </div>
+      <button class="text-button" id="auth-nav-btn" type="button" onclick="if(typeof openAuthModal==='function')openAuthModal();else{const url=new URL('/?auth=true',location.origin);const season=document.getElementById('portal-season')?.value;if(season)url.searchParams.set('season',season);location.href=url;}">Entrar</button>
+      <div class="portal-user-chip" id="user-nav-chip" style="display:none; align-items:center; gap:6px; background:rgba(255,85,0,0.1); border:1px solid rgba(255,85,0,0.3); padding:4px 10px; border-radius:20px; font-size:11px; color:var(--status-success);">
+        <span aria-hidden="true" style="width:6px; height:6px; border-radius:50%; background:var(--status-success);"></span>
+        <span id="user-nav-email"></span>
+        <button class="portal-logout" type="button" aria-label="Sair da conta" onclick="if(typeof logoutSupabase==='function')logoutSupabase();else{try{localStorage.removeItem('cj7_supabase_auth_session');location.reload();}catch(e){}}">✕</button>
+      </div>
+    </nav>
+  </div>
+  <nav class="shell portal-nav" aria-label="Áreas da competição">
+    <div class="portal-nav-group portal-nav-group-league" role="group" aria-label="CJ League">
+      <span class="portal-nav-label portal-nav-label-league" aria-hidden="true">CJ League</span>
+      <a class="portal-tab" data-portal-tab="ranking" href="/?tab=ranking">Ranking</a>
+      <a class="portal-tab" data-portal-tab="destaques" href="/?tab=destaques">Destaques</a>
+      <a class="portal-tab" data-portal-tab="global-stats" href="/?tab=global-stats">Stats Globais</a>
+    </div>
+    <span class="portal-nav-divider" aria-hidden="true"></span>
+    <div class="portal-nav-group portal-nav-group-tournament" role="group" aria-label="Copa Junge">
+      <span class="portal-nav-label portal-nav-label-tournament" aria-hidden="true">Copa Junge</span>
+      <a class="portal-tab" data-portal-tab="grupos-playoffs" href="/?tab=grupos-playoffs">Classificação &amp; Playoffs</a>
+      <a class="portal-tab" data-portal-tab="matches" href="/?tab=matches">Partidas &amp; Clipes</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-community-menu">Comunidade <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-community-menu" hidden>
+          <a class="portal-menu-item" data-portal-route="/fantasy" href="/fantasy">Pastola</a>
+          <a class="portal-menu-item" data-portal-tab="pickem" href="/?tab=pickem&amp;season=COPA_JUNGE_7">Pick’ems</a>
+        </div>
+      </div>
+      <a class="portal-tab" data-portal-tab="times" data-portal-route="/times" href="/?tab=times&amp;season=COPA_JUNGE_7">Times</a>
+      <div class="portal-menu portal-nav-menu">
+        <button class="portal-menu-toggle" type="button" aria-expanded="false" aria-controls="portal-cj7-menu">CJ7 <span aria-hidden="true">▾</span></button>
+        <div class="portal-menu-panel" id="portal-cj7-menu" hidden>
+          <a class="portal-menu-item" data-portal-tab="cj7" href="/?tab=cj7&amp;season=COPA_JUNGE_7">Hub CJ7</a>
+          <a class="portal-menu-item" data-portal-tab="draft" href="/?tab=draft&amp;season=COPA_JUNGE_7">Simulador CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/scout" href="/scout">Scout CJ7</a>
+          <a class="portal-menu-item" data-portal-route="/ranking-oficial" href="/ranking-oficial">Power Ranking</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <script type="module" src="/modules/portal-header.js"></script>
+</header>
+
+  <!-- CONTEÚDO PRINCIPAL DA SALA DE PARTIDA -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+    <div class="mb-6 flex items-center justify-between">
+      <a href="/?tab=matches" class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+        </svg>
+        <span>Voltar para Partidas &amp; Clipes</span>
+      </a>
+
+      <!-- SELETOR RÁPIDO DE PARTIDAS -->
+      <div class="flex items-center gap-3">
+        <label class="text-xs text-gray-400 font-medium hidden sm:inline">Outra partida:</label>
+        <select id="match-selector" class="input">
+          <option value="">Carregando salas...</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- CONTAINER DA PARTIDA -->
+    <div id="match-details-container" class="space-y-8">
+      <div class="rounded-2xl border border-[#2D2D3D] bg-[#13131A] py-20 text-center text-gray-400 flex flex-col items-center justify-center gap-4">
+        <div class="w-10 h-10 border-2 border-[#0EA5E9] border-t-transparent rounded-full animate-spin"></div>
+        <p class="text-sm font-medium">Carregando sala de partida e estatísticas dos atletas...</p>
+      </div>
+    </div>
+
+    <!-- MODAL DE VÍDEO / CLIPE -->
+    <div id="match-clip-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4" style="display:none;" onclick="closeClipModal()">
+      <div class="relative w-full max-w-4xl rounded-2xl overflow-hidden border border-[#2D2D3D] bg-[#13131A] shadow-2xl" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between px-5 py-3.5 border-b border-[#2D2D3D] bg-[#1F1F2E]/60">
+          <div class="min-w-0 pr-4">
+            <p id="match-modal-clip-title" class="font-bold text-sm text-white truncate"></p>
+            <p id="match-modal-clip-meta" class="text-xs text-gray-400 truncate mt-0.5"></p>
+          </div>
+          <button onclick="closeClipModal()" class="w-8 h-8 rounded-lg flex items-center justify-center text-gray-400 hover:text-white hover:bg-white/10 transition-colors" aria-label="Fechar vídeo">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <div class="aspect-video bg-black flex items-center justify-center">
+          <iframe id="match-modal-clip-iframe" allow="clipboard-write; autoplay; fullscreen" allowfullscreen class="w-full h-full border-0"></iframe>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCRIPTS -->
+  <script src="/modules/cj7-player-photos.js"></script>
+  <script src="/modules/player-profile.js"></script>
+  <script type="module">
+    import api from '/services/api.js';
+    import {CJ_LEAGUE_PUBLIC_ENABLED} from '/modules/competition-visibility.mjs';
+
+    const mapNames = {
+      de_ancient: 'Ancient',
+      de_anubis: 'Anubis',
+      de_dust2: 'Dust II',
+      de_inferno: 'Inferno',
+      de_mirage: 'Mirage',
+      de_nuke: 'Nuke',
+      de_overpass: 'Overpass',
+      Ancient: 'Ancient',
+      Anubis: 'Anubis',
+      'Dust II': 'Dust II',
+      Inferno: 'Inferno',
+      Mirage: 'Mirage',
+      Nuke: 'Nuke',
+      Overpass: 'Overpass'
+    };
+
+    const teamLogoMap = {
+      'team_LEON1D4S': '/assets/teams/lau-hud.png',
+      'team_Jubale': '/assets/teams/barcelona-hud.png',
+      'team_daftzera': '/assets/teams/cisseille-hud.png',
+      'team_dhigo92': '/assets/teams/olympcaios-hud.png',
+      'team_A': '/assets/teams/lau-hud.png',
+      'team_B': '/assets/teams/barcelona-hud.png',
+      'LEON1D4S': '/assets/teams/lau-hud.png',
+      'Jubale': '/assets/teams/barcelona-hud.png',
+      'daftzera': '/assets/teams/cisseille-hud.png',
+      'dhigo92': '/assets/teams/olympcaios-hud.png'
+    };
+
+    function escapeHtml(val) {
+      return String(val ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    function formatMapName(name) {
+      if (!name) return 'Competitivo';
+      const clean = name.trim();
+      if (mapNames[clean]) return mapNames[clean];
+      const stripped = clean.replace(/^(de_|cs_)/i, '');
+      return stripped.charAt(0).toUpperCase() + stripped.slice(1);
+    }
+
+    function getMapAsset(name) {
+      if (!name) return '/assets/maps/bgs/de_ancient.jpg';
+      const clean = name.toLowerCase().trim();
+      const key = clean.startsWith('de_') ? clean : `de_${clean}`;
+      if (['de_ancient', 'de_anubis', 'de_cache', 'de_dust2', 'de_inferno', 'de_mirage', 'de_nuke'].includes(key)) {
+        return `/assets/maps/bgs/${key}.jpg`;
+      }
+      return '/assets/maps/bgs/de_ancient.jpg';
+    }
+
+    function formatDate(ts) {
+      if (!ts) return '';
+      const d = new Date(ts * 1000);
+      return d.toLocaleDateString('pt-BR', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    let currentMatchClips = [];
+
+    window.openClipModal = function(clipId) {
+      const clip = currentMatchClips.find(c => c.id === clipId);
+      if (!clip) return;
+      const modal = document.getElementById('match-clip-modal');
+      const title = document.getElementById('match-modal-clip-title');
+      const meta = document.getElementById('match-modal-clip-meta');
+      const iframe = document.getElementById('match-modal-clip-iframe');
+
+      const isIndividual = !clip.isMapHighlight && clip.useCase !== 'MAP_HIGHLIGHT';
+      const startSec = Math.floor(clip.startTime ?? clip.startSeconds ?? 0);
+      const clipLen = clip.clipLength ? Math.ceil(clip.clipLength) : 25;
+      const endSec = Math.ceil(clip.endTime ?? clip.endSeconds ?? (startSec + clipLen));
+
+      title.textContent = isIndividual
+        ? `⭐ ${clip.eventType || 'Destaque'} · ${clip.nickname || clip.username || 'Jogador'} (Round ${clip.round || 1} - ${formatMapName(clip.map)})`
+        : (clip.clipTitle || 'Melhores Momentos');
+      meta.textContent = `${clip.nickname || clip.username || 'Jogador'}${clip.map ? ' • ' + formatMapName(clip.map) : ''}${clip.killCount ? ' • ' + clip.killCount + 'K' : ''}${isIndividual && clip.clipLength ? ' • Lance individual (' + Math.round(clip.clipLength) + 's)' : ''}`;
+      
+      const vid = clip.youtubeVideoId || clip.videoId;
+      let url = clip.clipUrl || '';
+      if (clip.driveFileId) {
+        const driveTime = startSec > 0 ? `?t=${startSec}` : '';
+        url = `https://drive.google.com/file/d/${clip.driveFileId}/preview${driveTime}`;
+      } else if (vid) {
+        let params = 'autoplay=1&rel=0&modestbranding=1';
+        if (isIndividual) {
+          params += `&start=${Math.max(0, startSec)}`;
+          if (endSec > startSec) params += `&end=${endSec}`;
+        } else if (startSec > 0) {
+          params += `&start=${startSec}`;
+        }
+        url = `https://www.youtube-nocookie.com/embed/${vid}?${params}`;
+      } else if (url && (url.includes('youtube.com') || url.includes('youtu.be'))) {
+        const ytMatch = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|watch\?v=|watch\?.+&v=))([\w-]{11})/);
+        if (ytMatch) {
+          const urlTime = url.match(/[?&]t=(\d+)/);
+          const s = startSec > 0 ? startSec : (urlTime ? Number(urlTime[1]) : 0);
+          let params = 'autoplay=1&rel=0&modestbranding=1';
+          if (isIndividual && s >= 0) {
+            params += `&start=${s}`;
+            if (endSec > s) params += `&end=${endSec}`;
+          } else if (s > 0) {
+            params += `&start=${s}`;
+          }
+          url = `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?${params}`;
+        }
+      } else if (url) {
+        if (!url.includes('autoplay=true')) {
+          url += (url.includes('?') ? '&' : '?') + 'autoplay=true';
+        }
+      } else if (clip.id && /^[a-f0-9]{24}$/i.test(clip.id)) {
+        url = `https://allstar.gg/iframe?clip=${clip.id}&known=false&platform=COPAJUNGE&autoplay=true`;
+      }
+      iframe.src = url;
+      modal.style.display = 'flex';
+    };
+
+    window.closeClipModal = function() {
+      const modal = document.getElementById('match-clip-modal');
+      const iframe = document.getElementById('match-modal-clip-iframe');
+      if (iframe) iframe.src = '';
+      if (modal) modal.style.display = 'none';
+    };
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') window.closeClipModal();
+    });
+
+    function renderScoreboardTable(teamName, score, won, playerList) {
+      const players = Array.isArray(playerList) ? playerList : [];
+      return `
+        <div class="rounded-2xl border border-[#2D2D3D] bg-[#13131A] overflow-hidden shadow-xl">
+          <div class="flex items-center justify-between px-5 py-3.5 ${won ? 'bg-[#10B981]/10 border-b border-[#10B981]/20' : 'bg-white/[0.02] border-b border-[#2D2D3D]'}">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="font-bold text-base text-white truncate font-display tracking-wide">${escapeHtml(teamName)}</span>
+              ${won ? `
+                <span class="px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#10B981]/20 text-[#10B981] border border-[#10B981]/40">
+                  VITÓRIA
+                </span>
+              ` : ''}
+            </div>
+            <span class="text-2xl font-black font-display tabular-nums text-white">${score}</span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead>
+                <tr class="text-[10px] uppercase tracking-wider text-gray-400 border-b border-[#2D2D3D] bg-white/[0.01]">
+                  <th class="text-left font-semibold px-4 py-2.5">Jogador</th>
+                  <th class="text-center font-semibold px-2 py-2.5">K</th>
+                  <th class="text-center font-semibold px-2 py-2.5">D</th>
+                  <th class="text-center font-semibold px-2 py-2.5">A</th>
+                  <th class="text-center font-semibold px-2 py-2.5">+/-</th>
+                  <th class="text-center font-semibold px-2 py-2.5">K/D</th>
+                  <th class="text-center font-semibold px-2 py-2.5">ADR</th>
+                  <th class="text-center font-semibold px-2 py-2.5 hidden sm:table-cell">HS%</th>
+                  <th class="text-right font-semibold px-4 py-2.5">Rating</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#1F1F2E]">
+                ${players.map(p => {
+                  const kills = Number(p.kills) || 0;
+                  const deaths = Number(p.deaths) || 0;
+                  const assists = Number(p.assists) || 0;
+                  const diff = kills - deaths;
+                  const kd = Number(p.kd) || (deaths > 0 ? kills / deaths : kills);
+                  const adr = Number(p.adr) || 0;
+                  const hs = Number(p.hsPercent) || 0;
+                  const rating = Number(p.rating) || 1.0;
+                  const avatar = p.avatar || '/assets/icons/user.svg';
+
+                  const kdClass = kd >= 1.2 ? 'text-[#10B981]' : (kd >= 0.9 ? 'text-[#0EA5E9]' : 'text-[#EF4444]');
+                  const ratingClass = rating >= 1.2 ? 'text-[#10B981]' : (rating >= 1.0 ? 'text-[#0EA5E9]' : 'text-gray-400');
+
+                  return `
+                    <tr class="hover:bg-white/[0.03] transition-colors">
+                      <td class="px-4 py-2.5">
+                        <a href="/player/${encodeURIComponent(p.playerId || p.nickname)}"
+                           onclick="if(window.PlayerProfile){event.preventDefault();window.PlayerProfile.openModal('${escapeHtml(p.nickname)}');}"
+                           class="flex items-center gap-2.5 group">
+                          <img src="${avatar}" alt="" class="w-6 h-6 rounded-full object-cover border border-white/10" onerror="this.src='/assets/icons/user.svg'">
+                          <span class="text-sm font-medium text-gray-200 group-hover:text-[#0EA5E9] transition-colors truncate max-w-[130px] sm:max-w-[180px]">
+                            ${escapeHtml(p.nickname)}
+                          </span>
+                        </a>
+                      </td>
+                      <td class="text-center px-2 py-2.5 tabular-nums font-bold text-white">${kills}</td>
+                      <td class="text-center px-2 py-2.5 tabular-nums text-gray-400">${deaths}</td>
+                      <td class="text-center px-2 py-2.5 tabular-nums text-gray-400">${assists}</td>
+                      <td class="text-center px-2 py-2.5 tabular-nums font-mono text-xs ${diff > 0 ? 'text-[#10B981]' : diff < 0 ? 'text-[#EF4444]' : 'text-gray-400'}">
+                        ${diff > 0 ? `+${diff}` : diff}
+                      </td>
+                      <td class="text-center px-2 py-2.5 tabular-nums font-semibold ${kdClass}">${kd.toFixed(2)}</td>
+                      <td class="text-center px-2 py-2.5 tabular-nums text-gray-200">${adr.toFixed(0)}</td>
+                      <td class="text-center px-2 py-2.5 tabular-nums text-gray-400 hidden sm:table-cell">${hs}%</td>
+                      <td class="text-right px-4 py-2.5 tabular-nums font-bold ${ratingClass}">${rating.toFixed(2)}</td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMatchDetails(match, clips) {
+      currentMatchClips = clips || [];
+      const mapObj = (match.maps && match.maps.length > 0) ? match.maps[0] : null;
+      const rawMapName = mapObj?.map || 'de_ancient';
+      const mapName = formatMapName(rawMapName);
+      const mapBanner = getMapAsset(rawMapName);
+      const scoreA = mapObj ? mapObj.scoreA : (match.scoreA ?? 0);
+      const scoreB = mapObj ? mapObj.scoreB : (match.scoreB ?? 0);
+      const isWinnerA = scoreA > scoreB;
+      const isWinnerB = scoreB > scoreA;
+      const isOvertime = (scoreA + scoreB) > 24;
+
+      const teamAPlayers = mapObj?.teamA || [];
+      const teamBPlayers = mapObj?.teamB || [];
+
+      // Clipes da partida
+      const clipsHTML = currentMatchClips.length > 0 ? `
+        <section class="mt-12 space-y-4">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">🎬</span>
+            <div>
+              <h3 class="text-xl font-bold font-display uppercase tracking-wider text-white">
+                Melhores Jogadas Desta Sala (${currentMatchClips.length})
+              </h3>
+              <p class="text-xs text-gray-400">Highlights gravados automaticamente na FACEIT via Allstar.gg</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${currentMatchClips.map(clip => {
+              const isPOTG = String(clip.useCase || '').toUpperCase() === 'POTG';
+              const thumb = clip.thumbUrl || clip.snapshotUrl || '/assets/og-image.png';
+              return `
+                <div class="group relative rounded-xl overflow-hidden border border-[#2D2D3D] bg-[#13131A] hover:border-[#FF5500] hover:-translate-y-1 hover:shadow-xl transition-all cursor-pointer"
+                     onclick="window.openClipModal('${escapeHtml(clip.id)}')">
+                  <div class="relative aspect-video bg-black/60 overflow-hidden">
+                    <img src="${thumb}" alt="${escapeHtml(clip.clipTitle)}" class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105" loading="lazy">
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors flex items-center justify-center">
+                      <div class="w-12 h-12 rounded-full bg-[#FF5500] flex items-center justify-center opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all shadow-lg shadow-[#FF5500]/40">
+                        <svg class="w-6 h-6 text-black fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                      </div>
+                    </div>
+                    ${Boolean(clip.isMapHighlight || clip.useCase === 'MAP_HIGHLIGHT' || clip.type === 'map_highlight') ? `
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#FF5500] text-black shadow">
+                        🎬 MELHORES MOMENTOS
+                      </span>
+                    ` : isPOTG ? `
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-[#FF5500] text-black">
+                        ⭐ Jogada da Partida
+                      </span>
+                    ` : clip.eventType ? `
+                      <span class="absolute top-2 left-2 px-2 py-0.5 rounded text-[10px] font-black uppercase tracking-wider bg-black/85 text-[#FF5500] border border-[#FF5500]/40">
+                        ${escapeHtml(clip.eventType)}
+                      </span>
+                    ` : ''}
+                    ${clip.killCount ? `
+                      <span class="absolute top-2 right-2 px-2 py-0.5 rounded text-[11px] font-bold bg-black/80 text-white border border-white/10">
+                        ${clip.killCount}K
+                      </span>
+                    ` : ''}
+                  </div>
+                  <div class="p-3">
+                    <h4 class="font-bold text-sm text-white truncate group-hover:text-[#FF5500] transition-colors">${escapeHtml(clip.clipTitle || 'Highlight')}</h4>
+                    <p class="text-xs text-gray-400 truncate mt-0.5"><a href="/player/${encodeURIComponent(clip.nickname || clip.username || 'Jogador')}" onclick="if(window.PlayerProfile){event.preventDefault();event.stopPropagation();window.PlayerProfile.openModal('${escapeHtml(clip.nickname || clip.username || 'Jogador')}');}" class="text-[#0EA5E9] hover:underline font-semibold cursor-pointer">${escapeHtml(clip.nickname || clip.username || 'Jogador')}</a></p>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      ` : '';
+
+      return `
+        <!-- BANNER DO MAPA COM PLACAR HUD -->
+        <div class="relative overflow-hidden rounded-3xl border border-[#2D2D3D] shadow-2xl">
+          <!-- MAP IMAGE BANNER -->
+          <div class="absolute inset-0 z-0">
+            <img src="${mapBanner}" alt="${mapName}" class="w-full h-full object-cover opacity-45">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0F] via-[#0A0A0F]/80 to-[#0A0A0F]/90"></div>
+          </div>
+
+          <div class="relative z-10 p-6 sm:p-10 flex flex-col items-center">
+            <!-- MAP BADGE & OVERTIME -->
+            <div class="flex items-center gap-2.5 mb-6">
+              <span class="px-3 py-1 rounded-full bg-black/60 border border-white/20 text-xs font-bold uppercase tracking-widest text-white shadow">
+                🗺️ ${mapName}
+              </span>
+              ${isOvertime ? `
+                <span class="px-2.5 py-1 rounded-full bg-[#F59E0B]/20 border border-[#F59E0B]/40 text-[#F59E0B] text-xs font-black uppercase tracking-wider">
+                  Prorrogação (Overtime)
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- TEAMS & FINAL SCORE -->
+            <div class="w-full max-w-3xl flex items-center justify-between gap-4 sm:gap-8">
+              <!-- TIME A -->
+              <div class="flex-1 text-right min-w-0">
+                <h2 class="text-xl sm:text-3xl font-black font-display uppercase tracking-wide truncate ${isWinnerA ? 'text-[#10B981]' : 'text-white'}">
+                  ${escapeHtml(match.teamA)}
+                </h2>
+                ${isWinnerA ? `<span class="text-xs font-bold uppercase tracking-wider text-[#10B981]">Vencedor</span>` : ''}
+              </div>
+
+              <!-- PLACAR CENTRAL -->
+              <div class="flex items-center gap-3 sm:gap-5 px-6 py-3 rounded-2xl bg-black/80 border border-white/15 shadow-2xl backdrop-blur-md">
+                <span class="text-4xl sm:text-6xl font-black font-display tabular-nums tracking-wider ${isWinnerA ? 'text-[#10B981]' : 'text-white'}">
+                  ${scoreA}
+                </span>
+                <span class="text-2xl sm:text-3xl font-light text-gray-500 font-sans">:</span>
+                <span class="text-4xl sm:text-6xl font-black font-display tabular-nums tracking-wider ${isWinnerB ? 'text-[#10B981]' : 'text-white'}">
+                  ${scoreB}
+                </span>
+              </div>
+
+              <!-- TIME B -->
+              <div class="flex-1 text-left min-w-0">
+                <h2 class="text-xl sm:text-3xl font-black font-display uppercase tracking-wide truncate ${isWinnerB ? 'text-[#10B981]' : 'text-white'}">
+                  ${escapeHtml(match.teamB)}
+                </h2>
+                ${isWinnerB ? `<span class="text-xs font-bold uppercase tracking-wider text-[#10B981]">Vencedor</span>` : ''}
+              </div>
+            </div>
+
+            <!-- METADADOS INFERIORES -->
+            <div class="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs text-gray-400">
+              ${match.finishedAt ? `<span>Finalizada em ${formatDate(match.finishedAt)}</span><span>•</span>` : ''}
+              <span>Servidor: FACEIT São Paulo</span>
+              ${match.faceitUrl ? `
+                <span>•</span>
+                <a href="${escapeHtml(match.faceitUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-[#FF5500] hover:underline font-bold">
+                  <span>Sala Oficial FACEIT</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                  </svg>
+                </a>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+
+        <!-- SCOREBOARDS DOS 10 ATLETAS -->
+        <section class="space-y-6">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xl font-bold font-display uppercase tracking-wider text-white">
+              Estatísticas Individuais do Confronto (Scoreboard)
+            </h3>
+            <span class="text-xs text-gray-400">Métricas oficiais HLTV / FACEIT</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            ${renderScoreboardTable(match.teamA, scoreA, isWinnerA, teamAPlayers)}
+            ${renderScoreboardTable(match.teamB, scoreB, isWinnerB, teamBPlayers)}
+          </div>
+        </section>
+
+        <!-- SEÇÃO DE CLIPES -->
+        ${clipsHTML}
+      `;
+    }
+
+    async function initPage() {
+      // 1. Extração do ID via Query Param ou Rota
+      const urlParams = new URLSearchParams(window.location.search);
+      let matchId = urlParams.get('id');
+
+      if (!matchId) {
+        const parts = window.location.pathname.split('/').filter(Boolean);
+        if (parts.length >= 2 && parts[0] === 'match') {
+          matchId = parts[1];
+        }
+      }
+
+      // 2. Carrega lista de partidas para o seletor rápido
+      let matches = [];
+      try {
+        const requestedSeason = urlParams.get('season');
+        const season = CJ_LEAGUE_PUBLIC_ENABLED ? 'SEASON_2' : /^COPA_JUNGE_[1-7]$/.test(requestedSeason || '') ? requestedSeason : 'COPA_JUNGE_7';
+        const matchesRes = await api.getMatchResults(season);
+        matches = !CJ_LEAGUE_PUBLIC_ENABLED && matchesRes.source === 'mock_fallback' ? [] : matchesRes.matches || [];
+      } catch (e) {
+        console.warn('Erro ao carregar matches list:', e);
+      }
+
+      const selectorEl = document.getElementById('match-selector');
+      if (!CJ_LEAGUE_PUBLIC_ENABLED && !matches.length) selectorEl.hidden = true;
+      if (matches.length > 0) {
+        selectorEl.innerHTML = matches.map(m => `
+          <option value="${m.matchId}" ${matchId === m.matchId ? 'selected' : ''}>
+            ${m.teamA} vs ${m.teamB} (${formatMapName(m.maps?.[0]?.map)})
+          </option>
+        `).join('');
+
+        selectorEl.addEventListener('change', (e) => {
+          if (e.target.value) {
+            window.location.search = `?id=${encodeURIComponent(e.target.value)}`;
+          }
+        });
+      }
+
+      // Se nenhum matchId fornecido, pega o primeiro
+      if (!matchId && matches.length > 0) {
+        matchId = matches[0].matchId;
+      } else if (!matchId && CJ_LEAGUE_PUBLIC_ENABLED) {
+        matchId = "1-67bbba8b-b6bf-45fb-9e4a-abb97c795bdb";
+      }
+
+      if (!CJ_LEAGUE_PUBLIC_ENABLED) {
+        let verifiedCopa = Boolean(matchId && matches.some(match => match.matchId === matchId));
+        if (matchId && !verifiedCopa) {
+          try {
+            const response = await fetch('/data/copa-junge-stream-audit.json');
+            if (response.ok) verifiedCopa = (await response.json()).associations?.some(item => item.matchIds?.includes(matchId)) || false;
+          } catch {}
+        }
+        if (!verifiedCopa) {
+          document.getElementById('match-details-container').innerHTML = '<p class="portal-empty" role="status">Selecione uma partida disponível da Copa Junge.</p>';
+          return;
+        }
+      }
+
+      // 3. Carrega detalhes da partida e clipes
+      try {
+        const [statsRes, clipsRes] = await Promise.allSettled([
+          api.getMatchStats(matchId),
+          api.getClipsByMatch(matchId)
+        ]);
+
+        const match = statsRes.status === 'fulfilled' && (CJ_LEAGUE_PUBLIC_ENABLED || statsRes.value?.source !== 'mock_fallback') ? statsRes.value?.match : null;
+        const clips = clipsRes.status === 'fulfilled' && (CJ_LEAGUE_PUBLIC_ENABLED || clipsRes.value?.source !== 'mock_fallback') ? clipsRes.value?.clips : [];
+
+        if (match) {
+          document.getElementById('match-details-container').innerHTML = renderMatchDetails(match, clips);
+        } else {
+          document.getElementById('match-details-container').innerHTML = `
+            <div class="rounded-2xl border border-[#2D2D3D] bg-[#13131A] py-16 text-center text-gray-400">
+              <p class="text-xl font-bold text-white mb-2">Partida não encontrada</p>
+              <p class="text-xs">Não foi possível carregar os detalhes da sala especificada.</p>
+              <a href="/?tab=matches" class="btn btn-hud text-xs mt-4 inline-block">Ver todas as partidas</a>
+            </div>
+          `;
+        }
+      } catch (err) {
+        console.error('Erro ao carregar partida:', err);
+        document.getElementById('match-details-container').innerHTML = `
+          <div class="rounded-2xl border border-[#2D2D3D] bg-[#13131A] py-16 text-center text-gray-400">
+            <p class="text-xl font-bold text-white mb-2">Erro de carregamento</p>
+            <p class="text-xs">Ocorreu um erro ao buscar os dados da sala de partida.</p>
+          </div>
+        `;
+      }
+
+      // Sincronizar Auth Status no header
+      try {
+        const session = localStorage.getItem('cj7_supabase_auth_session');
+        if (session) {
+          const authObj = JSON.parse(session);
+          if (authObj && authObj.email) {
+            const btn = document.getElementById('auth-nav-btn');
+            const chip = document.getElementById('user-nav-chip');
+            const emailSpan = document.getElementById('user-nav-email');
+            if (btn) btn.style.display = 'none';
+            if (chip && emailSpan) {
+              chip.style.display = 'flex';
+              emailSpan.textContent = authObj.email.split('@')[0];
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    document.addEventListener('DOMContentLoaded', initPage);
+  </script>
+</body>
+</html>
